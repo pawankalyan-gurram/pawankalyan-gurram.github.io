@@ -160,13 +160,15 @@ section.tight{padding:56px 0}
 .flow .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--bg);color:var(--blue);box-shadow:inset 0 0 0 1px var(--line)}
 .flow .who{font-size:13px;font-weight:600;color:var(--blue-ink)}
 .flow .who::before{content:counter(s) ". "}
+#plan .flow .who::before{content:""}
+#plan .flow li::after{display:none}
 .flow b{font-size:17px;line-height:1.3}
 .flow span.d{font-size:14px;line-height:1.5;color:var(--muted)}
 .flow li.built{background:var(--blue-soft)}
 .st{align-self:flex-start;font-size:12px;line-height:1.4;font-weight:600;padding:3px 10px;border-radius:999px}
 .flow .st{margin-top:auto}
 .st.b{background:var(--ok-soft);color:var(--ok)}.st.d{background:var(--surface2);color:var(--muted)}
-@media (max-width:1000px){.flow{grid-template-columns:1fr}.flow li::after{right:auto;left:40px;top:auto;bottom:-14px;transform:rotate(135deg)}}
+@media (max-width:1000px){.flow,#plan .flow{grid-template-columns:1fr !important}.flow li::after{right:auto;left:40px;top:auto;bottom:-14px;transform:rotate(135deg)}}
 
 /* checks diagram */
 .pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
@@ -191,6 +193,8 @@ section.tight{padding:56px 0}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hub .core{color:#0B1A33}}
 .node{padding:18px 20px;border-radius:16px;background:var(--bg);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
 .node b{font-size:17px}
+.node.dz{border-style:dashed;border-color:var(--line2)}
+.server{margin-top:18px;padding:14px 18px;border-radius:14px;border:1px dashed var(--line2);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:15px}
 .node .small{font-size:14px}
 .hub .a{grid-column:1;grid-row:1}.hub .b{grid-column:3;grid-row:1}.hub .c{grid-column:1;grid-row:2}.hub .e{grid-column:3;grid-row:2}
 @media (max-width:760px){.hub{grid-template-columns:1fr 1fr;grid-template-rows:auto}.hub .core{grid-column:1/3;grid-row:1;max-width:220px;margin:0 auto 12px;justify-self:center;width:100%}.hub .a,.hub .b,.hub .c,.hub .e{grid-column:auto;grid-row:auto}}
@@ -280,7 +284,7 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
     </button>
   </div>
   <nav class="subnav" aria-label="On this page"><div class="wrap">
-    <a href="#film">Film</a><a href="#problem">The Problem</a><a href="#building">What I'm Building</a><a href="#visit">One Visit</a><a href="#checks">The Checks</a><a href="#record">One Record</a><a href="#money">Who Pays</a><a href="#evidence">What Is Proven</a><a href="#questions">Questions by Team</a><a href="#contact">Contact</a>
+    <a href="#film">Film</a><a href="#problem">The Problem</a><a href="#building">What I'm Building</a><a href="#visit">One Visit</a><a href="#checks">The Checks</a><a href="#record">One Record</a><a href="#evidence">What Is Proven</a><a href="#money">Who Pays</a><a href="#plan">Next Six Months</a><a href="#questions">Questions by Team</a><a href="#contact">Contact</a>
   </div></nav>
 </header>
 
@@ -296,6 +300,7 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
       <a class="btn ghost" href="#film">Watch the film</a>
       <a class="btn ghost" href="/1heath-prototype.html">Try the design prototype</a>
     </div>
+    <div class="pills" style="margin-top:22px"><span class="pill dev">In development</span><span class="pill out">The Doctor app works as a demo</span><span class="pill out">Not yet used with real patients</span></div>
   </div>
 </section>
 
@@ -326,7 +331,7 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
         <button class="fbtn big" type="button" id="fPlay" aria-label="Pause"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="fPlayIcon" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
         <button class="fbtn" type="button" id="fSound" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path id="fWave" d="M16 9l5 6M21 9l-5 6"/></svg><span id="fSoundTxt">Sound on</span></button>
         <button class="fbtn" type="button" id="fRestart">Watch from the start with sound</button>
-        <button class="fbtn" type="button" id="fCC" aria-pressed="true" style="margin-left:auto">CC</button>
+        <button class="fbtn" type="button" id="fCC" aria-pressed="true" style="margin-left:auto">Captions on</button>
       </div>
     </div>
     <p class="tiny film-note">The film uses illustrated and generated scenes with fictional patients; 1Heath has not yet been used with real patients.</p>
@@ -337,8 +342,8 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
   <div class="wrap">
     <div class="nums">
       <div><span class="n">23</span><span class="k">Languages</span><p class="small">The speech service supports English and 22 Indian languages. 1Heath itself is tested so far only in simulated Hindi and Telugu</p></div>
-      <div><span class="n">4</span><span class="k">Apps on one record</span><p class="small">Doctor, front desk, pharmacy and patient. The Doctor app works as a demo; the other three are designed</p></div>
-      <div><span class="n">0</span><span class="k">Unflagged dangerous errors</span><p class="small">Invented allergies, refused medicines or wrong doses that reached a note unflagged, in 14 unseen simulated consultations. A small test; no real patients yet</p></div>
+      <div><span class="n">4</span><span class="k">Apps planned on one record</span><p class="small">Doctor, front desk, pharmacy and patient. Only the Doctor app works, as a demo; the other three are designed</p></div>
+      <div><span class="n">0</span><span class="k">Unflagged dangerous errors</span><p class="small">Invented allergies, refused medicines or wrong doses that reached a note unflagged, in 14 unseen simulated consultations. The same test captured about 65% of clinical facts and matched 54 of 85 medicine lines strictly. A small test; no real patients yet</p></div>
       <div><span class="n">3</span><span class="k">Systems of medicine</span><p class="small">On the same record: allopathy, Ayurveda and homeopathy</p></div>
     </div>
   </div>
@@ -358,8 +363,7 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
       <figure class="fig" aria-labelledby="fig1c">
         <div class="clock">
           <p style="font-weight:600">A primary-care visit: about two minutes</p>
-          <div class="bar2" role="img" aria-label="Two minutes split between listening, deciding and writing"><span>Listen</span><span>Decide</span><span>Write</span></div>
-          <div class="scale"><span>0:00</span><span>1:00</span><span>2:00</span></div>
+          <div class="bar2" role="img" aria-label="In about two minutes the doctor listens, decides and writes"><span>Listen</span><span>Decide</span><span>Write</span></div>
         </div>
         <p style="font-weight:600;margin-top:26px">What the doctor does not have</p>
         <div class="miss">
@@ -368,7 +372,7 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
           <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h16M6 16c3-6 5 4 8-2s4 0 4 0"/></svg>The prescription is hard to read at the counter</div>
           <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>None of it follows the patient to the next doctor</div>
         </div>
-        <figcaption id="fig1c"><b>Figure 1.</b> The two-minute visit, as described above. The three equal parts are illustrative, not measured. <a href="/1heath-problem.html">Sources and detail</a>.</figcaption>
+        <figcaption id="fig1c"><b>Figure 1.</b> The two-minute visit, as described above. Not to scale: the three steps share the two minutes, in no measured proportion. <a href="/1heath-problem.html">Sources and detail</a>.</figcaption>
       </figure>
     </div>
   </div>
@@ -417,11 +421,11 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
         <div><b>4. Sign</b>The doctor reviews and slides to sign</div>
       </div>
       <div class="rx">
-        <div class="rxl"><div><div class="nm">Paracetamol 650 mg, three times a day, 3 days</div><div class="said">Example of a line that matches what was said</div></div><span class="state ok">Matches what was said</span></div>
-        <div class="rxl"><div><div class="nm">A medicine name the system cannot match</div><div class="why">It asks instead of guessing, offering the closest matches from the catalogue</div></div><span class="state ask">Doctor chooses</span></div>
-        <div class="rxl block"><div><div class="nm">Amoxycillin 500 mg</div><div class="why">Recorded allergy: penicillin. Amoxycillin is a penicillin.</div><div class="said">Said: "Mox five hundred, three times a day"</div></div><span class="state block">Cannot sign</span></div>
+        <div class="rxl"><div><div class="nm">Paracetamol 650 mg, three times a day, 3 days</div><div class="said">Speech check: the line matches what was said (illustrative)</div></div><span class="state ok">Matches what was said</span></div>
+        <div class="rxl"><div><div class="nm">A medicine name the system cannot match</div><div class="why">Medicine identity check: it asks instead of guessing, offering the closest matches from the catalogue</div></div><span class="state ask">Doctor chooses</span></div>
+        <div class="rxl block"><div><div class="nm">Amoxycillin 500 mg</div><div class="why">Recorded allergy: penicillin. Amoxycillin is a penicillin.</div><div class="said">Said: "Mox five hundred, three times a day"</div><div class="why">Safety rule: the doctor must change the line before signing</div></div><span class="state block">Cannot sign</span></div>
       </div>
-      <figcaption><b>Figure 2.</b> How a draft is checked. The allergy line is the demo's own example; the other two lines are illustrative. The rules engine cannot judge whether the doctor's decision is right; that stays with the doctor. <a href="/1heath-solution.html">How the checks work</a>.</figcaption>
+      <figcaption><b>Figure 2.</b> How a draft is checked. The allergy line is the demo's own example; the other two lines are illustrative. An allergy check works only if the allergy is in the record. The rules engine cannot judge whether the doctor's decision is right; that stays with the doctor. <a href="/1heath-solution.html">How the checks work</a>.</figcaption>
     </figure>
   </div>
 </section>
@@ -433,13 +437,14 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
       <div class="hub">
         <div class="core">One patient record</div>
         <div class="node a"><b>Doctor app</b><span class="small">Listens, drafts, checks, signs</span><span class="st b" style="align-self:flex-start">Works as a demo</span></div>
-        <div class="node b"><b>Front desk</b><span class="small">Registers the patient and records consent</span><span class="st d" style="align-self:flex-start">Designed</span></div>
-        <div class="node c"><b>Pharmacy</b><span class="small">Receives the signed, legible prescription with allergy flags</span><span class="st d" style="align-self:flex-start">Designed</span></div>
-        <div class="node e"><b>Patient</b><span class="small">Keeps the history for the next doctor and the family</span><span class="st d" style="align-self:flex-start">Designed</span></div>
+        <div class="node b dz"><b>Front desk</b><span class="small">Registers the patient and records consent</span><span class="st d" style="align-self:flex-start">Designed</span></div>
+        <div class="node c dz"><b>Pharmacy</b><span class="small">Receives the signed, legible prescription with allergy flags</span><span class="st d" style="align-self:flex-start">Designed</span></div>
+        <div class="node e dz"><b>Patient</b><span class="small">Keeps the history for the next doctor and the family</span><span class="st d" style="align-self:flex-start">Designed</span></div>
       </div>
-      <figcaption><b>Figure 3.</b> One record shared by four apps. Each person sees only their part. <a href="/1heath-design.html">How 1Heath is designed</a>.</figcaption>
+      <div class="server"><span><b>The shared record server</b> that connects them</span><span class="st d">Designed, not built</span></div>
+      <figcaption><b>Figure 3.</b> One record shared by four apps. Solid outline: works as a demo; dashed: designed, not built. Each person sees only their part. <a href="/1heath-design.html">How 1Heath is designed</a>.</figcaption>
     </figure>
-    <div class="grid2" style="margin-top:28px">
+    <div style="margin-top:28px">
       <article class="card">
         <div class="pills"><span class="pill dev">In development</span><span class="pill out">Not yet used with real patients</span></div>
         <h3><a href="/1heath.html">1Heath: The Visit Writes the History</a></h3>
@@ -454,18 +459,31 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
         <div class="more"><a href="/1heath.html">Explore 1Heath →</a><a href="/1heath-india-problems.html">23 problems, 23 answers →</a></div>
         <p class="tiny">Built with Flutter, Kotlin, Python, speech recognition and language models. Android demo app: shared privately with doctors and investors on request, for testing with fictional patients only. <a href="mailto:hello@pawankalyan.dev">Ask for it</a>.</p>
       </article>
-      <article class="card">
-        <div class="pills"><span class="pill res">Research</span><span class="pill out">Next product; research stage</span></div>
-        <h3><a href="/1heath-roadmap.html#company">From CT and MRI Scans to Interactive 3D Models</a></h3>
-        <p class="small">Scans are read as hundreds of flat slices. Accurate, interactive 3D models of the patient's own anatomy help surgeons plan and patients understand what is wrong. Studies report shorter operations with such models, though the evidence is still early (<a href="/1heath-roadmap.html#company">sources</a>).</p>
-      </article>
     </div>
   </div>
 </section>
 
-<section id="money" aria-labelledby="money-h">
+<section id="evidence" aria-labelledby="evidence-h">
   <div class="wrap">
-    <div class="head"><p class="kicker">The business</p><h2 id="money-h">Who Pays, and for What</h2><p class="lede">Doctors refused to pay for software alone. They agreed to pay for cheaper medicines for their clinic pharmacy, with the software included.</p></div>
+    <div class="head"><p class="kicker">Honest status</p><h2 id="evidence-h">What Is Proven, and What Is Still an Assumption</h2><p class="lede">Every claim on this site falls into one of these kinds of evidence. Until the pilot, most of the business rests on assumptions; this list says which.</p></div>
+    <div class="ev">
+      <div class="evr"><span class="c">The Doctor app drafts a note and prescription from a Hindi or Telugu consultation</span><span class="e">Works on 14 simulated consultations: about 65% of facts captured, 54 of 85 medicine lines matched strictly, none invented</span><span class="kind g">Our test, small</span></div>
+      <div class="evr"><span class="c">It is safe with real patients</span><span class="e">Not tested. Needs consent, ethics approval and an independent doctor checking each note</span><span class="kind r">Not yet shown</span></div>
+      <div class="evr"><span class="c">Doctors will pay ₹199 to ₹499 a month for cheaper medicines, with the software included</span><span class="e">Doctors said so in conversations; nobody has paid yet</span><span class="kind a">Spoken, not paid</span></div>
+      <div class="evr"><span class="c">Small clinics run their own pharmacy counter</span><span class="e">82% in one rural study; no survey of city clinics</span><span class="kind a">Published, narrow</span></div>
+      <div class="evr"><span class="c">Clinics will move their buying to 1Heath</span><span class="e">No orders yet</span><span class="kind r">Assumption</span></div>
+      <div class="evr"><span class="c">A supply margin of about 13%</span><span class="e">Fits trade custom (forwarding agent about 3%, wholesaler 10%) and a listed distributor's 10.3%; no maker has quoted a price</span><span class="kind a">Assumption, checked</span></div>
+      <div class="evr"><span class="c">AI cost falls from ₹3.09 to under ₹1 a visit</span><span class="e">₹3.09 is measured on long test consultations; a 2-minute visit is about ₹1 to ₹1.75 today; routes below ₹1 are estimated, not tested</span><span class="kind a">Measured, then target</span></div>
+      <div class="evr"><span class="c">The safety checks are low-risk medical device software</span><span class="e">Our reading of CDSCO's 2026 guidance; CDSCO not yet asked</span><span class="kind a">Our reading</span></div>
+      <div class="evr"><span class="c">Clinical oversight</span><span class="e">No clinical lead or safety adviser named yet; advisers are planned by speciality</span><span class="kind r">Gap</span></div>
+    </div>
+    <p class="small" style="margin-top:20px">Selected rows; the full list is on the <a href="/1heath.html#evidence">1Heath page</a>.</p>
+  </div>
+</section>
+
+<section id="money" class="alt" aria-labelledby="money-h">
+  <div class="wrap">
+    <div class="head"><p class="kicker">The business</p><h2 id="money-h">Who Pays, and for What</h2><p class="lede">Doctors refused to pay for software alone. They agreed to pay for cheaper medicines for their clinic pharmacy, with the software included.</p><p class="small"><b style="color:var(--ink)">First customer:</b> Telugu-speaking general physicians and paediatricians in small private clinics in one city.</p></div>
     <figure class="fig">
       <div class="money">
         <div class="mcard main"><span class="kicker" style="font-size:14px">Doctors with a clinic pharmacy</span><span class="amt">₹199 to ₹499 a month</span><p class="small">A membership for cheaper medicines for the clinic pharmacy; the scribe, record and checks come included. The lowest our costs allow, set after the pilot (₹299 in our cases).</p></div>
@@ -488,21 +506,24 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
   </div>
 </section>
 
-<section id="evidence" class="alt" aria-labelledby="evidence-h">
+
+<section id="plan" aria-labelledby="plan-h">
   <div class="wrap">
-    <div class="head"><p class="kicker">Honest status</p><h2 id="evidence-h">What Is Proven, and What Is Still an Assumption</h2><p class="lede">Every claim on this site falls into one of these kinds of evidence. Until the pilot, most of the business rests on assumptions; this list says which.</p></div>
-    <div class="ev">
-      <div class="evr"><span class="c">The Doctor app drafts a note and prescription from a Hindi or Telugu consultation</span><span class="e">Works on 14 simulated consultations: about 65% of facts captured, 54 of 85 medicine lines matched strictly, none invented</span><span class="kind g">Our test, small</span></div>
-      <div class="evr"><span class="c">It is safe with real patients</span><span class="e">Not tested. Needs consent, ethics approval and an independent doctor checking each note</span><span class="kind r">Not yet shown</span></div>
-      <div class="evr"><span class="c">Doctors will pay ₹199 to ₹499 a month for cheaper medicines, with the software included</span><span class="e">Doctors said so in conversations; nobody has paid yet</span><span class="kind a">Spoken, not paid</span></div>
-      <div class="evr"><span class="c">Small clinics run their own pharmacy counter</span><span class="e">82% in one rural study; no survey of city clinics</span><span class="kind a">Published, narrow</span></div>
-      <div class="evr"><span class="c">Clinics will move their buying to 1Heath</span><span class="e">No orders yet</span><span class="kind r">Assumption</span></div>
-      <div class="evr"><span class="c">A supply margin of about 13%</span><span class="e">Fits trade custom (forwarding agent about 3%, wholesaler 10%) and a listed distributor's 10.3%; no maker has quoted a price</span><span class="kind a">Assumption, checked</span></div>
-      <div class="evr"><span class="c">AI cost falls from ₹3.09 to under ₹1 a visit</span><span class="e">₹3.09 is measured on long test consultations; a 2-minute visit is about ₹1 to ₹1.75 today; routes below ₹1 are estimated, not tested</span><span class="kind a">Measured, then target</span></div>
-      <div class="evr"><span class="c">The safety checks are low-risk medical device software</span><span class="e">Our reading of CDSCO's 2026 guidance; CDSCO not yet asked</span><span class="kind a">Our reading</span></div>
-      <div class="evr"><span class="c">Clinical oversight</span><span class="e">No clinical lead or safety adviser named yet; advisers are planned by speciality</span><span class="kind r">Gap</span></div>
+    <div class="head"><p class="kicker">What comes next</p><h2 id="plan-h">Six Months From the Day the Team Starts</h2><p class="lede">Nothing has started yet: the team is not hired and no approval has been applied for. Once funded, a core team of five builds, tests and releases, with every approval started in week 1.</p></div>
+    <ol class="flow" style="grid-template-columns:repeat(4,1fr)">
+      <li><span class="who">Week 1</span><b>Every approval started</b><span class="d">Ethics committee, CDSCO and the other approvals, in parallel with the build</span></li>
+      <li><span class="who">Months 1 to 3</span><b>Build</b><span class="d">All four apps and the shared record, starting from the working Doctor app</span></li>
+      <li><span class="who">Months 4 and 5</span><b>Test with consent</b><span class="d">Real doctors and consenting patients, each consultation checked by an independent doctor</span></li>
+      <li><span class="who">Month 6</span><b>Release</b><span class="d">Only if the safety bar is met and the approvals are in; the date moves if accuracy is below the bar</span></li>
+    </ol>
+    <p class="small" style="margin-top:20px">Details and the approvals that could delay it: <a href="/1heath-roadmap.html#six-months">the roadmap</a>.</p>
+    <div style="margin-top:36px;max-width:760px">
+      <article class="card">
+        <div class="pills"><span class="pill res">Research</span><span class="pill out">Next product; research stage</span></div>
+        <h3><a href="/1heath-roadmap.html#company">From CT and MRI Scans to Interactive 3D Models</a></h3>
+        <p class="small">Scans are read as hundreds of flat slices. Accurate, interactive 3D models of the patient's own anatomy help surgeons plan and patients understand what is wrong. Studies report shorter operations with such models, though the evidence is still early (<a href="/1heath-roadmap.html#company">sources</a>).</p>
+      </article>
     </div>
-    <p class="small" style="margin-top:20px">Selected rows; the full list is on the <a href="/1heath.html#evidence">1Heath page</a>.</p>
   </div>
 </section>
 
@@ -571,7 +592,7 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
 
   /* film: muted autoplay in view (browsers allow only muted autoplay), sound after a tap */
   var box=document.getElementById('filmBox'),v=document.getElementById('filmVideo');
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches||!!(navigator.connection&&navigator.connection.saveData);
   function ready(){box.setAttribute('data-state','ready');}
   fetch('/v2/media/film.mp4',{method:'HEAD'}).then(function(r){
     if(!r.ok)return; v.preload='metadata'; v.load(); ready();
@@ -590,7 +611,7 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
   sb.addEventListener('click',function(){v.muted=!v.muted;if(!v.muted&&v.paused)v.play();snd();});
   document.getElementById('fRestart').addEventListener('click',function(){v.currentTime=0;v.muted=false;v.play();snd();});
   var cc=document.getElementById('fCC');
-  cc.addEventListener('click',function(){var t=v.textTracks&&v.textTracks[0];if(!t)return;var on=t.mode!=='showing';t.mode=on?'showing':'hidden';cc.setAttribute('aria-pressed',String(on));});
+  cc.addEventListener('click',function(){var t=v.textTracks&&v.textTracks[0];if(!t)return;var on=t.mode!=='showing';t.mode=on?'showing':'hidden';cc.setAttribute('aria-pressed',String(on));cc.textContent=on?'Captions on':'Captions off';});
 
   /* questions by team: from the investor questions page */
   var F='/1heath-investor-faq.html';
