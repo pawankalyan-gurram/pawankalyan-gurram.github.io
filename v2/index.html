@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Pawan Kalyan · Founder of 1Heath (v2 preview)</title>
+<meta name="description" content="Design preview of pawankalyan.dev: 1Heath, a medical scribe and shared health record for Indian clinics, in development.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF;--surface:#F5F7FA;--surface2:#EDF1F6;--ink:#191B1F;--muted:#4C535C;--faint:#6B7380;
+  --line:#E3E7EC;--line2:#CDD3DA;
+  --blue:#1A5FD1;--blue-ink:#0F4AA8;--blue-soft:#E8F0FD;
+  --ok:#137333;--ok-soft:#E6F4EA;--amber:#8A4B00;--amber-soft:#FEF3DC;--stop:#B3261E;--stop-soft:#FCE8E6;
+  --film:#0D1420;--film-ink:#E8ECF2;--film-muted:#9AA6B5;
+  --hdr:rgba(255,255,255,.88);--shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);
+  --r:20px;color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111315;--surface:#1A1D21;--surface2:#22262B;--ink:#E9ECEF;--muted:#B5BCC5;--faint:#8F98A3;
+  --line:#2C3137;--line2:#3B424A;--blue:#8AB4F8;--blue-ink:#AECBFA;--blue-soft:#1C2C45;
+  --ok:#81C995;--ok-soft:#16301F;--amber:#F6C26B;--amber-soft:#33270F;--stop:#F28B82;--stop-soft:#3A1A18;
+  --hdr:rgba(17,19,21,.88);--shadow:none;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111315;--surface:#1A1D21;--surface2:#22262B;--ink:#E9ECEF;--muted:#B5BCC5;--faint:#8F98A3;
+  --line:#2C3137;--line2:#3B424A;--blue:#8AB4F8;--blue-ink:#AECBFA;--blue-soft:#1C2C45;
+  --ok:#81C995;--ok-soft:#16301F;--amber:#F6C26B;--amber-soft:#33270F;--stop:#F28B82;--stop-soft:#3A1A18;
+  --hdr:rgba(17,19,21,.88);--shadow:none;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.65 Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--blue);text-underline-offset:3px}
+a:hover{color:var(--blue-ink)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+img{max-width:100%;display:block}
+p{margin:0}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.015em;color:var(--ink)}
+h1{font-size:clamp(38px,5.6vw,68px);line-height:1.06;letter-spacing:-.025em;font-weight:700}
+h2{font-size:clamp(30px,3.4vw,42px);line-height:1.15}
+h3{font-size:21px;line-height:1.3}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 24px}
+.read{max-width:700px}
+.lede{font-size:20px;line-height:1.6;color:var(--muted)}
+.small{font-size:15px;line-height:1.6;color:var(--muted)}
+.tiny{font-size:13px;line-height:1.5;color:var(--faint)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px}
+.skip:focus{top:12px}
+.preview{background:var(--amber-soft);color:var(--amber);font-size:14px;padding:8px 0}
+.preview .wrap{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.preview a{color:inherit;font-weight:600}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:var(--hdr);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.hdr{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap}
+.mark{width:30px;height:30px;border-radius:9px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:500;padding:8px 12px;border-radius:999px}
+.nav a:hover{background:var(--surface);color:var(--ink)}
+.theme{width:40px;height:40px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer}
+@media (max-width:900px){.nav{display:none}.theme{margin-left:auto}}
+.subnav{border-top:1px solid var(--line)}
+.subnav .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:8px;padding-bottom:8px}
+.subnav .wrap::-webkit-scrollbar{display:none}
+.subnav a{flex:none;font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line)}
+.subnav a:hover,.subnav a.on{color:var(--blue-ink);border-color:var(--blue);background:var(--blue-soft)}
+
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px/1 Figtree,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.primary{background:var(--blue);color:#fff}
+:root[data-theme="dark"] .btn.primary{color:#0B1A33}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.primary{color:#0B1A33}}
+.btn.primary:hover{filter:brightness(1.07);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+.btn.ghost:hover{background:var(--surface);color:var(--ink)}
+
+/* sections */
+section{padding:96px 0}
+section.tight{padding:56px 0}
+.alt{background:var(--surface)}
+.head{display:flex;flex-direction:column;gap:14px;margin-bottom:44px;max-width:760px}
+.kicker{font-size:15px;font-weight:600;color:var(--blue-ink)}
+@media (max-width:640px){section{padding:64px 0}.head{margin-bottom:32px}body{font-size:17px}.lede{font-size:18px}}
+
+/* hero */
+.hero{padding:72px 0 40px}
+.hero .who{font-size:16px;color:var(--muted);margin-bottom:20px}
+.hero .who b{color:var(--ink);font-weight:600}
+.hero h1{max-width:980px}
+.hero .lede{max-width:760px;margin:24px 0 32px}
+
+/* film */
+.film{position:relative;width:100%;aspect-ratio:16/9;border-radius:28px;overflow:hidden;background:var(--film);color:var(--film-ink);isolation:isolate}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.film .poster{position:absolute;inset:0;display:grid;place-items:center}
+.film .poster svg{position:absolute;inset:0;width:100%;height:100%}
+.film .poster .msg{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px}
+.film .poster .msg b{font-size:clamp(18px,2.2vw,26px);font-weight:600}
+.film .poster .msg span{color:var(--film-muted);font-size:15px;max-width:460px}
+.fctl{position:absolute;left:20px;right:20px;bottom:20px;display:flex;align-items:center;gap:10px;z-index:2}
+.fbtn{height:44px;min-width:44px;padding:0 16px;border-radius:22px;border:0;background:rgba(13,20,32,.72);color:#fff;display:inline-flex;align-items:center;gap:8px;font:600 14px/1 Figtree,sans-serif;cursor:pointer;backdrop-filter:blur(8px)}
+.fbtn:hover{background:rgba(13,20,32,.88)}
+.fbtn.big{background:#fff;color:#0D1420}
+.ftag{position:absolute;top:18px;left:20px;z-index:2;font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;background:rgba(13,20,32,.6);color:#fff}
+.film[data-state="none"] .fctl,.film[data-state="none"] video{display:none}
+.film:not([data-state="none"]) .poster{display:none}
+@media (max-width:640px){.film{border-radius:18px;aspect-ratio:4/5}.fctl{left:12px;right:12px;bottom:12px}}
+.film-note{margin-top:14px}
+
+/* proof numbers */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--bg)}
+.nums>div{padding:28px 24px;display:flex;flex-direction:column;gap:10px;border-right:1px solid var(--line)}
+.nums>div:last-child{border-right:0}
+.nums .n{font-size:56px;line-height:1;font-weight:700;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+.nums .k{font-weight:600;font-size:17px;line-height:1.3}
+@media (max-width:900px){.nums{grid-template-columns:1fr 1fr}.nums>div:nth-child(2){border-right:0}.nums>div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media (max-width:520px){.nums{grid-template-columns:1fr}.nums>div{border-right:0;border-bottom:1px solid var(--line)}.nums>div:last-child{border-bottom:0}}
+
+/* two column */
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:start}
+@media (max-width:960px){.split{grid-template-columns:1fr;gap:40px}}
+.prose{display:flex;flex-direction:column;gap:20px}
+.pull{font-size:24px;line-height:1.4;font-weight:600;letter-spacing:-.01em;color:var(--ink);border-left:4px solid var(--blue);padding:4px 0 4px 20px}
+
+/* diagram frame */
+.fig{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:28px;box-shadow:var(--shadow)}
+.fig figcaption{margin-top:20px;font-size:14px;line-height:1.55;color:var(--faint)}
+.fig figcaption b{color:var(--muted);font-weight:600}
+
+/* problem diagram */
+.clock{display:flex;flex-direction:column;gap:12px}
+.bar2{display:grid;grid-template-columns:1fr 1fr 1fr;border-radius:12px;overflow:hidden;height:52px;font-weight:600;font-size:15px}
+.bar2 span{display:grid;place-items:center;color:#fff}
+.bar2 span:nth-child(1){background:#5B8DEF}.bar2 span:nth-child(2){background:#2F6FE0}.bar2 span:nth-child(3){background:#1A4FB0}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--faint);font-variant-numeric:tabular-nums}
+.miss{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.miss div{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;background:var(--stop-soft);font-size:15px;line-height:1.45}
+.miss svg{flex:none;color:var(--stop);margin-top:2px}
+@media (max-width:520px){.miss{grid-template-columns:1fr}}
+
+/* founder */
+.founder{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:56px;align-items:center}
+.portrait{margin:0;border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:var(--surface2)}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.portrait figcaption{padding:12px 4px 0;font-size:14px;color:var(--faint)}
+@media (max-width:900px){.founder{grid-template-columns:1fr}.portrait{max-width:360px}}
+
+/* visit flow */
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:16px;counter-reset:s;position:relative}
+.flow li{position:relative;display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:18px;background:var(--surface);counter-increment:s}
+.flow li::after{content:"";position:absolute;right:-13px;top:38px;width:10px;height:10px;border-top:2px solid var(--line2);border-right:2px solid var(--line2);transform:rotate(45deg)}
+.flow li:last-child::after{display:none}
+.flow .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--bg);color:var(--blue);box-shadow:inset 0 0 0 1px var(--line)}
+.flow .who{font-size:13px;font-weight:600;color:var(--blue-ink)}
+.flow .who::before{content:counter(s) ". "}
+.flow b{font-size:17px;line-height:1.3}
+.flow span.d{font-size:14px;line-height:1.5;color:var(--muted)}
+.flow li.built{background:var(--blue-soft)}
+.st{align-self:flex-start;font-size:12px;line-height:1.4;font-weight:600;padding:3px 10px;border-radius:999px}
+.flow .st{margin-top:auto}
+.st.b{background:var(--ok-soft);color:var(--ok)}.st.d{background:var(--surface2);color:var(--muted)}
+@media (max-width:1000px){.flow{grid-template-columns:1fr}.flow li::after{right:auto;left:40px;top:auto;bottom:-14px;transform:rotate(135deg)}}
+
+/* checks diagram */
+.pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.pipe div{padding:14px 16px;border-radius:14px;background:var(--surface);font-size:15px;line-height:1.4}
+.pipe div b{display:block;font-size:16px}
+.pipe div.rule{background:var(--blue-soft)}
+@media (max-width:760px){.pipe{grid-template-columns:1fr 1fr}}
+.rx{display:flex;flex-direction:column;gap:10px}
+.rxl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--bg)}
+.rxl .nm{font-weight:600}
+.rxl .said{font-size:14px;color:var(--muted);font-style:italic}
+.rxl .why{font-size:14px;color:var(--muted)}
+.state{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.state.ok{background:var(--ok-soft);color:var(--ok)}.state.ask{background:var(--amber-soft);color:var(--amber)}.state.block{background:var(--stop-soft);color:var(--stop)}
+.rxl.block{border-color:var(--stop)}
+@media (max-width:560px){.rxl{grid-template-columns:1fr}}
+
+/* hub */
+.hub{display:grid;grid-template-columns:1fr minmax(200px,260px) 1fr;grid-template-rows:auto auto;gap:18px 28px;align-items:center}
+.hub .core{grid-column:2;grid-row:1/3;aspect-ratio:1;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;text-align:center;padding:24px;font-weight:700;font-size:20px;line-height:1.25;box-shadow:0 0 0 14px var(--blue-soft)}
+:root[data-theme="dark"] .hub .core{color:#0B1A33}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hub .core{color:#0B1A33}}
+.node{padding:18px 20px;border-radius:16px;background:var(--bg);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.node b{font-size:17px}
+.node .small{font-size:14px}
+.hub .a{grid-column:1;grid-row:1}.hub .b{grid-column:3;grid-row:1}.hub .c{grid-column:1;grid-row:2}.hub .e{grid-column:3;grid-row:2}
+@media (max-width:760px){.hub{grid-template-columns:1fr 1fr;grid-template-rows:auto}.hub .core{grid-column:1/3;grid-row:1;max-width:220px;margin:0 auto 12px;justify-self:center;width:100%}.hub .a,.hub .b,.hub .c,.hub .e{grid-column:auto;grid-row:auto}}
+@media (max-width:420px){.hub{grid-template-columns:1fr}.hub .core{grid-column:1}}
+
+/* money */
+.money{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mcard{padding:24px;border-radius:18px;background:var(--bg);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.mcard .amt{font-size:28px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.mcard.main{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+@media (max-width:900px){.money{grid-template-columns:1fr}}
+.wall{margin-top:20px;padding:22px 24px;border-radius:18px;background:var(--surface2);display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+.wall svg{color:var(--ok)}
+.wall ul{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:16px}
+
+/* evidence */
+.ev{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.evr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) 190px;gap:24px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.evr .c{font-weight:600;font-size:16px;line-height:1.45}
+.evr .e{font-size:15px;color:var(--muted);line-height:1.55}
+.kind{justify-self:start;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--surface2);color:var(--muted)}
+.kind.g{background:var(--ok-soft);color:var(--ok)}.kind.a{background:var(--amber-soft);color:var(--amber)}.kind.r{background:var(--stop-soft);color:var(--stop)}
+@media (max-width:820px){.evr{grid-template-columns:1fr;gap:8px}}
+
+/* cards generic */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media (max-width:900px){.grid3,.grid2{grid-template-columns:1fr}}
+.card{padding:28px;border-radius:var(--r);background:var(--bg);border:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card h3 a:hover{color:var(--blue)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px}
+.pill.dev{background:var(--amber-soft);color:var(--amber)}.pill.res{background:var(--blue-soft);color:var(--blue-ink)}.pill.out{box-shadow:inset 0 0 0 1px var(--line2);color:var(--muted)}
+.dots{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:16px}
+.dots li{position:relative;padding-left:20px}
+.dots li::before{content:"";position:absolute;left:2px;top:10px;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.links{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:16px}
+.links a{text-decoration:none;font-weight:500}
+.links a:hover{text-decoration:underline}
+.more{display:flex;flex-wrap:wrap;gap:8px 20px;font-weight:600;font-size:16px}
+.more a{text-decoration:none}
+
+/* team questions */
+.teams{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.teams button{min-height:42px;padding:0 18px;border-radius:21px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);font:600 15px/1 Figtree,sans-serif;cursor:pointer}
+.teams button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qa{display:flex;flex-direction:column;gap:10px}
+.qa details{border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.qa summary{cursor:pointer;list-style:none;padding:18px 20px;font-weight:600;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";font-size:22px;font-weight:400;color:var(--faint)}
+.qa details[open] summary::after{content:"−"}
+.qa .ans{padding:0 20px 20px;color:var(--muted);font-size:16px;display:flex;flex-direction:column;gap:10px}
+
+/* contact band */
+.band{background:var(--film);color:var(--film-ink)}
+.band h2{color:#fff}
+.band .grid2>div{display:flex;gap:18px}
+.band .nn{flex:none;width:36px;height:36px;border-radius:18px;background:rgba(138,180,248,.16);color:#AECBFA;display:grid;place-items:center;font-weight:700}
+.band strong{color:#fff}
+.band .btn.light{background:#fff;color:#0D1420}
+.band .btn.line{color:#fff;box-shadow:inset 0 0 0 1px #4B5868}
+.band a.mail{color:#AECBFA}
+footer{padding:56px 0 40px;border-top:1px solid var(--line)}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+@media (max-width:760px){footer .cols{grid-template-columns:1fr}}
+footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="preview"><div class="wrap"><span>Design preview (v2). The live site is unchanged.</span><a href="/">Open the live site</a></div></div>
+
+<header>
+  <div class="wrap hdr">
+    <a class="brand" href="/v2/"><span class="mark" aria-hidden="true">PK</span>Pawan Kalyan</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/1heath.html">1Heath</a>
+      <a href="/india-health.html">Indian Healthcare</a>
+      <a href="/health-systems-compared.html">World Healthcare</a>
+      <a href="/1heath-investor-faq.html">Investor Questions</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="theme" type="button" id="theme" aria-label="Switch light or dark theme">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+  <nav class="subnav" aria-label="On this page"><div class="wrap">
+    <a href="#film">Film</a><a href="#problem">The Problem</a><a href="#building">What I'm Building</a><a href="#visit">One Visit</a><a href="#checks">The Checks</a><a href="#record">One Record</a><a href="#money">Who Pays</a><a href="#evidence">What Is Proven</a><a href="#questions">Questions by Team</a><a href="#contact">Contact</a>
+  </div></nav>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <p class="who"><b>Pawan Kalyan</b> · ML/AI Engineer · Founder, 1Heath</p>
+    <h1 id="h1">No Doctor in India Should Have to Treat a Patient Without Their History</h1>
+    <p class="lede">I'm building 1Heath: it listens to the consultation (the speech service handles English and 22 Indian languages; we have tested Hindi and Telugu), writes a checked prescription for the doctor to sign, and keeps the history for the next doctor, the pharmacy and the family.</p>
+    <div class="btns">
+      <a class="btn primary" href="/1heath.html">See how 1Heath works</a>
+      <a class="btn ghost" href="#film">Watch the film</a>
+      <a class="btn ghost" href="/1heath-prototype.html">Try the design prototype</a>
+    </div>
+  </div>
+</section>
+
+<section class="tight" id="film" aria-label="Film" style="padding-top:8px">
+  <div class="wrap">
+    <div class="film" data-state="none" id="filmBox">
+      <span class="ftag">Illustrative film · fictional patients</span>
+      <video id="filmVideo" playsinline muted preload="none" aria-label="1Heath in 90 seconds" crossorigin="anonymous">
+        <source src="/v2/media/film.mp4" type="video/mp4">
+        <track kind="captions" src="/v2/media/film.en.vtt" srclang="en" label="English" default>
+      </video>
+      <div class="poster" aria-hidden="false">
+        <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><radialGradient id="g1" cx="70%" cy="30%" r="70%"><stop offset="0" stop-color="#1E3A66"/><stop offset="1" stop-color="#0D1420"/></radialGradient></defs>
+          <rect width="1600" height="900" fill="url(#g1)"/>
+          <g fill="none" stroke="#2C4A78" stroke-width="2" opacity=".9">
+            <rect x="980" y="250" width="260" height="440" rx="34"/><rect x="1004" y="290" width="212" height="330" rx="10"/>
+            <path d="M1030 330h160M1030 370h120M1030 410h150M1030 450h90"/>
+            <circle cx="1110" cy="660" r="14"/>
+          </g>
+          <g fill="#8AB4F8" opacity=".9"><circle cx="1196" cy="372" r="7"/><circle cx="1196" cy="412" r="7"/></g>
+          <g fill="#F6C26B"><circle cx="1196" cy="452" r="7"/></g>
+          <g stroke="#3D5F93" stroke-width="3" fill="none" opacity=".7"><path d="M320 520c60-80 120 80 180 0s120 80 180 0 120 80 180 0"/></g>
+        </svg>
+        <div class="msg"><b>The 90-second film is in production</b><span>It will play here, muted with captions, as you scroll; tap for sound.</span></div>
+      </div>
+      <div class="fctl">
+        <button class="fbtn big" type="button" id="fPlay" aria-label="Pause"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="fPlayIcon" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+        <button class="fbtn" type="button" id="fSound" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path id="fWave" d="M16 9l5 6M21 9l-5 6"/></svg><span id="fSoundTxt">Sound on</span></button>
+        <button class="fbtn" type="button" id="fRestart">Watch from the start with sound</button>
+        <button class="fbtn" type="button" id="fCC" aria-pressed="true" style="margin-left:auto">CC</button>
+      </div>
+    </div>
+    <p class="tiny film-note">The film uses illustrated and generated scenes with fictional patients; 1Heath has not yet been used with real patients.</p>
+  </div>
+</section>
+
+<section class="tight" aria-label="Key numbers">
+  <div class="wrap">
+    <div class="nums">
+      <div><span class="n">23</span><span class="k">Languages</span><p class="small">The speech service supports English and 22 Indian languages. 1Heath itself is tested so far only in simulated Hindi and Telugu</p></div>
+      <div><span class="n">4</span><span class="k">Apps on one record</span><p class="small">Doctor, front desk, pharmacy and patient. The Doctor app works as a demo; the other three are designed</p></div>
+      <div><span class="n">0</span><span class="k">Unflagged dangerous errors</span><p class="small">Invented allergies, refused medicines or wrong doses that reached a note unflagged, in 14 unseen simulated consultations. A small test; no real patients yet</p></div>
+      <div><span class="n">3</span><span class="k">Systems of medicine</span><p class="small">On the same record: allopathy, Ayurveda and homeopathy</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="problem" class="alt" aria-labelledby="problem-h">
+  <div class="wrap">
+    <div class="head"><p class="kicker">The problem</p><h2 id="problem-h">Why This Problem</h2></div>
+    <div class="split">
+      <div class="prose read">
+        <p class="pull">Years ago I was given a medicine that harmed me. I still do not know what it was, so no doctor can make sure it never happens again.</p>
+        <p>My grandmother takes Ayurvedic medicines, and none of her doctors know.</p>
+        <p>That is the problem I cannot stop thinking about. A primary-care visit in India lasts about two minutes. In that time the doctor has to listen, decide and write, usually with no history at all. The old reports are in a drawer at home, so the same tests get paid for again. The prescription is hard to read at the counter. And none of it follows the patient to the next doctor. (<a href="/1heath-problem.html">Sources</a>.)</p>
+        <p>I want 1Heath in every clinic in India: not only city hospitals, but the single doctor in a small town and the clinic at the edge of a village. That is why the price has to stay as low as we can make it. If we can run it at ₹199, it will be ₹199; it goes higher only if the costs force it, and never past ₹499. This is a business, and it has to stand on its own feet. But I am building it because this problem has to be solved, and small clinics are where it hurts most.</p>
+        <p>When I offered doctors the software on its own, they said no: it mostly helps the patient, not them. When I offered cheaper medicines for their clinic pharmacy, with the software included, they said yes. That one conversation reshaped the business. I would rather learn from doctors like that than guess at a desk.</p>
+      </div>
+      <figure class="fig" aria-labelledby="fig1c">
+        <div class="clock">
+          <p style="font-weight:600">A primary-care visit: about two minutes</p>
+          <div class="bar2" role="img" aria-label="Two minutes split between listening, deciding and writing"><span>Listen</span><span>Decide</span><span>Write</span></div>
+          <div class="scale"><span>0:00</span><span>1:00</span><span>2:00</span></div>
+        </div>
+        <p style="font-weight:600;margin-top:26px">What the doctor does not have</p>
+        <div class="miss">
+          <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M10 14h4"/></svg>Old reports are in a drawer at home</div>
+          <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4v6h6M20 20v-6h-6"/><path d="M5 15a8 8 0 0 0 14 2M19 9A8 8 0 0 0 5 7"/></svg>The same tests get paid for again</div>
+          <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h16M6 16c3-6 5 4 8-2s4 0 4 0"/></svg>The prescription is hard to read at the counter</div>
+          <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>None of it follows the patient to the next doctor</div>
+        </div>
+        <figcaption id="fig1c"><b>Figure 1.</b> The two-minute visit, as described above. The three equal parts are illustrative, not measured. <a href="/1heath-problem.html">Sources and detail</a>.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="building" aria-labelledby="building-h">
+  <div class="wrap">
+    <div class="founder">
+      <div class="head" style="margin:0">
+        <p class="kicker">The company</p>
+        <h2 id="building-h">What I'm Building</h2>
+        <p class="lede">A healthcare research and development company (to be incorporated before any investment) that takes real problems in Indian healthcare, researches them in depth, and builds tools doctors and patients can trust. 1Heath is the first product.</p>
+        <p class="small"><b style="color:var(--ink)">Pawan Kalyan</b>, ML/AI Engineer, Founder of 1Heath. He designed and built the working Doctor app, and will work full-time on 1Heath once the first investment is committed.</p>
+      </div>
+      <figure class="portrait">
+        <picture>
+          <source type="image/webp" srcset="/pawan-kalyan-portrait-576.webp 576w, /pawan-kalyan-portrait-768.webp 768w, /pawan-kalyan-portrait-960.webp 960w" sizes="(max-width:900px) 360px, 360px">
+          <img src="/pawan-kalyan-portrait-768.jpg" alt="Pawan Kalyan, founder of 1Heath" width="768" height="960" loading="lazy">
+        </picture>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="visit" class="alt" aria-labelledby="visit-h">
+  <div class="wrap">
+    <div class="head"><p class="kicker">How it works</p><h2 id="visit-h">One Visit with 1Heath</h2><p class="lede">The doctor's only new actions are a swipe, a few taps and a slide. Today only the doctor's steps are built; the desk, pharmacy and patient apps are designed.</p></div>
+    <ol class="flow">
+      <li><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span class="who">Desk</span><b>Register and consent</b><span class="d">Patient found or registered, ABHA linked, consent to record, vitals</span><span class="st d">Designed</span></li>
+      <li class="built"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="who">Doctor</span><b>Talk as usual</b><span class="d">Swipe to start; speak in the usual language, or a mix</span><span class="st b">Built, demo</span></li>
+      <li class="built"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 12l2 2 4-4"/><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg></span><span class="who">1Heath</span><b>Draft and check</b><span class="d">Note and prescription drafted; every line checked against what was said and the record</span><span class="st b">Built, demo</span></li>
+      <li class="built"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 17c3 0 4-6 7-6s2 6 5 6 3-3 4-3"/><path d="M4 21h16"/></svg></span><span class="who">Doctor</span><b>Confirm and sign</b><span class="d">Answer the few flagged lines, then slide to sign</span><span class="st b">Built, demo</span></li>
+      <li><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 11l7.6-3.8M8.2 13l7.6 3.8"/></svg></span><span class="who">Everyone</span><b>Share</b><span class="d">Pharmacy, patient and family each see their part; the record goes to the next clinic</span><span class="st d">Designed</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="checks" aria-labelledby="checks-h">
+  <div class="wrap">
+    <div class="head"><p class="kicker">Safety</p><h2 id="checks-h">A Language Model Drafts; a Rules Engine Checks</h2><p class="lede">Every line is checked against what was actually said. Anything uncertain is shown to the doctor as a choice, never a guess, and the doctor stays responsible for every clinical decision.</p></div>
+    <figure class="fig">
+      <div class="pipe" aria-label="Pipeline">
+        <div><b>1. Listen</b>Speech recognition, English and 22 Indian languages</div>
+        <div><b>2. Draft</b>A language model writes the note and prescription</div>
+        <div class="rule"><b>3. Check</b>A rules engine checks each line against the words spoken and the drug catalogue</div>
+        <div><b>4. Sign</b>The doctor reviews and slides to sign</div>
+      </div>
+      <div class="rx">
+        <div class="rxl"><div><div class="nm">Paracetamol 650 mg, three times a day, 3 days</div><div class="said">Example of a line that matches what was said</div></div><span class="state ok">Matches what was said</span></div>
+        <div class="rxl"><div><div class="nm">A medicine name the system cannot match</div><div class="why">It asks instead of guessing, offering the closest matches from the catalogue</div></div><span class="state ask">Doctor chooses</span></div>
+        <div class="rxl block"><div><div class="nm">Amoxycillin 500 mg</div><div class="why">Recorded allergy: penicillin. Amoxycillin is a penicillin.</div><div class="said">Said: "Mox five hundred, three times a day"</div></div><span class="state block">Cannot sign</span></div>
+      </div>
+      <figcaption><b>Figure 2.</b> How a draft is checked. The allergy line is the demo's own example; the other two lines are illustrative. The rules engine cannot judge whether the doctor's decision is right; that stays with the doctor. <a href="/1heath-solution.html">How the checks work</a>.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="record" class="alt" aria-labelledby="record-h">
+  <div class="wrap">
+    <div class="head"><p class="kicker">The product</p><h2 id="record-h">Four Apps, One Record</h2><p class="lede">Doctor, front desk, pharmacy and patient, on one record, designed for every system of medicine, starting with allopathy.</p></div>
+    <figure class="fig">
+      <div class="hub">
+        <div class="core">One patient record</div>
+        <div class="node a"><b>Doctor app</b><span class="small">Listens, drafts, checks, signs</span><span class="st b" style="align-self:flex-start">Works as a demo</span></div>
+        <div class="node b"><b>Front desk</b><span class="small">Registers the patient and records consent</span><span class="st d" style="align-self:flex-start">Designed</span></div>
+        <div class="node c"><b>Pharmacy</b><span class="small">Receives the signed, legible prescription with allergy flags</span><span class="st d" style="align-self:flex-start">Designed</span></div>
+        <div class="node e"><b>Patient</b><span class="small">Keeps the history for the next doctor and the family</span><span class="st d" style="align-self:flex-start">Designed</span></div>
+      </div>
+      <figcaption><b>Figure 3.</b> One record shared by four apps. Each person sees only their part. <a href="/1heath-design.html">How 1Heath is designed</a>.</figcaption>
+    </figure>
+    <div class="grid2" style="margin-top:28px">
+      <article class="card">
+        <div class="pills"><span class="pill dev">In development</span><span class="pill out">Not yet used with real patients</span></div>
+        <h3><a href="/1heath.html">1Heath: The Visit Writes the History</a></h3>
+        <p class="small">A medical scribe and shared health record for India's small clinics, built for every system of medicine.</p>
+        <ul class="dots">
+          <li>Uses speech recognition for English and 22 Indian languages, including mixed speech, and writes the note and prescription.</li>
+          <li>A language model drafts; a rules engine checks every line against what was actually said.</li>
+          <li>In tests on 14 unseen simulated consultations in Hindi and Telugu, no invented allergy, refused medicine or wrong dose reached a note unflagged.</li>
+          <li>Turns spoken brand names into the right medicine (about 500 brands, 4,649 spellings in five Indian scripts) and asks instead of guessing.</li>
+          <li>Planned for every setting: small clinics first, then hospitals, with the pharmacy and lab on the same record.</li>
+        </ul>
+        <div class="more"><a href="/1heath.html">Explore 1Heath →</a><a href="/1heath-india-problems.html">23 problems, 23 answers →</a></div>
+        <p class="tiny">Built with Flutter, Kotlin, Python, speech recognition and language models. Android demo app: shared privately with doctors and investors on request, for testing with fictional patients only. <a href="mailto:hello@pawankalyan.dev">Ask for it</a>.</p>
+      </article>
+      <article class="card">
+        <div class="pills"><span class="pill res">Research</span><span class="pill out">Next product; research stage</span></div>
+        <h3><a href="/1heath-roadmap.html#company">From CT and MRI Scans to Interactive 3D Models</a></h3>
+        <p class="small">Scans are read as hundreds of flat slices. Accurate, interactive 3D models of the patient's own anatomy help surgeons plan and patients understand what is wrong. Studies report shorter operations with such models, though the evidence is still early (<a href="/1heath-roadmap.html#company">sources</a>).</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="money" aria-labelledby="money-h">
+  <div class="wrap">
+    <div class="head"><p class="kicker">The business</p><h2 id="money-h">Who Pays, and for What</h2><p class="lede">Doctors refused to pay for software alone. They agreed to pay for cheaper medicines for their clinic pharmacy, with the software included.</p></div>
+    <figure class="fig">
+      <div class="money">
+        <div class="mcard main"><span class="kicker" style="font-size:14px">Doctors with a clinic pharmacy</span><span class="amt">₹199 to ₹499 a month</span><p class="small">A membership for cheaper medicines for the clinic pharmacy; the scribe, record and checks come included. The lowest our costs allow, set after the pilot (₹299 in our cases).</p></div>
+        <div class="mcard"><span class="kicker" style="font-size:14px">Medicine supply</span><span class="amt">Fee, then margin</span><p class="small">Any licensed pharmacy can buy through 1Heath, but members pay less. 1Heath earns a fixed fee per order from a partner stockist first, then a trade margin as the licensed distributor.</p></div>
+        <div class="mcard"><span class="kicker" style="font-size:14px">Labs, and later insurers</span><span class="amt">Flat fee</span><p class="small">Labs pay a flat monthly fee. Insurers may later pay a fee per claim the patient asks to send.</p></div>
+      </div>
+      <div class="wall">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg>
+        <div><b>The wall between prescribing and selling</b>
+          <ul>
+            <li>The Doctor app never shows prices, brands or margins.</li>
+            <li>The membership is a flat monthly fee, never linked to how much the clinic buys or what the doctor prescribes.</li>
+            <li>No doctor is ever paid for sales.</li>
+            <li>A lawyer reviews the whole model against NMC rules and the 2024 marketing code before the first order.</li>
+          </ul>
+        </div>
+      </div>
+      <figcaption><b>Figure 4.</b> Who pays, from the investor questions. Nobody has paid yet; the pilot tests it. <a href="/1heath-revenue.html">Who pays</a> · <a href="/1heath-business.html">Business numbers</a> · <a href="/1heath-supply.html#wall">The wall</a>.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="evidence" class="alt" aria-labelledby="evidence-h">
+  <div class="wrap">
+    <div class="head"><p class="kicker">Honest status</p><h2 id="evidence-h">What Is Proven, and What Is Still an Assumption</h2><p class="lede">Every claim on this site falls into one of these kinds of evidence. Until the pilot, most of the business rests on assumptions; this list says which.</p></div>
+    <div class="ev">
+      <div class="evr"><span class="c">The Doctor app drafts a note and prescription from a Hindi or Telugu consultation</span><span class="e">Works on 14 simulated consultations: about 65% of facts captured, 54 of 85 medicine lines matched strictly, none invented</span><span class="kind g">Our test, small</span></div>
+      <div class="evr"><span class="c">It is safe with real patients</span><span class="e">Not tested. Needs consent, ethics approval and an independent doctor checking each note</span><span class="kind r">Not yet shown</span></div>
+      <div class="evr"><span class="c">Doctors will pay ₹199 to ₹499 a month for cheaper medicines, with the software included</span><span class="e">Doctors said so in conversations; nobody has paid yet</span><span class="kind a">Spoken, not paid</span></div>
+      <div class="evr"><span class="c">Small clinics run their own pharmacy counter</span><span class="e">82% in one rural study; no survey of city clinics</span><span class="kind a">Published, narrow</span></div>
+      <div class="evr"><span class="c">Clinics will move their buying to 1Heath</span><span class="e">No orders yet</span><span class="kind r">Assumption</span></div>
+      <div class="evr"><span class="c">A supply margin of about 13%</span><span class="e">Fits trade custom (forwarding agent about 3%, wholesaler 10%) and a listed distributor's 10.3%; no maker has quoted a price</span><span class="kind a">Assumption, checked</span></div>
+      <div class="evr"><span class="c">AI cost falls from ₹3.09 to under ₹1 a visit</span><span class="e">₹3.09 is measured on long test consultations; a 2-minute visit is about ₹1 to ₹1.75 today; routes below ₹1 are estimated, not tested</span><span class="kind a">Measured, then target</span></div>
+      <div class="evr"><span class="c">The safety checks are low-risk medical device software</span><span class="e">Our reading of CDSCO's 2026 guidance; CDSCO not yet asked</span><span class="kind a">Our reading</span></div>
+      <div class="evr"><span class="c">Clinical oversight</span><span class="e">No clinical lead or safety adviser named yet; advisers are planned by speciality</span><span class="kind r">Gap</span></div>
+    </div>
+    <p class="small" style="margin-top:20px">Selected rows; the full list is on the <a href="/1heath.html#evidence">1Heath page</a>.</p>
+  </div>
+</section>
+
+<section id="questions" aria-labelledby="questions-h">
+  <div class="wrap">
+    <div class="head"><p class="kicker">For investor teams</p><h2 id="questions-h">Questions by Team</h2><p class="lede">Pick your team to see its questions, answered on the investor questions page. The amount we raise, the valuation and the terms are shared privately.</p></div>
+    <div class="teams" role="group" aria-label="Choose a team" id="teams"></div>
+    <div class="qa" id="qa" aria-live="polite"></div>
+    <p class="small" style="margin-top:18px">All questions, answered in full: <a href="/1heath-investor-faq.html">Investor questions, answered team by team</a>.</p>
+  </div>
+</section>
+
+<section aria-labelledby="explore-h" class="alt">
+  <div class="wrap">
+    <div class="head"><h2 id="explore-h">Explore</h2></div>
+    <div class="grid3">
+      <div class="card"><h3><a href="/1heath.html">1Heath</a></h3><p class="small">Twenty-one pages in six parts: the problem, the product, safety and law, the business, what comes next, and investors' questions answered.</p>
+        <ul class="links"><li><a href="/1heath.html#evidence">What is proven, and what is still an assumption</a></li><li><a href="/1heath.html#part-problem">The problem: what goes wrong and how much it costs</a></li><li><a href="/1heath.html#part-product">The product: what it does and how it is built</a></li><li><a href="/1heath.html#part-law">Safety and law: data, licences and launch</a></li><li><a href="/1heath.html#part-business">The business: who gains, who pays, how it grows</a></li><li><a href="/1heath-roadmap.html">What comes next</a></li><li><a href="/1heath-investor-faq.html">Investor questions, answered team by team</a></li></ul></div>
+      <div class="card"><h3><a href="/india-health.html">Indian Healthcare</a></h3><p class="small">The ground reality in numbers: what Indians die of, how many doctors and beds there are, who pays, and why people fall ill.</p>
+        <ul class="links"><li><a href="/india-health.html#deaths">How many Indians die, and of what</a></li><li><a href="/india-health-workforce.html">Doctors, nurses and beds: does India have enough?</a></li><li><a href="/india-health-schemes.html">Government health schemes, step by step</a></li><li><a href="/india-food-and-health.html">Why Indians fall ill: food, habits and the system</a></li><li><a href="/india-medicines.html">Medicines, antibiotics and prices</a></li></ul></div>
+      <div class="card"><h3><a href="/health-systems-compared.html">World Healthcare</a></h3><p class="small">What other countries do better, why, and what India can take from them, and teach them.</p>
+        <ul class="links"><li><a href="/health-systems-compared.html#numbers">India beside six other countries</a></li><li><a href="/health-systems-compared.html#emergency">The best emergency systems</a></li><li><a href="/health-systems-compared.html#thailand">Thailand's universal coverage</a></li><li><a href="/india-health-workforce.html#learn">What India can learn, and teach</a></li><li><a href="/traditional-medicine.html">Traditional medicine worldwide</a></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contact" aria-labelledby="contact-h">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:36px">
+    <h2 id="contact-h">What I'm Looking For</h2>
+    <div class="grid2">
+      <div><span class="nn">1</span><p><strong>Doctors</strong> in general practice, paediatrics or gynaecology who would try 1Heath in their own clinic during the pilot.</p></div>
+      <div><span class="nn">2</span><p><strong>Pharmacists and clinic pharmacies</strong> who want cheaper buying and signed, legible prescriptions with allergy flags.</p></div>
+      <div><span class="nn">3</span><p><strong>People working on Indian-language speech or clinical safety</strong>, to compare notes.</p></div>
+      <div><span class="nn">4</span><p><strong>A first investor</strong> from healthcare, pharma or hospitals, who brings ground knowledge and a network: hospitals, medicine makers, lawyers, and central and state health programmes. Someone who wants to build a lasting business by solving a real healthcare problem, and who will hold us to safety before speed. We are looking for this network more than for the money.</p></div>
+    </div>
+    <p>And anyone who has been harmed because a doctor did not have their history. Your story helps.</p>
+    <div class="btns">
+      <a class="btn light" href="mailto:hello@pawankalyan.dev">Email me</a>
+      <a class="btn line" href="https://wa.me/919700349001?text=Hi%20Pawan%2C%20I%20saw%201Heath%20on%20pawankalyan.dev" rel="noopener">WhatsApp +91 97003 49001</a>
+    </div>
+    <a class="mail" href="mailto:hello@pawankalyan.dev">hello@pawankalyan.dev</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><p style="font-weight:600">Pawan Kalyan</p><p class="small" style="margin-top:8px">ML/AI engineer and founder of 1Heath, a medical scribe and shared health record for Indian clinics.</p></div>
+      <div><h4>Read</h4><ul class="links"><li><a href="/1heath.html">1Heath</a></li><li><a href="/india-health.html">Indian Healthcare</a></li><li><a href="/health-systems-compared.html">World Healthcare</a></li><li><a href="/1heath-prototype.html">Prototype</a></li></ul></div>
+      <div><h4>Contact</h4><ul class="links"><li><a href="mailto:hello@pawankalyan.dev">Email</a></li><li><a href="https://www.linkedin.com/in/pavankumar-gurram/">LinkedIn</a></li><li><a href="https://github.com/pawankalyan-gurram">GitHub</a></li><li><a href="https://www.instagram.com/pawan_kalyan.official/">Instagram</a></li></ul></div>
+    </div>
+    <p class="tiny" style="margin-top:36px">© 2026 Pawan Kalyan. Design preview. 1Heath is in development and not approved for clinical use. Not affiliated with any public figure of the same name.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* theme */
+  var root=document.documentElement,tb=document.getElementById('theme');
+  try{var s=localStorage.getItem('theme');if(s)root.setAttribute('data-theme',s);}catch(e){}
+  tb.addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme:dark)').matches);
+    var n=dark?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);}catch(e){}
+  });
+
+  /* film: muted autoplay in view (browsers allow only muted autoplay), sound after a tap */
+  var box=document.getElementById('filmBox'),v=document.getElementById('filmVideo');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function ready(){box.setAttribute('data-state','ready');}
+  fetch('/v2/media/film.mp4',{method:'HEAD'}).then(function(r){
+    if(!r.ok)return; v.preload='metadata'; v.load(); ready();
+    if(!reduce&&'IntersectionObserver' in window){
+      new IntersectionObserver(function(es){es.forEach(function(e){
+        if(e.intersectionRatio>=.5){v.play().catch(function(){});}else{v.pause();}
+      });},{threshold:[0,.5]}).observe(box);
+    }
+  }).catch(function(){});
+  var pb=document.getElementById('fPlay'),pi=document.getElementById('fPlayIcon');
+  function sync(){var p=v.paused;pi.setAttribute('d',p?'M8 5v14l11-7z':'M6 5h4v14H6zM14 5h4v14h-4z');pb.setAttribute('aria-label',p?'Play':'Pause');}
+  v.addEventListener('play',sync);v.addEventListener('pause',sync);
+  pb.addEventListener('click',function(){v.paused?v.play():v.pause();});
+  var sb=document.getElementById('fSound'),st=document.getElementById('fSoundTxt'),w=document.getElementById('fWave');
+  function snd(){st.textContent=v.muted?'Sound on':'Mute';sb.setAttribute('aria-pressed',String(!v.muted));w.setAttribute('d',v.muted?'M16 9l5 6M21 9l-5 6':'M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13');}
+  sb.addEventListener('click',function(){v.muted=!v.muted;if(!v.muted&&v.paused)v.play();snd();});
+  document.getElementById('fRestart').addEventListener('click',function(){v.currentTime=0;v.muted=false;v.play();snd();});
+  var cc=document.getElementById('fCC');
+  cc.addEventListener('click',function(){var t=v.textTracks&&v.textTracks[0];if(!t)return;var on=t.mode!=='showing';t.mode=on?'showing':'hidden';cc.setAttribute('aria-pressed',String(on));});
+
+  /* questions by team: from the investor questions page */
+  var F='/1heath-investor-faq.html';
+  var T={
+    'Technical':{a:'#technical-h',q:[['What exactly is built today?','A working Android Doctor app, as a demo. The front desk, pharmacy and patient apps and the shared record server are designed, not built.'],['How do you stop the AI from inventing things?','Rules decide; the model only phrases. A medicine name the system cannot match blocks signing, and a prescription line can come only from the doctor’s own words. The app never suggests a medicine.'],['What does the AI cost per visit?','About ₹3.09 on our 3.5 to 5 minute test consultations; a typical 2-minute visit would cost about ₹1 to ₹1.75 today. Routes below ₹1 are estimated, not tested.']]},
+    'Clinical':{a:'#clinical-h',q:[['Is it safe for patients?','Not yet shown. Before release: ethics committee approval, registration on the Clinical Trials Registry of India, and at least 50 consented real consultations each checked by an independent doctor.'],['What does the doctor still decide?','Everything clinical. The app records and checks what was said, flags clashes with the record, and never suggests a diagnosis or a medicine.'],['Which languages work?','The speech service supports English and 22 Indian languages. 1Heath itself is tested only on simulated Hindi and Telugu so far.']]},
+    'Business':{a:'#commercial-h',q:[['Who pays, and for what?','Doctors whose clinic has its own pharmacy pay a membership of ₹199 to ₹499 a month for cheaper medicines; the scribe, record and checks come included.'],['Will doctors really pay?','Doctors said they would not pay for software alone, but would pay a membership that gets their clinic pharmacy cheaper medicines. Nobody has paid yet.'],['Is there a conflict between helping write prescriptions and selling medicines?','Yes, and we treat it as the biggest ethical risk. The Doctor app never shows prices, brands or margins, and no doctor is ever paid for sales.']]},
+    'Finance':{a:'#finance-h',q:[['How much does it lose, and when is it profitable?','Both cases lose ₹6 to ₹7 crore a year at 1,000 doctors. The founder’s case loses about ₹20 crore over five years and makes about ₹4.9 crore in year 5; the cautious case is still losing in year 5.'],['Which assumptions move the result most?','The AI cost per visit and the supply margin. The membership price barely moves it.'],['Can we check the model ourselves?','Yes. The full model is a short Python file you can run.']]},
+    'Legal':{a:'#legal-h',q:[['Is it a medical device?','Probably, for the safety checks. We will ask CDSCO in writing before any real patient.'],['Are you compliant with the DPDP Act?','Not yet; nothing real is collected. The consent flow and breach plans are designed to meet the Act and its 2025 Rules.'],['Is the company incorporated?','Not yet. Incorporation, with the code and the name assigned to the company, comes before any investment.']]},
+    'Market':{a:'#market-h',q:[['How big is the market?','About 12 lakh working allopathic doctors in India (our estimate), and a target of 4,000 doctors in three years.'],['Why won’t Eka Care or HealthPlix win?','They may. 1Heath must win on accuracy measured in real clinics, every system of medicine on one record, and the signed prescription reaching the pharmacy and patient.'],['What is the moat?','Not proven yet. The candidates each depend on the pilot.']]}
+  };
+  var tw=document.getElementById('teams'),qa=document.getElementById('qa'),cur='Business';
+  function draw(){
+    tw.innerHTML='';Object.keys(T).forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=k;b.setAttribute('aria-pressed',String(k===cur));b.onclick=function(){cur=k;draw();};tw.appendChild(b);});
+    qa.innerHTML='';T[cur].q.forEach(function(p){var d=document.createElement('details'),s=document.createElement('summary'),a=document.createElement('div');s.textContent=p[0];a.className='ans';var t=document.createElement('p');t.textContent=p[1];var l=document.createElement('a');l.href=F+T[cur].a;l.textContent='Full answer on the investor questions page →';a.appendChild(t);a.appendChild(l);d.appendChild(s);d.appendChild(a);qa.appendChild(d);});
+  }
+  draw();
+
+  /* highlight current section in the on-page nav */
+  var links=[].slice.call(document.querySelectorAll('.subnav a'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id);});}});},{rootMargin:'-45% 0px -50% 0px'});
+    links.forEach(function(a){var t=document.querySelector(a.getAttribute('href'));if(t)io.observe(t);});
+  }
+})();
+</script>
+</body>
+</html>
