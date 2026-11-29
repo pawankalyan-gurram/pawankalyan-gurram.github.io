@@ -25,9 +25,25 @@
  --warn:#F6C26B;--warn-soft:#33270F;--stop:#F28B82;--stop-soft:#3A1A18;--data:#8AB4F8;--data-other:#3B424A}
 h1,h2,h3{letter-spacing:-.015em;font-weight:600}
 h1{font-weight:700;letter-spacing:-.025em}
-.v2bar{background:#191B1F;color:#E9ECEF;font:500 14px/1.4 Figtree,system-ui,sans-serif}
+/* layout: one reading column centred on the page; text stays left-aligned inside it */
+.layout{display:block!important;max-width:var(--measure)!important;margin:0 auto!important;position:relative}
+.layout>.col{max-width:none;margin:0}
+.toc-rail{display:none!important}
+.toc-top{display:block!important}
+@media (min-width:80rem){
+ .layout>.toc-rail{display:block!important;position:absolute;top:0;bottom:0;right:calc(100% + 3rem);width:13rem}
+ .layout>.toc-rail>.toc{position:sticky;top:5.5rem;max-height:calc(100vh - 7rem);overflow:auto}
+ .toc-top{display:none!important}
+}
+main.col section>.table-wrap{margin-right:0!important}
+@media (min-width:64rem){main.col section>.table-wrap{margin-inline:-3rem!important}}
+.band .hub-top{max-width:48rem;margin-inline:auto}
+.hub section>*{margin-inline:auto}
+.hub section>.cards,.hub section>figure.fig:has(.flowchart){max-width:none}
+.v2bar{background:#FEF3DC;color:#8A4B00;font:400 14px/1.4 Figtree,system-ui,sans-serif}
 .v2bar div{max-width:1200px;margin:0 auto;padding:8px 20px;display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
-.v2bar a{color:#AECBFA}
+.v2bar a{color:inherit;font-weight:600}
+.v2bar div{max-width:72rem!important}
 </style>
 </head>
 <body><div class="v2bar"><div><span>Design preview (v2). The live site is unchanged.</span><a href="/v2/1heath-prototype.html">Open this page on the live site</a></div></div>
