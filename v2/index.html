@@ -68,6 +68,7 @@ header{position:sticky;top:0;z-index:50;background:var(--hdr);backdrop-filter:sa
 .subnav{border-top:1px solid var(--line)}
 .subnav .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:8px;padding-bottom:8px}
 .subnav .wrap::-webkit-scrollbar{display:none}
+@media (max-width:760px){.subnav{display:none}html{scroll-padding-top:80px}}
 .subnav a{flex:none;font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line)}
 .subnav a:hover,.subnav a.on{color:var(--blue-ink);border-color:var(--blue);background:var(--blue-soft)}
 
@@ -284,7 +285,7 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
     </button>
   </div>
   <nav class="subnav" aria-label="On this page"><div class="wrap">
-    <a href="#film">Film</a><a href="#problem">The Problem</a><a href="#building">What I'm Building</a><a href="#visit">One Visit</a><a href="#checks">The Checks</a><a href="#record">One Record</a><a href="#evidence">What Is Proven</a><a href="#money">Who Pays</a><a href="#plan">Next Six Months</a><a href="#questions">Questions by Team</a><a href="#contact">Contact</a>
+    <a href="#film" id="filmNav" hidden>Film</a><a href="#problem">The Problem</a><a href="#building">What I'm Building</a><a href="#visit">One Visit</a><a href="#checks">The Checks</a><a href="#record">One Record</a><a href="#evidence">What Is Proven</a><a href="#money">Who Pays</a><a href="#plan">Next Six Months</a><a href="#questions">Questions by Team</a><a href="#contact">Contact</a>
   </div></nav>
 </header>
 
@@ -297,14 +298,14 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
     <p class="lede">I'm building 1Heath: it listens to the consultation (the speech service handles English and 22 Indian languages; we have tested Hindi and Telugu), writes a checked prescription for the doctor to sign, and keeps the history for the next doctor, the pharmacy and the family.</p>
     <div class="btns">
       <a class="btn primary" href="/1heath.html">See how 1Heath works</a>
-      <a class="btn ghost" href="#film">Watch the film</a>
+      <a class="btn ghost" href="#film" id="filmCta" hidden>Watch the film</a>
       <a class="btn ghost" href="/1heath-prototype.html">Try the design prototype</a>
     </div>
     <div class="pills" style="margin-top:22px"><span class="pill dev">In development</span><span class="pill out">The Doctor app works as a demo</span><span class="pill out">Not yet used with real patients</span></div>
   </div>
 </section>
 
-<section class="tight" id="film" aria-label="Film" style="padding-top:8px">
+<section class="tight" id="film" aria-label="Film" style="padding-top:8px" hidden>
   <div class="wrap">
     <div class="film" data-state="none" id="filmBox">
       <span class="ftag">Illustrative film · fictional patients</span>
@@ -341,10 +342,10 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
 <section class="tight" aria-label="Key numbers">
   <div class="wrap">
     <div class="nums">
-      <div><span class="n">23</span><span class="k">Languages</span><p class="small">The speech service supports English and 22 Indian languages. 1Heath itself is tested so far only in simulated Hindi and Telugu</p></div>
-      <div><span class="n">4</span><span class="k">Apps planned on one record</span><p class="small">Doctor, front desk, pharmacy and patient. Only the Doctor app works, as a demo; the other three are designed</p></div>
+      <div><span class="n">2</span><span class="k">Languages tested so far</span><p class="small">Simulated Hindi and Telugu. The speech service supports English and 22 Indian languages; each needs its own test before we claim it</p></div>
+      <div><span class="n">1</span><span class="k">App working, as a demo</span><p class="small">The Doctor app. The front desk, pharmacy and patient apps, and the shared record they use, are designed, not built</p></div>
       <div><span class="n">0</span><span class="k">Unflagged dangerous errors</span><p class="small">Invented allergies, refused medicines or wrong doses that reached a note unflagged, in 14 unseen simulated consultations. The same test captured about 65% of clinical facts and matched 54 of 85 medicine lines strictly. A small test; no real patients yet</p></div>
-      <div><span class="n">3</span><span class="k">Systems of medicine</span><p class="small">On the same record: allopathy, Ayurveda and homeopathy</p></div>
+      <div><span class="n">3</span><span class="k">Systems of medicine, by design</span><p class="small">The record is designed for allopathy, Ayurveda and homeopathy, starting with allopathy; no checks across systems are claimed</p></div>
     </div>
   </div>
 </section>
@@ -385,7 +386,7 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
         <p class="kicker">The company</p>
         <h2 id="building-h">What I'm Building</h2>
         <p class="lede">A healthcare research and development company (to be incorporated before any investment) that takes real problems in Indian healthcare, researches them in depth, and builds tools doctors and patients can trust. 1Heath is the first product.</p>
-        <p class="small"><b style="color:var(--ink)">Pawan Kalyan</b>, ML/AI Engineer, Founder of 1Heath. He designed and built the working Doctor app, and will work full-time on 1Heath once the first investment is committed.</p>
+        <p class="small">I designed and built the working Doctor app myself, and I will work full-time on 1Heath once the first investment is committed. Android demo app: shared privately with doctors and investors on request, for testing with fictional patients only. <a href="mailto:hello@pawankalyan.dev">Ask for it</a>.</p>
       </div>
       <figure class="portrait">
         <picture>
@@ -407,6 +408,7 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
       <li class="built"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 17c3 0 4-6 7-6s2 6 5 6 3-3 4-3"/><path d="M4 21h16"/></svg></span><span class="who">Doctor</span><b>Confirm and sign</b><span class="d">Answer the few flagged lines, then slide to sign</span><span class="st b">Built, demo</span></li>
       <li><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 11l7.6-3.8M8.2 13l7.6 3.8"/></svg></span><span class="who">Everyone</span><b>Share</b><span class="d">Pharmacy, patient and family each see their part; the record goes to the next clinic</span><span class="st d">Designed</span></li>
     </ol>
+    <p class="tiny" style="margin-top:14px"><b>Figure 2.</b> One visit with 1Heath. Green: built, as a demo. Grey: designed.</p>
   </div>
 </section>
 
@@ -425,7 +427,7 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
         <div class="rxl"><div><div class="nm">A medicine name the system cannot match</div><div class="why">Medicine identity check: it asks instead of guessing, offering the closest matches from the catalogue</div></div><span class="state ask">Doctor chooses</span></div>
         <div class="rxl block"><div><div class="nm">Amoxycillin 500 mg</div><div class="why">Recorded allergy: penicillin. Amoxycillin is a penicillin.</div><div class="said">Said: "Mox five hundred, three times a day"</div><div class="why">Safety rule: the doctor must change the line before signing</div></div><span class="state block">Cannot sign</span></div>
       </div>
-      <figcaption><b>Figure 2.</b> How a draft is checked. The allergy line is the demo's own example; the other two lines are illustrative. An allergy check works only if the allergy is in the record. The rules engine cannot judge whether the doctor's decision is right; that stays with the doctor. <a href="/1heath-solution.html">How the checks work</a>.</figcaption>
+      <figcaption><b>Figure 3.</b> How a draft is checked. The allergy line is the demo's own example; the other two lines are illustrative. An allergy check works only if the allergy is in the record. The rules engine cannot judge whether the doctor's decision is right; that stays with the doctor. <a href="/1heath-solution.html">How the checks work</a>.</figcaption>
     </figure>
   </div>
 </section>
@@ -442,24 +444,8 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
         <div class="node e dz"><b>Patient</b><span class="small">Keeps the history for the next doctor and the family</span><span class="st d" style="align-self:flex-start">Designed</span></div>
       </div>
       <div class="server"><span><b>The shared record server</b> that connects them</span><span class="st d">Designed, not built</span></div>
-      <figcaption><b>Figure 3.</b> One record shared by four apps. Solid outline: works as a demo; dashed: designed, not built. Each person sees only their part. <a href="/1heath-design.html">How 1Heath is designed</a>.</figcaption>
+      <figcaption><b>Figure 4.</b> One record shared by four apps. Solid outline: works as a demo; dashed: designed, not built. Each person sees only their part. <a href="/1heath-design.html">How 1Heath is designed</a>.</figcaption>
     </figure>
-    <div style="margin-top:28px">
-      <article class="card">
-        <div class="pills"><span class="pill dev">In development</span><span class="pill out">Not yet used with real patients</span></div>
-        <h3><a href="/1heath.html">1Heath: The Visit Writes the History</a></h3>
-        <p class="small">A medical scribe and shared health record for India's small clinics, built for every system of medicine.</p>
-        <ul class="dots">
-          <li>Uses speech recognition for English and 22 Indian languages, including mixed speech, and writes the note and prescription.</li>
-          <li>A language model drafts; a rules engine checks every line against what was actually said.</li>
-          <li>In tests on 14 unseen simulated consultations in Hindi and Telugu, no invented allergy, refused medicine or wrong dose reached a note unflagged.</li>
-          <li>Turns spoken brand names into the right medicine (about 500 brands, 4,649 spellings in five Indian scripts) and asks instead of guessing.</li>
-          <li>Planned for every setting: small clinics first, then hospitals, with the pharmacy and lab on the same record.</li>
-        </ul>
-        <div class="more"><a href="/1heath.html">Explore 1Heath →</a><a href="/1heath-india-problems.html">23 problems, 23 answers →</a></div>
-        <p class="tiny">Built with Flutter, Kotlin, Python, speech recognition and language models. Android demo app: shared privately with doctors and investors on request, for testing with fictional patients only. <a href="mailto:hello@pawankalyan.dev">Ask for it</a>.</p>
-      </article>
-    </div>
   </div>
 </section>
 
@@ -502,7 +488,8 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
           </ul>
         </div>
       </div>
-      <figcaption><b>Figure 4.</b> Who pays, from the investor questions. Nobody has paid yet; the pilot tests it. <a href="/1heath-revenue.html">Who pays</a> · <a href="/1heath-business.html">Business numbers</a> · <a href="/1heath-supply.html#wall">The wall</a>.</figcaption>
+      <p class="small" style="margin-top:18px"><b style="color:var(--ink)">The cost that must fall.</b> AI costs about ₹1 to ₹1.75 for a 2-minute visit today, so a busy clinic's AI cost can exceed its membership. The supply margin carries that cost in our model, which is why bringing AI below ₹1 a visit is a condition, not an extra (<a href="/1heath-business.html#levers">what moves the numbers</a>).</p>
+      <figcaption><b>Figure 5.</b> Who pays, from the investor questions. Nobody has paid yet; the pilot tests it. <a href="/1heath-revenue.html">Who pays</a> · <a href="/1heath-business.html">Business numbers</a> · <a href="/1heath-supply.html#wall">The wall</a>.</figcaption>
     </figure>
   </div>
 </section>
@@ -596,7 +583,7 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches||!!(navigator.connection&&navigator.connection.saveData);
   function ready(){box.setAttribute('data-state','ready');}
   fetch('/v2/media/film.mp4',{method:'HEAD'}).then(function(r){
-    if(!r.ok)return; v.preload='metadata'; v.load(); ready();
+    if(!r.ok)return; ['film','filmCta','filmNav'].forEach(function(i){document.getElementById(i).hidden=false;}); v.preload='metadata'; v.load(); ready();
     if(!reduce&&'IntersectionObserver' in window){
       new IntersectionObserver(function(es){es.forEach(function(e){
         if(e.intersectionRatio>=.5){v.play().catch(function(){});}else{v.pause();}
