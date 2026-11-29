@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="en-IN" data-theme="light">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>India's Health in Numbers · Pawan Kalyan (v2 preview)</title>
+<meta name="description" content="What Indians fall ill and die from, how care is organised and paid for, and what this means for medical records. Every figure is sourced.">
+
+<meta name="author" content="Pawan Kalyan">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pawan Kalyan">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="India&#x27;s Health in Numbers · Pawan Kalyan">
+<meta property="og:description" content="What Indians fall ill and die from, how care is organised and paid for, and what this means for medical records. Every figure is sourced.">
+<meta property="og:url" content="https://pawankalyan.dev/india-health">
+<meta property="og:image" content="https://pawankalyan.dev/og-v4.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pawan Kalyan holding a microphone, beside the line: No doctor in India should have to treat a patient without their history">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>(function(){var d=document.documentElement;try{d.setAttribute('data-theme',localStorage.getItem('theme')==='dark'?'dark':'light')}catch(e){d.setAttribute('data-theme','light')}})();</script>
+<meta name="build" content="4787f3b36ead"><script>(function(){var m=document.querySelector('meta[name=build]'),cur=m&&m.content;if(!cur||cur.indexOf('__')===0||!window.fetch)return;var was=null;try{var u=new URL(location.href);was=u.searchParams.get('fresh');if(was!==null){u.searchParams.delete('fresh');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}var K='pk-fresh',hid=0,busy=0;function check(){if(busy)return;busy=1;fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(!j||!j.v||j.v===cur||j.v===was)return;var t=null;try{t=JSON.parse(sessionStorage.getItem(K))}catch(e){}if(t&&t.v===j.v&&Date.now()-t.at<120000)return;try{sessionStorage.setItem(K,JSON.stringify({v:j.v,at:Date.now()}))}catch(e){}var plain=location.href.split('#')[0],next=location.pathname+(location.search?location.search+'&':'?')+'fresh='+j.v+location.hash;fetch(plain,{cache:'reload'}).catch(function(){}).then(function(){location.replace(next)})}).catch(function(){busy=0})}check();addEventListener('pageshow',function(e){if(e.persisted)check()});document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>30000)check()});addEventListener('online',check)})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>/* pawankalyan.dev design system, v2 (17 Nov 2026)
+   Paper and ink of a prescription; one accent, the green of an Indian chemist's cross.
+   Body: Atkinson Hyperlegible Next (built for legibility). Headings: Newsreader. */
+:root{
+  --paper:#fbfcfb; --surface:#ffffff; --wash:#f0f5f3; --ink:#0f1f29; --body:#26343d; --muted:#5a6a72;
+  --rule:#dbe4e0; --rule-strong:#c4d1cc;
+  --rx:#0a7656; --rx-strong:#075c43; --rx-soft:#e2f2eb;
+  --ok:#11734d; --ok-soft:#e3f3ea; --warn:#93570a; --warn-soft:#fbf0dc; --stop:#b02a22; --stop-soft:#fbe7e5;
+  --data:#0a7656; --data-other:#a9b8b3;
+  --f-display:"Newsreader", "Iowan Old Style", Georgia, serif;
+  --f-body:"Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+  --f-mono:ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --f-te:"Noto Sans Telugu", "Telugu Sangam MN", "Nirmala UI", sans-serif;
+  --s-xs:.8125rem; --s-sm:.9375rem; --s-0:1.125rem; --s-1:1.3125rem; --s-2:1.75rem; --s-3:clamp(2.15rem, 1.5rem + 2.6vw, 3.15rem);
+  --gutter:20px; --measure:42rem; --radius:10px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0d1416; --surface:#121b1e; --wash:#162225; --ink:#e9efed; --body:#cdd7d4; --muted:#93a39f;
+  --rule:#243236; --rule-strong:#33454a; --rx:#5fd4a8; --rx-strong:#86e2bf; --rx-soft:#123029;
+  --ok:#6ad7a3; --ok-soft:#12291f; --warn:#f0b864; --warn-soft:#2a2112; --stop:#ff9089; --stop-soft:#2e1717;
+  --data:#5fd4a8; --data-other:#3e5257; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0d1416; --surface:#121b1e; --wash:#162225; --ink:#e9efed; --body:#cdd7d4; --muted:#93a39f;
+  --rule:#243236; --rule-strong:#33454a; --rx:#5fd4a8; --rx-strong:#86e2bf; --rx-soft:#123029;
+  --ok:#6ad7a3; --ok-soft:#12291f; --warn:#f0b864; --warn-soft:#2a2112; --stop:#ff9089; --stop-soft:#2e1717;
+  --data:#5fd4a8; --data-other:#3e5257; color-scheme:dark}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:5rem}
+body{margin:0;background:var(--paper);color:var(--body);font:400 var(--s-0)/1.72 var(--f-body);-webkit-font-smoothing:antialiased;overflow-wrap:break-word;font-kerning:normal}
+img,svg{max-width:100%;height:auto}
+a{color:var(--rx);text-decoration-thickness:1px;text-underline-offset:.22em;text-decoration-color:color-mix(in srgb, var(--rx) 40%, transparent)}
+a:hover{color:var(--rx-strong);text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--rx);outline-offset:3px;border-radius:3px}
+h1,h2,h3,h4{color:var(--ink);margin:0;text-wrap:balance}
+h1{font-family:var(--f-display);font-size:var(--s-3);font-weight:600;line-height:1.08;letter-spacing:-.018em}
+h2{font-family:var(--f-display);font-size:var(--s-2);font-weight:600;line-height:1.18;letter-spacing:-.01em}
+h3{font-family:var(--f-body);font-size:1.1875rem;font-weight:700;line-height:1.35}
+h4{font-family:var(--f-body);font-size:var(--s-0);font-weight:700}
+p,ul,ol,figure,dl,dd{margin:0}
+b,strong{font-weight:700;color:var(--ink)}
+sup{line-height:0}
+.flow>*+*{margin-top:1.05rem}
+.muted{color:var(--muted)}
+.small{font-size:var(--s-sm);line-height:1.6}
+.mono{font-family:var(--f-mono);font-size:.86em}
+.label{font-size:var(--s-xs);font-weight:700;color:var(--muted)}
+[lang="te"]{font-family:var(--f-te)}
+.nowrap{white-space:nowrap}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--paper);padding:.6rem 1rem;z-index:20}
+.skip:focus{left:var(--gutter);top:.5rem}
+.pad{padding-left:max(var(--gutter), env(safe-area-inset-left, 0px));padding-right:max(var(--gutter), env(safe-area-inset-right, 0px))}
+.col{max-width:var(--measure);margin:0 auto}
+.wide{max-width:72rem;margin:0 auto}
+main{padding-block:2.5rem 1rem}
+
+/* ---------- top bar ---------- */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:10;background:var(--paper)}
+.topbar{position:sticky;top:0;top:env(safe-area-inset-top, 0px);z-index:9;background:color-mix(in srgb, var(--paper) 92%, transparent);border-bottom:1px solid var(--rule);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.topbar .wide{display:flex;align-items:center;gap:1rem;min-height:3.75rem}
+.brand{display:flex;align-items:center;gap:.6rem;font-family:var(--f-display);font-weight:600;font-size:1.2rem;color:var(--ink);text-decoration:none;white-space:nowrap;margin-right:auto;padding:.5rem 0}
+.brand:hover{color:var(--ink)}
+.brand .mark{display:inline-grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:7px;background:var(--rx);color:#fff;font:700 .8rem/1 var(--f-body);letter-spacing:.02em}
+:root[data-theme="dark"] .brand .mark{color:#08241b}
+.menu{display:flex;flex-wrap:wrap;list-style:none;margin:0;padding:0;gap:.15rem}
+.menu a{display:block;padding:.55rem .7rem;border-radius:8px;font-size:var(--s-sm);font-weight:700;color:var(--muted);text-decoration:none;white-space:nowrap}
+.menu a:hover{color:var(--ink);background:var(--wash)}
+.menu a[aria-current="page"]{color:var(--rx-strong);background:var(--rx-soft)}
+.menu .sm{display:none}
+.theme{display:inline-flex;align-items:center;justify-content:center;width:2.6rem;height:2.6rem;border:1px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:999px;cursor:pointer;flex:none}
+.theme:hover{border-color:var(--rule-strong)}
+.theme svg{width:1.1rem;height:1.1rem}
+.theme .moon{display:none}
+:root[data-theme="dark"] .theme .sun{display:none}
+:root[data-theme="dark"] .theme .moon{display:block}
+@media (max-width:860px){
+  .topbar .wide{flex-wrap:wrap;gap:0 .5rem;padding-top:.3rem}
+  .menu{order:3;width:100%;margin:0 0 .35rem -.55rem}
+  .menu a{padding:.45rem .55rem}
+}
+@media (max-width:560px){
+  .menu .lg{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .menu .sm{display:inline}
+  .menu{gap:0;margin-left:-.4rem}
+  .menu a{padding:.45rem .4rem}
+  .brand{white-space:normal}
+}
+
+/* ---------- sections ---------- */
+section{margin-top:3.75rem}
+section>h2{margin-bottom:1.15rem}
+section>h2+p{margin-top:-.2rem}
+section h3{margin-top:2rem;margin-bottom:.7rem}
+section>h2+h3,section h3:first-child{margin-top:.5rem}
+h3.group{font-size:var(--s-sm);font-weight:700;color:var(--muted);margin:2rem 0 .6rem}
+ul.plain,ol.plain{padding-left:1.25rem;display:flex;flex-direction:column;gap:.6rem}
+ul.plain li::marker{color:var(--rx)}
+section>ol:not([class]),section>ul:not([class]){padding-left:1.4rem;display:flex;flex-direction:column;gap:.6rem}
+section>ul:not([class]) li::marker{color:var(--rx)}
+ol li::marker{color:var(--muted);font-weight:700}
+
+/* vertical rhythm: every block inside a section gets the same gap from the block
+   above it; components never collide (the class in :not() lifts specificity above
+   component resets such as .flowchart{margin:0}) */
+section>*+*:not(h2,h3,.rhythm-skip){margin-top:1.15rem}
+section>*+:is(figure.fig,.table-wrap,.facts,.cards,.flowchart,.calc,.calc-pair,.callout,.principles,details,.layers,.rx,.proto-link,.doors):not(.rhythm-skip){margin-top:1.5rem}
+section>:is(h2,h3)+*:not(.rhythm-skip){margin-top:0}
+section>.group+*:not(.rhythm-skip){margin-top:0}
+
+/* ---------- article header ---------- */
+.band{border-bottom:1px solid var(--rule)}
+.band .band-grid>.col{padding-block:2.75rem 2.25rem;display:flex;flex-direction:column;gap:.85rem}
+.crumbs{display:flex;flex-wrap:wrap;gap:.2rem .5rem;font-size:var(--s-sm);font-weight:700;color:var(--muted);list-style:none;padding:0;margin:0}
+.crumbs li+li::before{content:"/";margin-right:.5rem;color:var(--rule-strong);font-weight:400}
+.crumbs a{color:var(--rx);text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.dek{font-size:1.25rem;line-height:1.55;color:var(--muted);max-width:38rem}
+.meta{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;font-size:var(--s-sm);color:var(--muted);margin-top:.35rem}
+.meta b{color:var(--ink);font-weight:700}
+
+/* "In short" summary */
+.tldr{margin-top:2rem;background:var(--rx-soft);border-radius:var(--radius);padding:1.3rem 1.4rem 1.35rem;display:flex;flex-direction:column;gap:.6rem;border:1px solid color-mix(in srgb, var(--rx) 22%, transparent)}
+.tldr>.label{font-family:var(--f-display);font-size:1.25rem;font-weight:600;color:var(--ink)}
+.tldr ul{margin:0;padding-left:1.15rem;display:flex;flex-direction:column;gap:.55rem}
+.tldr li{line-height:1.6}
+.tldr li::marker{color:var(--rx)}
+
+.toc-top+section{margin-top:2.25rem}
+/* contents */
+.layout{display:block}
+.toc{margin-top:1.5rem;border:1px solid var(--rule);border-radius:var(--radius);padding:1rem 1.2rem;background:var(--surface)}
+.toc>.label{font-size:var(--s-sm);color:var(--ink)}
+.toc ol{list-style:none;margin:.5rem 0 0;padding:0;display:flex;flex-direction:column;counter-reset:t}
+.toc li{counter-increment:t;display:grid;grid-template-columns:1.7rem minmax(0,1fr);font-size:var(--s-sm)}
+.toc li::before{content:counter(t);font-size:.8rem;font-weight:700;color:var(--muted);padding-top:.42rem;font-variant-numeric:tabular-nums}
+.toc a{display:block;padding:.32rem 0;color:var(--body);text-decoration:none;line-height:1.4}
+.toc a:hover{color:var(--rx)}
+.toc a.active{color:var(--rx-strong);font-weight:700}
+@media (min-width:1180px){
+  .layout{display:grid;grid-template-columns:14.5rem minmax(0,var(--measure));gap:4rem;max-width:calc(var(--measure) + 18.5rem);margin:0 auto}
+  .layout>.col{margin:0;max-width:none;min-width:0}
+  .toc-rail{position:relative}
+  .toc{position:sticky;top:5.5rem;margin-top:2.5rem;border:0;padding:0;background:none;max-height:calc(100vh - 7rem);overflow:auto}
+  .toc li{border-left:2px solid var(--rule);padding-left:.75rem;grid-template-columns:1.5rem minmax(0,1fr)}
+  .toc li:has(a.active){border-left-color:var(--rx)}
+  .toc-top{display:none}
+}
+@media (max-width:1179px){.toc-rail{display:none}}
+/* wide tables may use the empty space to the right of the reading column */
+@media (min-width:1400px){main.col section>.table-wrap{margin-right:-8rem}}
+
+/* ---------- figures, charts, diagrams ---------- */
+figure.fig{margin-top:1.75rem;display:flex;flex-direction:column;gap:.8rem;padding:1.25rem;border:1px solid var(--rule);border-radius:var(--radius);background:var(--surface)}
+figcaption{font-size:var(--s-sm);color:var(--muted);line-height:1.55}
+figcaption b{color:var(--ink)}
+figure.fig + p, figure.fig + ul, .table-wrap + p{margin-top:1.25rem}
+
+.bars{display:flex;flex-direction:column;gap:.8rem}
+.bar{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:.9rem;align-items:center}
+.bar .name{font-size:var(--s-sm);line-height:1.3;color:var(--ink);font-weight:700}
+.bar .name small{display:block;color:var(--muted);font-size:.82rem;margin-top:.1rem;font-weight:400;font-variant-numeric:tabular-nums}
+.track{position:relative;height:1.35rem;background:var(--wash);border-radius:4px;overflow:hidden}
+.fill{position:absolute;top:0;bottom:0;left:0;background:var(--data);border-radius:0 4px 4px 0}
+.fill.range{opacity:.3}
+.fill.warn{background:var(--warn)}
+.fill.muted{background:var(--data-other)}
+.axis{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:.9rem}
+.axis div:last-child{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+@media (max-width:560px){.bar,.axis{grid-template-columns:1fr;gap:.3rem}.axis div:first-child{display:none}figure.fig{padding:1rem}}
+
+.flowchart{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:.7rem}
+.flowchart li{position:relative;background:var(--surface);border:1px solid var(--rule-strong);border-radius:var(--radius);padding:.85rem .8rem;display:flex;flex-direction:column;gap:.3rem;min-width:0}
+.flowchart li b{font-size:var(--s-sm);line-height:1.3}
+.flowchart li span{font-size:.86rem;color:var(--muted);line-height:1.45}
+.flowchart li .k{font-size:.78rem;font-weight:700;color:var(--rx)}
+.flowchart li.key{border-color:var(--rx);box-shadow:inset 0 0 0 1px var(--rx)}
+.flowchart li+li::before{content:"";position:absolute;left:-.7rem;top:50%;width:.7rem;height:2px;background:var(--rule-strong)}
+.flowchart:is([style*="--n:5"],[style*="--n:6"]){grid-template-columns:1fr}
+.flowchart:is([style*="--n:5"],[style*="--n:6"]) li{display:grid;grid-template-columns:4.4rem minmax(0,1fr);column-gap:.7rem;row-gap:.15rem;align-items:start}
+.flowchart:is([style*="--n:5"],[style*="--n:6"]) li .k{grid-row:1 / span 2;padding-top:.15rem}
+.flowchart:is([style*="--n:5"],[style*="--n:6"]) li b,.flowchart:is([style*="--n:5"],[style*="--n:6"]) li span:not(.k){grid-column:2}
+.flowchart:is([style*="--n:5"],[style*="--n:6"]) li+li::before{left:2.6rem;top:-.7rem;width:2px;height:.7rem}
+@media (max-width:760px){
+  .flowchart{grid-template-columns:1fr}
+  .flowchart li{display:grid;grid-template-columns:4.4rem minmax(0,1fr);column-gap:.7rem;row-gap:.15rem;align-items:start}
+  .flowchart li .k{grid-row:1 / span 2;padding-top:.15rem}
+  .flowchart li b,.flowchart li span:not(.k){grid-column:2}
+  .flowchart li+li::before{left:2.6rem;top:-.7rem;width:2px;height:.7rem}
+}
+
+.layers{display:flex;flex-direction:column;gap:.6rem}
+.layer{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:.8rem;align-items:stretch}
+.layer>.lname{font-size:.84rem;font-weight:700;color:var(--muted);padding-top:.7rem}
+.layer>.boxes{display:flex;flex-wrap:wrap;gap:.5rem;min-width:0}
+.box{flex:1 1 9rem;border:1px solid var(--rule-strong);background:var(--surface);border-radius:8px;padding:.65rem .8rem;display:flex;flex-direction:column;gap:.15rem;min-width:0}
+.box b{font-size:var(--s-sm)}
+.box span{font-size:.86rem;color:var(--muted);line-height:1.45}
+.box.plan{border-style:dashed}
+.box.key{border-color:var(--rx);box-shadow:inset 0 0 0 1px var(--rx)}
+.down{text-align:center;color:var(--muted);font-size:.85rem;line-height:1}
+@media (max-width:640px){.layer{grid-template-columns:1fr;gap:.3rem}.layer>.lname{padding-top:0}}
+
+/* ---------- tables ---------- */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--rule);border-radius:var(--radius);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:var(--s-sm);line-height:1.55}
+th,td{text-align:left;vertical-align:top;padding:.8rem .95rem;border-bottom:1px solid var(--rule)}
+th{font-size:.86rem;font-weight:700;color:var(--ink);background:var(--wash);line-height:1.35}
+tbody tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;color:var(--ink)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td.num{white-space:nowrap}
+td.num small{display:block;color:var(--muted);font-size:.8em;margin-top:.1rem;font-weight:400}
+td .tag{white-space:nowrap}
+td.range{min-width:9.5rem;font-variant-numeric:tabular-nums}
+td.range b{display:block;white-space:nowrap}
+td.range small{display:block;color:var(--muted);font-size:.82em;margin-top:.1rem}
+table.compact th small{display:block;font-weight:400;color:var(--muted);font-size:.78rem;margin-top:.1rem}
+table.compact th,table.compact td{padding-inline:.6rem}
+small.block{display:block;font-size:.82rem;font-weight:400;margin-top:.1rem}
+@media (min-width:601px){table.stack td:first-child{min-width:8.5rem}}
+@media (min-width:601px) and (max-width:760px){table.compact th,table.compact td{padding-inline:.4rem;font-size:.86rem}table.compact td:first-child{min-width:6.5rem}}
+@media (max-width:600px){
+  table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  table.stack tr{display:block;padding:.85rem 1rem;border-bottom:1px solid var(--rule)}
+  table.stack tbody tr:last-child{border-bottom:0}
+  table.stack td{display:block;border:0;padding:.18rem 0;text-align:left}
+  table.stack td:first-child{font-size:1rem;padding-bottom:.35rem}
+  table.stack td[data-label]::before{content:attr(data-label);display:block;font-size:.78rem;font-weight:700;color:var(--muted)}
+  td.num,td.range{white-space:normal}
+}
+
+/* ---------- key figures ---------- */
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:var(--radius);overflow:hidden}
+.facts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fact{background:var(--surface);padding:1.15rem 1.2rem 1.2rem;display:flex;flex-direction:column;gap:.35rem;min-width:0}
+.fact .n{font-family:var(--f-display);font-size:2.1rem;font-weight:600;line-height:1.05;color:var(--rx-strong);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.fact .t{font-size:var(--s-sm);line-height:1.5;color:var(--ink)}
+.fact .src{font-size:.8rem;color:var(--muted);margin-top:auto}
+@media (max-width:760px){.facts.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.facts,.facts.three{grid-template-columns:1fr}.fact .n{font-size:1.8rem}}
+
+/* ---------- callouts, boxes ---------- */
+.callout{border-left:3px solid var(--rx);background:var(--surface);border-top:1px solid var(--rule);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:1rem 1.2rem;border-radius:0 var(--radius) var(--radius) 0}
+.callout.warn{border-left-color:var(--warn);background:var(--warn-soft);border-color:color-mix(in srgb, var(--warn) 25%, transparent);border-left-color:var(--warn)}
+.feature{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);padding:1.4rem;display:flex;flex-direction:column;gap:.8rem}
+details.more{border:1px solid var(--rule);border-radius:var(--radius);background:var(--surface);margin-top:1rem}
+details.more>summary{cursor:pointer;padding:.9rem 1.1rem;font-weight:700;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:1rem}
+details.more>summary{overflow-wrap:anywhere;hyphens:auto;min-width:0}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:"+";color:var(--rx);font-weight:700}
+details.more[open]>summary::after{content:"\2212"}
+details.more>div{padding:0 1.1rem 1.1rem}
+
+.principles{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:1rem}
+.principles li{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.6rem}
+.principles li>span{display:inline-grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:999px;background:var(--rx-soft);color:var(--rx-strong);font-size:.84rem;font-weight:700;margin-top:.15rem}
+
+/* ---------- prescription specimen ---------- */
+.rx{background:var(--surface);border:1px solid var(--rule-strong);border-radius:var(--radius);overflow:hidden}
+.rx-head{display:flex;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;padding:.8rem 1.1rem;border-bottom:1px dashed var(--rule-strong);background:var(--wash)}
+.rx-line{display:grid;grid-template-columns:2.1rem minmax(0,1fr) auto;gap:.85rem;padding:1rem 1.1rem;border-bottom:1px solid var(--rule);align-items:start}
+.rx-line:last-child{border-bottom:0}
+.rx-sym{font-family:var(--f-display);font-style:italic;font-weight:600;font-size:1.15rem;color:var(--rx);line-height:1.4}
+.rx-brand{font-weight:700;color:var(--ink)}
+.rx-generic{font-size:.86rem;color:var(--muted)}
+.rx-dose{font-size:.9rem;margin-top:.25rem;color:var(--ink)}
+.rx-pt{font-size:var(--s-sm);color:var(--muted);margin-top:.2rem}
+.rx-said{font-size:.9rem;color:var(--muted);font-style:italic;margin-top:.35rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.55rem}
+.chip{font-size:.8rem;font-weight:700;padding:.28rem .7rem;border:1px solid var(--warn);color:var(--warn);border-radius:999px}
+.state{font-size:.78rem;font-weight:700;padding:.15rem .55rem;border-radius:999px;display:inline-block}
+.state.ok{background:var(--ok-soft);color:var(--ok)}
+.state.amber{background:var(--warn-soft);color:var(--warn)}
+.state.block{background:var(--stop-soft);color:var(--stop)}
+@media (max-width:520px){.rx-line{grid-template-columns:1.8rem minmax(0,1fr)}.rx-line .state{grid-column:2;justify-self:start}}
+
+/* ---------- worked arithmetic ---------- */
+.formula-line{margin:1rem 0 .75rem;line-height:1.65}
+.formula-line b{color:var(--ink)}
+.calc{border:1px solid var(--rule);border-radius:var(--radius);background:var(--surface);padding:1rem 1.1rem 1.05rem;margin:1rem 0 1.25rem}
+.calc-title{margin:0 0 .55rem;font-size:.95rem;font-weight:700;color:var(--ink)}
+.calc ol{list-style:none;margin:0;padding:0}
+.calc li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1.25rem;align-items:baseline;padding:.6rem 0;border-top:1px solid var(--rule)}
+.calc li.start{border-top:0}
+.calc li.start .what{font-weight:700}
+.calc .op{color:var(--rx);white-space:nowrap}
+.calc .what{font-size:.98rem;line-height:1.5;color:var(--ink)}
+.calc .what small{display:block;color:var(--muted);font-size:.82rem;margin-top:.15rem}
+.calc .res{font-variant-numeric:tabular-nums;font-weight:700;text-align:right;max-width:16rem;overflow-wrap:anywhere}
+.calc li.total{border-top:2px solid var(--ink)}
+.calc li.total .res{color:var(--rx-strong);font-size:1.08rem}
+.calc-note{margin:.7rem 0 0;font-size:.86rem;color:var(--muted);line-height:1.55}
+.calc-pair{display:grid;gap:1rem}
+.calc-pair .calc{margin:0}
+@media (max-width:520px){.calc li{grid-template-columns:minmax(0,1fr);row-gap:.15rem}.calc .res{text-align:left}}
+
+/* ---------- citations ---------- */
+a.cite{font-size:.7em;font-weight:700;text-decoration:none;padding:0 .12em;vertical-align:super}
+#sources>h2{font-size:1.35rem}
+.refs{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.6rem;font-size:.9rem;counter-reset:r;color:var(--muted)}
+.refs li{display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:.25rem;counter-increment:r;line-height:1.5}
+.refs li::before{content:counter(r);font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.refs li:target{background:var(--rx-soft);border-radius:6px}
+.refs .ref-body{min-width:0}
+.refs a{overflow-wrap:anywhere;font-weight:700}
+
+/* ---------- pager ---------- */
+.partnav{margin-top:3rem;padding:1.1rem 1.25rem;border:1px solid var(--rule);border-radius:var(--radius);background:var(--wash)}
+.partnav ol{font-size:var(--s-sm);margin:.6rem 0 .7rem;padding-left:1.3rem;display:grid;gap:.3rem}
+.partnav a[aria-current=page]{font-weight:700;color:var(--ink);text-decoration:none}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:3.5rem;padding-top:1.5rem;border-top:1px solid var(--rule)}
+.pager a{display:flex;flex-direction:column;gap:.2rem;border:1px solid var(--rule);border-radius:var(--radius);padding:1rem 1.15rem;text-decoration:none;color:var(--ink);font-family:var(--f-display);font-size:1.15rem;font-weight:600;line-height:1.3;min-width:0;background:var(--surface)}
+.pager a:hover{border-color:var(--rx);color:var(--rx-strong)}
+.pager a.next{text-align:right;grid-column:2}
+.pager span{font-family:var(--f-body);font-size:var(--s-xs);font-weight:700;color:var(--muted)}
+@media (max-width:520px){.pager{grid-template-columns:1fr}.pager a.next{grid-column:1}}
+
+/* ---------- cards and lists ---------- */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.card{display:flex;flex-direction:column;gap:.5rem;padding:1.2rem 1.25rem;border:1px solid var(--rule);border-radius:var(--radius);background:var(--surface);color:inherit;text-decoration:none;min-width:0}
+a.card:hover{border-color:var(--rx)}
+a.card:hover h3{color:var(--rx-strong)}
+.card .num{font-size:var(--s-xs);font-weight:700;color:var(--rx)}
+.card h3{margin:0;font-family:var(--f-display);font-size:1.25rem;font-weight:600;line-height:1.25}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card h3 a:hover{color:var(--rx-strong)}
+.card p{font-size:var(--s-sm);line-height:1.6}
+.card .go{margin-top:auto;font-size:var(--s-sm);color:var(--rx);padding-top:.35rem;font-weight:700}
+@media (max-width:640px){.cards{grid-template-columns:1fr}}
+.cards.paths{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards.paths ol{margin:.4rem 0 0;padding-left:1.15rem;display:flex;flex-direction:column;gap:.35rem}
+@media (max-width:860px){.cards.paths{grid-template-columns:1fr}}
+
+.dated{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:1.5rem}
+.dated>li{display:grid;grid-template-columns:6.75rem minmax(0,1fr);gap:1rem}
+.dated .when{font-size:var(--s-xs);font-weight:700;color:var(--muted);padding-top:.32rem;font-variant-numeric:tabular-nums}
+.dated .what{min-width:0;display:flex;flex-direction:column;gap:.4rem}
+.dated p.what{display:block}
+.dated .what h3{margin:0}
+.dated .what h3 a{color:var(--ink);text-decoration:none}
+.dated .what h3 a:hover{color:var(--rx);text-decoration:underline}
+@media (max-width:640px){.dated>li{grid-template-columns:1fr;gap:.15rem}.dated .when{padding-top:0}}
+
+.tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.tag{font-size:.78rem;font-weight:700;line-height:1.5;padding:.08rem .5rem;border-radius:999px;background:var(--wash);color:var(--muted)}
+.tag.wip{background:var(--warn-soft);color:var(--warn)}
+.tag.live{background:var(--ok-soft);color:var(--ok)}
+
+
+dl.glossary{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:.6rem 1rem;font-size:var(--s-sm)}
+dl.glossary dt{font-weight:700;color:var(--ink)}
+dl.glossary dd{margin:0}
+@media (max-width:520px){dl.glossary{grid-template-columns:1fr;gap:.1rem}dl.glossary dd{margin-bottom:.6rem}}
+abbr[title]{text-decoration:underline dotted;text-underline-offset:.2em;cursor:help}
+
+.pitch{display:grid;margin:0;border-top:1px solid var(--rule)}
+.pitch>div{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:1.25rem;padding:1rem 0;border-bottom:1px solid var(--rule)}
+.pitch dt{font-weight:700;color:var(--ink)}
+.pitch dd{margin:0}
+@media (max-width:600px){.pitch>div{grid-template-columns:1fr;gap:.25rem}}
+
+/* buttons, pills */
+.btns{display:flex;flex-wrap:wrap;gap:.6rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;padding:.5rem 1.1rem;border:1px solid var(--rule-strong);border-radius:8px;color:var(--ink);background:var(--surface);text-decoration:none;font-weight:700;font-size:var(--s-sm);line-height:1.2}
+.btn:hover{border-color:var(--rx);color:var(--rx-strong)}
+.btn.primary{background:var(--rx);border-color:var(--rx);color:#fff}
+.btn.primary:hover{background:var(--rx-strong);border-color:var(--rx-strong);color:#fff}
+:root[data-theme="dark"] .btn.primary,:root[data-theme="dark"] .btn.primary:hover{color:#06261b}
+.status{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:0}
+.pill{display:inline-block;font-size:var(--s-xs);font-weight:700;line-height:1.4;padding:.18rem .65rem;border-radius:999px;background:var(--wash);color:var(--muted)}
+.pill.wip{background:var(--warn-soft);color:var(--warn)}
+.pill.live{background:var(--ok-soft);color:var(--ok)}
+
+/* timeline, cv, skills */
+.timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--rule);display:flex;flex-direction:column;gap:1.1rem}
+.timeline li{position:relative;display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:1rem;padding-left:1.25rem}
+.timeline li::before{content:"";position:absolute;left:-.4rem;top:.5rem;width:.7rem;height:.7rem;border-radius:999px;background:var(--paper);border:2px solid var(--rx)}
+.timeline li:first-child::before{background:var(--rx)}
+.timeline .when{font-size:var(--s-xs);font-weight:700;color:var(--muted);padding-top:.3rem;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.timeline li{grid-template-columns:1fr;gap:.1rem}.timeline .when{padding-top:0}}
+.cv{list-style:none;margin:0;padding:0}
+.cv li{padding:1.1rem 0;border-bottom:1px solid var(--rule)}
+.cv li:first-child{padding-top:.2rem}
+.cv-head{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1rem;row-gap:.1rem;align-items:baseline}
+.cv-head h3{margin:0;font-family:var(--f-display);font-size:1.3rem;font-weight:600}
+.cv-org{grid-column:1;color:var(--rx-strong);font-weight:700;font-size:var(--s-sm)}
+.cv-when{grid-column:2;grid-row:1;font-size:var(--s-xs);font-weight:700;color:var(--muted);white-space:nowrap}
+.cv p{margin:.5rem 0 0;font-size:var(--s-sm);line-height:1.65}
+.skills{margin:0;border-top:1px solid var(--rule)}
+.skills>div{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--rule)}
+.skills dt{font-weight:700;font-size:var(--s-sm);color:var(--ink)}
+.skills dd{margin:0;font-size:var(--s-sm)}
+@media (max-width:640px){.skills>div{grid-template-columns:1fr;gap:.15rem}}
+
+/* ---------- home ---------- */
+.home section{margin-top:4.5rem}
+.home section>h2{font-size:2rem}
+.home section>p,.home section>.flow,.home .project,.home .cv,.home .skills,.home .timeline,.home .principles{max-width:46rem}
+
+/* intro: name, mission, portrait */
+.intro{display:grid;grid-template-columns:minmax(0,1fr) 24rem;gap:3.5rem;align-items:center;padding-top:.75rem}
+.intro-text{display:flex;flex-direction:column;gap:1.15rem;min-width:0}
+.intro .nameline{display:flex;flex-direction:column;gap:.15rem}
+.intro .nameline b{font-size:1.25rem;line-height:1.3}
+.intro .nameline span{font-size:var(--s-sm);font-weight:700;line-height:1.4;color:var(--rx-strong)}
+.intro h1{font-size:clamp(2.3rem, 1.4rem + 3.4vw, 3.9rem);line-height:1.05;letter-spacing:-.02em}
+.intro .lede{font-size:1.2rem;line-height:1.6;color:var(--ink);max-width:36rem}
+.intro .creds{display:flex;flex-wrap:wrap;gap:.5rem;font-size:var(--s-sm);color:var(--muted)}
+.intro .creds span{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .8rem;border:1px solid var(--rule);border-radius:999px;background:var(--surface);color:var(--ink);font-weight:700}
+.intro .creds span i{font-style:normal;font-weight:400;color:var(--muted)}
+.intro .btns{margin-top:.25rem}
+.portrait{margin:0;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -32px rgba(15,31,41,.45);border:1px solid var(--rule);background:var(--wash);aspect-ratio:4 / 5}
+.portrait img,.portrait picture{display:block;width:100%;height:100%;object-fit:cover}
+@media (max-width:1040px){.intro{grid-template-columns:minmax(0,1fr) 18rem;gap:2.5rem}}
+@media (max-width:820px){.intro{grid-template-columns:minmax(0,1fr) 13rem;gap:1.75rem;align-items:start}}
+@media (max-width:640px){.intro{grid-template-columns:minmax(0,1fr);gap:1.75rem;padding-top:0}.portrait{max-width:26rem}}
+
+/* project block */
+.project{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem}
+.project-body{min-width:0;display:flex;flex-direction:column;gap:.75rem}
+section .project-body h3{margin:0;font-family:var(--f-display);font-size:1.55rem;font-weight:600;line-height:1.2}
+.project-body h3 a{color:var(--ink);text-decoration:none}
+.project-body h3 a:hover{color:var(--rx-strong)}
+.apk{font-size:var(--s-sm);padding:.7rem .9rem;border:1px dashed var(--rule-strong);border-radius:8px;color:var(--muted)}
+.apk b{color:var(--ink)}
+.proto-link{display:flex;align-items:center;justify-content:space-between;gap:1rem 1.5rem;flex-wrap:wrap;padding:1.2rem 1.3rem;border:1px solid var(--rule);border-radius:var(--radius);background:var(--surface);}
+.proto-link>div{flex:1 1 18rem;min-width:0}
+.proto-link p{font-size:var(--s-sm);color:var(--muted);margin-top:.25rem}
+
+/* ---------- 1Heath hub: a wide overview page ---------- */
+.hub-top{padding-block:2.5rem 2.25rem;display:flex;flex-direction:column;gap:.85rem}
+.hub-top h1{font-size:clamp(2.3rem, 1.5rem + 3vw, 3.6rem);max-width:20ch}
+.hub-top .dek{max-width:44rem}
+main.pad:has(>.hub){padding-top:0}
+.hub>section:first-child{margin-top:2.75rem}
+.hub section{margin-top:4.5rem}
+.hub section>h2{font-size:2rem}
+.hub section>*{max-width:48rem}
+.hub section>.cards,.hub section>figure.fig:has(.flowchart){max-width:none}
+.hub .cards{grid-template-columns:repeat(auto-fit,minmax(min(15.5rem,100%),1fr))}
+.hub h3.group{margin-top:2.25rem}
+.hub section>p+.btns{margin-top:1.1rem}
+@media (min-width:900px){.hub .cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:900px){
+  .hub .flowchart:is([style*="--n:5"],[style*="--n:6"]){grid-template-columns:repeat(5,minmax(0,1fr));gap:.9rem}
+  .hub .flowchart:is([style*="--n:5"],[style*="--n:6"]) li{display:flex;flex-direction:column;gap:.3rem;padding:1rem .95rem}
+  .hub .flowchart:is([style*="--n:5"],[style*="--n:6"]) li+li::before{left:-.9rem;top:50%;width:.9rem;height:2px}
+}
+
+/* email */
+.email{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.email .mono{font-family:var(--f-body);font-size:1em;font-weight:700;overflow-wrap:anywhere;min-width:0}
+.copy{font:700 .84rem var(--f-body);background:var(--surface);border:1px solid var(--rule-strong);color:var(--ink);border-radius:8px;padding:.5rem .9rem;min-height:2.6rem;cursor:pointer}
+.copy:hover{border-color:var(--rx)}
+
+/* numbers strip */
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:3rem}
+.strip>div{padding:1.15rem 1.1rem 1.2rem;border-left:1px solid var(--rule);display:flex;flex-direction:column;gap:.3rem;min-width:0}
+.strip>div:first-child{border-left:0;padding-left:0}
+.strip .n{font-family:var(--f-display);font-weight:600;font-size:2rem;line-height:1;color:var(--rx-strong)}
+.strip .t{font-size:.875rem;line-height:1.45;color:var(--muted)}
+@media (max-width:760px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.strip>div:nth-child(3){border-left:0;padding-left:0}.strip>div:nth-child(n+3){border-top:1px solid var(--rule)}}
+
+/* the three doors */
+.doors{display:flex;flex-direction:column;border-top:1px solid var(--rule)}
+.door{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.5rem 2.5rem;padding:1.6rem 0;border-bottom:1px solid var(--rule)}
+.door h3{margin:0 0 .4rem;font-family:var(--f-display);font-size:1.6rem;font-weight:600;line-height:1.2}
+.door h3 a{color:var(--ink);text-decoration:none}
+.door h3 a:hover{color:var(--rx-strong)}
+.door p{color:var(--muted)}
+.door ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.door li a{display:block;padding:.45rem 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);font-weight:700;font-size:var(--s-sm)}
+.door li:last-child a{border-bottom:0}
+.door li a:hover{color:var(--rx-strong)}
+@media (max-width:760px){.door{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- footer ---------- */
+footer{margin-top:5rem;border-top:1px solid var(--rule);background:var(--wash)}
+footer .wide{padding-block:2.25rem 2.5rem;display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:1.5rem 2.5rem;font-size:var(--s-sm);color:var(--muted)}
+footer .f-name{font-family:var(--f-display);font-size:1.2rem;font-weight:600;color:var(--ink);display:block;margin-bottom:.35rem}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.3rem}
+footer .f-h{font-weight:700;color:var(--ink);margin-bottom:.35rem;display:block}
+footer a{color:var(--body);text-decoration:none}
+footer a:hover{color:var(--rx-strong);text-decoration:underline}
+footer .f-legal{grid-column:1 / -1;border-top:1px solid var(--rule);padding-top:1rem;font-size:var(--s-xs);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1.5rem}
+@media (max-width:700px){footer .wide{grid-template-columns:repeat(2,minmax(0,1fr))}footer .f-about{grid-column:1 / -1}}
+
+@media (min-width:1600px){:root{--s-0:1.1875rem}}
+@media (prefers-reduced-motion:no-preference){a,.card,.pager a,.btn,.menu a{transition:color .15s,border-color .15s,background-color .15s}}
+@media (forced-colors:active){.fill{background:CanvasText;forced-color-adjust:none}.state,.chip,.tag,.pill{border:1px solid CanvasText}}
+@media print{
+  :root{--paper:#fff;--wash:#fff;--surface:#fff;--ink:#000;--body:#111;--muted:#444}
+  .topbar,.skip,.copy,.theme,.toc-rail,.toc,.pager,body::before,footer{display:none!important}
+  body{font-size:11pt}
+  a{color:#000}
+  section,figure,.rx-line,tr,.card{break-inside:avoid}
+}
+
+@media (max-width:350px){.menu a{padding:.45rem .3rem;font-size:.875rem}.brand .mark{display:none}}
+.axis div:last-child{gap:.5rem;flex-wrap:wrap}
+.meta .pill{align-self:center}
+
+[id]{scroll-margin-top:7rem}
+
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "India's Health in Numbers", "description": "What Indians fall ill and die from, how care is organised and paid for, and what this means for medical records. Every figure is sourced.", "author": {"@type": "Person", "name": "Pawan Kalyan", "alternateName": "Pavan Kumar Gurram", "url": "https://pawankalyan.dev/", "image": "https://pawankalyan.dev/pawan-kalyan.jpg"}, "dateModified": "2026-11-27", "inLanguage": "en-IN"}</script>
+<style id="v2-skin">
+/* v2 preview skin: v2 palette and type over the shared page components */
+:root{--paper:#FFFFFF;--surface:#FFFFFF;--wash:#F5F7FA;--ink:#191B1F;--body:#2A2F36;--muted:#4C535C;
+ --rule:#E3E7EC;--rule-strong:#CDD3DA;--rx:#1A5FD1;--rx-strong:#0F4AA8;--rx-soft:#E8F0FD;
+ --ok:#137333;--ok-soft:#E6F4EA;--warn:#8A4B00;--warn-soft:#FEF3DC;--stop:#B3261E;--stop-soft:#FCE8E6;
+ --data:#1A5FD1;--data-other:#B8C2CE;
+ --f-display:Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+ --f-body:Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--radius:16px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#111315;--surface:#1A1D21;--wash:#1A1D21;
+ --ink:#E9ECEF;--body:#CDD3DA;--muted:#B5BCC5;--rule:#2C3137;--rule-strong:#3B424A;--rx:#8AB4F8;--rx-strong:#AECBFA;
+ --rx-soft:#1C2C45;--ok:#81C995;--ok-soft:#16301F;--warn:#F6C26B;--warn-soft:#33270F;--stop:#F28B82;--stop-soft:#3A1A18;
+ --data:#8AB4F8;--data-other:#3B424A}}
+:root[data-theme="dark"]{--paper:#111315;--surface:#1A1D21;--wash:#1A1D21;--ink:#E9ECEF;--body:#CDD3DA;--muted:#B5BCC5;
+ --rule:#2C3137;--rule-strong:#3B424A;--rx:#8AB4F8;--rx-strong:#AECBFA;--rx-soft:#1C2C45;--ok:#81C995;--ok-soft:#16301F;
+ --warn:#F6C26B;--warn-soft:#33270F;--stop:#F28B82;--stop-soft:#3A1A18;--data:#8AB4F8;--data-other:#3B424A}
+h1,h2,h3{letter-spacing:-.015em;font-weight:600}
+h1{font-weight:700;letter-spacing:-.025em}
+.v2bar{background:#191B1F;color:#E9ECEF;font:500 14px/1.4 Figtree,system-ui,sans-serif}
+.v2bar div{max-width:1200px;margin:0 auto;padding:8px 20px;display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+.v2bar a{color:#AECBFA}
+</style>
+</head>
+<body><div class="v2bar"><div><span>Design preview (v2). The live site is unchanged.</span><a href="/v2/india-health.html">Open this page on the live site</a></div></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar pad"><nav class="wide" aria-label="Site"><a class="brand" href="/v2/"><span class="mark" aria-hidden="true">PK</span>Pawan Kalyan</a><ul class="menu"><li><a href="/v2/"><span class="lg">About Me</span><span class="sm" aria-hidden="true">About</span></a></li><li><a href="/v2/1heath.html">1Heath</a></li><li><a href="/v2/india-health.html" aria-current="page"><span class="lg">Indian Healthcare</span><span class="sm" aria-hidden="true">India</span></a></li><li><a href="/v2/health-systems-compared.html"><span class="lg">World Healthcare</span><span class="sm" aria-hidden="true">World</span></a></li><li><a href="/v2/#contact">Contact</a></li></ul><button class="theme" type="button" id="theme" aria-label="Switch to dark theme" title="Switch theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></nav></header>
+<div class="band"><div class="layout band-grid pad"><div class="toc-rail" aria-hidden="true"></div><div class="col"><ol class="crumbs"><li><a href="/v2/">Home</a></li><li aria-current="page">India's Health in Numbers</li></ol><h1>India's Health in Numbers</h1><p class="dek">What Indians fall ill and die from, how care is organised and paid for, and what this means for medical records. Every figure is sourced.</p><p class="meta"><span>By <a href="/v2/">Pawan Kalyan</a></span><span>Updated 27 November 2026</span><span>11-minute read</span><span>48 sources</span></p></div></div></div>
+<div class="layout pad"><aside class="toc-rail"><nav class="toc" aria-label="On this page"><span class="label">On This Page</span><ol><li><a href="#hub-h">Indian Healthcare: Start Here</a></li><li><a href="#glance-h">The System at a Glance</a></li><li><a href="#life-h">Life and Death</a></li><li><a href="#deaths-h">How Many Indians Die, and of What</a></li><li><a href="#chronic-h">Long-Term Disease</a></li><li><a href="#cancer-h">Cancer</a></li><li><a href="#roads-h">Road Accidents and Emergencies</a></li><li><a href="#cost-h">What Illness Costs Families</a></li><li><a href="#system-h">Who Pays, and Where People Go First</a></li><li><a href="#children-h">Children's Nutrition</a></li><li><a href="#mothers-h">Mothers and Inherited Disease</a></li><li><a href="#meaning-h">What This Means for Medical Records</a></li><li><a href="#sources">Sources</a></li></ol></nav></aside><main id="main" class="col" style="padding-top:0"><div class="tldr"><span class="label">In Short</span><ul>
+<li>Non-communicable diseases caused about 60% of deaths in 2022 to 2024, and cardiovascular diseases, including stroke, 32.1%<a class="cite" href="#ref-1" aria-label="Source 1">[1]</a>. The detail below uses the 2021 to 2023 cause-of-death report<a class="cite" href="#ref-2" aria-label="Source 2">[2]</a>.</li>
+<li>An estimated 10.1 crore Indian adults have diabetes and 31.5 crore have high blood pressure (ICMR-INDIAB survey of adults aged 20 and over, fieldwork 2008 to 2020)<a class="cite" href="#ref-3" aria-label="Source 3">[3]</a>.</li>
+<li>Nearly 15.7 lakh new cancer cases were estimated for 2025<a class="cite" href="#ref-4" aria-label="Source 4">[4]</a>; road crashes kill about 20 people an hour<a class="cite" href="#ref-5" aria-label="Source 5">[5]</a>.</li>
+<li>Patients pay about half of current health spending out of their own pockets, and that share rose in 2022–23 as government spending fell back after Covid<a class="cite" href="#ref-6" aria-label="Source 6">[6]</a>; the 2023–24 accounts show it slightly lower<a class="cite" href="#ref-7" aria-label="Source 7">[7]</a>.</li>
+</ul></div><div class="toc-top"><nav class="toc" aria-label="On this page"><span class="label">On This Page</span><ol><li><a href="#hub-h">Indian Healthcare: Start Here</a></li><li><a href="#glance-h">The System at a Glance</a></li><li><a href="#life-h">Life and Death</a></li><li><a href="#deaths-h">How Many Indians Die, and of What</a></li><li><a href="#chronic-h">Long-Term Disease</a></li><li><a href="#cancer-h">Cancer</a></li><li><a href="#roads-h">Road Accidents and Emergencies</a></li><li><a href="#cost-h">What Illness Costs Families</a></li><li><a href="#system-h">Who Pays, and Where People Go First</a></li><li><a href="#children-h">Children's Nutrition</a></li><li><a href="#mothers-h">Mothers and Inherited Disease</a></li><li><a href="#meaning-h">What This Means for Medical Records</a></li><li><a href="#sources">Sources</a></li></ol></nav></div>
+<section id="hub" aria-labelledby="hub-h">
+  <h2 id="hub-h">Indian Healthcare: Start Here</h2>
+  <div class="cards">
+    <a class="card" href="#deaths"><span class="num">Deaths</span><h3>How Many Indians Die, and of What</h3><p>About 90 lakh deaths a year, split by cause, on this page.</p></a>
+    <a class="card" href="/v2/india-diseases.html"><span class="num">Diseases</span><h3>India's Biggest Diseases</h3><p>Diabetes, blood pressure, TB, cancer and anaemia, and the countries that do better.</p></a>
+    <a class="card" href="/v2/india-health-workforce.html"><span class="num">People and beds</span><h3>Doctors, Nurses and Beds: Does India Have Enough?</h3><p>For every 10,000 people, state by state and against eleven countries.</p></a>
+    <a class="card" href="/v2/india-health-schemes.html"><span class="num">Schemes</span><h3>Government Health Schemes, Step by Step</h3><p>Ayushman Bharat and ten states, and how to get a heart bypass paid for.</p></a>
+    <a class="card" href="/v2/india-food-and-health.html"><span class="num">Causes</span><h3>Why Indians Fall Ill: Food, Habits and the System</h3><p>From the thin-fat baby to adult diabetes and adulterated food.</p></a>
+    <a class="card" href="/v2/india-medicines.html"><span class="num">Medicines</span><h3>Medicines in India</h3><p>Quality, antibiotic misuse, prices and the pharmacy.</p></a>
+    <a class="card" href="/v2/india-pharma-industry.html"><span class="num">Industry</span><h3>How India's Pharma Industry Works</h3><p>Margins, how companies reach doctors, and price control.</p></a>
+    <a class="card" href="/v2/traditional-medicine.html"><span class="num">AYUSH</span><h3>Ayurveda, Homeopathy and Traditional Medicine</h3><p>Who uses them, the evidence and the safety questions.</p></a>
+    <a class="card" href="/v2/1heath-india-problems.html"><span class="num">What to do</span><h3>India's Healthcare Problems, and What 1Heath Does About Each</h3><p>Twenty-three problems, twenty-three answers, and what software cannot fix.</p></a>
+  </div>
+</section>
+
+<section id="glance" aria-labelledby="glance-h">
+  <h2 id="glance-h">The System at a Glance</h2>
+  <div class="facts three">
+    <div class="fact"><span class="n">15.35 lakh</span> <span class="t">Doctors on the Indian Medical Register (13.88 lakh in December 2025; the jump was not explained)</span> <span class="src">Lok Sabha, July 2026<a class="cite" href="#ref-8" aria-label="Source 8">[8]</a></span></div>
+    <div class="fact"><span class="n">7.52 lakh</span> <span class="t">Registered AYUSH practitioners</span> <span class="src">Rajya Sabha, Dec 2025<a class="cite" href="#ref-9" aria-label="Source 9">[9]</a></span></div>
+    <div class="fact"><span class="n">1 : 811</span> <span class="t">Doctors to people, the government's figure: it counts AYUSH practitioners too and assumes 80% of everyone registered is working</span> <span class="src">Rajya Sabha, Dec 2025<a class="cite" href="#ref-9" aria-label="Source 9">[9]</a></span></div>
+    <div class="fact"><span class="n">49.9%</span> <span class="t">Share of current health expenditure paid out of pocket in 2022–23, up from 45.1% the year before</span> <span class="src">National Health Accounts<a class="cite" href="#ref-6" aria-label="Source 6">[6]</a></span></div>
+    <div class="fact"><span class="n">1.48%</span> <span class="t">Government health spending as a share of GDP in 2022–23 (1.43% on the old GDP series), down from 1.84% in 2021–22</span> <span class="src">National Health Accounts<a class="cite" href="#ref-6" aria-label="Source 6">[6]</a><a class="cite" href="#ref-10" aria-label="Source 10">[10]</a></span></div>
+    <div class="fact"><span class="n">98.9 crore</span> <span class="t">ABHA health IDs created, as of 5 November 2026</span> <span class="src">ABDM dashboard<a class="cite" href="#ref-11" aria-label="Source 11">[11]</a></span></div>
+  </div>
+  <p>The digital rails are large: 127.5 crore health records are linked to ABHA IDs, and 6.09 lakh facilities and 13.98 lakh professionals are verified<a class="cite" href="#ref-11" aria-label="Source 11">[11]</a>. What is still thin is the record written at the point of care, in a two-minute consultation<a class="cite" href="#ref-12" aria-label="Source 12">[12]</a>.</p>
+</section>
+
+<section id="life" aria-labelledby="life-h">
+  <h2 id="life-h">Life and Death</h2>
+  <div class="facts three">
+    <div class="fact"><span class="n">72.2 years</span> <span class="t">Life expectancy at birth, 2024</span> <span class="src">World Bank<a class="cite" href="#ref-13" aria-label="Source 13">[13]</a></span></div>
+    <div class="fact"><span class="n">24</span> <span class="t">Infant deaths per 1,000 live births in 2024, down from 25 in 2023 and 40 in 2013</span> <span class="src">SRS 2024<a class="cite" href="#ref-14" aria-label="Source 14">[14]</a><a class="cite" href="#ref-15" aria-label="Source 15">[15]</a></span></div>
+    <div class="fact"><span class="n">28</span> <span class="t">Deaths before age five per 1,000 live births in 2024</span> <span class="src">SRS 2024<a class="cite" href="#ref-14" aria-label="Source 14">[14]</a></span></div>
+  </div>
+  <p>Progress is real but uneven. In 2024 infant mortality was 8 per 1,000 in Kerala, 35 in Madhya Pradesh and Uttar Pradesh, and 36 in Chhattisgarh. About 1 rural baby in 37 dies before its first birthday, against about 1 in 59 in towns and cities. Newborn deaths, in the first four weeks, are 18 per 1,000 and make up nearly three-quarters of infant deaths<a class="cite" href="#ref-16" aria-label="Source 16">[16]</a>.</p>
+</section>
+
+<section id="deaths" aria-labelledby="deaths-h">
+  <h2 id="deaths-h">How Many Indians Die, and of What</h2>
+  <div class="facts three">
+    <div class="fact"><span class="n">about 90 lakh</span> <span class="t">Deaths in India in 2024: 89.4 lakh were registered, and about 99 in 100 deaths are now registered</span> <span class="src">CRS 2024<a class="cite" href="#ref-17" aria-label="Source 17">[17]</a>; our estimate</span></div>
+    <div class="fact"><span class="n">about 25,000</span> <span class="t">Deaths every day, about one every 3 to 4 seconds</span> <span class="src">our estimate from the yearly total</span></div>
+    <div class="fact"><span class="n">23%</span> <span class="t">Share of registered deaths in 2024 whose cause was certified by a doctor, up from 22% in 2023</span> <span class="src">MCCD 2024<a class="cite" href="#ref-18" aria-label="Source 18">[18]</a></span></div>
+  </div>
+  <p>The total is close to the government's own sample survey, which counts 6.4 deaths a year for every 1,000 people in 2024<a class="cite" href="#ref-14" aria-label="Source 14">[14]</a>. For more than three deaths in four, no doctor certifies the cause. So, to see what Indians die of, the Sample Registration System sends trained surveyors to households in a fixed sample of villages and towns to ask about each death, and doctors assign the cause<a class="cite" href="#ref-2" aria-label="Source 2">[2]</a>. Taking all deaths as 100%, this is how they divide:</p>
+  <div class="calc"><p class="calc-title">Reading the table, step by step</p><ol><li class="start"><span class="what">All deaths in India in a year</span><span class="res">about 90 lakh, counted as 100%</span></li><li><span class="what">Heart disease and stroke cause about 3 in every 10<small>30.9%</small></span><span class="res">about 27.8 lakh</span></li><li class="total"><span class="what">Each row below is worked the same way: its share of the 90 lakh</span><span class="res">ten causes make up 75%</span></li></ol></div>
+  <figure class="fig">
+    <div class="bars"><div class="bar"><div class="name">Heart disease and stroke <small>30.9% · about 27.8 lakh</small></div><div class="track" aria-hidden="true"><div class="fill" style="width:100.0%"></div></div></div><div class="bar"><div class="name">Respiratory infections <small>9.3% · about 8.4 lakh</small></div><div class="track" aria-hidden="true"><div class="fill" style="width:30.1%"></div></div></div><div class="bar"><div class="name">Cancers <small>6.4% · about 5.8 lakh</small></div><div class="track" aria-hidden="true"><div class="fill" style="width:20.7%"></div></div></div><div class="bar"><div class="name">Long-term lung disease <small>5.7% · about 5.1 lakh</small></div><div class="track" aria-hidden="true"><div class="fill" style="width:18.4%"></div></div></div><div class="bar"><div class="name">Digestive diseases <small>5.3% · about 4.8 lakh</small></div><div class="track" aria-hidden="true"><div class="fill" style="width:17.2%"></div></div></div><div class="bar"><div class="name">Fever of unknown cause <small>4.9% · about 4.4 lakh</small></div><div class="track" aria-hidden="true"><div class="fill muted" style="width:15.9%"></div></div></div><div class="bar"><div class="name">Accidents other than road <small>3.7% · about 3.3 lakh</small></div><div class="track" aria-hidden="true"><div class="fill" style="width:12.0%"></div></div></div><div class="bar"><div class="name">Diabetes <small>3.5% · about 3.2 lakh</small></div><div class="track" aria-hidden="true"><div class="fill" style="width:11.3%"></div></div></div><div class="bar"><div class="name">Kidney and urinary diseases <small>3.0% · about 2.7 lakh</small></div><div class="track" aria-hidden="true"><div class="fill" style="width:9.7%"></div></div></div><div class="bar"><div class="name">Tuberculosis <small>2.5% · about 2.3 lakh</small></div><div class="track" aria-hidden="true"><div class="fill" style="width:8.1%"></div></div></div><div class="bar"><div class="name">All other causes <small>24.8% · about 22.3 lakh</small></div><div class="track" aria-hidden="true"><div class="fill muted" style="width:80.3%"></div></div></div>
+      <div class="axis" aria-hidden="true"><div></div><div><span>0%</span><span>15.5%</span><span>31%</span></div></div>
+    </div>
+    <figcaption><b>Figure 1.</b> Causes of death in India, share of all deaths, Sample Registration System 2021–2023<a class="cite" href="#ref-2" aria-label="Source 2">[2]</a><a class="cite" href="#ref-19" aria-label="Source 19">[19]</a>. The number of deaths is our estimate: each share of about 90 lakh deaths a year. Bars are drawn to the largest cause.</figcaption>
+  </figure>
+  <details class="more"><summary>See these numbers as a table</summary><div><div class="table-wrap"><table class="stack">
+    <thead><tr><th scope="col">Cause</th><th class="num" scope="col">Share of all deaths</th><th class="num" scope="col">Deaths a year</th></tr></thead>
+    <tbody><tr><td>Heart disease and stroke<small class="block muted">Cardiovascular disease</small></td><td class="num" data-label="Share of all deaths">30.9%</td><td class="num" data-label="Deaths a year">about 27.8 lakh</td></tr><tr><td>Respiratory infections<small class="block muted">Mainly pneumonia</small></td><td class="num" data-label="Share of all deaths">9.3%</td><td class="num" data-label="Deaths a year">about 8.4 lakh</td></tr><tr><td>Cancers</td><td class="num" data-label="Share of all deaths">6.4%</td><td class="num" data-label="Deaths a year">about 5.8 lakh</td></tr><tr><td>Long-term lung disease<small class="block muted">Such as COPD and asthma</small></td><td class="num" data-label="Share of all deaths">5.7%</td><td class="num" data-label="Deaths a year">about 5.1 lakh</td></tr><tr><td>Digestive diseases<small class="block muted">Including liver disease</small></td><td class="num" data-label="Share of all deaths">5.3%</td><td class="num" data-label="Deaths a year">about 4.8 lakh</td></tr><tr><td>Fever of unknown cause<small class="block muted">No cause could be found</small></td><td class="num" data-label="Share of all deaths">4.9%</td><td class="num" data-label="Deaths a year">about 4.4 lakh</td></tr><tr><td>Accidents other than road<small class="block muted">Falls, drowning, burns, bites and others</small></td><td class="num" data-label="Share of all deaths">3.7%</td><td class="num" data-label="Deaths a year">about 3.3 lakh</td></tr><tr><td>Diabetes</td><td class="num" data-label="Share of all deaths">3.5%</td><td class="num" data-label="Deaths a year">about 3.2 lakh</td></tr><tr><td>Kidney and urinary diseases</td><td class="num" data-label="Share of all deaths">3.0%</td><td class="num" data-label="Deaths a year">about 2.7 lakh</td></tr><tr><td>Tuberculosis</td><td class="num" data-label="Share of all deaths">2.5%</td><td class="num" data-label="Deaths a year">about 2.3 lakh</td></tr><tr><td>All other causes<small class="block muted">Including road accidents, suicide, infections, mothers and newborns</small></td><td class="num" data-label="Share of all deaths">24.8%</td><td class="num" data-label="Deaths a year">about 22.3 lakh</td></tr><tr><td><b>All causes</b></td><td class="num" data-label="Share of all deaths"><b>100%</b></td><td class="num" data-label="Deaths a year"><b>about 90 lakh</b></td></tr></tbody>
+  </table></div></div></details>
+  <div class="table-wrap"><table class="stack">
+    <thead><tr><th scope="col">Broad group</th><th class="num" scope="col">Share, 2021–23</th><th class="num" scope="col">Deaths a year</th></tr></thead>
+    <tbody>
+      <tr><td>Long-term diseases<small class="block muted">Heart, cancer, lung, diabetes, kidney and others</small></td><td class="num" data-label="Share">56.7%</td><td class="num" data-label="Deaths a year">about 51 lakh</td></tr>
+      <tr><td>Infections, mothers, newborns and malnutrition</td><td class="num" data-label="Share">23.4%</td><td class="num" data-label="Deaths a year">about 21.1 lakh</td></tr>
+      <tr><td>Injuries<small class="block muted">Road accidents, falls, drowning, suicide, violence</small></td><td class="num" data-label="Share">9.4%</td><td class="num" data-label="Deaths a year">about 8.5 lakh</td></tr>
+      <tr><td>Cause unclear</td><td class="num" data-label="Share">10.5%</td><td class="num" data-label="Deaths a year">about 9.5 lakh</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted small">Shares: SRS Causes of Death 2021–2023<a class="cite" href="#ref-2" aria-label="Source 2">[2]</a><a class="cite" href="#ref-19" aria-label="Source 19">[19]</a>. Deaths a year: our estimate, each share of about 90 lakh. The shares cover 2021–23, which includes the 2021 Covid wave. One death in ten still has no clear cause, itself a sign of missing records.</p>
+
+  <h3>Causes Counted One by One</h3>
+  <p>Some causes have their own national counts or studies. They come from different years and methods and overlap with the table above (a road death is also an injury), so they should not be added together.</p>
+  <div class="table-wrap"><table class="stack">
+    <thead><tr><th scope="col">Cause</th><th class="num" scope="col">Deaths a year</th><th scope="col">Year and source</th></tr></thead>
+    <tbody>
+      <tr><td>Cancer</td><td class="num" data-label="Deaths a year">about 8.7 lakh</td><td data-label="Year and source">2025, ICMR cancer registry estimate: 8,68,588<a class="cite" href="#ref-4" aria-label="Source 4">[4]</a>. Higher than the 5.8 lakh worked out from the household survey; the two use different methods</td></tr>
+      <tr><td>Tuberculosis</td><td class="num" data-label="Deaths a year">about 2.6 lakh</td><td data-label="Year and source">2025, WHO Global TB Report 2026: 2,63,000 deaths, 38% fewer than in 2015<a class="cite" href="#ref-20" aria-label="Source 20">[20]</a>; about 18 for every 1 lakh people, down from 28<a class="cite" href="#ref-21" aria-label="Source 21">[21]</a></td></tr>
+      <tr><td>Babies before their first birthday</td><td class="num" data-label="Deaths a year">about 6.1 lakh</td><td data-label="Year and source">2024, our estimate: 24 deaths per 1,000 live births<a class="cite" href="#ref-14" aria-label="Source 14">[14]</a> across 2.55 crore registered births<a class="cite" href="#ref-17" aria-label="Source 17">[17]</a></td></tr>
+      <tr><td>Road accidents</td><td class="num" data-label="Deaths a year">1,77,175</td><td data-label="Year and source">2024, Ministry of Road Transport: about 20 every hour<a class="cite" href="#ref-5" aria-label="Source 5">[5]</a></td></tr>
+      <tr><td>Suicide</td><td class="num" data-label="Deaths a year">1,70,746</td><td data-label="Year and source">2024, NCRB: 12.2 for every 1 lakh people; illness was the reason in 17.9% of cases<a class="cite" href="#ref-22" aria-label="Source 22">[22]</a></td></tr>
+      <tr><td>Snakebite</td><td class="num" data-label="Deaths a year">about 58,000</td><td data-label="Year and source">Average for 2000–2019, Million Death Study: about 12 lakh deaths in 20 years, half in the monsoon, 28% children under 15, about 70% in eight states<a class="cite" href="#ref-23" aria-label="Source 23">[23]</a>. Police records counted only 10,144 in 2023<a class="cite" href="#ref-24" aria-label="Source 24">[24]</a>, because most victims die at home or on the way to hospital</td></tr>
+      <tr><td>HIV and AIDS</td><td class="num" data-label="Deaths a year">32,200</td><td data-label="Year and source">2024, down 81% from 1.73 lakh in 2010<a class="cite" href="#ref-25" aria-label="Source 25">[25]</a></td></tr>
+      <tr><td>Mothers in pregnancy and childbirth</td><td class="num" data-label="Deaths a year">about 22,000</td><td data-label="Year and source">2022–24: 87 for every 1 lakh live births<a class="cite" href="#ref-26" aria-label="Source 26">[26]</a>; the number is our estimate across 2.55 crore registered births<a class="cite" href="#ref-17" aria-label="Source 17">[17]</a></td></tr>
+      <tr><td>Rabies</td><td class="num" data-label="Deaths a year">5,726</td><td data-label="Year and source">ICMR estimate from a national survey, about 91 lakh animal bites a year<a class="cite" href="#ref-27" aria-label="Source 27">[27]</a></td></tr>
+      <tr><td>Lightning</td><td class="num" data-label="Deaths a year">2,558</td><td data-label="Year and source">2023, NCRB; heatstroke was recorded in 806 deaths<a class="cite" href="#ref-28" aria-label="Source 28">[28]</a></td></tr>
+      <tr><td>Dengue</td><td class="num" data-label="Deaths a year">297 to 2,340</td><td data-label="Year and source">2024: 297 in disease surveillance, 2,340 on doctors' death certificates<a class="cite" href="#ref-29" aria-label="Source 29">[29]</a></td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Air pollution is a risk, not a separate cause.</b> About 21 lakh deaths in India in 2021 were linked to polluted air, including 1.69 lakh children under five<a class="cite" href="#ref-30" aria-label="Source 30">[30]</a>. Most are counted above as heart, lung or infection deaths.</p>
+  <p class="callout"><b>What the gaps say.</b> Snakebite deaths are counted as about 10,000 by the police and about 58,000 by careful household study. Dengue deaths are 297 in one government count and 2,340 in another. When most deaths happen without a doctor's certificate, and the medical history of the person is not written down anywhere, the country cannot see what is killing its people. A signed record of every visit is part of the fix.</p>
+</section>
+
+<section id="chronic" aria-labelledby="chronic-h">
+  <h2 id="chronic-h">Long-Term Disease</h2>
+  <figure class="fig">
+    <div class="bars">
+      <div class="bar"><div class="name">Abdominal obesity <small>35.1 crore</small></div><div class="track" aria-hidden="true"><div class="fill muted" style="width:87.75%"></div></div></div>
+      <div class="bar"><div class="name">High blood pressure <small>31.5 crore</small></div><div class="track" aria-hidden="true"><div class="fill" style="width:78.75%"></div></div></div>
+      <div class="bar"><div class="name">Generalised obesity <small>25.4 crore</small></div><div class="track" aria-hidden="true"><div class="fill muted" style="width:63.5%"></div></div></div>
+      <div class="bar"><div class="name">High cholesterol <small>21.3 crore</small></div><div class="track" aria-hidden="true"><div class="fill" style="width:53.25%"></div></div></div>
+      <div class="bar"><div class="name">Prediabetes <small>13.6 crore</small></div><div class="track" aria-hidden="true"><div class="fill" style="width:34%"></div></div></div>
+      <div class="bar"><div class="name">Diabetes <small>10.1 crore</small></div><div class="track" aria-hidden="true"><div class="fill" style="width:25.25%"></div></div></div>
+      <div class="axis" aria-hidden="true"><div></div><div><span>0</span><span>20 crore</span><span>40 crore</span></div></div>
+    </div>
+    <figcaption><b>Figure 2.</b> People with metabolic conditions in 2021, ICMR-INDIAB national study, published 2023 (survey 2008–2020)<a class="cite" href="#ref-3" aria-label="Source 3">[3]</a>. Abdominal obesity means a large waist; a person can be in several bars at once. Each of these needs medicines for years, often from several doctors, which is where missing and duplicated medicines accumulate.</figcaption>
+  </figure>
+</section>
+
+<section id="cancer" aria-labelledby="cancer-h">
+  <h2 id="cancer-h">Cancer</h2>
+  <div class="facts">
+    <div class="fact"><span class="n">nearly 15.7 lakh</span> <span class="t">Estimated new cancer cases in 2025, up from 14.26 lakh in 2021 and 15.3 lakh in 2024</span> <span class="src">ICMR-NCRP, via Parliament<a class="cite" href="#ref-4" aria-label="Source 4">[4]</a><a class="cite" href="#ref-31" aria-label="Source 31">[31]</a></span></div>
+    <div class="fact"><span class="n">8,68,588</span> <span class="t">Estimated cancer deaths in 2025, up from 7.9 lakh in 2021</span> <span class="src">ICMR-NCRP, via Parliament<a class="cite" href="#ref-4" aria-label="Source 4">[4]</a></span></div>
+    <div class="fact"><span class="n">27% · 18%</span> <span class="t">Breast and cervical cancer as shares of new cases in women, 2022</span> <span class="src">GLOBOCAN 2022<a class="cite" href="#ref-32" aria-label="Source 32">[32]</a><a class="cite" href="#ref-33" aria-label="Source 33">[33]</a></span></div>
+    <div class="fact"><span class="n">65.7%</span> <span class="t">Five-year breast cancer survival in India (diagnosed 2017–2021), against more than 85% in many high-income countries</span> <span class="src">WHO estimates, 2026<a class="cite" href="#ref-34" aria-label="Source 34">[34]</a></span></div>
+  </div>
+  <p>In men, lip and oral cavity cancer (about 15.6% of new cases) and lung cancer (about 8.5%) lead<a class="cite" href="#ref-33" aria-label="Source 33">[33]</a>. Survival depends heavily on early detection, which depends on someone noticing a pattern across visits. More on how other countries achieve higher survival is on the <a href="/v2/health-systems-compared.html#cancer">comparison page</a>.</p>
+</section>
+
+<section id="roads" aria-labelledby="roads-h">
+  <h2 id="roads-h">Road Accidents and Emergencies</h2>
+  <div class="facts three">
+    <div class="fact"><span class="n">4,87,707</span> <span class="t">Road accidents in 2024, up 1.5% on 2023</span> <span class="src">MoRTH<a class="cite" href="#ref-5" aria-label="Source 5">[5]</a><a class="cite" href="#ref-35" aria-label="Source 35">[35]</a></span></div>
+    <div class="fact"><span class="n">1,77,175</span> <span class="t">People killed, up 2.5%; about 20 every hour</span> <span class="src">MoRTH<a class="cite" href="#ref-5" aria-label="Source 5">[5]</a><a class="cite" href="#ref-35" aria-label="Source 35">[35]</a></span></div>
+    <div class="fact"><span class="n">4,71,441</span> <span class="t">People injured</span> <span class="src">MoRTH<a class="cite" href="#ref-5" aria-label="Source 5">[5]</a></span></div>
+  </div>
+  <figure class="fig">
+    <div class="bars">
+      <div class="bar"><div class="name">Over-speeding <small>nearly 70%</small></div><div class="track" aria-hidden="true"><div class="fill" style="width:70%"></div></div></div>
+      <div class="bar"><div class="name">Two-wheeler riders <small>46.2% of deaths</small></div><div class="track" aria-hidden="true"><div class="fill" style="width:46.2%"></div></div></div>
+      <div class="bar"><div class="name">Pedestrians <small>20.6% of deaths</small></div><div class="track" aria-hidden="true"><div class="fill" style="width:20.6%"></div></div></div>
+      <div class="axis" aria-hidden="true"><div></div><div><span>0%</span><span>50%</span><span>100%</span></div></div>
+    </div>
+    <figcaption><b>Figure 3.</b> Road deaths in 2024 by road user<a class="cite" href="#ref-5" aria-label="Source 5">[5]</a>, and the share of accidents, injuries and deaths linked to over-speeding<a class="cite" href="#ref-35" aria-label="Source 35">[35]</a>. Categories overlap: a two-wheeler rider can also have died in an over-speeding crash.</figcaption>
+  </figure>
+  <p>Since May 2025, road accident victims anywhere in India can get cashless treatment of up to ₹1.5 lakh for seven days at designated hospitals<a class="cite" href="#ref-36" aria-label="Source 36">[36]</a>. Paying for the first week solves one problem; knowing the victim's blood group, allergies and medicines is another. That is what an emergency card is for.</p>
+</section>
+
+<section id="cost" aria-labelledby="cost-h">
+  <h2 id="cost-h">What Illness Costs Families</h2>
+  <div class="facts three">
+    <div class="fact"><span class="n">5.5 crore</span> <span class="t">Indians pushed into poverty by health spending in a single year (2011–12 survey data); 3.8 crore by medicines alone</span> <span class="src">PHFI study in The BMJ, 2018<a class="cite" href="#ref-37" aria-label="Source 37">[37]</a></span></div>
+    <div class="fact"><span class="n">80%+</span> <span class="t">Indians with no health expenditure coverage in 2017–18</span> <span class="src">NSS 75th round<a class="cite" href="#ref-38" aria-label="Source 38">[38]</a></span></div>
+    <div class="fact"><span class="n">80%</span> <span class="t">Rural families who paid for a hospital stay from savings; 13% borrowed</span> <span class="src">NSS 75th round<a class="cite" href="#ref-38" aria-label="Source 38">[38]</a></span></div>
+  </div>
+  <p>Medicines are the largest single cause of impoverishment<a class="cite" href="#ref-37" aria-label="Source 37">[37]</a>. A record that prevents a duplicate prescription or a repeated test saves money for the family that pays. These studies are old: insurance has expanded since 2017–18, so treat them as a baseline, not today's numbers. The national accounts show families paying 49.9% of current health spending in 2022–23, up from 45.1% a year earlier<a class="cite" href="#ref-6" aria-label="Source 6">[6]</a>. The 2023–24 accounts, released on 15 November 2026, put the out-of-pocket share at 42.7% of total health spending<a class="cite" href="#ref-7" aria-label="Source 7">[7]</a>, close to the 43.4% of 2022–23 on the same measure<a class="cite" href="#ref-39" aria-label="Source 39">[39]</a>.</p>
+</section>
+
+<section id="system" aria-labelledby="system-h">
+  <h2 id="system-h">Who Pays, and Where People Go First</h2>
+  <div class="facts">
+    <div class="fact"><span class="n">45.5 crore</span> <span class="t">Ayushman Bharat (PM-JAY) cards issued by 12 August 2026, covering up to ₹5 lakh of hospital care per family a year</span> <span class="src">PIB, August 2026<a class="cite" href="#ref-40" aria-label="Source 40">[40]</a></span></div>
+    <div class="fact"><span class="n">12.69 crore</span> <span class="t">Hospital admissions covered under PM-JAY by 30 June 2026, worth ₹1.92 lakh crore, at 38,466 listed public and private hospitals</span> <span class="src">PIB, August 2026<a class="cite" href="#ref-40" aria-label="Source 40">[40]</a></span></div>
+    <div class="fact"><span class="n">1.78 lakh</span> <span class="t">Ayushman Arogya Mandirs, the government's local primary health centres, open as of July 2025</span> <span class="src">Lok Sabha<a class="cite" href="#ref-41" aria-label="Source 41">[41]</a></span></div>
+    <div class="fact"><span class="n">818</span> <span class="t">Medical colleges, up from 387 in 2014; MBBS seats rose from 51,348 to 1,28,875</span> <span class="src">Rajya Sabha, December 2025<a class="cite" href="#ref-42" aria-label="Source 42">[42]</a></span></div>
+  </div>
+  <p>PM-JAY pays for hospital stays, not for outpatient visits or most medicines, which is where Indian families spend most of their own money<a class="cite" href="#ref-37" aria-label="Source 37">[37]</a>. In 2024 the scheme was opened to everyone aged 70 and over; 1.20 crore older people had enrolled by August 2026<a class="cite" href="#ref-40" aria-label="Source 40">[40]</a>, out of about 6 crore in that age group<a class="cite" href="#ref-43" aria-label="Source 43">[43]</a>. Kerala and Karnataka are exceptions (see the <a href="/v2/india-health-schemes.html#layers">schemes page</a>). The first point of contact for most illnesses remains a small private clinic or a local health centre, the setting 1Heath is built for.</p>
+  <p>How each state adds to PM-JAY, and how to use a scheme step by step, is on the <a href="/v2/india-health-schemes.html">government health schemes page</a>. Whether India has enough doctors, nurses and beds, state by state and against the world, is on the <a href="/v2/india-health-workforce.html">workforce and beds page</a>.</p>
+</section>
+
+<section id="children" aria-labelledby="children-h">
+  <h2 id="children-h">Children's Nutrition</h2>
+  <div class="facts">
+    <div class="fact"><span class="n">29.3%</span> <span class="t">Children under five who are stunted, too short for their age from long-term undernutrition; down from 35.5% in 2019–21</span> <span class="src">NFHS-6, 2023–24<a class="cite" href="#ref-44" aria-label="Source 44">[44]</a></span></div>
+    <div class="fact"><span class="n">31.8%</span> <span class="t">Children under five who are underweight, barely down from 32.1%; 19% are wasted, too thin for their height</span> <span class="src">NFHS-6, 2023–24<a class="cite" href="#ref-44" aria-label="Source 44">[44]</a></span></div>
+  </div>
+  <p>In the same survey, adults moved the other way: 30.7% of women and 27.3% of men aged 15 to 49 are now overweight or obese, up from 24% and 22.9%<a class="cite" href="#ref-44" aria-label="Source 44">[44]</a>. NFHS-6 left anaemia out of its fact sheets released in May 2026<a class="cite" href="#ref-45" aria-label="Source 45">[45]</a><a class="cite" href="#ref-46" aria-label="Source 46">[46]</a>. India carries both problems at once. Why, and what has to change, is on the page <a href="/v2/india-food-and-health.html">why Indians fall ill</a>. A child's weight and growth, recorded at every visit, are what a paediatrician needs to dose medicines safely and to notice faltering growth early.</p>
+</section>
+
+<section id="mothers" aria-labelledby="mothers-h">
+  <h2 id="mothers-h">Mothers and Inherited Disease</h2>
+  <div class="facts">
+    <div class="fact"><span class="n">87</span> <span class="t">Maternal deaths per lakh live births in 2022–24, down from 130 in 2014–16</span> <span class="src">SRS special bulletin<a class="cite" href="#ref-26" aria-label="Source 26">[26]</a><a class="cite" href="#ref-47" aria-label="Source 47">[47]</a></span></div>
+    <div class="fact"><span class="n">10,000–15,000</span> <span class="t">Children born with thalassaemia major each year; 1 to 1.5 lakh living with it</span> <span class="src">Union Health Minister, 2020<a class="cite" href="#ref-48" aria-label="Source 48">[48]</a></span></div>
+  </div>
+  <p>A woman arriving at night in labour may not be able to give her blood group, a previous caesarean or her blood pressure history. Thalassaemia major is preventable when carriers know their status before having children, which requires family records that link, with consent.</p>
+</section>
+
+<p class="callout">Why are these diseases so common in India, and what do countries with lower rates do differently? See <a href="/v2/india-diseases.html">India's biggest diseases</a>.</p>
+
+<section id="meaning" aria-labelledby="meaning-h">
+  <h2 id="meaning-h">What This Means for Medical Records</h2>
+  <ul class="plain">
+    <li><b>Long-term disease dominates.</b> Heart disease, diabetes and high blood pressure need years of medicines from several doctors. A record that follows the patient prevents duplicates and omissions.</li>
+    <li><b>Patients pay.</b> With about half of current health spending out of pocket<a class="cite" href="#ref-6" aria-label="Source 6">[6]</a>, every repeated test and every avoidable admission is paid by a family.</li>
+    <li><b>Emergencies need four facts fast.</b> Blood group, allergies, current medicines, long-term conditions.</li>
+    <li><b>Families share risk.</b> Inherited conditions need linked family records, used with consent and counselling.</li>
+  </ul>
+</section>
+<section id="sources" aria-labelledby="sources-h"><h2 id="sources-h">Sources</h2><ol class="refs"><li id="ref-1"><span class="ref-body">Office of the Registrar General of India. Sample Registration System Statistical Report 2024 (published 20 May 2026; non-communicable diseases about 60% of deaths in 2022 to 2024, cardiovascular diseases 32.1%), as summarised by Drishti IAS, 27 May 2026. <a class="ref-link" href="https://www.drishtiias.com/daily-updates/daily-news-analysis/rise-of-non-communicable-diseases-in-india-1/print_manually">drishtiias.com<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-2"><span class="ref-body">Office of the Registrar General of India. Sample Registration System, Causes of Death 2021 to 2023, as reported by Business Standard, 5 September 2025. <a class="ref-link" href="https://www.business-standard.com/health/cardiovascular-disease-leading-cause-death-india-srs-cause-of-death-report-125090500450_1.html">business-standard.com<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-3"><span class="ref-body">ICMR-INDIAB study group. Metabolic non-communicable disease health report of India: the ICMR-INDIAB national cross-sectional study. Lancet Diabetes and Endocrinology, 2023. Figures as reported by M3 India. <a class="ref-link" href="https://m3india.in/contents/news/315-million-indians-suffer-from-hypertension-101-million-are-diabetic">m3india.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-4"><span class="ref-body">ThePrint. India saw yearly jump of 28,000 cancer cases and 15,000 deaths since 2021, govt tells Parliament (ICMR-NCRP estimates: nearly 15.7 lakh new cases and 8,68,588 deaths in 2025), 11 March 2026. <a class="ref-link" href="https://theprint.in/health/india-saw-yearly-jump-of-28000-cancer-cases-and-15000-deaths-since-2021-govt-tells-parliament/2875919">theprint.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-5"><span class="ref-body">PTI via ThePrint. Road accidents in India claimed 1.77 lakh lives in 2024 (MoRTH Road Accidents in India 2024: 4,87,707 accidents, 1,77,175 deaths, 4,71,441 injured; two-wheeler riders 46.2% and pedestrians 20.6% of deaths), 11 June 2026. <a class="ref-link" href="https://theprint.in/economy/road-accidents-in-india-claimed-1-77-lakh-lives-in-2024/2957644/">theprint.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-6"><span class="ref-body">Ministry of Health and Family Welfare, NHSRC. National Health Accounts Estimates for India 2022-23, May 2026 (out-of-pocket spending 49.9% of current health expenditure, up from 45.1% in 2021-22, and 43.4% of total health expenditure; government health expenditure 1.48% of GDP on the new GDP series, 1.43% on the 2011-12 series, down from 1.84% in 2021-22). <a class="ref-link" href="https://nhsrcindia.org/sites/default/files/2026-05/NHA%202022-23%20Report.pdf">nhsrcindia.org<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-7"><span class="ref-body">OneIndia. National Health Accounts 2023–24, released 15 November 2026 (out-of-pocket spending 42.7% of total health spending, ₹4,06,197 crore; of current health spending, prescribed medicines 17.0%, medicines without prescription 3.4%, outpatient doctor visits 19.3%, tests and scans 3.5%). <a class="ref-link" href="https://www.oneindia.com/featured/from-doctors-fees-to-medicine-bills-how-much-indians-pay-out-of-their-pockets-8263755.html">oneindia.com<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-8"><span class="ref-body">Ministry of Health and Family Welfare, Lok Sabha reply of 24 July 2026 via PIB (Indian Medical Register: 15,35,155 registered doctors); the rise from 13,88,185 in February 2026 was not explained, as noted by productgrowth.in. <a class="ref-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2288843">pib.gov.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-9"><span class="ref-body">Union Health Minister, written reply in the Rajya Sabha, 2 December 2025, as reported by Deccan Herald. <a class="ref-link" href="https://www.deccanherald.com/amp/story/india%2Fdoctor-population-ratio-1811-in-india-union-health-minister-j-p-nadda-3817146">deccanherald.com<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-10"><span class="ref-body">ThePrint. As govt cut health spends post-Covid, Indians paid more out of pocket in 2022-23, reversing 10-yr trend (OOPE 43.4% of total health expenditure, up from 39.4%), May 2026. <a class="ref-link" href="https://theprint.in/health/as-govt-cut-health-spends-post-covid-indians-paid-more-out-of-pocket-in-2022-23-reversing-10-yr-trend/2943692/">theprint.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-11"><span class="ref-body">National Health Authority. ABDM Insights public dashboard, figures last updated 5 November 2026, 8:33 PM. <a class="ref-link" href="https://dashboard.abdm.gov.in/abdm/">dashboard.abdm.gov.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-12"><span class="ref-body">Fierce Healthcare. In India, patient visits last just 2 minutes (report on the BMJ Open study), 2017. <a class="ref-link" href="https://www.fiercehealthcare.com/practices/length-patient-visits-bmj-open-primary-care-doctors">fiercehealthcare.com<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-13"><span class="ref-body">World Bank, World Development Indicators: life expectancy at birth, total, 2024 (series SP.DYN.LE00.IN via FRED). <a class="ref-link" href="https://fred.stlouisfed.org/data/SPDYNLE00ININD">fred.stlouisfed.org<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-14"><span class="ref-body">Office of the Registrar General of India. SRS Statistical Report 2024: infant mortality 24 per 1,000 live births (25 in 2023), under-five mortality 28, crude death rate 6.4 per 1,000, as summarised by Sanskriti IAS, May 2026. <a class="ref-link" href="https://www.sanskritiias.com/current-affairs/sample-registration-system-srs-statistical-report-2024-released">sanskritiias.com<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-15"><span class="ref-body">Office of the Registrar General of India. SRS Statistical Report 2023, as reported by Millennium Post, September 2025. <a class="ref-link" href="https://www.millenniumpost.in/big-stories/infant-mortality-rate-touches-low-of-25-down-from-40-in-2013-626036">millenniumpost.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-16"><span class="ref-body">IndiaMedToday. Infant deaths decline nationally, but stark state-level gaps persist (SRS 2024: Kerala 8, Chhattisgarh 36, Uttar Pradesh and Madhya Pradesh 35; newborn deaths 18 per 1,000; 1 in 37 rural and 1 in 59 urban infants die before age one), 26 May 2026. <a class="ref-link" href="https://indiamedtoday.com/infant-deaths-decline-nationally-but-stark-state-level-gaps-persist/">indiamedtoday.com<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-17"><span class="ref-body">Office of the Registrar General of India. Vital Statistics of India based on the Civil Registration System 2024: 89.4 lakh registered deaths, 2.55 crore registered births, death registration 99.4%, as reported by The Policy Edge, 2 July 2026. <a class="ref-link" href="https://www.policyedge.in/p/india-nears-universal-civil-registration-as-focus-shifts-to-data-quality-and-digital-integration">policyedge.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-18"><span class="ref-body">Office of the Registrar General of India. Report on Medical Certification of Cause of Death 2024: 20,66,117 of 89,38,301 registered deaths (23.1%) medically certified, up from 22.0% in 2023, as reported by The Policy Edge, 17 July 2026. <a class="ref-link" href="https://www.policyedge.in/p/india-strengthens-cause-of-death-reporting-but-state-level-gaps-persist">policyedge.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-19"><span class="ref-body">Health Dialogues. Heart diseases responsible for 1 in 3 deaths across India (SRS Causes of Death 2021-2023: cardiovascular 30.9%, respiratory infections 9.3%, cancers 6.4%, chronic respiratory 5.7%, digestive 5.3%, fever of unknown origin 4.9%, unintentional injuries 3.7%, diabetes 3.5%, genitourinary 3.0%; NCDs 56.7%, communicable and related 23.4%, injuries 9.4%, ill-defined 10.5%), September 2025. <a class="ref-link" href="https://health.medicaldialogues.in/health/heart-diseases-responsible-for-1-in-3-deaths-across-india-says-report-154720">health.medicaldialogues.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-20"><span class="ref-body">The Week. India's tuberculosis deaths decline 38% since 2015: WHO Global Tuberculosis Report 2026 (2,63,000 TB deaths in India in 2025), 13 November 2026. <a class="ref-link" href="https://www.theweek.in/news/health/2026/11/13/india-tuberculosis-deaths-decline-who-report.html">theweek.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-21"><span class="ref-body">Countercurrents. India records 2.63 lakh TB deaths in 2025 (WHO Global TB Report 2026; Health Ministry: TB mortality fell from 28 to 18 per lakh people between 2015 and 2025), November 2026. <a class="ref-link" href="https://countercurrents.org/2026/11/india-records-2-63-lakh-tb-deaths-in-2025-who-report-raises-questions-over-elimination-claims/">countercurrents.org<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-22"><span class="ref-body">The News Minute. NCRB ADSI 2024: 1,70,746 suicides in India, 12.2 per lakh people (12.3 in 2023); illness the reason in 17.9%, 8 May 2026. <a class="ref-link" href="https://www.thenewsminute.com/news/tn-had-highest-number-of-suicides-in-south-indias-suicide-rate-dips-slightly-ncrb-2024">thenewsminute.com<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-23"><span class="ref-body">Suraweera W, Warrell D, Whitaker R, et al. Trends in snakebite deaths in India from 2000 to 2019 in a nationally representative mortality study. eLife, 2020. <a class="ref-link" href="https://elifesciences.org/articles/54076">elifesciences.org<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-24"><span class="ref-body">National Crime Records Bureau. Accidental Deaths and Suicides in India 2023, as summarised by The Policy Edge, 2025. <a class="ref-link" href="https://www.policyedge.in/p/ncrb-report-accidental-deaths-and">policyedge.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-25"><span class="ref-body">Press Information Bureau figures (AIDS-related deaths 32,200 in 2024), as reported by The Week, 1 December 2025. <a class="ref-link" href="https://www.theweek.in/news/health/2025/12/01/world-aids-day-2025-india-s-hiv-fight-hits-a-plateau-are-we-losing-momentum.html">theweek.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-26"><span class="ref-body">Press Information Bureau. Lok Sabha reply, 31 July 2026: maternal mortality ratio 87 per lakh live births in SRS 2022-24, down from 130 in 2014-16. <a class="ref-link" href="https://pib.gov.in/PressReleasePage.aspx?PRID=2292344">pib.gov.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-27"><span class="ref-body">ICMR National Institute of Epidemiology study of animal bites and rabies in India, as reported by Business Standard, 14 July 2025. <a class="ref-link" href="https://www.business-standard.com/health/over-9-million-animal-bites-rabies-deaths-india-icmr-study-125071400896_1.html">business-standard.com<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-28"><span class="ref-body">National Crime Records Bureau, ADSI 2023: deaths from forces of nature, as reported by Down To Earth, 2025. <a class="ref-link" href="https://www.downtoearth.org.in/natural-disasters/lightning-strikes-took-over-2500-lives-in-2023-ncrb-data">downtoearth.org.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-29"><span class="ref-body">NCVBDC surveillance (297 dengue deaths in 2024) against the MCCD report (2,340), as reported by The South First. <a class="ref-link" href="https://thesouthfirst.com/health/dengue-paradox-registrar-general-records-688-more-deaths-than-health-ministry/">thesouthfirst.com<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-30"><span class="ref-body">Health Effects Institute with UNICEF. State of Global Air 2024: 21 lakh deaths in India linked to air pollution in 2021, as reported by The South First, 19 June 2024. <a class="ref-link" href="https://thesouthfirst.com/health/air-pollution-leading-cause-of-death-in-south-asia-caused-8-1-mn-deaths-in-2021-globally-2-1-mn-in-india">thesouthfirst.com<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-31"><span class="ref-body">Minister of State for Health in Parliament, citing ICMR National Cancer Registry Programme estimates, August 2025 (IANS). <a class="ref-link" href="https://ianslive.in/india-recorded-over-15-lakh-cancer-cases-in-2024-minister--20250808160617">ianslive.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-32"><span class="ref-body">International Agency for Research on Cancer. GLOBOCAN 2022: India fact sheet. <a class="ref-link" href="https://gco.iarc.who.int/media/globocan/factsheets/populations/356-india-fact-sheet.pdf">gco.iarc.who.int<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-33"><span class="ref-body">The Wire. Over 14 lakh new cancer cases and 9 lakh deaths in India in 2022: WHO (GLOBOCAN 2022). <a class="ref-link" href="https://thewire.in/health/over-14-lakh-new-cancer-cases-and-9-lakh-deaths-in-india-in-2022-who">thewire.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-34"><span class="ref-body">WHO Global Breast Cancer Initiative country-level survival estimates, Nature Medicine, 2026, as reported by MedBound Times. <a class="ref-link" href="https://www.medboundtimes.com/medicine/india-breast-cancer-survival-who-report-2026">medboundtimes.com<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-35"><span class="ref-body">The Policy Edge. MoRTH Road Accidents Report 2024: accidents up 1.5% and deaths up 2.5% on 2023; over-speeding linked to nearly 70% of accidents, injuries and deaths, 15 June 2026. <a class="ref-link" href="https://www.policyedge.in/p/morth-road-accidents-report-2024-highways-over-speeding-and-young-adults-remain-key-risks">policyedge.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-36"><span class="ref-body">PTI via The Week. Govt notifies cashless treatment scheme for road accident victims nationwide, 6 May 2025. <a class="ref-link" href="https://www.theweek.in/wire-updates/business/2025/05/06/del27-biz-ld-cashless-treatment.html">theweek.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-37"><span class="ref-body">Public Health Foundation of India researchers, study in The BMJ, 2018, as reported by Pallium India. <a class="ref-link" href="https://palliumindia.org/2018/06/health-spending-pushed-55-million-indians-into-poverty-in-a-year">palliumindia.org<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-38"><span class="ref-body">National Statistical Office. Key Indicators of Social Consumption in India: Health, NSS 75th round (July 2017 to June 2018), Report 586. <a class="ref-link" href="https://mospi.gov.in/sites/default/files/announcements/Summary%20Analysis_Report_586_Health.pdf">mospi.gov.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-39"><span class="ref-body">ThePrint. As govt cut health spends post-Covid, Indians paid more out of pocket in 2022-23 (National Health Accounts 2022-23: out-of-pocket 43.4% of total health expenditure; total health expenditure 3.3% of GDP), 2026. <a class="ref-link" href="https://theprint.in/health/as-govt-cut-health-spends-post-covid-indians-paid-more-out-of-pocket-in-2022-23-reversing-10-yr-trend/2943692/">theprint.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-40"><span class="ref-body">Press Information Bureau. Health sector factsheet, August 2026 (AB PM-JAY: over 45.5 crore Ayushman cards and 38,466 empanelled hospitals as of 12 August 2026; 12.69 crore hospital admissions worth ₹1.92 lakh crore as of 30 June 2026; 1.20 crore senior citizens enrolled under Vay Vandana). <a class="ref-link" href="https://pib.gov.in/FactsheetDetails.aspx?Id=150834">pib.gov.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-41"><span class="ref-body">Minister of State for Health, written reply in the Lok Sabha (figures as on 15 July 2025), as reported by UNI, 1 August 2025. <a class="ref-link" href="https://uniindia.com/1-78-lakh-ayushman-arogya-mandirs-operational-across-india-govt/parliament/news/3532543.html">uniindia.com<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-42"><span class="ref-body">Union Health Minister, reply in the Rajya Sabha, as reported by Medical Dialogues, 4 December 2025. <a class="ref-link" href="https://medicaldialogues.in/amp/news/health/doctors/indias-doctor-population-ratio-1811-govt-tells-parliament-159970">medicaldialogues.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-43"><span class="ref-body">Lok Sabha Unstarred Question 2188, 12 December 2025: Ayushman Vay Vandana, over 93 lakh cards created as of 5 December 2025 in the implementing states and UTs; about 6 crore people aged 70 and over nationally. <a class="ref-link" href="https://eparlib.sansad.in/bitstream/123456789/3017668/1/AU2188_kak82B.pdf">eparlib.sansad.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-44"><span class="ref-body">National Family Health Survey 6 (2023-24), released 29 May 2026: stunting, wasting, adult overweight and high blood sugar, as reported by Outlook India, 30 May 2026. <a class="ref-link" href="https://www.outlookindia.com/national/indias-double-burden-malnutrition-declines-as-obesity-and-diabetes-climb">outlookindia.com<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-45"><span class="ref-body">The South First. NFHS-6 factsheet drops anaemia, cancer screening and HIV indicators (fact sheets released 29 May 2026), 31 May 2026. <a class="ref-link" href="https://thesouthfirst.com/health/suppressing-data-nfhs-6-factsheet-drops-anaemia-cancer-hiv-indicators/">thesouthfirst.com<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-46"><span class="ref-body">Ideas for India. India's children are finally less stunted, but its women are still getting sicker (NFHS-6: stunting 29.3%; women with high blood sugar or on medicine 17.8%, up from 13.5%; anaemia data not yet released), 2026. <a class="ref-link" href="https://www.ideasforindia.in/topics/human-development/indias-children-are-finally-less-stunted---but-its-women-are-still-getting-sicker">ideasforindia.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-47"><span class="ref-body">Office of the Registrar General of India. SRS Special Bulletin on Maternal Mortality 2022 to 2024, as reported by Asianet Newsable. <a class="ref-link" href="https://newsable.asianetnews.com/india/indias-maternal-mortality-ratio-sees-massive-86-decline-since-1990-articleshow-6lfwi2m">newsable.asianetnews.com<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-48"><span class="ref-body">Union Health Minister at the Indian Red Cross Society thalassaemia centre, PTI via The Tribune, August 2020. <a class="ref-link" href="https://www.tribuneindia.com/news/health/india-has-largest-number-of-kids-with-thalassemia-major-127968/amp">tribuneindia.com<span aria-hidden="true"> ↗</span></a></span></li></ol></section><nav class="pager" aria-label="Series"><a class="prev" href="/v2/1heath.html"><span>← Back to</span>1Heath</a><a class="next" href="/v2/india-health-schemes.html"><span>Next →</span>Government Health Schemes</a></nav></main></div>
+<footer class="pad"><div class="wide"><div class="f-about"><span class="f-name">Pawan Kalyan</span><p>ML/AI engineer and founder of 1Heath, a medical scribe and shared health record for Indian clinics.</p></div><div><span class="f-h">Read</span><ul><li><a href="/v2/1heath.html">1Heath</a></li><li><a href="/v2/india-health.html">Indian Healthcare</a></li><li><a href="/v2/health-systems-compared.html">World Healthcare</a></li><li><a href="/v2/1heath-prototype.html">Prototype</a></li></ul></div><div><span class="f-h">Contact</span><ul><li><a href="mailto:hello@pawankalyan.dev">Email</a></li><li><a href="https://www.linkedin.com/in/pavankumar-gurram/">LinkedIn</a></li><li><a href="https://github.com/pawankalyan-gurram">GitHub</a></li><li><a href="https://www.instagram.com/pawan_kalyan.official/">Instagram</a></li></ul></div><div class="f-legal"><span>© 2026 Pawan Kalyan. Updated 27 November 2026.</span> <span>1Heath is in development and not approved for clinical use. Not affiliated with any public figure of the same name.</span></div></div></footer>
+<script>
+(function(){var d=document.documentElement,b=document.getElementById('theme');
+function sync(){var dark=d.getAttribute('data-theme')==='dark';if(b){b.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');b.setAttribute('aria-pressed',dark?'true':'false')}}
+sync();if(b)b.addEventListener('click',function(){var t=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}sync()});
+var c=document.getElementById('copy-email'),e=document.getElementById('email');
+if(c&&e){c.hidden=false;c.addEventListener('click',function(){var t=e.textContent;function ok(){c.textContent='Copied';setTimeout(function(){c.textContent='Copy'},1500)}
+function sel(){var r=document.createRange();r.selectNodeContents(e);var s=window.getSelection();s.removeAllRanges();s.addRange(r)}
+try{navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t).then(ok,sel):sel()}catch(x){sel()}})}
+var links=[].slice.call(document.querySelectorAll('.toc-rail .toc a'));
+if(links.length&&'IntersectionObserver' in window){var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){links.forEach(function(a){a.classList.remove('active')});var a=map[x.target.id];if(a)a.classList.add('active')}})},{rootMargin:'-20% 0px -70% 0px'});
+Object.keys(map).forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s)})}
+})();
+</script>
+</body>
+</html>
