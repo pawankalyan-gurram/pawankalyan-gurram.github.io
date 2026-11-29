@@ -295,13 +295,13 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
   <div class="wrap">
     <p class="who"><b>Pawan Kalyan</b> · ML/AI Engineer · Founder, 1Heath</p>
     <h1 id="h1">No Doctor in India Should Have to Treat a Patient Without Their History</h1>
-    <p class="lede">I'm building 1Heath: it listens to the consultation (the speech service handles English and 22 Indian languages; we have tested Hindi and Telugu), writes a checked prescription for the doctor to sign, and keeps the history for the next doctor, the pharmacy and the family.</p>
+    <p class="lede">I'm building 1Heath: it listens to the consultation (the speech service handles English and 22 Indian languages, <a href="#languages">named just below</a>; we have tested Hindi and Telugu), writes a checked prescription for the doctor to sign, and keeps the history for the next doctor, the pharmacy and the family.</p>
     <div class="btns">
       <a class="btn primary" href="/1heath.html">See how 1Heath works</a>
       <a class="btn ghost" href="#film" id="filmCta" hidden>Watch the film</a>
       <a class="btn ghost" href="/1heath-prototype.html">Try the design prototype</a>
     </div>
-    <div class="pills" style="margin-top:22px"><span class="pill dev">In development</span><span class="pill out">The Doctor app works as a demo</span><span class="pill out">Not yet used with real patients</span></div>
+    <div class="pills" style="margin-top:22px"><span class="pill dev">In development</span><span class="pill out">The Doctor app is a working prototype</span><span class="pill out">Not yet used with real patients</span></div>
   </div>
 </section>
 
@@ -342,8 +342,8 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
 <section class="tight" aria-label="Key numbers">
   <div class="wrap">
     <div class="nums">
-      <div><span class="n">2</span><span class="k">Languages tested so far</span><p class="small">Simulated Hindi and Telugu. The speech service supports English and 22 Indian languages; each needs its own test before we claim it</p></div>
-      <div><span class="n">1</span><span class="k">App working, as a demo</span><p class="small">The Doctor app. The front desk, pharmacy and patient apps, and the shared record they use, are designed, not built</p></div>
+      <div id="languages"><span class="n">2</span><span class="k">Languages tested so far</span><p class="small">Simulated Hindi and Telugu. The speech service supports English and 22 Indian languages (Assamese, Bengali, Bodo, Dogri, Gujarati, Hindi, Kannada, Kashmiri, Konkani, Maithili, Malayalam, Manipuri, Marathi, Nepali, Odia, Punjabi, Sanskrit, Santali, Sindhi, Tamil, Telugu and Urdu); each needs its own test before we claim it</p></div>
+      <div><span class="n">1</span><span class="k">Working prototype</span><p class="small">The Doctor app. The front desk, pharmacy and patient apps, and the shared record they use, are designed, not built</p></div>
       <div><span class="n">0</span><span class="k">Unflagged dangerous errors</span><p class="small">Invented allergies, refused medicines or wrong doses that reached a note unflagged, in 14 unseen simulated consultations. The same test captured about 65% of clinical facts and matched 54 of 85 medicine lines strictly. A small test; no real patients yet</p></div>
       <div><span class="n">3</span><span class="k">Systems of medicine, by design</span><p class="small">The record is designed for allopathy, Ayurveda and homeopathy, starting with allopathy; no checks across systems are claimed</p></div>
     </div>
@@ -386,7 +386,7 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
         <p class="kicker">The company</p>
         <h2 id="building-h">What I'm Building</h2>
         <p class="lede">A healthcare research and development company (to be incorporated before any investment) that takes real problems in Indian healthcare, researches them in depth, and builds tools doctors and patients can trust. 1Heath is the first product.</p>
-        <p class="small">I designed and built the working Doctor app myself, and I will work full-time on 1Heath once the first investment is committed. Android demo app: shared privately with doctors and investors on request, for testing with fictional patients only. <a href="mailto:hello@pawankalyan.dev">Ask for it</a>.</p>
+        <p class="small">I designed and built a working prototype of the Doctor app myself, and I will work full-time on 1Heath once the first investment is committed. Android demo app: shared privately with doctors and investors on request, for testing with fictional patients only. <a href="mailto:hello@pawankalyan.dev">Ask for it</a>.</p>
       </div>
       <figure class="portrait">
         <picture>
@@ -400,15 +400,15 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
 
 <section id="visit" class="alt" aria-labelledby="visit-h">
   <div class="wrap">
-    <div class="head"><p class="kicker">How it works</p><h2 id="visit-h">One Visit with 1Heath</h2><p class="lede">The doctor's only new actions are a swipe, a few taps and a slide. Today only the doctor's steps are built; the desk, pharmacy and patient apps are designed.</p></div>
+    <div class="head"><p class="kicker">How it works</p><h2 id="visit-h">One Visit with 1Heath</h2><p class="lede">The doctor's only new actions are a swipe, a few taps and a slide. Today only the doctor's steps exist, as a working prototype; the desk, pharmacy and patient apps are designed.</p></div>
     <ol class="flow">
       <li><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span class="who">Desk</span><b>Register and consent</b><span class="d">Patient found or registered, ABHA linked, consent to record, vitals</span><span class="st d">Designed</span></li>
-      <li class="built"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="who">Doctor</span><b>Talk as usual</b><span class="d">Swipe to start; speak in the usual language, or a mix</span><span class="st b">Built, demo</span></li>
-      <li class="built"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 12l2 2 4-4"/><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg></span><span class="who">1Heath</span><b>Draft and check</b><span class="d">Note and prescription drafted; every line checked against what was said and the record</span><span class="st b">Built, demo</span></li>
-      <li class="built"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 17c3 0 4-6 7-6s2 6 5 6 3-3 4-3"/><path d="M4 21h16"/></svg></span><span class="who">Doctor</span><b>Confirm and sign</b><span class="d">Answer the few flagged lines, then slide to sign</span><span class="st b">Built, demo</span></li>
+      <li class="built"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="who">Doctor</span><b>Talk as usual</b><span class="d">Swipe to start; speak in the usual language, or a mix</span><span class="st b">Prototype</span></li>
+      <li class="built"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 12l2 2 4-4"/><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg></span><span class="who">1Heath</span><b>Draft and check</b><span class="d">Note and prescription drafted; every line checked against what was said and the record</span><span class="st b">Prototype</span></li>
+      <li class="built"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 17c3 0 4-6 7-6s2 6 5 6 3-3 4-3"/><path d="M4 21h16"/></svg></span><span class="who">Doctor</span><b>Confirm and sign</b><span class="d">Answer the few flagged lines, then slide to sign</span><span class="st b">Prototype</span></li>
       <li><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 11l7.6-3.8M8.2 13l7.6 3.8"/></svg></span><span class="who">Everyone</span><b>Share</b><span class="d">Pharmacy, patient and family each see their part; the record goes to the next clinic</span><span class="st d">Designed</span></li>
     </ol>
-    <p class="tiny" style="margin-top:14px"><b>Figure 2.</b> One visit with 1Heath. Green: built, as a demo. Grey: designed.</p>
+    <p class="tiny" style="margin-top:14px"><b>Figure 2.</b> One visit with 1Heath. Green: working prototype. Grey: designed.</p>
   </div>
 </section>
 
@@ -417,7 +417,7 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
     <div class="head"><p class="kicker">Safety</p><h2 id="checks-h">A Language Model Drafts; a Rules Engine Checks</h2><p class="lede">Every line is checked against what was actually said. Anything uncertain is shown to the doctor as a choice, never a guess, and the doctor stays responsible for every clinical decision.</p></div>
     <figure class="fig">
       <div class="pipe" aria-label="Pipeline">
-        <div><b>1. Listen</b>Speech recognition, English and 22 Indian languages</div>
+        <div><b>1. Listen</b>Speech recognition in English and 22 Indian languages, named above</div>
         <div><b>2. Draft</b>A language model writes the note and prescription</div>
         <div class="rule"><b>3. Check</b>A rules engine checks each line against the words spoken and the drug catalogue</div>
         <div><b>4. Sign</b>The doctor reviews and slides to sign</div>
@@ -444,7 +444,7 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
         <div class="node e dz"><b>Patient</b><span class="small">Keeps the history for the next doctor and the family</span><span class="st d" style="align-self:flex-start">Designed</span></div>
       </div>
       <div class="server"><span><b>The shared record server</b> that connects them</span><span class="st d">Designed, not built</span></div>
-      <figcaption><b>Figure 4.</b> One record shared by four apps. Solid outline: works as a demo; dashed: designed, not built. Each person sees only their part. <a href="/1heath-design.html">How 1Heath is designed</a>.</figcaption>
+      <figcaption><b>Figure 4.</b> One record shared by four apps. Solid outline: working prototype; dashed: designed, not built. Each person sees only their part. <a href="/1heath-design.html">How 1Heath is designed</a>.</figcaption>
     </figure>
   </div>
 </section>
@@ -500,7 +500,7 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
     <div class="head"><p class="kicker">What comes next</p><h2 id="plan-h">Six Months From the Day the Team Starts</h2><p class="lede">Nothing has started yet: the team is not hired and no approval has been applied for. Once funded, a core team of five builds, tests and releases, with every approval started in week 1.</p></div>
     <ol class="flow" style="grid-template-columns:repeat(4,1fr)">
       <li><span class="who">Week 1</span><b>Every approval started</b><span class="d">Ethics committee, CDSCO and the other approvals, in parallel with the build</span></li>
-      <li><span class="who">Months 1 to 3</span><b>Build</b><span class="d">All four apps and the shared record, starting from the working Doctor app</span></li>
+      <li><span class="who">Months 1 to 3</span><b>Build</b><span class="d">All four apps and the shared record, starting from the Doctor app prototype</span></li>
       <li><span class="who">Months 4 and 5</span><b>Test with consent</b><span class="d">Real doctors and consenting patients, each consultation checked by an independent doctor</span></li>
       <li><span class="who">Month 6</span><b>Release</b><span class="d">Only if the safety bar is met and the approvals are in; the date moves if accuracy is below the bar</span></li>
     </ol>
@@ -604,8 +604,8 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
   /* questions by team: from the investor questions page */
   var F='/1heath-investor-faq.html';
   var T={
-    'Technical':{a:'#technical-h',q:[['What exactly is built today?','A working Android Doctor app, as a demo. The front desk, pharmacy and patient apps and the shared record server are designed, not built.'],['How do you stop the AI from inventing things?','Rules decide; the model only phrases. A medicine name the system cannot match blocks signing, and a prescription line can come only from the doctor’s own words. The app never suggests a medicine.'],['What does the AI cost per visit?','About ₹3.09 on our 3.5 to 5 minute test consultations; a typical 2-minute visit would cost about ₹1 to ₹1.75 today. Routes below ₹1 are estimated, not tested.']]},
-    'Clinical':{a:'#clinical-h',q:[['Is it safe for patients?','Not yet shown. Before release: ethics committee approval, registration on the Clinical Trials Registry of India, and at least 50 consented real consultations each checked by an independent doctor.'],['What does the doctor still decide?','Everything clinical. The app records and checks what was said, flags clashes with the record, and never suggests a diagnosis or a medicine.'],['Which languages work?','The speech service supports English and 22 Indian languages. 1Heath itself is tested only on simulated Hindi and Telugu so far.']]},
+    'Technical':{a:'#technical-h',q:[['What exists today?','A working prototype of the Android Doctor app. The front desk, pharmacy and patient apps and the shared record server are designed, not built.'],['How do you stop the AI from inventing things?','Rules decide; the model only phrases. A medicine name the system cannot match blocks signing, and a prescription line can come only from the doctor’s own words. The app never suggests a medicine.'],['What does the AI cost per visit?','About ₹3.09 on our 3.5 to 5 minute test consultations; a typical 2-minute visit would cost about ₹1 to ₹1.75 today. Routes below ₹1 are estimated, not tested.']]},
+    'Clinical':{a:'#clinical-h',q:[['Is it safe for patients?','Not yet shown. Before release: ethics committee approval, registration on the Clinical Trials Registry of India, and at least 50 consented real consultations each checked by an independent doctor.'],['What does the doctor still decide?','Everything clinical. The app records and checks what was said, flags clashes with the record, and never suggests a diagnosis or a medicine.'],['Which languages work?','The speech service supports English and 22 Indian languages (Assamese, Bengali, Bodo, Dogri, Gujarati, Hindi, Kannada, Kashmiri, Konkani, Maithili, Malayalam, Manipuri, Marathi, Nepali, Odia, Punjabi, Sanskrit, Santali, Sindhi, Tamil, Telugu and Urdu). 1Heath itself is tested only on simulated Hindi and Telugu so far.']]},
     'Business':{a:'#commercial-h',q:[['Who pays, and for what?','Doctors whose clinic has its own pharmacy pay a membership of ₹199 to ₹499 a month for cheaper medicines; the scribe, record and checks come included.'],['Will doctors really pay?','Doctors said they would not pay for software alone, but would pay a membership that gets their clinic pharmacy cheaper medicines. Nobody has paid yet.'],['Is there a conflict between helping write prescriptions and selling medicines?','Yes, and we treat it as the biggest ethical risk. The Doctor app never shows prices, brands or margins, and no doctor is ever paid for sales.']]},
     'Finance':{a:'#finance-h',q:[['How much does it lose, and when is it profitable?','Both cases lose ₹6 to ₹7 crore a year at 1,000 doctors. The founder’s case loses about ₹20 crore over five years and makes about ₹4.9 crore in year 5; the cautious case is still losing in year 5.'],['Which assumptions move the result most?','The AI cost per visit and the supply margin. The membership price barely moves it.'],['Can we check the model ourselves?','Yes. The full model is a short Python file you can run.']]},
     'Legal':{a:'#legal-h',q:[['Is it a medical device?','Probably, for the safety checks. We will ask CDSCO in writing before any real patient.'],['Are you compliant with the DPDP Act?','Not yet; nothing real is collected. The consent flow and breach plans are designed to meet the Act and its 2025 Rules.'],['Is the company incorporated?','Not yet. Incorporation, with the code and the name assigned to the company, comes before any investment.']]},

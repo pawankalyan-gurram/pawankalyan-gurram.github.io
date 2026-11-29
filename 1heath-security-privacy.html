@@ -25,7 +25,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>(function(){var d=document.documentElement;try{d.setAttribute('data-theme',localStorage.getItem('theme')==='dark'?'dark':'light')}catch(e){d.setAttribute('data-theme','light')}})();</script>
-<meta name="build" content="6c1250262ea9"><script>(function(){var m=document.querySelector('meta[name=build]'),cur=m&&m.content;if(!cur||cur.indexOf('__')===0||!window.fetch)return;var was=null;try{var u=new URL(location.href);was=u.searchParams.get('fresh');if(was!==null){u.searchParams.delete('fresh');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}var K='pk-fresh',hid=0,busy=0;function check(){if(busy)return;busy=1;fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(!j||!j.v||j.v===cur||j.v===was)return;var t=null;try{t=JSON.parse(sessionStorage.getItem(K))}catch(e){}if(t&&t.v===j.v&&Date.now()-t.at<120000)return;try{sessionStorage.setItem(K,JSON.stringify({v:j.v,at:Date.now()}))}catch(e){}var plain=location.href.split('#')[0],next=location.pathname+(location.search?location.search+'&':'?')+'fresh='+j.v+location.hash;fetch(plain,{cache:'reload'}).catch(function(){}).then(function(){location.replace(next)})}).catch(function(){busy=0})}check();addEventListener('pageshow',function(e){if(e.persisted)check()});document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>30000)check()});addEventListener('online',check)})();</script>
+<meta name="build" content="4787f3b36ead"><script>(function(){var m=document.querySelector('meta[name=build]'),cur=m&&m.content;if(!cur||cur.indexOf('__')===0||!window.fetch)return;var was=null;try{var u=new URL(location.href);was=u.searchParams.get('fresh');if(was!==null){u.searchParams.delete('fresh');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}var K='pk-fresh',hid=0,busy=0;function check(){if(busy)return;busy=1;fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(!j||!j.v||j.v===cur||j.v===was)return;var t=null;try{t=JSON.parse(sessionStorage.getItem(K))}catch(e){}if(t&&t.v===j.v&&Date.now()-t.at<120000)return;try{sessionStorage.setItem(K,JSON.stringify({v:j.v,at:Date.now()}))}catch(e){}var plain=location.href.split('#')[0],next=location.pathname+(location.search?location.search+'&':'?')+'fresh='+j.v+location.hash;fetch(plain,{cache:'reload'}).catch(function(){}).then(function(){location.replace(next)})}).catch(function(){busy=0})}check();addEventListener('pageshow',function(e){if(e.persisted)check()});document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>30000)check()});addEventListener('online',check)})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,500;1,6..72,600&display=swap">
 <style>/* pawankalyan.dev design system, v2 (17 Nov 2026)
    Paper and ink of a prescription; one accent, the green of an Indian chemist's cross.
@@ -591,7 +591,7 @@ footer .f-legal{grid-column:1 / -1;border-top:1px solid var(--rule);padding-top:
 
 <section id="data-map" aria-labelledby="data-map-h">
   <h2 id="data-map-h">Who Sees What</h2>
-  <p>This is the design. Only the Doctor app is built; the Desk, Pharmacy and Patient apps are planned.</p>
+  <p>This is the design. Only the Doctor app exists, as a working prototype; the Desk, Pharmacy and Patient apps are planned.</p>
   <div class="table-wrap"><table class="stack">
     <thead><tr><th scope="col">Data</th><th scope="col">Doctor</th><th scope="col">Desk</th><th scope="col">Pharmacy</th><th scope="col">Patient</th></tr></thead>
     <tbody>
@@ -615,7 +615,7 @@ footer .f-legal{grid-column:1 / -1;border-top:1px solid var(--rule);padding-top:
       <li><span class="k">4</span><b>Encrypted transfer</b><span>The record is encrypted for that doctor alone and sent</span></li>
       <li class="key"><span class="k">5</span><b>Expiry</b><span>Access ends when the consent expires or is withdrawn</span></li>
     </ol>
-    <figcaption><b>Figure 1.</b> Consent-based exchange under ABDM (planned; not built in the demo). 1Heath will act as a provider that holds records and as a user that requests them, through ABDM's certified interfaces.</figcaption>
+    <figcaption><b>Figure 1.</b> Consent-based exchange under ABDM (planned; not in the prototype). 1Heath will act as a provider that holds records and as a user that requests them, through ABDM's certified interfaces.</figcaption>
   </figure>
 </section>
 
@@ -635,17 +635,17 @@ footer .f-legal{grid-column:1 / -1;border-top:1px solid var(--rule);padding-top:
 
 <section id="threats" aria-labelledby="threats-h">
   <h2 id="threats-h">What Could Go Wrong, and the Control for Each</h2>
-  <p>Some controls are built; the rest are conditions for the first real patient, as listed above. The last column says which.</p>
+  <p>Some controls are in the prototype; the rest are conditions for the first real patient, as listed above. The last column says which.</p>
   <div class="table-wrap"><table class="stack">
     <thead><tr><th scope="col">Threat</th><th scope="col">Control</th><th scope="col">Status</th></tr></thead>
     <tbody>
-      <tr><td>A lost or stolen phone</td><td data-label="Control">Encrypted database, device lock required, remote sign-out, short session lifetimes</td><td data-label="Status">Encryption built; the rest before the first patient</td></tr>
+      <tr><td>A lost or stolen phone</td><td data-label="Control">Encrypted database, device lock required, remote sign-out, short session lifetimes</td><td data-label="Status">Encryption in the prototype; the rest before the first patient</td></tr>
       <tr><td>Someone signs as the doctor</td><td data-label="Control">Person-bound signing with a PIN or biometric; every signature logged with time and device</td><td data-label="Status">Before the first patient</td></tr>
       <tr><td>A staff member browses records</td><td data-label="Control">Role-based access; every view logged; patients can see who opened their record</td><td data-label="Status">Planned with the Desk, Pharmacy and Patient apps</td></tr>
-      <tr><td>The AI invents a medicine or dose</td><td data-label="Control">The rules engine checks every line against the words spoken; unverified lines cannot be signed</td><td data-label="Status">Built</td></tr>
-      <tr><td>Malicious text in a transcript tries to steer the AI</td><td data-label="Control">The model only drafts; it cannot act. Output is parsed into fixed fields and verified by rules</td><td data-label="Status">Built</td></tr>
+      <tr><td>The AI invents a medicine or dose</td><td data-label="Control">The rules engine checks every line against the words spoken; unverified lines cannot be signed</td><td data-label="Status">In the prototype</td></tr>
+      <tr><td>Malicious text in a transcript tries to steer the AI</td><td data-label="Control">The model only drafts; it cannot act. Output is parsed into fixed fields and verified by rules</td><td data-label="Status">In the prototype</td></tr>
       <tr><td>A vendor keeps or trains on audio</td><td data-label="Control">No retention (0 days) and no training, confirmed in writing</td><td data-label="Status">Before the first patient</td></tr>
-      <tr><td>A leaked service key</td><td data-label="Control">Keys only in the gateway; usage caps; the key is revoked and replaced; secret scanning on every code change</td><td data-label="Status">Built</td></tr>
+      <tr><td>A leaked service key</td><td data-label="Control">Keys only in the gateway; usage caps; the key is revoked and replaced; secret scanning on every code change</td><td data-label="Status">In the prototype</td></tr>
       <tr><td>A breach</td><td data-label="Control">Written response plan; notify patients and the Board, with a detailed report within 72 hours<a class="cite" href="#ref-11" aria-label="Source 11">[11]</a>; a cyber incident also to CERT-In within 6 hours<a class="cite" href="#ref-8" aria-label="Source 8">[8]</a></td><td data-label="Status">Before the first patient</td></tr>
     </tbody>
   </table></div>
