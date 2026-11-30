@@ -568,6 +568,22 @@ main.col section>.table-wrap{margin-right:0!important}
 .band .hub-top{max-width:48rem;margin-inline:auto}
 .hub section>*{margin-inline:auto}
 .hub section>.cards,.hub section>figure.fig:has(.flowchart){max-width:none}
+/* flow diagrams: a connected, numbered stepper on every page */
+main ol.flowchart{counter-reset:fc;gap:0!important;max-width:none}
+main ol.flowchart>li{counter-increment:fc;background:none!important;border:0!important;box-shadow:none!important;padding:0 0 1.4rem 3.6rem!important;display:flex!important;flex-direction:column;gap:.2rem;position:relative;text-align:left}
+main ol.flowchart>li::before{content:counter(fc)!important;position:absolute!important;left:0!important;top:0!important;width:2.5rem!important;height:2.5rem!important;border-radius:50%;background:var(--rx)!important;color:#fff;display:grid;place-items:center;font-weight:700;font-size:1rem;box-shadow:0 0 0 5px var(--rx-soft)}
+main ol.flowchart>li:not(:last-child)::after{content:"";position:absolute;left:1.2rem;top:2.9rem;bottom:.2rem;width:2px;background:var(--rx)}
+main ol.flowchart>li .k{font-size:.8rem;font-weight:700;color:var(--rx-strong);grid-row:auto!important;padding:0!important}
+main ol.flowchart>li b{font-size:1.02rem}
+main ol.flowchart>li span:not(.k){font-size:.92rem}
+main ol.flowchart>li.key::before{background:var(--ok)!important;box-shadow:0 0 0 5px var(--ok-soft)}
+@media (min-width:56rem){
+ main ol.flowchart{display:grid!important;grid-template-columns:repeat(var(--n,5),minmax(0,1fr))!important}
+ main ol.flowchart>li{padding:0 .7rem!important;align-items:center;text-align:center}
+ main ol.flowchart>li::before{position:relative!important;margin:0 auto .8rem}
+ main ol.flowchart>li>*{text-align:center!important;width:100%}
+ main ol.flowchart>li:not(:last-child)::after{left:calc(50% + 1.9rem);right:calc(-50% + 1.9rem);top:1.25rem;bottom:auto;width:auto;height:2px}
+}
 .v2bar{background:#FEF3DC;color:#8A4B00;font:400 14px/1.4 Figtree,system-ui,sans-serif}
 .v2bar div{max-width:1200px;margin:0 auto;padding:8px 20px;display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 .v2bar a{color:inherit;font-weight:600}
@@ -654,7 +670,7 @@ main.col section>.table-wrap{margin-right:0!important}
 <section id="team" aria-labelledby="team-h">
   <h2 id="team-h">For the Team and Governance Review</h2>
   <details class="more"><summary>Is 1Heath the final name?</summary><div><p>No. 1Heath is a working name for the first product. The parent company will have its own name, chosen later, separate from its products, the way Eternal is the company behind Zomato and Blinkit. Both names will be checked for trademarks, domains and meaning in Indian languages before they are fixed (<a href="/v2/1heath-roadmap.html#company">the company</a>).</p></div></details>
-  <details class="more"><summary>Who is building it?</summary><div><p>Pawan Kalyan, the founder, designed and built a working prototype of the Doctor app (<a href="/v2/#experience">experience</a>) while working at Zoho. He will resign from Zoho and work full-time on 1Heath once the first investment is committed. First hires: a clinical safety lead, a pharmacist and engineers for speech and the record. Clinical, pharmacy and legal advisers are planned by speciality; none is named yet.</p></div></details>
+  <details class="more"><summary>Who is building it?</summary><div><p>Pawan Kalyan, the founder, designed and built a working prototype of the Doctor app (<a href="/v2/#experience">experience</a>). He will work full-time on 1Heath once the first investment is committed. First hires: a clinical safety lead, a pharmacist and engineers for speech and the record. Clinical, pharmacy and legal advisers are planned by speciality; none is named yet.</p></div></details>
   <details class="more"><summary>Can a small team really build everything in three months?</summary><div><p>Counted from the day the team starts (nothing has started yet), and for a fixed scope, yes: the Doctor app already exists as a working prototype, so the build starts from it. The real risks are approvals and accuracy on real voices, so every approval starts in week 1, and the release date moves if accuracy is below the bar (<a href="/v2/1heath-roadmap.html#six-months">six months from the team's start</a>).</p></div></details>
   <details class="more"><summary>What kind of investor are you looking for?</summary><div><p>One from healthcare, pharma or hospitals, who brings ground knowledge and a network: hospitals, medicine makers, lawyers, and central and state health programmes. 1Heath has to work with hospitals, small makers, state drug controllers and ABDM, and the right investor shortens each of those roads. We look first for investors who know healthcare, because that knowledge is worth more to us than the money. The amount and terms are shared privately.</p></div></details>
   <details class="more"><summary>Could a drug company or a hospital group own shares?</summary><div><p>Later, yes: a large medicine maker or hospital group may hold a minority stake, because their knowledge and reach help. Because 1Heath drafts prescriptions and supplies clinic pharmacies, these rules come with it: no say over the medicine list, the order of brands or the safety rules; no access to prescription or patient data; no exclusive deal that shuts out other makers or hospitals; an independent safety and neutrality committee; brand neutrality checked and published; and the shareholding stated openly on this site. A lawyer reviews it against the 2024 pharma marketing code, NMC rules and competition law (merger-filing rules depend on stake size, board seats and overlapping business) before anything is signed. No such investment is accepted until these rules are written into the contract. The safety and neutrality committee does not exist yet; it is set up before any such investment.</p></div></details>

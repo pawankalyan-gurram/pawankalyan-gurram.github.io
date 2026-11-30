@@ -568,6 +568,22 @@ main.col section>.table-wrap{margin-right:0!important}
 .band .hub-top{max-width:48rem;margin-inline:auto}
 .hub section>*{margin-inline:auto}
 .hub section>.cards,.hub section>figure.fig:has(.flowchart){max-width:none}
+/* flow diagrams: a connected, numbered stepper on every page */
+main ol.flowchart{counter-reset:fc;gap:0!important;max-width:none}
+main ol.flowchart>li{counter-increment:fc;background:none!important;border:0!important;box-shadow:none!important;padding:0 0 1.4rem 3.6rem!important;display:flex!important;flex-direction:column;gap:.2rem;position:relative;text-align:left}
+main ol.flowchart>li::before{content:counter(fc)!important;position:absolute!important;left:0!important;top:0!important;width:2.5rem!important;height:2.5rem!important;border-radius:50%;background:var(--rx)!important;color:#fff;display:grid;place-items:center;font-weight:700;font-size:1rem;box-shadow:0 0 0 5px var(--rx-soft)}
+main ol.flowchart>li:not(:last-child)::after{content:"";position:absolute;left:1.2rem;top:2.9rem;bottom:.2rem;width:2px;background:var(--rx)}
+main ol.flowchart>li .k{font-size:.8rem;font-weight:700;color:var(--rx-strong);grid-row:auto!important;padding:0!important}
+main ol.flowchart>li b{font-size:1.02rem}
+main ol.flowchart>li span:not(.k){font-size:.92rem}
+main ol.flowchart>li.key::before{background:var(--ok)!important;box-shadow:0 0 0 5px var(--ok-soft)}
+@media (min-width:56rem){
+ main ol.flowchart{display:grid!important;grid-template-columns:repeat(var(--n,5),minmax(0,1fr))!important}
+ main ol.flowchart>li{padding:0 .7rem!important;align-items:center;text-align:center}
+ main ol.flowchart>li::before{position:relative!important;margin:0 auto .8rem}
+ main ol.flowchart>li>*{text-align:center!important;width:100%}
+ main ol.flowchart>li:not(:last-child)::after{left:calc(50% + 1.9rem);right:calc(-50% + 1.9rem);top:1.25rem;bottom:auto;width:auto;height:2px}
+}
 .v2bar{background:#FEF3DC;color:#8A4B00;font:400 14px/1.4 Figtree,system-ui,sans-serif}
 .v2bar div{max-width:1200px;margin:0 auto;padding:8px 20px;display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 .v2bar a{color:inherit;font-weight:600}
@@ -600,7 +616,7 @@ main.col section>.table-wrap{margin-right:0!important}
     <div><dt>Where it stands</dt><dd>A working prototype of the Doctor app runs end to end on an Android phone. On 14 unseen simulated consultations in Hindi and Telugu, it captured about 65% of the clinical facts, and no invented allergy, refused medicine or wrong dose reached a note unflagged; the medicine-name matcher was also tested on 85 spoken prescription lines. The next test, not yet run, is a fixed set of 131 cases in eight languages. It has not yet been used with real patients. The Desk, Pharmacy and Patient apps are designed, not built. Next: the first clinic pilot with real voices, with patient consent.</dd></div>
     <div><dt>How it earns</dt><dd>Free for patients, front desks and pharmacies. Doctors whose clinic has its own pharmacy pay a membership of ₹199 to ₹499 a month for cheaper medicines, with the scribe and the record included; any licensed pharmacy can buy, but members pay less. Most revenue comes from that medicine supply, first through partner stockists and later as a licensed distributor for small and mid-size makers, and from flat monthly lab fees, never from influencing what is prescribed (<a href="/v2/1heath-business.html">the numbers, both cases</a>).</dd></div>
     <div><dt>Why I am building it</dt><dd>"I want 1Heath in every clinic in India: the city hospital, the single doctor in a small town, and the clinic at the edge of a village. So the price stays as low as the costs allow: ₹199 if we can do it at ₹199. This is a business and it has to stand on its own, but I am building it because this problem has to be solved." Pawan Kalyan, founder (<a href="/v2/#why">his story</a>)</dd></div>
-    <div><dt>Who is building it</dt><dd>Pawan Kalyan, a senior AI/ML and full-stack engineer, built a working prototype of the Doctor app himself, alongside his job at Zoho. He will resign and work full-time on 1Heath once the first investment is committed. Planned clinical advisors, by speciality: a physician with an MD in general medicine, who is to be the first to use it in his clinic; a paediatrician; and two younger doctors, one training in gynaecology. A small engineering team is planned once the company is funded.</dd></div>
+    <div><dt>Who is building it</dt><dd>Pawan Kalyan, a senior AI/ML and full-stack engineer, built a working prototype of the Doctor app himself. He will work full-time on 1Heath once the first investment is committed. Planned clinical advisors, by speciality: a physician with an MD in general medicine, who is to be the first to use it in his clinic; a paediatrician; and two younger doctors, one training in gynaecology. A small engineering team is planned once the company is funded.</dd></div>
     <div><dt>What we need</dt><dd>General physicians, paediatricians and gynaecologists willing to try it in their clinic; pharmacists; and a first investor from healthcare, pharma or hospitals, who brings ground knowledge and a network: hospitals, medicine makers, lawyers, and central and state health programmes. <a href="/v2/#contact">Get in touch</a>.</dd></div>
   </dl>
   <figure class="fig">
