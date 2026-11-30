@@ -589,6 +589,25 @@ main ol.flowchart>li.key::before{background:var(--ok)!important;box-shadow:0 0 0
 .v2bar a{color:inherit;font-weight:600}
 .v2bar div{max-width:72rem!important}
 </style>
+<style id="v2-layout">
+/* same header look as the home page on every page */
+.menu a{font-weight:500;border-radius:999px}
+.menu a[aria-current="page"]{font-weight:600}
+/* v2 layout: on wide screens every page uses the same width as the home page and the site header;
+   the contents list sits in the left column, lined up with the logo, and the text column beside it */
+@media (min-width:80rem){
+ .layout{display:grid!important;grid-template-columns:16rem minmax(0,1fr);column-gap:4rem;max-width:calc(72rem + 2*var(--gutter))!important;margin:0 auto!important;position:static}
+ .layout>.toc-rail{display:block!important;position:static!important;width:auto!important;grid-column:1;grid-row:1}
+ .layout>.toc-rail>.toc{position:sticky;top:5.5rem;margin-top:var(--rail-top,2rem);max-height:calc(100vh - 7rem);overflow:auto}
+ .layout>.col,.layout>main{grid-column:2;grid-row:1}
+ .toc-top{display:none!important}
+ main.col section>.table-wrap{margin-inline:0!important}
+ .hub{max-width:72rem!important}
+ .band .hub-top{max-width:72rem!important;margin-inline:auto!important}
+ .hub section>*{max-width:none!important;margin-inline:0!important}
+ .hub section>:is(p,ul,ol,h2,h3,blockquote){max-width:47rem!important}
+}
+</style>
 </head>
 <body><div class="v2bar"><div><span>Design preview (v2). The live site is unchanged.</span><a href="/v2/1heath-legal.html">Open this page on the live site</a></div></div>
 <a class="skip" href="#main">Skip to content</a>

@@ -589,6 +589,25 @@ main ol.flowchart>li.key::before{background:var(--ok)!important;box-shadow:0 0 0
 .v2bar a{color:inherit;font-weight:600}
 .v2bar div{max-width:72rem!important}
 </style>
+<style id="v2-layout">
+/* same header look as the home page on every page */
+.menu a{font-weight:500;border-radius:999px}
+.menu a[aria-current="page"]{font-weight:600}
+/* v2 layout: on wide screens every page uses the same width as the home page and the site header;
+   the contents list sits in the left column, lined up with the logo, and the text column beside it */
+@media (min-width:80rem){
+ .layout{display:grid!important;grid-template-columns:16rem minmax(0,1fr);column-gap:4rem;max-width:calc(72rem + 2*var(--gutter))!important;margin:0 auto!important;position:static}
+ .layout>.toc-rail{display:block!important;position:static!important;width:auto!important;grid-column:1;grid-row:1}
+ .layout>.toc-rail>.toc{position:sticky;top:5.5rem;margin-top:var(--rail-top,2rem);max-height:calc(100vh - 7rem);overflow:auto}
+ .layout>.col,.layout>main{grid-column:2;grid-row:1}
+ .toc-top{display:none!important}
+ main.col section>.table-wrap{margin-inline:0!important}
+ .hub{max-width:72rem!important}
+ .band .hub-top{max-width:72rem!important;margin-inline:auto!important}
+ .hub section>*{max-width:none!important;margin-inline:0!important}
+ .hub section>:is(p,ul,ol,h2,h3,blockquote){max-width:47rem!important}
+}
+</style>
 </head>
 <body><div class="v2bar"><div><span>Design preview (v2). The live site is unchanged.</span><a href="/v2/1heath-go-to-market.html">Open this page on the live site</a></div></div>
 <a class="skip" href="#main">Skip to content</a>
@@ -626,7 +645,7 @@ main ol.flowchart>li.key::before{background:var(--ok)!important;box-shadow:0 0 0
     <tbody>
       <tr><td>Everyone who could use it one day</td><td data-label="Who">Registered allopathic doctors in India<a class="cite" href="#ref-4" aria-label="Source 4">[4]</a>, about 8 in 10 of them working (the government's own working assumption)<a class="cite" href="#ref-3" aria-label="Source 3">[3]</a></td><td class="num" data-label="Doctors">about 12 lakh</td><td class="num" data-label="Revenue">about ₹8,200 crore</td></tr>
       <tr><td>Who we can serve first</td><td data-label="Who">Allopathic doctors registered in the two Telugu states (about 1.32 lakh)<a class="cite" href="#ref-4" aria-label="Source 4">[4]</a>, of whom we assume about half practise in small private clinics</td><td class="num" data-label="Doctors">about 66,000</td><td class="num" data-label="Revenue">about ₹440 crore</td></tr>
-      <tr><td>A size we plan for</td><td data-label="Who">The founder's target, with no date promised</td><td class="num" data-label="Doctors">1,00,000</td><td class="num" data-label="Revenue">about ₹667 crore a year with 1Heath's own stock; about ₹160 crore through partner stockists</td></tr>
+      <tr><td>A size we plan for</td><td data-label="Who">The founder's target, with no date promised; about ₹160 crore a year if supply stays with partner stockists</td><td class="num" data-label="Doctors">1,00,000</td><td class="num" data-label="Revenue">about ₹667 crore</td></tr>
     </tbody>
   </table></div>
   <p class="small">Revenue here means what 1Heath keeps: the founder's case's ₹66,660 a year per active doctor with 1Heath's own stock (₹16,050 through partner stockists) from the <a href="/v2/1heath-business.html#cases">business page</a>. The share in small private clinics and the plan-case revenue are our assumptions; AYUSH practitioners (7.5 lakh) are left out until their phase. Many doctors registered in Andhra Pradesh practise in Telangana, so the two states are counted together. The pilot will count the real number of small clinics in the first city.</p>
