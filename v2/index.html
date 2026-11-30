@@ -301,6 +301,8 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
 .cstats b{font-size:40px;line-height:1.1;letter-spacing:-.02em}
 .cstats span{font-size:15px;color:var(--muted);line-height:1.45;max-width:240px}
 .cstats a{font-size:13px;margin-top:4px}
+.ctag{font-style:normal;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--amber-soft);color:var(--amber);margin-bottom:6px}
+.ctag.pub{background:var(--ok-soft);color:var(--ok)}
 @media (max-width:860px){
  .crow{grid-template-columns:1fr;padding:18px}
  .cvisits{grid-template-columns:1fr;gap:14px}
@@ -406,6 +408,7 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
 .d1{background:var(--blue-soft);border:1px solid #AFC8F3}.d2{background:#AFC8F3}.d3{background:var(--blue)}
 .mkt-list b{font-size:26px;letter-spacing:-.01em;margin-right:4px}
 .mkt-list span{display:block;font-size:15px;color:var(--muted)}
+.mkt-list .mlab{font-size:13px;font-weight:600;color:var(--blue-ink);margin-bottom:2px}
 .path{margin:0 auto;max-width:820px}
 .pchart{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;height:300px;position:relative;border-bottom:0}
 .pchart::before{content:"";position:absolute;left:0;right:0;top:110px;border-top:1px solid var(--line2)}
@@ -569,11 +572,11 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
     </ol>
   </div>
   <div class="cstats">
-    <div><b>~2 min</b><span>a primary-care visit in India</span><a href="/v2/1heath-problem.html">BMJ Open, 2017</a></div>
-    <div><b>~2.7 lakh</b><span>severe harms a year in clinic care from missing history</span><a href="/v2/1heath-burden.html">Our estimate, with ranges</a></div>
-    <div><b>~6,300</b><span>hospital deaths a year from the same cause</span><a href="/v2/1heath-burden.html">Our estimate, with ranges</a></div>
+    <div><i class="ctag pub">Published study</i><b>~2 min</b><span>an average primary-care visit in India</span><a href="/v2/1heath-problem.html">BMJ Open, 2017</a></div>
+    <div><i class="ctag">Our model</i><b>~2.7 lakh</b><span>severe harms a year in clinic care from missing history (range 1.0 to 5.9 lakh)</span><a href="/v2/1heath-burden.html">How it is estimated</a></div>
+    <div><i class="ctag">Our model</i><b>~6,300</b><span>hospital deaths a year from medication errors caused by an incomplete history (range 2,900 to 12,700)</span><a href="/v2/1heath-burden.html">How it is estimated</a></div>
   </div>
-  <figcaption id="chain-cap" class="tiny" style="text-align:center;margin-top:14px">An illustrative case. The numbers are national estimates, worked out step by step on the linked pages.</figcaption>
+  <figcaption id="chain-cap" class="tiny" style="text-align:center;margin-top:14px">An illustrative case. Today, the Doctor app is a working prototype; the shared record that travels between clinics is designed.</figcaption>
 </figure>
   </div>
 </section>
@@ -711,9 +714,9 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
     <div class="r1"><div class="r2"><div class="r3"></div></div></div>
   </div>
   <ol class="mkt-list">
-    <li><i class="d1"></i><div><b>~12 lakh</b> working allopathic doctors in India<span>about ₹8,200 crore a year</span></div></li>
-    <li><i class="d2"></i><div><b>~66,000</b> small-clinic doctors in our first two states<span>about ₹440 crore a year</span></div></li>
-    <li><i class="d3"></i><div><b>4,000</b> doctors: our year-3 target<span>about ₹27 crore a year</span></div></li>
+    <li><i class="d1"></i><div><span class="mlab">National potential</span><b>~12 lakh</b> working allopathic doctors in India<span>about ₹8,200 crore a year</span></div></li>
+    <li><i class="d2"></i><div><span class="mlab">First region, our estimate</span><b>~66,000</b> doctors in small private clinics in the two Telugu states<span>about ₹440 crore a year; half of about 1.32 lakh registered doctors</span></div></li>
+    <li><i class="d3"></i><div><span class="mlab">Our target</span><b>4,000</b> doctors by year 3<span>about ₹27 crore a year</span></div></li>
   </ol>
   <figcaption id="mkt-cap" class="tiny" style="grid-column:1/-1;text-align:center">Our model: ₹66,660 a year kept per active doctor with 1Heath's own stock. Rings not to scale. <a href="/v2/1heath-go-to-market.html">How it is worked out</a></figcaption>
 </figure>
@@ -726,7 +729,7 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
     <div class="pc"><span class="pv neg" style="--h:68px">−₹5.3 cr</span><b>Year 4</b><span class="pd">10,000</span></div>
     <div class="pc"><span class="pv pos" style="--h:63px">+₹4.9 cr</span><b>Year 5</b><span class="pd">20,000</span></div>
   </div>
-  <figcaption id="path-cap" class="tiny" style="text-align:center;margin-top:12px">Founder's case: yearly result and doctors at year end. Profitable in year 5. <a href="/v2/1heath-business.html">The full model, with a cautious case</a></figcaption>
+  <figcaption id="path-cap" class="tiny" style="text-align:center;margin-top:12px">Founder's case, a scenario rather than a forecast: yearly result and doctors at year end. The cautious case, with reviewers' corrections, and the money needed to hold stock are on the <a href="/v2/1heath-business.html">business page</a>.</figcaption>
 </figure>
   </div>
 </section>
