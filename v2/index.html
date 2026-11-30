@@ -659,8 +659,28 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
   </div>
   <figcaption id="hub-cap" class="jlegend"><span><i class="k b"></i>Working prototype</span><span><i class="k d"></i>Designed</span></figcaption>
 </figure>
+    <div class="abha" aria-labelledby="abha-h">
+      <h3 id="abha-h">Built on India's Health ID: ABHA</h3>
+      <p>The government has built the rails: <b>98.9 crore ABHA health accounts</b> and <b>127.5 crore linked health records</b> (NHA, 5 November 2026). With the patient's consent, every prescription, note and report 1Heath signs is linked to the patient's ABHA, so the history can follow the patient to the next doctor, and to the emergency room.</p>
+      <div class="abha-row">
+        <div><b>₹10</b><span>to the clinic for each eligible ABHA-linked record above 100 a month</span></div>
+        <div><b>₹2.50</b><span>to the software company for the same record</span></div>
+        <div><b>Until 31 March 2027</b><span>under the eighth notice since 2023</span></div>
+      </div>
+      <p class="tiny">The government's Digital Health Incentive Scheme, as reported for its eighth notice (October 2026); only KYC-verified, ABHA-linked records count, with caps. It helps the clinic pay for a membership; 1Heath does not count it in its numbers. <a href="/v2/1heath-revenue.html#dhis">How it works</a></p>
+    </div>
   </div>
 </section>
+<style>
+.abha{max-width:900px;margin:40px auto 0;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:26px 28px;text-align:center}
+.abha h3{margin:0 0 10px;font-size:22px}
+.abha p{max-width:720px;margin:0 auto 16px;line-height:1.55}
+.abha-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 14px}
+.abha-row div{background:var(--blue-soft);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.abha-row b{font-size:24px;color:var(--blue-ink)}
+.abha-row span{font-size:14px;color:var(--muted);line-height:1.4}
+@media (max-width:860px){.abha-row{grid-template-columns:1fr}.abha{padding:20px 18px}}
+</style>
 
 <section id="evidence" aria-labelledby="evidence-h">
   <div class="wrap">
