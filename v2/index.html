@@ -716,21 +716,30 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
   <ol class="mkt-list">
     <li><i class="d1"></i><div><span class="mlab">National potential</span><b>~12 lakh</b> working allopathic doctors in India<span>about ₹8,200 crore a year kept by 1Heath</span></div></li>
     <li><i class="d2"></i><div><span class="mlab">First region, our estimate</span><b>~66,000</b> doctors in small private clinics in the two Telugu states<span>about ₹440 crore a year kept by 1Heath; half of about 1.32 lakh registered doctors</span></div></li>
-    <li><i class="d3"></i><div><span class="mlab">Our target</span><b>4,000</b> doctors by year 3<span>about ₹27 crore a year kept by 1Heath</span></div></li>
+    <li><i class="d3"></i><div><span class="mlab">A size we plan for</span><b>1 lakh</b> doctors<span>about ₹667 crore a year kept by 1Heath, whenever it is reached</span></div></li>
   </ol>
   <figcaption id="mkt-cap" class="tiny" style="grid-column:1/-1;text-align:center">Our model: ₹66,660 a year kept per active doctor with 1Heath's own stock. Rings not to scale. <a href="/v2/1heath-go-to-market.html">How it is worked out</a></figcaption>
 </figure>
 
-<figure class="path" aria-labelledby="path-cap">
-  <div class="pchart" role="img" aria-label="Founder's case: doctors and yearly result. Year 1, 100 doctors, minus 3.4 crore. Year 2, 1,000, minus 6.9 crore. Year 3, 4,000, minus 9.3 crore. Year 4, 10,000, minus 5.3 crore. Year 5, 20,000, plus 4.9 crore.">
-    <div class="pc"><span class="pv neg" style="--h:44px">−₹3.4 cr</span><b>Year 1</b><span class="pd">100 doctors</span></div>
-    <div class="pc"><span class="pv neg" style="--h:89px">−₹6.9 cr</span><b>Year 2</b><span class="pd">1,000</span></div>
-    <div class="pc"><span class="pv neg" style="--h:120px">−₹9.3 cr</span><b>Year 3</b><span class="pd">4,000</span></div>
-    <div class="pc"><span class="pv neg" style="--h:68px">−₹5.3 cr</span><b>Year 4</b><span class="pd">10,000</span></div>
-    <div class="pc"><span class="pv pos" style="--h:63px">+₹4.9 cr</span><b>Year 5</b><span class="pd">20,000</span></div>
-  </div>
-  <figcaption id="path-cap" class="tiny" style="text-align:center;margin-top:12px">Yearly profit or loss in ₹ crore, and doctors at year end, in the founder's case: a scenario rather than a forecast. The cautious case, with reviewers' corrections, and the money needed to hold stock are on the <a href="/v2/1heath-business.html">business page</a>.</figcaption>
+<figure class="sizes" aria-labelledby="sizes-cap">
+  <ol class="szrow">
+    <li><b>1,000</b><span>doctors</span><em>₹0.6 to ₹1.2 cr</em><small>cautious: about ₹0 to ₹0.5 cr</small></li>
+    <li><b>10,000</b><span>doctors</span><em>₹11 to ₹14 cr</em><small>cautious: ₹4.9 to ₹8.1 cr</small></li>
+    <li><b>1 lakh</b><span>doctors</span><em>₹116 to ₹145 cr</em><small>cautious: ₹55 to ₹84 cr</small></li>
+    <li><b>10 lakh</b><span>doctors</span><em>₹1,160 to ₹1,450 cr</em><small>cautious: ₹550 to ₹840 cr</small></li>
+  </ol>
+  <figcaption id="sizes-cap" class="tiny" style="text-align:center;margin-top:12px">What is left each year after every running cost, before the team, with our own medical speech model and supply through partner stockists: founder's case, and the cautious case below it. Shown by size, not by year, because nobody knows how fast doctors will join. Our model. Sizes, costs on Sarvam and with 1Heath's own stock are on the <a href="/v2/1heath-business.html#path-h">business page</a>.</figcaption>
 </figure>
+<style>
+.sizes{margin:0 auto;max-width:900px}
+.szrow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.szrow li{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:22px 16px;text-align:center;display:flex;flex-direction:column;gap:2px;align-items:center}
+.szrow b{font-size:30px;letter-spacing:-.02em;line-height:1.1}
+.szrow span{font-size:14px;color:var(--muted)}
+.szrow em{font-style:normal;font-weight:700;font-size:18px;color:var(--ok);margin-top:10px}
+.szrow small{font-size:13px;color:var(--muted)}
+@media (max-width:860px){.szrow{grid-template-columns:1fr 1fr}}
+</style>
   </div>
 </section>
 
@@ -841,7 +850,7 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
     'Technical':{a:'#technical-h',q:[['What exists today?','A working prototype of the Android Doctor app. The front desk, pharmacy and patient apps and the shared record server are designed, not built.'],['How do you stop the AI from inventing things?','Rules decide; the model only phrases. A medicine name the system cannot match blocks signing, and a prescription line can come only from the doctor’s own words. The app never suggests a medicine.'],['What does the AI cost per visit?','About ₹3.09 on our 3.5 to 5 minute test consultations; a typical 2-minute visit would cost about ₹0.97 to ₹1.75 today. With our own medical speech model and the note drafted on the phone, about ₹0.06 to ₹0.35: estimated, not tested.']]},
     'Clinical':{a:'#clinical-h',q:[['Is it safe for patients?','Not yet shown. Before release: ethics committee approval, registration on the Clinical Trials Registry of India, and at least 50 consented real consultations each checked by an independent doctor.'],['What does the doctor still decide?','Everything clinical. The app records and checks what was said, flags clashes with the record, and never suggests a diagnosis or a medicine.'],['Which languages work?','The speech service supports English and 22 Indian languages (Assamese, Bengali, Bodo, Dogri, Gujarati, Hindi, Kannada, Kashmiri, Konkani, Maithili, Malayalam, Manipuri, Marathi, Nepali, Odia, Punjabi, Sanskrit, Santali, Sindhi, Tamil, Telugu and Urdu). 1Heath itself is tested only on simulated Hindi and Telugu so far.']]},
     'Business':{a:'#commercial-h',q:[['Who pays, and for what?','Doctors whose clinic has its own pharmacy pay a membership of ₹199 to ₹499 a month for cheaper medicines; the scribe, record and checks come included.'],['Will doctors really pay?','Doctors said they would not pay for software alone, but would pay a membership that gets their clinic pharmacy cheaper medicines. Nobody has paid yet.'],['Is there a conflict between helping write prescriptions and selling medicines?','Yes, and we treat it as the biggest ethical risk. The Doctor app never shows prices, brands or margins, and no doctor is ever paid for sales.']]},
-    'Finance':{a:'#finance-h',q:[['How much does it lose, and when is it profitable?','Both cases lose ₹6 to ₹7 crore a year at 1,000 doctors. The founder’s case loses about ₹20 crore over five years and makes about ₹4.9 crore in year 5; the cautious case is still losing in year 5.'],['Which assumptions move the result most?','The AI cost per visit and the supply margin. The membership price barely moves it.'],['Can we check the model ourselves?','Yes. The full model is a short Python file you can run.']]},
+    'Finance':{a:'#finance-h',q:[['Is it profitable, and when?','We show it by size, not by year, because nobody knows how fast doctors will join. With our own speech model, what is left after running costs is about ₹11 to ₹14 crore a year at 10,000 doctors and ₹116 to ₹145 crore at 1 lakh in the founder’s case, before the team; on today’s speech service it is close to zero. The money needed depends mostly on how fast speech moves to our own model.'],['Which assumptions move the result most?','The AI cost per visit and the supply margin. The membership price barely moves it.'],['Can we check the model ourselves?','Yes. The full model is a short Python file you can run.']]},
     'Legal':{a:'#legal-h',q:[['Is it a medical device?','Probably, for the safety checks. We will ask CDSCO in writing before any real patient.'],['Are you compliant with the DPDP Act?','Not yet; nothing real is collected. The consent flow and breach plans are designed to meet the Act and its 2025 Rules.'],['Is the company incorporated?','Not yet. Incorporation, with the code and the name assigned to the company, comes before any investment.']]},
     'Market':{a:'#market-h',q:[['How big is the market?','About 12 lakh working allopathic doctors in India (our estimate), and a target of 4,000 doctors in three years.'],['Why won’t Eka Care or HealthPlix win?','They may. 1Heath must win on accuracy measured in real clinics, every system of medicine on one record, and the signed prescription reaching the pharmacy and patient.'],['What is the moat?','Not proven yet. The candidates each depend on the pilot.']]}
   };
