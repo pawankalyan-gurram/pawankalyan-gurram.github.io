@@ -22,9 +22,9 @@
 <meta name="color-scheme" content="light dark">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="format-detection" content="telephone=no">
-<link rel="icon" href="/favicon.ico" sizes="32x32">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico?v=5" sizes="32x32">
+<link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -498,8 +498,9 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
 @media (max-width:900px){header{position:relative!important;top:auto!important}html{scroll-padding-top:1rem!important}}
 @media (max-width:400px){.nav{gap:0!important}.nav a{padding:6px 8px!important}}
 </style>
-<meta name="build" content="96a43ee61cc6"><script>(function(){var m=document.querySelector('meta[name=build]'),cur=m&&m.content;if(!cur||cur.indexOf('__')===0||!window.fetch)return;var was=null;try{var u=new URL(location.href);was=u.searchParams.get('fresh');if(was!==null){u.searchParams.delete('fresh');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}var K='pk-fresh',hid=0,busy=0;function check(){if(busy)return;busy=1;fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(!j||!j.v||j.v===cur||j.v===was)return;var t=null;try{t=JSON.parse(sessionStorage.getItem(K))}catch(e){}if(t&&t.v===j.v&&Date.now()-t.at<120000)return;try{sessionStorage.setItem(K,JSON.stringify({v:j.v,at:Date.now()}))}catch(e){}var plain=location.href.split('#')[0],next=location.pathname+(location.search?location.search+'&':'?')+'fresh='+j.v+location.hash;fetch(plain,{cache:'reload'}).catch(function(){}).then(function(){location.replace(next)})}).catch(function(){busy=0})}check();addEventListener('pageshow',function(e){if(e.persisted)check()});document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>30000)check()});addEventListener('online',check)})();</script>
+<meta name="build" content="641d160870e5"><script>(function(){var m=document.querySelector('meta[name=build]'),cur=m&&m.content;if(!cur||cur.indexOf('__')===0||!window.fetch)return;var was=null;try{var u=new URL(location.href);was=u.searchParams.get('fresh');if(was!==null){u.searchParams.delete('fresh');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}var K='pk-fresh',hid=0,busy=0;function check(){if(busy)return;busy=1;fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(!j||!j.v||j.v===cur||j.v===was)return;var t=null;try{t=JSON.parse(sessionStorage.getItem(K))}catch(e){}if(t&&t.v===j.v&&Date.now()-t.at<120000)return;try{sessionStorage.setItem(K,JSON.stringify({v:j.v,at:Date.now()}))}catch(e){}var plain=location.href.split('#')[0],next=location.pathname+(location.search?location.search+'&':'?')+'fresh='+j.v+location.hash;fetch(plain,{cache:'reload'}).catch(function(){}).then(function(){location.replace(next)})}).catch(function(){busy=0})}check();addEventListener('pageshow',function(e){if(e.persisted)check()});document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>30000)check()});addEventListener('online',check)})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Pawan Kalyan", "alternateName": "Pavan Kumar Gurram", "url": "https://pawankalyan.dev/", "image": "https://pawankalyan.dev/pawan-kalyan.jpg", "jobTitle": "ML/AI Engineer \u00b7 Founder, 1Heath", "sameAs": ["https://github.com/pawankalyan-gurram", "https://www.linkedin.com/in/pavankumar-gurram/", "https://www.instagram.com/pawan_kalyan.official/"]}</script>
+<style id="brand-mark">.brand .mark{background:#1A5FD1!important;color:#fff!important}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -537,13 +538,13 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
   </div>
 </section>
 
-<section class="tight" id="film" aria-label="Film" style="padding-top:8px" hidden>
+<section class="tight" id="film" aria-label="Film" style="padding-top:8px" data-film="off" hidden>
   <div class="wrap">
     <div class="film" data-state="none" id="filmBox">
       <span class="ftag">Illustrative film · fictional patients</span>
       <video id="filmVideo" playsinline muted preload="none" aria-label="1Heath in 90 seconds" crossorigin="anonymous">
         <source src="/media/film.mp4" type="video/mp4">
-        <track kind="captions" src="/media/film.en.vtt" srclang="en" label="English" default>
+        <track kind="captions" src="/media/film.en.vtt" srclang="en" label="English">
       </video>
       <div class="poster" aria-hidden="false">
         <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -873,8 +874,9 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
   var box=document.getElementById('filmBox'),v=document.getElementById('filmVideo');
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches||!!(navigator.connection&&navigator.connection.saveData);
   function ready(){box.setAttribute('data-state','ready');}
-  fetch('/media/film.mp4',{method:'HEAD'}).then(function(r){
-    if(!r.ok)return; document.getElementById('film').hidden=false; v.preload='metadata'; v.load(); ready();
+  /* the film shows only when the section is switched on: set data-film="on" after uploading /media/film.mp4 and film.en.vtt */
+  (document.getElementById('film').getAttribute('data-film')==='on'?fetch('/media/film.mp4',{method:'HEAD'}):Promise.resolve({ok:false})).then(function(r){
+    if(!r.ok)return; document.getElementById('film').hidden=false; v.preload='metadata'; v.load(); if(v.textTracks[0])v.textTracks[0].mode='showing'; ready();
     if(!reduce&&'IntersectionObserver' in window){
       new IntersectionObserver(function(es){es.forEach(function(e){
         if(e.intersectionRatio>=.5){v.play().catch(function(){});}else{v.pause();}
