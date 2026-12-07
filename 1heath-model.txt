@@ -119,59 +119,13 @@ impact_res = {
         'deaths_avoided': summ(deaths_in * eff), 'severe_avoided': summ(sev_out * eff), 'incidents_avoided': summ(inc_out * eff)},
 }
 
-# ---------------- Revenue ----------------
-# SUPERSEDED on 23 Nov 2026: the business cases now live in business_v2.py
-# (published as /1heath-business-model.txt). Kept for history only.
-def revenue(case, D=1000):
-    a = REV[case]
-    plan    = D * 168.64 * 12
-    med_gmv = D * a['attach'] * a['gmv_month'] * 12
-    medrev  = med_gmv * a['take']
-    labs    = D * k * a['p_test'] * a['p_book'] * a['aov'] * a['fee']
-    rev     = plan + medrev + labs
-    speech  = D * k * 2.58 * 0.81          # 2.58 min a consult (dossier: Rs1.16cr at Rs0.50/min, 1,000 doctors) x Rs0.81/min measured
-    llm     = D * k * a['llm']             # Rs1-4 a consultation for the drafting model (review C3)
-    var     = speech + llm
-    fixed   = a['other']
-    op      = rev - var - fixed
-    contrib_m = (rev - var) / D / 12
-    payback = a['cac'] / contrib_m if contrib_m > 0 else None
-    be = fixed / ((rev - var) / D) if rev > var else None
-    return dict(plan=plan, med_gmv=med_gmv, medrev=medrev, labs=labs, rev=rev, speech=speech, llm=llm,
-                fixed=fixed, op=op, rev_per_doc=rev / D, contrib_month=contrib_m, payback_months=payback, breakeven_doctors=be)
+# The business cases are in a separate file: /1heath-business-model.txt (run it to reproduce the business page).
 
-REV = {
-    'conservative': dict(attach=0.3, gmv_month=40_000, take=0.025, p_test=0.15, p_book=0.10, aov=600, fee=0.10,
-                         llm=1.0, other=2.66e7, cac=20_000),
-    'plan':         dict(attach=0.6, gmv_month=150_000, take=0.06, p_test=0.20, p_book=0.15, aov=700, fee=0.10,
-                         llm=2.0, other=3.60e7, cac=20_000),
-}
-rev_res = {k_: revenue(k_) for k_ in REV}
+res = dict(burden=burden, central=c, impact=impact_res, inputs=dict(k=k, vpp=vpp, cov=cov_by_year))
 
-# Five-year path (targets, not forecasts): active doctors at year end
-path_doctors = [100, 1000, 4000, 10000, 20000]
-def five_year(case):
-    out, prev = [], 0
-    r = rev_res[case]
-    for y, d in enumerate(path_doctors, 1):
-        avg = (prev + d) / 2
-        scale_fixed = r['fixed'] * max(avg, 1000) / 1000 ** 1 if False else r['fixed'] * (avg / 1000) ** 0.6  # fixed costs grow sub-linearly. ASSUMPTION
-        revenue_y = r['rev_per_doc'] * avg
-        var_y = (r['speech'] + r['llm']) / 1000 * avg
-        cac_y = (d - prev) * REV[case]['cac']
-        out.append(dict(year=y, doctors_end=d, doctors_avg=avg, revenue=revenue_y, op=revenue_y - var_y - scale_fixed,
-                        acquisition=cac_y))
-        prev = d
-    return out
-path = {k_: five_year(k_) for k_ in REV}
-
-res = dict(burden=burden, central=c, impact=impact_res, revenue=rev_res, path=path,
-           inputs=dict(k=k, vpp=vpp, cov=cov_by_year))
-json.dump(res, open('model/results.json', 'w'), indent=1)
-
-def cr(x): return f"Rs {x/1e7:,.2f} cr"
 def n(x): return f"{x:,.0f}"
 if __name__ == '__main__':
+    import os
     print('== BURDEN (median [90% interval]) ==')
     for key, v in burden.items():
         print(f"{key:24s} {n(v['median']) if v['median']>1 else round(v['median'],3)}  [{n(v['p5']) if v['p5']>1 else round(v['p5'],3)} - {n(v['p95']) if v['p95']>1 else round(v['p95'],3)}]")
@@ -179,34 +133,5 @@ if __name__ == '__main__':
     print('== IMPACT ==')
     for key, v in impact_res.items():
         print(key, {k2: (n(v2['median']) + f" [{n(v2['p5'])}-{n(v2['p95'])}]" if isinstance(v2, dict) else n(v2)) for k2, v2 in v.items()})
-    print('== REVENUE at 1,000 doctors ==')
-    for key, v in rev_res.items():
-        print(key, {k2: (cr(v2) if isinstance(v2, float) and abs(v2) > 1e5 else (round(v2, 1) if v2 is not None else None)) for k2, v2 in v.items()})
-    print('== FIVE-YEAR PATH ==')
-    for key, v in path.items():
-        for row in v:
-            print(key, row['year'], row['doctors_end'], cr(row['revenue']), 'op', cr(row['op']), 'acq', cr(row['acquisition']))
-
-# ---------------- Sensitivity: operating result at 1,000 doctors ----------------
-def op_with(case, **over):
-    saved = dict(REV[case]); REV[case].update(over)
-    r = revenue(case); REV[case].clear(); REV[case].update(saved)
-    return r['op']
-sens = {}
-for case in REV:
-    base = rev_res[case]['op']
-    sens[case] = {
-        'base': base,
-        'take_plus1pt': op_with(case, take=REV[case]['take'] + 0.01) - base,
-        'attach_plus10pt': op_with(case, attach=REV[case]['attach'] + 0.1) - base,
-        'gmv_plus50k': op_with(case, gmv_month=REV[case]['gmv_month'] + 50_000) - base,
-        'llm_zero': op_with(case, llm=0) - base,
-    }
-    # speech cost halved
-    sens[case]['speech_half'] = rev_res[case]['speech'] / 2
-res['sensitivity'] = sens
-json.dump(res, open('model/results.json', 'w'), indent=1)
-if __name__ == '__main__':
-    print('== SENSITIVITY (change in operating result, Rs cr) ==')
-    for case, v in sens.items():
-        print(case, {k_: round(x / 1e7, 2) for k_, x in v.items()})
+    if os.path.isdir('model'):
+        json.dump(res, open('model/results.json', 'w'), indent=1)

@@ -1,67 +1,53 @@
-# 1Heath business model v6 (24 Nov 2026), after the second outside review (Gemini and ChatGPT), checked at source.
-# Changes from v5: medicine sales counted in full as revenue when 1Heath owns the stock (Ind AS 115, principal);
-# money tied up in stock counted on doctors at year end, at 60 to 75 days (Entero ran 68 days in FY26);
-# lower inputs: share of doctors paying, clinics with a counter that order, monthly buying, shares, fee per order,
-# labs; 7,500 scribed visits a doctor a year in the plan case; higher pay for clinical and senior staff; a line for
-# medical-device software compliance (CDSCO guidance of July 2026); a slower ramp to 10,000 doctors in year 5.
-CR=1e7; L=1e5; GST=1.18; PAYFEE=0.0236
-# Two cases. 'founder': what the founder heard from doctors in the field. 'cautious': the outside reviewers' corrections.
-cases={
- 'founder': dict(price=299,pay=0.7,clinics=0.7,buy=150000,p_share=0.60,orders=8,fee=100,own_share=0.35,gross=0.13,dist=0.10,wc=60,labs=40,lab_m=15000,ai=1.50,visits=9000,wa=51),
- 'cautious':dict(price=299,pay=0.6,clinics=0.5,buy=100000,p_share=0.50,orders=6,fee=75,own_share=0.25,gross=0.13,dist=0.10,wc=60,labs=30,lab_m=15000,ai=1.50,visits=7500,wa=51),
+# 1Heath business model v7 (7 December 2026). Run with: python3 1heath-business-model.txt
+# Reproduces every figure on pawankalyan.dev/1heath-business (supply through partner stockists, no stock held).
+# Changes from v6: maker service fee added (3% founder's case, 2% cautious, on the makers' share of orders);
+# WhatsApp at Meta's utility rate of Rs 0.115 a message before GST, 9 in 10 visits sent (was Rs 51 a doctor a month);
+# one-year cost sheet at 1,000 doctors with a core team of up to 10 (Rs 5.03 crore).
+CR = 1e7; GST = 1.18; PAYFEE = 0.0236; MSG = 0.115; SENT = 0.9
+cases = {
+ 'founder':  dict(pay=.7, clinics=.7, buy=150000, share=.6, orders=8, fee=100, mk_share=.3, mk_fee=.03, labs=40, lab_m=15000, visits=9000, ai=1.50, price=299),
+ 'cautious': dict(pay=.6, clinics=.5, buy=100000, share=.5, orders=6, fee=75,  mk_share=.2, mk_fee=.02, labs=30, lab_m=15000, visits=7500, ai=1.50, price=299),
 }
-RAMP={'founder':[100,1000,4000,10000,20000],'cautious':[100,1000,3000,6000,10000]}
-people={'Engineering, AI and data':([6,12,18,26,34],20),'Clinical team (doctors, pharmacist, safety lead)':([2,3,5,6,8],35),
-        'Field sales and clinic onboarding':([1,6,12,20,30],6),'Support for doctors and pharmacies':([1,4,8,14,22],4.5),
-        'Management, finance and admin':([1,2,3,5,6],40)}
-other={'Cloud servers and storage':[10,25,50,90,140],'Security, privacy, medical-device software compliance':[20,60,70,80,90],
-       'Hardware':[10,10,15,20,25],'Software and tools':[5,10,18,28,40],'Legal and accounts':[20,30,40,50,60],
-       'Insurance':[3,8,12,18,25],'Office':[6,15,25,40,60],'Launch, events, institution visits, marketing':[15,60,100,150,200]}
-def fixed(y): return sum(n[y-1]*c for n,c in people.values())*L + sum(v[y-1] for v in other.values())*L
-def year(c,route,d=1000,ai=None):
-    ai=c['ai'] if ai is None else ai
-    subs=d*c['pay']*c['price']/GST*12; lab=c['labs']*d/1000*c['lab_m']*12
-    if route=='own':
-        sales=d*c['clinics']*c['buy']*c['own_share']*12; gp=sales*c['gross']; dist=sales*c['dist']; fees=0
-    else:
-        sales=d*c['clinics']*c['buy']*c['p_share']*12; gp=0; dist=0; fees=d*c['clinics']*c['orders']*12*c['fee']
-    rev_full=subs+lab+fees+(sales if route=='own' else 0)        # revenue as reported (Ind AS 115)
-    contrib_in=subs+lab+fees+gp                                    # what 1Heath keeps before its own costs
-    aic=d*c['visits']*ai; wa=d*c['wa']*12; pay=d*c['pay']*c['price']*12*PAYFEE
-    var=dist+aic+wa+pay
-    return dict(subs=subs,lab=lab,fees=fees,sales=sales,gp=gp,rev=rev_full,keep=contrib_in,dist=dist,ai=aic,wapay=wa+pay,var=var)
-def wc(c,d): return d*c['clinics']*c['buy']*c['own_share']*12/365*c['wc']
-if __name__=='__main__':
-    for y in range(1,6): print(f'fixed year {y}: {fixed(y)/CR:.2f} cr; people {sum(n[y-1] for n,_ in people.values())}')
-    for k,(n,c) in people.items(): print(f'  {k}: {n[1]} × ₹{c}L = {n[1]*c/100:.2f}')
-    for k,v in other.items(): print(f'  {k}: {v[1]/100:.2f}')
-    F=fixed(2)
-    for n,c in cases.items():
-        for r in ('partner','own'):
-            y=year(c,r); res=y['keep']-y['var']-F; con=(y['keep']-y['var'])/1000
-            print(f'\n{n}/{r}: '+', '.join(f'{k} {v/CR:.2f}' for k,v in y.items())+f' | fixed {F/CR:.2f} result {res/CR:+.2f} | per doctor/mo ₹{con/12:,.0f} | breakeven {F/con if con>0 else float("nan"):,.0f} | wc {wc(c,1000)/CR:.2f}')
-    for n,c in cases.items():
-        moved=c['buy']*c['p_share']; print(f'{n}: ordered ₹{moved:,.0f}/mo, 5% saving ₹{moved*0.05:,.0f}')
-    def five(case,ai_path,own_from=4,label=''):
-        ends=RAMP[case]; starts=[0]+ends[:-1]
-        tot=0; worst=0; print('\nfive-year',case,label)
-        for i in range(1,6):
-            c=cases[case]; r='own' if i>=own_from else 'partner'; a=(starts[i-1]+ends[i-1])/2
-            y=year(c,r,d=a,ai=ai_path[i-1])
-            keep,var,rev=(0,y['ai']+y['wapay'],0) if i==1 else (y['keep'],y['var'],y['rev'])
-            res=keep-var-fixed(i); tot+=res; worst=min(worst,tot)
-            w=wc(c,ends[i-1]) if r=='own' else 0
-            print(f' Y{i} {r:7s} end {ends[i-1]:>6,} revenue {rev/CR:7.2f} kept {keep/CR:6.2f} var {var/CR:6.2f} fixed {fixed(i)/CR:6.2f} result {res/CR:+6.2f} cum {tot/CR:+7.2f} wc_end {w/CR:6.2f}')
-        print(f' cumulative {tot/CR:+.2f}; deepest {worst/CR:+.2f}')
-    for cs in cases:
-        five(cs,[1.5,1.5,1.0,0.75,0.5],label='own stock from year 4, AI falls')
-        five(cs,[1.5]*5,label='AI flat')
-        five(cs,[1.5,1.5,1.0,0.75,0.5],own_from=9,label='partner only')
-        five(cs,[3.09]*5,label='AI at the measured ₹3.09, flat')
-        five(cs,[3.09,3.09,2.5,2.0,1.5],label='AI from measured ₹3.09 falling to ₹1.50')
-    c=cases['founder']
-    def r(route,**k): y=year(dict(c,**k),route); return (y['keep']-y['var']-fixed(2))/CR
-    b={x:r(x) for x in ('partner','own')}
-    print('\nlevers')
-    for route,k,v in [('own','gross',0.16),('own','gross',0.10),('own','own_share',0.40),('partner','fee',150),('partner','ai',1.0),('partner','price',499),('partner','price',199),('own','dist',0.12),('partner','visits',9000),('partner','labs',40)]:
-        print(f' {route} {k}={v}: {r(route,**{k:v})-b[route]:+.2f}')
+# Inputs, in words: share of doctors paying the membership; share of clinics with a counter that order; what that pharmacy
+# buys a month from everyone; share it orders through 1Heath; orders a month; fixed fee per order paid by the stockist;
+# small and mid-size makers' share of order value and their service fee; labs per 1,000 doctors and their flat monthly fee;
+# AI-scribed visits per doctor a year and the AI cost per visit on Sarvam; membership price including GST.
+FIXED = {'Core team, up to 10 people': 2.60, 'Partner onboarding and doctor support': 0.25, 'Cloud servers and storage': 0.25,
+         'Security, privacy, medical-device software compliance': 0.60, 'Hardware': 0.10, 'Software and tools': 0.10,
+         'Legal and accounts': 0.30, 'Insurance': 0.08, 'Office': 0.15, 'Launch, events, institution visits, marketing': 0.60}
+
+def year(c, d=1000):
+    ordered = d * c['clinics'] * c['buy'] * c['share'] * 12          # order value; the money goes to the stockist
+    r = dict(stockist_fees=d * c['clinics'] * c['orders'] * 12 * c['fee'],
+             maker_fees=ordered * c['mk_share'] * c['mk_fee'],
+             lab_fees=c['labs'] * d / 1000 * c['lab_m'] * 12,
+             memberships=d * c['pay'] * c['price'] / GST * 12,
+             ai=d * c['visits'] * c['ai'],
+             whatsapp=d * c['visits'] * SENT * MSG,
+             payment_fees=d * c['pay'] * c['price'] * 12 * PAYFEE)
+    r = {k: v / CR for k, v in r.items()}
+    r['order_value'] = ordered / CR
+    r['revenue'] = r['stockist_fees'] + r['maker_fees'] + r['lab_fees'] + r['memberships']
+    r['before_fixed'] = r['revenue'] - r['ai'] - r['whatsapp'] - r['payment_fees']
+    r['result'] = r['before_fixed'] - sum(FIXED.values())
+    return r
+
+if __name__ == '__main__':
+    print('Fixed cost sheet at 1,000 doctors: Rs %.2f crore' % sum(FIXED.values()))
+    c = cases['founder']; order = c['buy'] * c['share'] / c['orders']; mk = order * c['mk_share'] * c['mk_fee']
+    print('One order: Rs %.0f; stockist fee Rs %d; maker fee Rs %.2f; revenue Rs %.2f (%.2f%% of the order)' % (order, c['fee'], mk, c['fee'] + mk, (c['fee'] + mk) / order * 100))
+    print('One clinic a month: routes Rs %.0f in %d orders; saves Rs %.0f at 5%% lower prices; 1Heath revenue Rs %.0f' % (c['buy'] * c['share'], c['orders'], c['buy'] * c['share'] * .05, c['orders'] * (c['fee'] + mk)))
+    for name, c in cases.items():
+        y = year(c); per = y['revenue'] * CR / 1000
+        print('\n%s case, 1,000 active doctors, one year (Rs crore):' % name)
+        for k in ('order_value', 'revenue', 'stockist_fees', 'maker_fees', 'lab_fees', 'memberships', 'ai', 'whatsapp', 'payment_fees', 'before_fixed', 'result'):
+            print('  %-14s %7.2f' % (k, y[k]))
+        print('  revenue per active doctor: Rs %.0f a year (Rs %.0f a month)' % (per, per / 12))
+        print('  left per doctor a month after AI, WhatsApp and payment fees: Rs %.0f' % (y['before_fixed'] * CR / 1000 / 12))
+        if y['before_fixed'] > 0: print('  break-even on Sarvam: about %.0f doctors' % (sum(FIXED.values()) / y['before_fixed'] * 1000))
+        print('  without lab fees: %.2f; without maker fees: %.2f' % (y['result'] - y['lab_fees'], y['result'] - y['maker_fees']))
+        for d in (1e3, 1e4, 1e5, 1e6): print('  kept by 1Heath at %9s doctors: Rs %.1f crore' % (f'{d:,.0f}', year(c, d)['revenue']))
+    base = year(cases['founder'])['result']
+    print('\nLevers, founder\'s case at 1,000 doctors (change in result, Rs crore):')
+    for k, v in [('ai', 1.0), ('mk_fee', .05), ('fee', 150), ('mk_share', .4), ('price', 499), ('price', 199), ('mk_fee', .01), ('pay', .4)]:
+        print('  %s = %s: %+.2f' % (k, v, year(dict(cases['founder'], **{k: v}))['result'] - base))
