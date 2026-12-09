@@ -2,7 +2,7 @@
 <html>
 <head>
 <meta charset="utf-8">
-<meta name="build" content="e666a8c94c99"><script>(function(){var m=document.querySelector('meta[name=build]'),cur=m&&m.content;if(!cur||cur.indexOf('__')===0||!window.fetch)return;var was=null;try{var u=new URL(location.href);was=u.searchParams.get('fresh');if(was!==null){u.searchParams.delete('fresh');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}var K='pk-fresh',hid=0,busy=0;function check(){if(busy)return;busy=1;fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(!j||!j.v||j.v===cur||j.v===was)return;var t=null;try{t=JSON.parse(sessionStorage.getItem(K))}catch(e){}if(t&&t.v===j.v&&Date.now()-t.at<120000)return;try{sessionStorage.setItem(K,JSON.stringify({v:j.v,at:Date.now()}))}catch(e){}var plain=location.href.split('#')[0],next=location.pathname+(location.search?location.search+'&':'?')+'fresh='+j.v+location.hash;fetch(plain,{cache:'reload'}).catch(function(){}).then(function(){location.replace(next)})}).catch(function(){busy=0})}check();addEventListener('pageshow',function(e){if(e.persisted)check()});document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>30000)check()});addEventListener('online',check)})();</script>
+<meta name="build" content="639740bbf956"><script>(function(){var m=document.querySelector('meta[name=build]'),cur=m&&m.content;if(!cur||cur.indexOf('__')===0||!window.fetch)return;var was=null;try{var u=new URL(location.href);was=u.searchParams.get('fresh');if(was!==null){u.searchParams.delete('fresh');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}var K='pk-fresh',hid=0,busy=0;function check(){if(busy)return;busy=1;fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(!j||!j.v||j.v===cur||j.v===was)return;var t=null;try{t=JSON.parse(sessionStorage.getItem(K))}catch(e){}if(t&&t.v===j.v&&Date.now()-t.at<120000)return;try{sessionStorage.setItem(K,JSON.stringify({v:j.v,at:Date.now()}))}catch(e){}var plain=location.href.split('#')[0],next=location.pathname+(location.search?location.search+'&':'?')+'fresh='+j.v+location.hash;fetch(plain,{cache:'reload'}).catch(function(){}).then(function(){location.replace(next)})}).catch(function(){busy=0})}check();addEventListener('pageshow',function(e){if(e.persisted)check()});document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>30000)check()});addEventListener('online',check)})();</script>
 <title>1Heath prototype (design study) · Pawan Kalyan</title>
 <link rel="icon" href="/favicon.ico?v=5" sizes="32x32">
 <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
@@ -3484,50 +3484,50 @@ const PD_SUP={
  vayu:{name:'Vayu Pharma Direct',credit:0,limit:0,used:0}};
 const PD_PHARMA=[
  {id:'dolo',etaHrs:6,brand:'PYRANOL 650',mol:'Paracetamol 650 mg',co:'Nirmaya Pharma',pack:'15 tablets',
-  ptr:22.00,mrp:31.50,gst:12,scheme:{buy:10,free:2,ends:'2 Sep'},eta:'Today by 7 pm',
+  ptr:22.00,mrp:31.50,gst:5,scheme:{buy:10,free:2,ends:'2 Sep'},eta:'Today by 7 pm',
   moq:10,stock:'in',expiry:'Aug 2028',sup:'balaji',often:1},
  {id:'calpol',ago:90,etaHrs:20,brand:'CALPOL 650',mol:'Paracetamol 650 mg',co:'Vedanta Life Sciences',pack:'15 tablets',
-  ptr:23.40,mrp:32.00,gst:12,scheme:null,eta:'Tomorrow by 11 am',
+  ptr:23.40,mrp:32.00,gst:5,scheme:null,eta:'Tomorrow by 11 am',
   moq:5,stock:'in',expiry:'Mar 2029',sup:'balaji'},
  {id:'pacimol',ago:90,etaHrs:96,brand:'PACIMOL 650',mol:'Paracetamol 650 mg',co:'Krishcare Labs',pack:'15 tablets',
-  ptr:19.80,mrp:30.00,gst:12,scheme:{buy:10,free:1,ends:'14 Sep'},eta:'4 days \u00b7 Delhi',
+  ptr:19.80,mrp:30.00,gst:5,scheme:{buy:10,free:1,ends:'14 Sep'},eta:'4 days \u00b7 Delhi',
   moq:30,stock:'low',expiry:'Nov 2027',sup:'vayu',loc:'Delhi',priceUp:1.20,priceOn:'11 Aug'},
  {id:'febrinil',ago:5,etaHrs:6,brand:'FEBRINIL 650',mol:'Paracetamol 650 mg',co:'Aarogya Remedies',pack:'10 tablets',
-  ptr:12.60,mrp:19.50,gst:12,scheme:{buy:5,free:1,ends:'7 Sep'},eta:'Today by 7 pm \u00b7 Hyd',
+  ptr:12.60,mrp:19.50,gst:5,scheme:{buy:5,free:1,ends:'7 Sep'},eta:'Today by 7 pm \u00b7 Hyd',
   moq:20,stock:'in',expiry:'Jun 2029',sup:'balaji',launch:'Trial pack \u00b7 2 strips free'},
  {id:'vono',ago:9,etaHrs:20,brand:'VONORISE 20',mol:'Vonoprazan 20 mg',co:'Deccan Pharmaceuticals',pack:'14 tablets',
-  ptr:168.00,mrp:240.00,gst:12,scheme:null,eta:'Tomorrow by 11 am',moq:5,stock:'in',expiry:'Mar 2028',sup:'balaji'},
+  ptr:168.00,mrp:240.00,gst:5,scheme:null,eta:'Tomorrow by 11 am',moq:5,stock:'in',expiry:'Mar 2028',sup:'balaji'},
  {id:'bari',ago:12,etaHrs:48,brand:'BARICINIX 4',mol:'Baricitinib 4 mg',co:'Nirmaya Pharma',pack:'14 tablets',
-  ptr:2180.00,mrp:2990.00,gst:12,scheme:null,eta:'2 days',moq:2,stock:'in',expiry:'Nov 2027',sup:'gma',h1:1},
+  ptr:2180.00,mrp:2990.00,gst:5,scheme:null,eta:'2 days',moq:2,stock:'in',expiry:'Nov 2027',sup:'gma',h1:1},
  {id:'pan',ago:90,etaHrs:6,brand:'PAN 40',mol:'Pantoprazole 40 mg',co:'Deccan Pharmaceuticals',pack:'15 tablets',
-  ptr:88.20,mrp:127.50,gst:12,scheme:{buy:10,free:2,ends:'2 Sep'},eta:'Today by 7 pm',
+  ptr:88.20,mrp:127.50,gst:5,scheme:{buy:10,free:2,ends:'2 Sep'},eta:'Today by 7 pm',
   moq:10,stock:'in',expiry:'Aug 2028',sup:'balaji',often:1},
  {id:'aug',ago:90,etaHrs:20,brand:'AUGMENTIN 625',mol:'Amoxicillin 500 mg + clavulanic acid 125 mg',co:'Suraksha Biotech',pack:'10 tablets',
-  ptr:148.40,mrp:213.00,gst:12,scheme:null,eta:'Tomorrow by 11 am',
+  ptr:148.40,mrp:213.00,gst:5,scheme:null,eta:'Tomorrow by 11 am',
   moq:5,stock:'in',expiry:'Jun 2028',sup:'gma',h1:1},
  {id:'cotri',ago:90,etaHrs:null,brand:'SEPTRAN DS',mol:'Cotrimoxazole 800 mg + 160 mg',co:'Vedanta Life Sciences',pack:'10 tablets',
-  ptr:38.60,mrp:55.00,gst:12,scheme:null,eta:'\u2014',
+  ptr:38.60,mrp:55.00,gst:5,scheme:null,eta:'\u2014',
   moq:10,stock:'out',expiry:'\u2014',sup:'gma',h1:1},
  {id:'insu',ago:90,etaHrs:20,brand:'HUMASURE 30/70',mol:'Human insulin 40 IU/mL',co:'Nirmaya Pharma',pack:'10 mL vial',
   ptr:132.00,mrp:178.00,gst:5,scheme:null,eta:'Tomorrow by 11 am',
   moq:5,stock:'in',expiry:'Feb 2028',sup:'balaji',cold:1},
  {id:'alpz',ago:90,etaHrs:null,brand:'ALPRAX 0.5',mol:'Alprazolam 0.5 mg',co:'Deccan Pharmaceuticals',pack:'15 tablets',
-  ptr:26.80,mrp:38.00,gst:12,scheme:null,eta:'\u2014',
+  ptr:26.80,mrp:38.00,gst:5,scheme:null,eta:'\u2014',
   moq:0,stock:'in',expiry:'Jan 2029',sup:'gma',sx:1}];
 // Six suppliers of one molecule, including a Delhi manufacturer shipping into Telangana.
 PD_PHARMA.push(
- {id:'pyri',ago:3,etaHrs:6,brand:'PYRIGESIC 650',mol:'Paracetamol 650 mg',co:'Aarogya Remedies',pack:'15 tablets',ptr:11.90,mrp:28.00,gst:12,scheme:{buy:10,free:1,ends:'20 Sep'},eta:'Today by 7 pm \u00b7 Hyd',
+ {id:'pyri',ago:3,etaHrs:6,brand:'PYRIGESIC 650',mol:'Paracetamol 650 mg',co:'Aarogya Remedies',pack:'15 tablets',ptr:11.90,mrp:28.00,gst:5,scheme:{buy:10,free:1,ends:'20 Sep'},eta:'Today by 7 pm \u00b7 Hyd',
   moq:50,stock:'in',expiry:'Jan 2029',sup:'balaji',loc:'Telangana'},
- {id:'paracip',ago:28,etaHrs:6,brand:'PARACIP 650',mol:'Paracetamol 650 mg',co:'Krishcare Labs',pack:'10 tablets',ptr:13.80,mrp:20.00,gst:12,scheme:null,eta:'Today by 7 pm \u00b7 Hyd distributor',
+ {id:'paracip',ago:28,etaHrs:6,brand:'PARACIP 650',mol:'Paracetamol 650 mg',co:'Krishcare Labs',pack:'10 tablets',ptr:13.80,mrp:20.00,gst:5,scheme:null,eta:'Today by 7 pm \u00b7 Hyd distributor',
   moq:10,stock:'in',expiry:'Jul 2028',sup:'balaji',loc:'Telangana'},
- {id:'glyco',ago:40,etaHrs:6,brand:'GLYCOMET 500',mol:'Metformin 500 mg',co:'Deccan Pharmaceuticals',pack:'20 tablets',ptr:24.10,mrp:34.00,gst:12,scheme:{buy:10,free:1,ends:'30 Sep'},eta:'Today by 7 pm \u00b7 Hyd distributor',
+ {id:'glyco',ago:40,etaHrs:6,brand:'GLYCOMET 500',mol:'Metformin 500 mg',co:'Deccan Pharmaceuticals',pack:'20 tablets',ptr:24.10,mrp:34.00,gst:5,scheme:{buy:10,free:1,ends:'30 Sep'},eta:'Today by 7 pm \u00b7 Hyd distributor',
   moq:10,stock:'in',expiry:'Oct 2028',sup:'balaji',loc:'Telangana'},
- {id:'telma',ago:60,etaHrs:20,brand:'TELMA 40',mol:'Telmisartan 40 mg',co:'Nirmaya Pharma',pack:'15 tablets',ptr:98.40,mrp:139.00,gst:12,scheme:null,eta:'Tomorrow by 11 am \u00b7 Hyd distributor',
+ {id:'telma',ago:60,etaHrs:20,brand:'TELMA 40',mol:'Telmisartan 40 mg',co:'Nirmaya Pharma',pack:'15 tablets',ptr:98.40,mrp:139.00,gst:5,scheme:null,eta:'Tomorrow by 11 am \u00b7 Hyd distributor',
   moq:5,stock:'in',expiry:'May 2028',sup:'gma',loc:'Telangana'},
- {id:'minox5',ago:18,etaHrs:20,brand:'MINTOP 5%',mol:'Minoxidil 5% solution',co:'Deccan Pharmaceuticals',pack:'60 mL',ptr:512.00,mrp:690.00,gst:12,scheme:{buy:5,free:1,ends:'15 Sep'},eta:'Tomorrow by 11 am \u00b7 Hyd distributor',
+ {id:'minox5',ago:18,etaHrs:20,brand:'MINTOP 5%',mol:'Minoxidil 5% solution',co:'Deccan Pharmaceuticals',pack:'60 mL',ptr:512.00,mrp:690.00,gst:5,scheme:{buy:5,free:1,ends:'15 Sep'},eta:'Tomorrow by 11 am \u00b7 Hyd distributor',
   moq:5,stock:'in',expiry:'Dec 2027',sup:'gma',loc:'Telangana'},
  {id:'ors',ago:70,etaHrs:6,brand:'ORS SACHETS',mol:'Oral rehydration salts, WHO formula',co:'Vedanta Life Sciences',pack:'Box of 20',ptr:14.00,mrp:22.00,gst:5,scheme:null,eta:'Today by 7 pm \u00b7 Hyd distributor',moq:10,stock:'in',expiry:'Jan 2028',sup:'balaji',loc:'Telangana',basic:1},
- {id:'gloves',ago:30,etaHrs:6,brand:'NITRILE GLOVES M',mol:'Examination gloves, powder-free',co:'Suraksha Medicare',pack:'Box of 100',ptr:310.00,mrp:420.00,gst:12,scheme:{buy:10,free:1,ends:'30 Sep'},eta:'Today by 7 pm \u00b7 Hyd distributor',
+ {id:'gloves',ago:30,etaHrs:6,brand:'NITRILE GLOVES M',mol:'Examination gloves, powder-free',co:'Suraksha Medicare',pack:'Box of 100',ptr:310.00,mrp:420.00,gst:5,scheme:{buy:10,free:1,ends:'30 Sep'},eta:'Today by 7 pm \u00b7 Hyd distributor',
   moq:5,stock:'in',expiry:'Mar 2029',sup:'balaji',loc:'Telangana',basic:1});
 const PD_CATS=[['Tablets','tab',I.pill],['Syrups','syr',I.flask],['Injections','inj',I.wave],['IV Fluids','iv',I.box],['Ointments','oint',I.pill],['Consumables','cons',I.box],['Devices','dev',I.box],['All','',I.search]];
 const PD_CO={
@@ -3550,11 +3550,11 @@ const PD_EXTRA={
  dolo500:{cat:'tab',comp:[['Paracetamol','500 mg']],units:15,storage:'Below 25 \u00b0C'},metlo:{cat:'tab',comp:[['Metformin hydrochloride','500 mg']],units:20,storage:'Below 25 \u00b0C'},syr:{cat:'cons',comp:[['Syringe','5 mL, 24G needle']],units:100,storage:'Dry place'},
  ns:{cat:'iv',comp:[['Sodium chloride','0.9% w/v']],units:1,storage:'Below 25 \u00b0C'},aaroaug:{cat:'tab',comp:[['Amoxicillin','500 mg'],['Clavulanic acid','125 mg']],units:10,storage:'Below 25 \u00b0C, dry'}};
 PD_PHARMA.push(
- {id:'dolo500',ago:90,etaHrs:6,brand:'PYRANOL 500',mol:'Paracetamol 500 mg',co:'Nirmaya Pharma',pack:'15 tablets',ptr:12.40,mrp:18.00,gst:12,scheme:null,eta:'Today by 7 pm \u00b7 Hyd',moq:10,stock:'in',expiry:'Jun 2028',sup:'balaji',loc:'Telangana'},
- {id:'metlo',ago:20,etaHrs:6,brand:'METLO 500',mol:'Metformin 500 mg',co:'Aarogya Remedies',pack:'20 tablets',ptr:18.40,mrp:32.00,gst:12,scheme:{buy:5,free:1,ends:'20 Sep'},eta:'Today by 7 pm \u00b7 Hyd',moq:10,stock:'in',expiry:'Nov 2028',sup:'balaji',loc:'Telangana'},
- {id:'syr',ago:60,etaHrs:6,brand:'DISPOVAN 5 mL',mol:'Disposable syringe with needle',co:'Suraksha Medicare',pack:'Box of 100',ptr:410.00,mrp:600.00,gst:12,scheme:null,eta:'Today by 7 pm \u00b7 Hyd',moq:2,stock:'in',expiry:'Aug 2030',sup:'balaji',loc:'Telangana',basic:1},
- {id:'ns',ago:60,etaHrs:6,brand:'NS 500 mL',mol:'Sodium chloride 0.9% IV',co:'Aarogya Remedies',pack:'Bottle',ptr:24.00,mrp:38.00,gst:12,scheme:null,eta:'Today by 7 pm \u00b7 Hyd',moq:20,stock:'in',expiry:'Mar 2028',sup:'balaji',loc:'Telangana',basic:1},
- {id:'aaroaug',ago:7,etaHrs:6,brand:'AMCLAV 625',mol:'Amoxicillin 500 mg + clavulanic acid 125 mg',co:'Aarogya Remedies',pack:'10 tablets',ptr:118.00,mrp:190.00,gst:12,scheme:null,eta:'Today by 7 pm \u00b7 Hyd',moq:5,stock:'in',expiry:'May 2028',sup:'balaji',loc:'Telangana',h1:1,launch:'New brand'});
+ {id:'dolo500',ago:90,etaHrs:6,brand:'PYRANOL 500',mol:'Paracetamol 500 mg',co:'Nirmaya Pharma',pack:'15 tablets',ptr:12.40,mrp:18.00,gst:5,scheme:null,eta:'Today by 7 pm \u00b7 Hyd',moq:10,stock:'in',expiry:'Jun 2028',sup:'balaji',loc:'Telangana'},
+ {id:'metlo',ago:20,etaHrs:6,brand:'METLO 500',mol:'Metformin 500 mg',co:'Aarogya Remedies',pack:'20 tablets',ptr:18.40,mrp:32.00,gst:5,scheme:{buy:5,free:1,ends:'20 Sep'},eta:'Today by 7 pm \u00b7 Hyd',moq:10,stock:'in',expiry:'Nov 2028',sup:'balaji',loc:'Telangana'},
+ {id:'syr',ago:60,etaHrs:6,brand:'DISPOVAN 5 mL',mol:'Disposable syringe with needle',co:'Suraksha Medicare',pack:'Box of 100',ptr:410.00,mrp:600.00,gst:5,scheme:null,eta:'Today by 7 pm \u00b7 Hyd',moq:2,stock:'in',expiry:'Aug 2030',sup:'balaji',loc:'Telangana',basic:1},
+ {id:'ns',ago:60,etaHrs:6,brand:'NS 500 mL',mol:'Sodium chloride 0.9% IV',co:'Aarogya Remedies',pack:'Bottle',ptr:24.00,mrp:38.00,gst:5,scheme:null,eta:'Today by 7 pm \u00b7 Hyd',moq:20,stock:'in',expiry:'Mar 2028',sup:'balaji',loc:'Telangana',basic:1},
+ {id:'aaroaug',ago:7,etaHrs:6,brand:'AMCLAV 625',mol:'Amoxicillin 500 mg + clavulanic acid 125 mg',co:'Aarogya Remedies',pack:'10 tablets',ptr:118.00,mrp:190.00,gst:5,scheme:null,eta:'Today by 7 pm \u00b7 Hyd',moq:5,stock:'in',expiry:'May 2028',sup:'balaji',loc:'Telangana',h1:1,launch:'New brand'});
 const pdX=x=>PD_EXTRA[x.id]||{cat:'tab',comp:[[x.mol,'']],units:1,storage:''};
 const pdCoLocal=x=>!!(PD_CO[x.co]&&PD_CO[x.co].local);
 const pdPerUnit=x=>{const u=pdX(x).units||1,c=pdX(x).cat;return '\u20b9 '+(pdEff(x)/u).toFixed(2)+'/'+(c==='inj'||c==='iv'?'unit':c==='oint'?'mL':c==='cons'?'pc':'tablet');};
@@ -3565,30 +3565,30 @@ const PD_LAUNCH={id:'dolosr',brand:'PYRANOL 650 SR',mol:'Paracetamol 650 mg sust
  comp:[['Paracetamol','650 mg']],pack:'10 tablets',mrp:36.00,ptr:24.80,sup:'balaji',eta:'Tomorrow by 11 am',sponsored:0};
 // Extra listings for the extension: derm antifungals, PCOS line, one H1, one supervision, one MTP gate, one expiring Oct 2026.
 PD_PHARMA.push(
- {id:'terbi',ago:60,etaHrs:20,brand:'TERBICIP 250',mol:'Terbinafine 250 mg',co:'Aarogya Remedies',pack:'7 tablets',ptr:48.00,mrp:69.00,gst:12,scheme:null,eta:'Tomorrow by 11 am \u00b7 Hyd',moq:10,stock:'in',expiry:'Oct 2026',sup:'balaji',loc:'Telangana'},
- {id:'luli',ago:45,etaHrs:20,brand:'LULIFIN 1%',mol:'Luliconazole 1% cream',co:'Deccan Pharmaceuticals',pack:'20 g',ptr:118.00,mrp:169.00,gst:12,scheme:{buy:10,free:1,ends:'30 Sep'},eta:'Tomorrow by 11 am \u00b7 Hyd',moq:5,stock:'in',expiry:'Mar 2028',sup:'gma',loc:'Telangana'},
- {id:'isot',ago:80,etaHrs:48,brand:'ISOTROIN 20',mol:'Isotretinoin 20 mg',co:'Nirmaya Pharma',pack:'10 capsules',ptr:96.00,mrp:138.00,gst:12,scheme:null,eta:'2 days',moq:5,stock:'in',expiry:'Aug 2028',sup:'gma',loc:'Telangana',superv:1},
- {id:'myo',ago:30,etaHrs:20,brand:'OVAFOL PLUS',mol:'Myo-inositol 1000 mg + folic acid 200 mcg',co:'Aarogya Remedies',pack:'10 sachets',ptr:196.00,mrp:280.00,gst:12,scheme:null,eta:'Tomorrow by 11 am \u00b7 Hyd',moq:5,stock:'in',expiry:'Jan 2028',sup:'balaji',loc:'Telangana'},
- {id:'nitro',ago:70,etaHrs:6,brand:'NIFTAS 100',mol:'Nitrofurantoin 100 mg',co:'Suraksha Biotech',pack:'10 tablets',ptr:84.00,mrp:120.00,gst:12,scheme:null,eta:'Today by 7 pm \u00b7 Hyd',moq:10,stock:'in',expiry:'Jun 2028',sup:'balaji',loc:'Telangana',h1:1},
- {id:'mtp',ago:90,etaHrs:48,brand:'MTP KIT',mol:'Mifepristone 200 mg + misoprostol 200 mcg \u00d7 4',co:'Vedanta Life Sciences',pack:'1 kit',ptr:0,mrp:498.00,gst:12,scheme:null,eta:'2 days',moq:1,stock:'in',expiry:'Dec 2027',sup:'gma',loc:'Telangana',mtp:1},
- {id:'faro',ago:90,etaHrs:20,brand:'FAROBACT 200',mol:'Faropenem 200 mg',co:'Suraksha Biotech',pack:'10 tablets',ptr:412.00,mrp:590.00,gst:12,scheme:null,eta:'Tomorrow by 11 am \u00b7 Hyd',moq:5,stock:'in',expiry:'Apr 2028',sup:'gma',loc:'Telangana',h1:1},
- {id:'cloz',ago:90,etaHrs:48,brand:'SIZOPIN 25',mol:'Clozapine 25 mg',co:'Nirmaya Pharma',pack:'10 tablets',ptr:38.00,mrp:54.00,gst:12,scheme:null,eta:'2 days',moq:10,stock:'in',expiry:'Nov 2027',sup:'gma',loc:'Telangana',superv:1},
- {id:'sert',ago:90,etaHrs:6,brand:'SERTA 50',mol:'Sertraline 50 mg',co:'Deccan Pharmaceuticals',pack:'10 tablets',ptr:42.00,mrp:60.00,gst:12,scheme:null,eta:'Today by 7 pm \u00b7 Hyd',moq:10,stock:'in',expiry:'May 2028',sup:'balaji',loc:'Telangana'},
- {id:'lora',ago:90,etaHrs:6,brand:'LORAZ 1',mol:'Lorazepam 1 mg',co:'Nirmaya Pharma',pack:'10 tablets',ptr:14.00,mrp:20.00,gst:12,scheme:null,eta:'Today by 7 pm \u00b7 Hyd',moq:10,stock:'in',expiry:'Feb 2028',sup:'balaji',loc:'Telangana',h1:1},
- {id:'doxy',ago:90,etaHrs:6,brand:'DOXT-SL',mol:'Doxycycline 100 mg + lactobacillus',co:'Deccan Pharmaceuticals',pack:'10 capsules',ptr:62.00,mrp:89.00,gst:12,scheme:null,eta:'Today by 7 pm \u00b7 Hyd',moq:10,stock:'in',expiry:'Jul 2028',sup:'balaji',loc:'Telangana'},
- {id:'ns1',ago:90,etaHrs:20,brand:'DENGUE NS1 RAPID',mol:'NS1 antigen card test',co:'Suraksha Medicare',pack:'25 tests',ptr:1450.00,mrp:2100.00,gst:12,scheme:null,eta:'Tomorrow by 11 am \u00b7 Hyd',moq:1,stock:'in',expiry:'Sep 2027',sup:'balaji',loc:'Telangana',basic:1});
+ {id:'terbi',ago:60,etaHrs:20,brand:'TERBICIP 250',mol:'Terbinafine 250 mg',co:'Aarogya Remedies',pack:'7 tablets',ptr:48.00,mrp:69.00,gst:5,scheme:null,eta:'Tomorrow by 11 am \u00b7 Hyd',moq:10,stock:'in',expiry:'Oct 2026',sup:'balaji',loc:'Telangana'},
+ {id:'luli',ago:45,etaHrs:20,brand:'LULIFIN 1%',mol:'Luliconazole 1% cream',co:'Deccan Pharmaceuticals',pack:'20 g',ptr:118.00,mrp:169.00,gst:5,scheme:{buy:10,free:1,ends:'30 Sep'},eta:'Tomorrow by 11 am \u00b7 Hyd',moq:5,stock:'in',expiry:'Mar 2028',sup:'gma',loc:'Telangana'},
+ {id:'isot',ago:80,etaHrs:48,brand:'ISOTROIN 20',mol:'Isotretinoin 20 mg',co:'Nirmaya Pharma',pack:'10 capsules',ptr:96.00,mrp:138.00,gst:5,scheme:null,eta:'2 days',moq:5,stock:'in',expiry:'Aug 2028',sup:'gma',loc:'Telangana',superv:1},
+ {id:'myo',ago:30,etaHrs:20,brand:'OVAFOL PLUS',mol:'Myo-inositol 1000 mg + folic acid 200 mcg',co:'Aarogya Remedies',pack:'10 sachets',ptr:196.00,mrp:280.00,gst:5,scheme:null,eta:'Tomorrow by 11 am \u00b7 Hyd',moq:5,stock:'in',expiry:'Jan 2028',sup:'balaji',loc:'Telangana'},
+ {id:'nitro',ago:70,etaHrs:6,brand:'NIFTAS 100',mol:'Nitrofurantoin 100 mg',co:'Suraksha Biotech',pack:'10 tablets',ptr:84.00,mrp:120.00,gst:5,scheme:null,eta:'Today by 7 pm \u00b7 Hyd',moq:10,stock:'in',expiry:'Jun 2028',sup:'balaji',loc:'Telangana',h1:1},
+ {id:'mtp',ago:90,etaHrs:48,brand:'MTP KIT',mol:'Mifepristone 200 mg + misoprostol 200 mcg \u00d7 4',co:'Vedanta Life Sciences',pack:'1 kit',ptr:0,mrp:498.00,gst:5,scheme:null,eta:'2 days',moq:1,stock:'in',expiry:'Dec 2027',sup:'gma',loc:'Telangana',mtp:1},
+ {id:'faro',ago:90,etaHrs:20,brand:'FAROBACT 200',mol:'Faropenem 200 mg',co:'Suraksha Biotech',pack:'10 tablets',ptr:412.00,mrp:590.00,gst:5,scheme:null,eta:'Tomorrow by 11 am \u00b7 Hyd',moq:5,stock:'in',expiry:'Apr 2028',sup:'gma',loc:'Telangana',h1:1},
+ {id:'cloz',ago:90,etaHrs:48,brand:'SIZOPIN 25',mol:'Clozapine 25 mg',co:'Nirmaya Pharma',pack:'10 tablets',ptr:38.00,mrp:54.00,gst:5,scheme:null,eta:'2 days',moq:10,stock:'in',expiry:'Nov 2027',sup:'gma',loc:'Telangana',superv:1},
+ {id:'sert',ago:90,etaHrs:6,brand:'SERTA 50',mol:'Sertraline 50 mg',co:'Deccan Pharmaceuticals',pack:'10 tablets',ptr:42.00,mrp:60.00,gst:5,scheme:null,eta:'Today by 7 pm \u00b7 Hyd',moq:10,stock:'in',expiry:'May 2028',sup:'balaji',loc:'Telangana'},
+ {id:'lora',ago:90,etaHrs:6,brand:'LORAZ 1',mol:'Lorazepam 1 mg',co:'Nirmaya Pharma',pack:'10 tablets',ptr:14.00,mrp:20.00,gst:5,scheme:null,eta:'Today by 7 pm \u00b7 Hyd',moq:10,stock:'in',expiry:'Feb 2028',sup:'balaji',loc:'Telangana',h1:1},
+ {id:'doxy',ago:90,etaHrs:6,brand:'DOXT-SL',mol:'Doxycycline 100 mg + lactobacillus',co:'Deccan Pharmaceuticals',pack:'10 capsules',ptr:62.00,mrp:89.00,gst:5,scheme:null,eta:'Today by 7 pm \u00b7 Hyd',moq:10,stock:'in',expiry:'Jul 2028',sup:'balaji',loc:'Telangana'},
+ {id:'ns1',ago:90,etaHrs:20,brand:'DENGUE NS1 RAPID',mol:'NS1 antigen card test',co:'Suraksha Medicare',pack:'25 tests',ptr:1450.00,mrp:2100.00,gst:5,scheme:null,eta:'Tomorrow by 11 am \u00b7 Hyd',moq:1,stock:'in',expiry:'Sep 2027',sup:'balaji',loc:'Telangana',basic:1});
 const pdSuperv=x=>x.superv?'Typically initiated under specialist care':'';
 PD_PHARMA.push(
- {id:'terbi',ago:30,etaHrs:6,brand:'TERBINAFORCE 250',mol:'Terbinafine 250 mg',co:'Aarogya Remedies',pack:'7 tablets',ptr:58.00,mrp:84.00,gst:12,scheme:{buy:10,free:1,ends:'30 Sep'},eta:'Today by 7 pm \u00b7 Hyd',moq:10,stock:'in',expiry:'Mar 2028',sup:'balaji',loc:'Telangana'},
- {id:'terbi2',ago:90,etaHrs:20,brand:'TERBICIP 250',mol:'Terbinafine 250 mg',co:'Krishcare Labs',pack:'7 tablets',ptr:64.50,mrp:92.00,gst:12,scheme:null,eta:'Tomorrow by 11 am',moq:10,stock:'in',expiry:'Jan 2028',sup:'gma',loc:'Bengaluru'},
- {id:'myo',ago:60,etaHrs:20,brand:'OVASITOL',mol:'Myo-inositol 2 g + D-chiro-inositol 50 mg',co:'Nirmaya Pharma',pack:'10 sachets',ptr:412.00,mrp:590.00,gst:12,scheme:null,eta:'Tomorrow by 11 am',moq:5,stock:'in',expiry:'Jul 2027',sup:'gma',loc:'Telangana'},
- {id:'faro',ago:90,etaHrs:20,brand:'FAROPEN 200',mol:'Faropenem 200 mg',co:'Suraksha Biotech',pack:'10 tablets',ptr:298.00,mrp:425.00,gst:12,scheme:null,eta:'Tomorrow by 11 am',moq:5,stock:'in',expiry:'Dec 2027',sup:'gma',loc:'Telangana',h1:1},
- {id:'cloz',ago:90,etaHrs:48,brand:'SIZOPIN 100',mol:'Clozapine 100 mg',co:'Deccan Pharmaceuticals',pack:'10 tablets',ptr:41.20,mrp:58.00,gst:12,scheme:null,eta:'2 days',moq:10,stock:'in',expiry:'Aug 2027',sup:'gma',loc:'Telangana',h1:1,superv:'Typically initiated under specialist care'},
- {id:'lithium',ago:90,etaHrs:48,brand:'LITHOSUN 300',mol:'Lithium carbonate 300 mg',co:'Deccan Pharmaceuticals',pack:'10 tablets',ptr:18.40,mrp:26.00,gst:12,scheme:null,eta:'2 days',moq:10,stock:'in',expiry:'Oct 2027',sup:'gma',loc:'Telangana',superv:'Typically initiated under specialist care'},
- {id:'sert',ago:90,etaHrs:20,brand:'SERTA 50',mol:'Sertraline 50 mg',co:'Nirmaya Pharma',pack:'10 tablets',ptr:52.00,mrp:74.00,gst:12,scheme:null,eta:'Tomorrow by 11 am',moq:10,stock:'in',expiry:'May 2028',sup:'balaji',loc:'Telangana'},
- {id:'clona',ago:90,etaHrs:20,brand:'CLONOTRIL 0.5',mol:'Clonazepam 0.5 mg',co:'Deccan Pharmaceuticals',pack:'15 tablets',ptr:24.60,mrp:36.00,gst:12,scheme:null,eta:'Tomorrow by 11 am',moq:10,stock:'in',expiry:'Feb 2028',sup:'gma',loc:'Telangana',h1:1},
- {id:'tramad',ago:90,etaHrs:48,brand:'ULTRACET',mol:'Tramadol 37.5 mg + paracetamol 325 mg',co:'Suraksha Biotech',pack:'10 tablets',ptr:98.00,mrp:142.00,gst:12,scheme:null,eta:'2 days',moq:5,stock:'in',expiry:'Nov 2027',sup:'gma',loc:'Telangana',ndps:1},
- {id:'mtp',ago:90,etaHrs:48,brand:'MTP KIT',mol:'Mifepristone 200 mg + misoprostol 200 mcg \u00d7 4',co:'Nirmaya Pharma',pack:'1 kit',ptr:0,mrp:499.00,gst:12,scheme:null,eta:'2 days',moq:1,stock:'in',expiry:'Jun 2027',sup:'gma',loc:'Telangana',mtp:1});
+ {id:'terbi',ago:30,etaHrs:6,brand:'TERBINAFORCE 250',mol:'Terbinafine 250 mg',co:'Aarogya Remedies',pack:'7 tablets',ptr:58.00,mrp:84.00,gst:5,scheme:{buy:10,free:1,ends:'30 Sep'},eta:'Today by 7 pm \u00b7 Hyd',moq:10,stock:'in',expiry:'Mar 2028',sup:'balaji',loc:'Telangana'},
+ {id:'terbi2',ago:90,etaHrs:20,brand:'TERBICIP 250',mol:'Terbinafine 250 mg',co:'Krishcare Labs',pack:'7 tablets',ptr:64.50,mrp:92.00,gst:5,scheme:null,eta:'Tomorrow by 11 am',moq:10,stock:'in',expiry:'Jan 2028',sup:'gma',loc:'Bengaluru'},
+ {id:'myo',ago:60,etaHrs:20,brand:'OVASITOL',mol:'Myo-inositol 2 g + D-chiro-inositol 50 mg',co:'Nirmaya Pharma',pack:'10 sachets',ptr:412.00,mrp:590.00,gst:5,scheme:null,eta:'Tomorrow by 11 am',moq:5,stock:'in',expiry:'Jul 2027',sup:'gma',loc:'Telangana'},
+ {id:'faro',ago:90,etaHrs:20,brand:'FAROPEN 200',mol:'Faropenem 200 mg',co:'Suraksha Biotech',pack:'10 tablets',ptr:298.00,mrp:425.00,gst:5,scheme:null,eta:'Tomorrow by 11 am',moq:5,stock:'in',expiry:'Dec 2027',sup:'gma',loc:'Telangana',h1:1},
+ {id:'cloz',ago:90,etaHrs:48,brand:'SIZOPIN 100',mol:'Clozapine 100 mg',co:'Deccan Pharmaceuticals',pack:'10 tablets',ptr:41.20,mrp:58.00,gst:5,scheme:null,eta:'2 days',moq:10,stock:'in',expiry:'Aug 2027',sup:'gma',loc:'Telangana',h1:1,superv:'Typically initiated under specialist care'},
+ {id:'lithium',ago:90,etaHrs:48,brand:'LITHOSUN 300',mol:'Lithium carbonate 300 mg',co:'Deccan Pharmaceuticals',pack:'10 tablets',ptr:18.40,mrp:26.00,gst:5,scheme:null,eta:'2 days',moq:10,stock:'in',expiry:'Oct 2027',sup:'gma',loc:'Telangana',superv:'Typically initiated under specialist care'},
+ {id:'sert',ago:90,etaHrs:20,brand:'SERTA 50',mol:'Sertraline 50 mg',co:'Nirmaya Pharma',pack:'10 tablets',ptr:52.00,mrp:74.00,gst:5,scheme:null,eta:'Tomorrow by 11 am',moq:10,stock:'in',expiry:'May 2028',sup:'balaji',loc:'Telangana'},
+ {id:'clona',ago:90,etaHrs:20,brand:'CLONOTRIL 0.5',mol:'Clonazepam 0.5 mg',co:'Deccan Pharmaceuticals',pack:'15 tablets',ptr:24.60,mrp:36.00,gst:5,scheme:null,eta:'Tomorrow by 11 am',moq:10,stock:'in',expiry:'Feb 2028',sup:'gma',loc:'Telangana',h1:1},
+ {id:'tramad',ago:90,etaHrs:48,brand:'ULTRACET',mol:'Tramadol 37.5 mg + paracetamol 325 mg',co:'Suraksha Biotech',pack:'10 tablets',ptr:98.00,mrp:142.00,gst:5,scheme:null,eta:'2 days',moq:5,stock:'in',expiry:'Nov 2027',sup:'gma',loc:'Telangana',ndps:1},
+ {id:'mtp',ago:90,etaHrs:48,brand:'MTP KIT',mol:'Mifepristone 200 mg + misoprostol 200 mcg \u00d7 4',co:'Nirmaya Pharma',pack:'1 kit',ptr:0,mrp:499.00,gst:5,scheme:null,eta:'2 days',moq:1,stock:'in',expiry:'Jun 2027',sup:'gma',loc:'Telangana',mtp:1});
 // The signed record of a visit, as a doctor reads it back: what went out on the prescription first.
 const VISIT_NOTES={
  'lakshmi|2026|1 Sep':{signed:'Signed 1 Sep 2026, 10:52',co:'Fever 3 days, worse at night · headache · body ache',
@@ -3737,12 +3737,12 @@ const PD_SHELF={
 const INV_RETURNS={pan:'returnable till 15 Nov',cotri:'returnable till 30 Sep'};
 const INV_LOSS={quarter:2340,items:[['Cetirizine 10 \u00b7 40 tabs','Aug 2026',560],['Augmentin 625 \u00b7 30 tabs','Jun 2026',1780]]};
 const PURCH_REG=[
- {d:'3 Sep 2026',sup:'Guntur Medical Agencies',inv:'GMA/4502',gst:229.29,amt:2140.00,h1:['Faropen 200 \u00b7 5']},
- {d:'28 Aug 2026',sup:'Sree Balaji Distributors',inv:'SBD/26-27/1184',gst:365.57,amt:3412.00,h1:[]},
- {d:'19 Aug 2026',sup:'Guntur Medical Agencies',inv:'GMA/4471',gst:1952.14,amt:18220.00,h1:['Augmentin 625 \u00b7 20']},
- {d:'7 Aug 2026',sup:'Vayu Pharma Direct',inv:'VPD/0912',gst:63.75,amt:595.00,h1:[]},
- {d:'22 Jul 2026',sup:'Sree Balaji Distributors',inv:'SBD/26-27/1102',gst:412.50,amt:3850.00,h1:[]},
- {d:'9 Jul 2026',sup:'Guntur Medical Agencies',inv:'GMA/4390',gst:988.93,amt:9230.00,h1:['Augmentin 625 \u00b7 20','Clonotril 0.5 \u00b7 10']}];
+ {d:'3 Sep 2026',sup:'Guntur Medical Agencies',inv:'GMA/4502',gst:101.90,amt:2140.00,h1:['Faropen 200 \u00b7 5']},
+ {d:'28 Aug 2026',sup:'Sree Balaji Distributors',inv:'SBD/26-27/1184',gst:162.48,amt:3412.00,h1:[]},
+ {d:'19 Aug 2026',sup:'Guntur Medical Agencies',inv:'GMA/4471',gst:867.62,amt:18220.00,h1:['Augmentin 625 \u00b7 20']},
+ {d:'7 Aug 2026',sup:'Vayu Pharma Direct',inv:'VPD/0912',gst:28.33,amt:595.00,h1:[]},
+ {d:'22 Jul 2026',sup:'Sree Balaji Distributors',inv:'SBD/26-27/1102',gst:183.33,amt:3850.00,h1:[]},
+ {d:'9 Jul 2026',sup:'Guntur Medical Agencies',inv:'GMA/4390',gst:439.52,amt:9230.00,h1:['Augmentin 625 \u00b7 20','Clonotril 0.5 \u00b7 10']}];
 const PD_BASICS=[['Gloves','gloves'],['Syringes',''],['Cotton & gauze',''],['Antiseptics','']];
 const INV=[
  {id:'dolo',brand:'PYRANOL 650',mol:'Paracetamol 650 mg',pack:'strip of 15',qty:12,min:30,ptr:22.00,mrp:31.50,sold7:38,exp:'Aug 2028',batches:2},
@@ -3966,11 +3966,11 @@ const PXP={
  // presc is DERIVED from the regimen the doctor wrote, never typed at the counter.
  // pack is how the medicine physically leaves the shelf.
  pan:{brand:'PAN 40',generic:'PANTOPRAZOLE 40MG',dose:'1-0-1 · before food · 7 days',
-  unit:'tab',units:'tablets',mrp:8.50,gst:12,presc:14,pack:15,packName:'strip',stock:240,batch:'B/PN-8802 · expires 11/2026'},
+  unit:'tab',units:'tablets',mrp:8.50,gst:5,presc:14,pack:15,packName:'strip',stock:240,batch:'B/PN-8802 · expires 11/2026'},
  dolo:{brand:'PYRANOL 650',generic:'PARACETAMOL 650MG',dose:'1-1-1 · after food · 3 days',
-  unit:'tab',units:'tablets',mrp:2.10,gst:12,presc:9,pack:15,packName:'strip',stock:0},
+  unit:'tab',units:'tablets',mrp:2.10,gst:5,presc:9,pack:15,packName:'strip',stock:0},
  aug:{brand:'AUGMENTIN 625',generic:'AMOXICILLIN 500MG + CLAVULANIC ACID 125MG',dose:'1-0-1 · after food · 5 days',
-  unit:'tab',units:'tablets',mrp:21.30,gst:12,presc:10,pack:10,packName:'strip',stock:60,h1:1,
+  unit:'tab',units:'tablets',mrp:21.30,gst:5,presc:10,pack:10,packName:'strip',stock:60,h1:1,
   bad:'B/AG-1104 · expired 06/2026',batch:'B/AG-1190 · expires 06/2027'},
  ors:{brand:'ORS SACHETS',generic:'ORAL REHYDRATION SALTS · WHO FORMULA',dose:'1 sachet after each loose motion · 5 sachets',
   unit:'sachet',units:'sachets',mrp:22.00,gst:5,presc:5,pack:1,packName:'sachet',stock:120,batch:'B/OR-3320 · expires 01/2028'}};
@@ -7147,7 +7147,7 @@ class Component extends DCLogic{
     this.sec('INVOICE FOOTER'),
     this.kv([
      {l:'Demo Pharmacy',sub:'GSTIN 37ABCDE1234F1Z5 · Guntur, Andhra Pradesh'},
-     {l:'Drug licence',r:'20B / 21B',sub:'AP/GNT/2019-441 and AP/GNT/2019-442'},
+     {l:'Drug licence',r:'20 / 21',sub:'AP/GNT/2019-441 and AP/GNT/2019-442'},
      {l:'Pharmacist on duty',r:'A. Sridhar',sub:'B.Pharm · Reg. AP/PH/22841 · supervises every H1 line'}]),
     this.note('The three lines above are statutory. They print on every copy, and the H1 line on this bill writes itself into the register the moment it closes.')],
     cta:{label:'Close bill · '+money(bill.total),onClick:()=>this.setState({route:'px1',stack:[],pxFilter:'Completed',
@@ -7425,7 +7425,7 @@ class Component extends DCLogic{
     cta:{label:'Review in cart',onClick:()=>{const c={...s.pdCart};D.forEach(d=>{c[d.id]=(c[d.id]||0)+d.q;});this.setState({pdCart:c,route:'pd5',stack:[...s.stack,'pxdraft']});}}};}
 
   case 'pxreg':{
-   const R=[{d:'4 Sep',sup:'vayu',inv:'VP/26-27/0921',gst:'\u20b9 63.75',amt:'\u20b9 595.00'},{d:'3 Sep',sup:'gma',inv:'GMA/4498',gst:'\u20b9 229.29',amt:'\u20b9 2,140.00'},{d:'28 Aug',sup:'balaji',inv:'SBD/26-27/1184',gst:'\u20b9 365.57',amt:'\u20b9 3,412.00'},{d:'19 Aug',sup:'gma',inv:'GMA/4471',gst:'\u20b9 1,952.14',amt:'\u20b9 18,220.00'}];
+   const R=[{d:'4 Sep',sup:'vayu',inv:'VP/26-27/0921',gst:'\u20b9 28.33',amt:'\u20b9 595.00'},{d:'3 Sep',sup:'gma',inv:'GMA/4498',gst:'\u20b9 101.90',amt:'\u20b9 2,140.00'},{d:'28 Aug',sup:'balaji',inv:'SBD/26-27/1184',gst:'\u20b9 162.48',amt:'\u20b9 3,412.00'},{d:'19 Aug',sup:'gma',inv:'GMA/4471',gst:'\u20b9 867.62',amt:'\u20b9 18,220.00'}];
    const H1=[{d:'3 Sep',brand:'FAROBACT 200',q:'5 strips',inv:'GMA/4498'},{d:'28 Aug',brand:'AUGMENTIN 625',q:'5 strips',inv:'SBD/26-27/1184'}];
    return{bar:{back:1,title:'Purchase register',sub:s.pdRegMonth,actions:[{icon:I.doc,label:'Export',onClick:()=>this.setState({snack:{text:'CSV exported \u00b7 '+s.pdRegMonth}})}]},blocks:[
     this.chips(['Sep 2026','Aug 2026','Jul 2026'].map(m=>({label:m,on:s.pdRegMonth===m,onClick:()=>this.setState({pdRegMonth:m})}))),
