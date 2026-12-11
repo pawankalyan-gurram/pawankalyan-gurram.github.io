@@ -722,11 +722,11 @@ strong.hl{font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--rx
       </div></div>
       <div class="down" aria-hidden="true">↓ ↑</div>
       <div class="layer"><div class="lname">AI services</div><div class="boxes">
-        <div class="box"><b>Speech to text</b> <span>Translate and code-mixed modes, India-hosted</span></div>
-        <div class="box"><b>Drafting model</b> <span>Sarvam-105B, India-hosted</span></div>
+        <div class="box"><b>Speech to text</b> <span>Translate and code-mixed modes; our contract must switch off transfer abroad and training</span></div>
+        <div class="box"><b>Drafting model</b> <span>Sarvam-105B; same contract terms</span></div>
       </div></div>
       <div class="down" aria-hidden="true">· · ·</div>
-      <div class="layer"><div class="lname">Planned server</div><div class="boxes">
+      <div class="layer"><div class="lname">Designed server</div><div class="boxes">
         <div class="box plan"><b>Record server</b> <span>Sync, backup, sharing between apps · India region</span></div>
         <div class="box plan"><b>ABDM link</b> <span>ABHA, health facility and professional registries, FHIR R4, consent manager</span></div>
         <div class="box plan"><b>Drug registry</b> <span>National Drug Registry lookups</span></div>
@@ -734,6 +734,7 @@ strong.hl{font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--rx
     </div>
     <figcaption><b>Figure 1.</b> Components. Solid boxes run in the working prototype; dashed boxes are designed and built next. Keys for AI services live only in the gateway, never on the phone.</figcaption>
   </figure>
+  <p class="callout"><b>Status words.</b> Each part of 1Heath carries one of five: <b>Working prototype</b> (runs today in the demo), <b>Tested component</b> (tested on its own, not yet in a clinic), <b>Designed</b> (screens or design done, not yet built), <b>Planned</b> (decided, not yet designed in full) and <b>Research</b> (being studied, not yet decided).</p>
 </section>
 
 <section id="flow" aria-labelledby="flow-h">
@@ -808,7 +809,7 @@ strong.hl{font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--rx
       <tr><td>On-phone storage</td><td data-label="Technology">SQLCipher encrypted database</td></tr>
       <tr><td>Gateway</td><td data-label="Technology">Cloudflare Workers, with key-value storage for key state and a SQL database for usage metering</td></tr>
       <tr><td>AI services</td><td data-label="Technology">Sarvam speech recognition and Sarvam-105B</td></tr>
-      <tr><td>Server (planned)</td><td data-label="Technology">Python and PostgreSQL in an India region; FHIR R4 for ABDM</td></tr>
+      <tr><td>Server (designed)</td><td data-label="Technology">Python and PostgreSQL in an India region; FHIR R4 for ABDM</td></tr>
       <tr><td>Standards</td><td data-label="Technology">ABHA, ABDM registries and consent, SNOMED CT India extensions, NAMASTE, ICD-11</td></tr>
       <tr><td>Wearables (planned)</td><td data-label="Technology">Android Health Connect and Apple HealthKit</td></tr>
     </tbody>
