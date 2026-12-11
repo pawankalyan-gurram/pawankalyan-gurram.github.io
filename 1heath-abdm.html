@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Connecting to ABDM · 1Heath · Pawan Kalyan</title>
+<link rel="canonical" href="https://pawankalyan.dev/1heath-abdm">
+<meta name="description" content="What joining India&#x27;s national health record system takes: building blocks, milestones M1 to M3, audits, standards, consent, incentives, and 1Heath&#x27;s status.">
+
+<meta name="author" content="Pawan Kalyan">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pawan Kalyan">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Connecting to ABDM · 1Heath · Pawan Kalyan">
+<meta property="og:description" content="What joining India&#x27;s national health record system takes: building blocks, milestones M1 to M3, audits, standards, consent, incentives, and 1Heath&#x27;s status.">
+<meta property="og:url" content="https://pawankalyan.dev/1heath-abdm">
+<meta property="og:image" content="https://pawankalyan.dev/og-v6.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pawan Kalyan holding a microphone, beside the line: No doctor in India should have to treat a patient without their history">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="/favicon.ico?v=5" sizes="32x32">
+<link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5">
+<script>(function(){var d=document.documentElement;try{var s=localStorage.getItem('theme');if(s==='dark'||s==='light')d.setAttribute('data-theme',s)}catch(e){}})();</script>
+<meta name="build" content="dbb5427d11b4"><script>(function(){var m=document.querySelector('meta[name=build]'),cur=m&&m.content;if(!cur||cur.indexOf('__')===0||!window.fetch)return;var was=null;try{var u=new URL(location.href);was=u.searchParams.get('fresh');if(was!==null){u.searchParams.delete('fresh');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}var K='pk-fresh',hid=0,busy=0;function check(){if(busy)return;busy=1;fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(!j||!j.v||j.v===cur||j.v===was)return;var t=null;try{t=JSON.parse(sessionStorage.getItem(K))}catch(e){}if(t&&t.v===j.v&&Date.now()-t.at<120000)return;try{sessionStorage.setItem(K,JSON.stringify({v:j.v,at:Date.now()}))}catch(e){}var plain=location.href.split('#')[0],next=location.pathname+(location.search?location.search+'&':'?')+'fresh='+j.v+location.hash;fetch(plain,{cache:'reload'}).catch(function(){}).then(function(){location.replace(next)})}).catch(function(){busy=0})}check();addEventListener('pageshow',function(e){if(e.persisted)check()});document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>30000)check()});addEventListener('online',check)})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>/* pawankalyan.dev design system, v2 (17 Nov 2026)
+   Paper and ink of a prescription; one accent, the green of an Indian chemist's cross.
+   Body: Atkinson Hyperlegible Next (built for legibility). Headings: Newsreader. */
+:root{
+  --paper:#fbfcfb; --surface:#ffffff; --wash:#f0f5f3; --ink:#0f1f29; --body:#26343d; --muted:#5a6a72;
+  --rule:#dbe4e0; --rule-strong:#c4d1cc;
+  --rx:#0a7656; --rx-strong:#075c43; --rx-soft:#e2f2eb;
+  --ok:#11734d; --ok-soft:#e3f3ea; --warn:#93570a; --warn-soft:#fbf0dc; --stop:#b02a22; --stop-soft:#fbe7e5;
+  --data:#0a7656; --data-other:#a9b8b3;
+  --f-display:"Newsreader", "Iowan Old Style", Georgia, serif;
+  --f-body:"Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+  --f-mono:ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --f-te:"Noto Sans Telugu", "Telugu Sangam MN", "Nirmala UI", sans-serif;
+  --s-xs:.8125rem; --s-sm:.9375rem; --s-0:1.125rem; --s-1:1.3125rem; --s-2:1.75rem; --s-3:clamp(2.15rem, 1.5rem + 2.6vw, 3.15rem);
+  --gutter:20px; --measure:42rem; --radius:10px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0d1416; --surface:#121b1e; --wash:#162225; --ink:#e9efed; --body:#cdd7d4; --muted:#93a39f;
+  --rule:#243236; --rule-strong:#33454a; --rx:#5fd4a8; --rx-strong:#86e2bf; --rx-soft:#123029;
+  --ok:#6ad7a3; --ok-soft:#12291f; --warn:#f0b864; --warn-soft:#2a2112; --stop:#ff9089; --stop-soft:#2e1717;
+  --data:#5fd4a8; --data-other:#3e5257; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0d1416; --surface:#121b1e; --wash:#162225; --ink:#e9efed; --body:#cdd7d4; --muted:#93a39f;
+  --rule:#243236; --rule-strong:#33454a; --rx:#5fd4a8; --rx-strong:#86e2bf; --rx-soft:#123029;
+  --ok:#6ad7a3; --ok-soft:#12291f; --warn:#f0b864; --warn-soft:#2a2112; --stop:#ff9089; --stop-soft:#2e1717;
+  --data:#5fd4a8; --data-other:#3e5257; color-scheme:dark}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:5rem}
+body{margin:0;background:var(--paper);color:var(--body);font:400 var(--s-0)/1.72 var(--f-body);-webkit-font-smoothing:antialiased;overflow-wrap:break-word;font-kerning:normal}
+img,svg{max-width:100%;height:auto}
+a{color:var(--rx);text-decoration-thickness:1px;text-underline-offset:.22em;text-decoration-color:color-mix(in srgb, var(--rx) 40%, transparent)}
+a:hover{color:var(--rx-strong);text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--rx);outline-offset:3px;border-radius:3px}
+h1,h2,h3,h4{color:var(--ink);margin:0;text-wrap:balance}
+h1{font-family:var(--f-display);font-size:var(--s-3);font-weight:600;line-height:1.08;letter-spacing:-.018em}
+h2{font-family:var(--f-display);font-size:var(--s-2);font-weight:600;line-height:1.18;letter-spacing:-.01em}
+h3{font-family:var(--f-body);font-size:1.1875rem;font-weight:700;line-height:1.35}
+h4{font-family:var(--f-body);font-size:var(--s-0);font-weight:700}
+p,ul,ol,figure,dl,dd{margin:0}
+b,strong{font-weight:700;color:var(--ink)}
+sup{line-height:0}
+.flow>*+*{margin-top:1.05rem}
+.muted{color:var(--muted)}
+.small{font-size:var(--s-sm);line-height:1.6}
+.mono{font-family:var(--f-mono);font-size:.86em}
+.label{font-size:var(--s-xs);font-weight:700;color:var(--muted)}
+[lang="te"]{font-family:var(--f-te)}
+.nowrap{white-space:nowrap}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--paper);padding:.6rem 1rem;z-index:20}
+.skip:focus{left:var(--gutter);top:.5rem}
+.pad{padding-left:max(var(--gutter), env(safe-area-inset-left, 0px));padding-right:max(var(--gutter), env(safe-area-inset-right, 0px))}
+.col{max-width:var(--measure);margin:0 auto}
+.wide{max-width:72rem;margin:0 auto}
+main{padding-block:2.5rem 1rem}
+
+/* ---------- top bar ---------- */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:10;background:var(--paper)}
+.topbar{position:sticky;top:0;top:env(safe-area-inset-top, 0px);z-index:9;background:color-mix(in srgb, var(--paper) 92%, transparent);border-bottom:1px solid var(--rule);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.topbar .wide{display:flex;align-items:center;gap:1rem;min-height:3.75rem}
+.brand{display:flex;align-items:center;gap:.6rem;font-family:var(--f-display);font-weight:600;font-size:1.2rem;color:var(--ink);text-decoration:none;white-space:nowrap;margin-right:auto;padding:.5rem 0}
+.brand:hover{color:var(--ink)}
+.brand .mark{display:inline-grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:7px;background:var(--rx);color:#fff;font:700 .8rem/1 var(--f-body);letter-spacing:.02em}
+:root[data-theme="dark"] .brand .mark{color:#08241b}
+.menu{display:flex;flex-wrap:wrap;list-style:none;margin:0;padding:0;gap:.15rem}
+.menu a{display:block;padding:.55rem .7rem;border-radius:8px;font-size:var(--s-sm);font-weight:700;color:var(--muted);text-decoration:none;white-space:nowrap}
+.menu a:hover{color:var(--ink);background:var(--wash)}
+.menu a[aria-current="page"]{color:var(--rx-strong);background:var(--rx-soft)}
+.menu .sm{display:none}
+.theme{display:inline-flex;align-items:center;justify-content:center;width:2.6rem;height:2.6rem;border:1px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:999px;cursor:pointer;flex:none}
+.theme:hover{border-color:var(--rule-strong)}
+.theme svg{width:1.1rem;height:1.1rem}
+.theme .moon{display:none}
+:root[data-theme="dark"] .theme .sun{display:none}
+:root[data-theme="dark"] .theme .moon{display:block}
+@media (max-width:860px){
+  .topbar .wide{flex-wrap:wrap;gap:0 .5rem;padding-top:.3rem}
+  .menu{order:3;width:100%;margin:0 0 .35rem -.55rem}
+  .menu a{padding:.45rem .55rem}
+}
+@media (max-width:560px){
+  .menu .lg{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .menu .sm{display:inline}
+  .menu{gap:0;margin-left:-.4rem}
+  .menu a{padding:.45rem .4rem}
+  .brand{white-space:normal}
+}
+
+/* ---------- sections ---------- */
+section{margin-top:3.75rem}
+section>h2{margin-bottom:1.15rem}
+section>h2+p{margin-top:-.2rem}
+section h3{margin-top:2rem;margin-bottom:.7rem}
+section>h2+h3,section h3:first-child{margin-top:.5rem}
+h3.group{font-size:var(--s-sm);font-weight:700;color:var(--muted);margin:2rem 0 .6rem}
+ul.plain,ol.plain{padding-left:1.25rem;display:flex;flex-direction:column;gap:.6rem}
+ul.plain li::marker{color:var(--rx)}
+section>ol:not([class]),section>ul:not([class]){padding-left:1.4rem;display:flex;flex-direction:column;gap:.6rem}
+section>ul:not([class]) li::marker{color:var(--rx)}
+ol li::marker{color:var(--muted);font-weight:700}
+
+/* vertical rhythm: every block inside a section gets the same gap from the block
+   above it; components never collide (the class in :not() lifts specificity above
+   component resets such as .flowchart{margin:0}) */
+section>*+*:not(h2,h3,.rhythm-skip){margin-top:1.15rem}
+section>*+:is(figure.fig,.table-wrap,.facts,.cards,.flowchart,.calc,.calc-pair,.callout,.principles,details,.layers,.rx,.proto-link,.doors):not(.rhythm-skip){margin-top:1.5rem}
+section>:is(h2,h3)+*:not(.rhythm-skip){margin-top:0}
+section>.group+*:not(.rhythm-skip){margin-top:0}
+
+/* ---------- article header ---------- */
+.band{border-bottom:1px solid var(--rule)}
+.band .band-grid>.col{padding-block:2.75rem 2.25rem;display:flex;flex-direction:column;gap:.85rem}
+.crumbs{display:flex;flex-wrap:wrap;gap:.2rem .5rem;font-size:var(--s-sm);font-weight:700;color:var(--muted);list-style:none;padding:0;margin:0}
+.crumbs li+li::before{content:"/";margin-right:.5rem;color:var(--rule-strong);font-weight:400}
+.crumbs a{color:var(--rx);text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.dek{font-size:1.25rem;line-height:1.55;color:var(--muted);max-width:38rem}
+.meta{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;font-size:var(--s-sm);color:var(--muted);margin-top:.35rem}
+.meta b{color:var(--ink);font-weight:700}
+
+/* "In short" summary */
+.tldr{margin-top:2rem;background:var(--rx-soft);border-radius:var(--radius);padding:1.3rem 1.4rem 1.35rem;display:flex;flex-direction:column;gap:.6rem;border:1px solid color-mix(in srgb, var(--rx) 22%, transparent)}
+.tldr>.label{font-family:var(--f-display);font-size:1.25rem;font-weight:600;color:var(--ink)}
+.tldr ul{margin:0;padding-left:1.15rem;display:flex;flex-direction:column;gap:.55rem}
+.tldr li{line-height:1.6}
+.tldr li::marker{color:var(--rx)}
+
+.toc-top+section{margin-top:2.25rem}
+/* contents */
+.layout{display:block}
+.toc{margin-top:1.5rem;border:1px solid var(--rule);border-radius:var(--radius);padding:1rem 1.2rem;background:var(--surface)}
+.toc>.label{font-size:var(--s-sm);color:var(--ink)}
+.toc ol{list-style:none;margin:.5rem 0 0;padding:0;display:flex;flex-direction:column;counter-reset:t}
+.toc li{counter-increment:t;display:grid;grid-template-columns:1.7rem minmax(0,1fr);font-size:var(--s-sm)}
+.toc li::before{content:counter(t);font-size:.8rem;font-weight:700;color:var(--muted);padding-top:.42rem;font-variant-numeric:tabular-nums}
+.toc a{display:block;padding:.32rem 0;color:var(--body);text-decoration:none;line-height:1.4}
+.toc a:hover{color:var(--rx)}
+.toc a.active{color:var(--rx-strong);font-weight:700}
+@media (min-width:1180px){
+  .layout{display:grid;grid-template-columns:14.5rem minmax(0,var(--measure));gap:4rem;max-width:calc(var(--measure) + 18.5rem);margin:0 auto}
+  .layout>.col{margin:0;max-width:none;min-width:0}
+  .toc-rail{position:relative}
+  .toc{position:sticky;top:5.5rem;margin-top:2.5rem;border:0;padding:0;background:none;max-height:calc(100vh - 7rem);overflow:auto}
+  .toc li{border-left:2px solid var(--rule);padding-left:.75rem;grid-template-columns:1.5rem minmax(0,1fr)}
+  .toc li:has(a.active){border-left-color:var(--rx)}
+  .toc-top{display:none}
+}
+@media (max-width:1179px){.toc-rail{display:none}}
+/* wide tables may use the empty space to the right of the reading column */
+@media (min-width:1400px){main.col section>.table-wrap{margin-right:-8rem}}
+
+/* ---------- figures, charts, diagrams ---------- */
+figure.fig{margin-top:1.75rem;display:flex;flex-direction:column;gap:.8rem;padding:1.25rem;border:1px solid var(--rule);border-radius:var(--radius);background:var(--surface)}
+figcaption{font-size:var(--s-sm);color:var(--muted);line-height:1.55}
+figcaption b{color:var(--ink)}
+figure.fig + p, figure.fig + ul, .table-wrap + p{margin-top:1.25rem}
+
+.bars{display:flex;flex-direction:column;gap:.8rem}
+.bar{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:.9rem;align-items:center}
+.bar .name{font-size:var(--s-sm);line-height:1.3;color:var(--ink);font-weight:700}
+.bar .name small{display:block;color:var(--muted);font-size:.82rem;margin-top:.1rem;font-weight:400;font-variant-numeric:tabular-nums}
+.track{position:relative;height:1.35rem;background:var(--wash);border-radius:4px;overflow:hidden}
+.fill{position:absolute;top:0;bottom:0;left:0;background:var(--data);border-radius:0 4px 4px 0}
+.fill.range{opacity:.3}
+.fill.warn{background:var(--warn)}
+.fill.muted{background:var(--data-other)}
+.axis{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:.9rem}
+.axis div:last-child{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+@media (max-width:560px){.bar,.axis{grid-template-columns:1fr;gap:.3rem}.axis div:first-child{display:none}figure.fig{padding:1rem}}
+
+.flowchart{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:.7rem}
+.flowchart li{position:relative;background:var(--surface);border:1px solid var(--rule-strong);border-radius:var(--radius);padding:.85rem .8rem;display:flex;flex-direction:column;gap:.3rem;min-width:0}
+.flowchart li b{font-size:var(--s-sm);line-height:1.3}
+.flowchart li span{font-size:.86rem;color:var(--muted);line-height:1.45}
+.flowchart li .k{font-size:.78rem;font-weight:700;color:var(--rx)}
+.flowchart li.key{border-color:var(--rx);box-shadow:inset 0 0 0 1px var(--rx)}
+.flowchart li+li::before{content:"";position:absolute;left:-.7rem;top:50%;width:.7rem;height:2px;background:var(--rule-strong)}
+.flowchart:is([style*="--n:5"],[style*="--n:6"]){grid-template-columns:1fr}
+.flowchart:is([style*="--n:5"],[style*="--n:6"]) li{display:grid;grid-template-columns:4.4rem minmax(0,1fr);column-gap:.7rem;row-gap:.15rem;align-items:start}
+.flowchart:is([style*="--n:5"],[style*="--n:6"]) li .k{grid-row:1 / span 2;padding-top:.15rem}
+.flowchart:is([style*="--n:5"],[style*="--n:6"]) li b,.flowchart:is([style*="--n:5"],[style*="--n:6"]) li span:not(.k){grid-column:2}
+.flowchart:is([style*="--n:5"],[style*="--n:6"]) li+li::before{left:2.6rem;top:-.7rem;width:2px;height:.7rem}
+@media (max-width:760px){
+  .flowchart{grid-template-columns:1fr}
+  .flowchart li{display:grid;grid-template-columns:4.4rem minmax(0,1fr);column-gap:.7rem;row-gap:.15rem;align-items:start}
+  .flowchart li .k{grid-row:1 / span 2;padding-top:.15rem}
+  .flowchart li b,.flowchart li span:not(.k){grid-column:2}
+  .flowchart li+li::before{left:2.6rem;top:-.7rem;width:2px;height:.7rem}
+}
+
+.layers{display:flex;flex-direction:column;gap:.6rem}
+.layer{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:.8rem;align-items:stretch}
+.layer>.lname{font-size:.84rem;font-weight:700;color:var(--muted);padding-top:.7rem}
+.layer>.boxes{display:flex;flex-wrap:wrap;gap:.5rem;min-width:0}
+.box{flex:1 1 9rem;border:1px solid var(--rule-strong);background:var(--surface);border-radius:8px;padding:.65rem .8rem;display:flex;flex-direction:column;gap:.15rem;min-width:0}
+.box b{font-size:var(--s-sm)}
+.box span{font-size:.86rem;color:var(--muted);line-height:1.45}
+.box.plan{border-style:dashed}
+.box.key{border-color:var(--rx);box-shadow:inset 0 0 0 1px var(--rx)}
+.down{text-align:center;color:var(--muted);font-size:.85rem;line-height:1}
+@media (max-width:640px){.layer{grid-template-columns:1fr;gap:.3rem}.layer>.lname{padding-top:0}}
+
+/* ---------- tables ---------- */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--rule);border-radius:var(--radius);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:var(--s-sm);line-height:1.55}
+th,td{text-align:left;vertical-align:top;padding:.8rem .95rem;border-bottom:1px solid var(--rule)}
+th{font-size:.86rem;font-weight:700;color:var(--ink);background:var(--wash);line-height:1.35}
+tbody tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;color:var(--ink)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td.num{white-space:nowrap}
+td.num small{display:block;color:var(--muted);font-size:.8em;margin-top:.1rem;font-weight:400}
+td .tag{white-space:nowrap}
+td.range{min-width:9.5rem;font-variant-numeric:tabular-nums}
+td.range b{display:block;white-space:nowrap}
+td.range small{display:block;color:var(--muted);font-size:.82em;margin-top:.1rem}
+table.compact th small{display:block;font-weight:400;color:var(--muted);font-size:.78rem;margin-top:.1rem}
+table.compact th,table.compact td{padding-inline:.6rem}
+small.block{display:block;font-size:.82rem;font-weight:400;margin-top:.1rem}
+@media (min-width:601px){table.stack td:first-child{min-width:8.5rem}}
+@media (min-width:601px) and (max-width:760px){table.compact th,table.compact td{padding-inline:.4rem;font-size:.86rem}table.compact td:first-child{min-width:6.5rem}}
+@media (max-width:600px){
+  table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  table.stack tr{display:block;padding:.85rem 1rem;border-bottom:1px solid var(--rule)}
+  table.stack tbody tr:last-child{border-bottom:0}
+  table.stack td{display:block;border:0;padding:.18rem 0;text-align:left}
+  table.stack td:first-child{font-size:1rem;padding-bottom:.35rem}
+  table.stack td[data-label]::before{content:attr(data-label);display:block;font-size:.78rem;font-weight:700;color:var(--muted)}
+  td.num,td.range{white-space:normal}
+}
+
+/* ---------- key figures ---------- */
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:var(--radius);overflow:hidden}
+.facts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fact{background:var(--surface);padding:1.15rem 1.2rem 1.2rem;display:flex;flex-direction:column;gap:.35rem;min-width:0}
+.fact .n{font-family:var(--f-display);font-size:2.1rem;font-weight:600;line-height:1.05;color:var(--rx-strong);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.fact .t{font-size:var(--s-sm);line-height:1.5;color:var(--ink)}
+.fact .src{font-size:.8rem;color:var(--muted);margin-top:auto}
+@media (max-width:760px){.facts.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.facts,.facts.three{grid-template-columns:1fr}.fact .n{font-size:1.8rem}}
+
+/* ---------- callouts, boxes ---------- */
+.callout{border-left:3px solid var(--rx);background:var(--surface);border-top:1px solid var(--rule);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:1rem 1.2rem;border-radius:0 var(--radius) var(--radius) 0}
+.callout.warn{border-left-color:var(--warn);background:var(--warn-soft);border-color:color-mix(in srgb, var(--warn) 25%, transparent);border-left-color:var(--warn)}
+.feature{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);padding:1.4rem;display:flex;flex-direction:column;gap:.8rem}
+details.more{border:1px solid var(--rule);border-radius:var(--radius);background:var(--surface);margin-top:1rem}
+details.more>summary{cursor:pointer;padding:.9rem 1.1rem;font-weight:700;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:1rem}
+details.more>summary{overflow-wrap:anywhere;hyphens:auto;min-width:0}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:"+";color:var(--rx);font-weight:700}
+details.more[open]>summary::after{content:"\2212"}
+details.more>div{padding:0 1.1rem 1.1rem}
+
+.principles{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:1rem}
+.principles li{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.6rem}
+.principles li>span{display:inline-grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:999px;background:var(--rx-soft);color:var(--rx-strong);font-size:.84rem;font-weight:700;margin-top:.15rem}
+
+/* ---------- prescription specimen ---------- */
+.rx{background:var(--surface);border:1px solid var(--rule-strong);border-radius:var(--radius);overflow:hidden}
+.rx-head{display:flex;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;padding:.8rem 1.1rem;border-bottom:1px dashed var(--rule-strong);background:var(--wash)}
+.rx-line{display:grid;grid-template-columns:2.1rem minmax(0,1fr) auto;gap:.85rem;padding:1rem 1.1rem;border-bottom:1px solid var(--rule);align-items:start}
+.rx-line:last-child{border-bottom:0}
+.rx-sym{font-family:var(--f-display);font-style:italic;font-weight:600;font-size:1.15rem;color:var(--rx);line-height:1.4}
+.rx-brand{font-weight:700;color:var(--ink)}
+.rx-generic{font-size:.86rem;color:var(--muted)}
+.rx-dose{font-size:.9rem;margin-top:.25rem;color:var(--ink)}
+.rx-pt{font-size:var(--s-sm);color:var(--muted);margin-top:.2rem}
+.rx-said{font-size:.9rem;color:var(--muted);font-style:italic;margin-top:.35rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.55rem}
+.chip{font-size:.8rem;font-weight:700;padding:.28rem .7rem;border:1px solid var(--warn);color:var(--warn);border-radius:999px}
+.state{font-size:.78rem;font-weight:700;padding:.15rem .55rem;border-radius:999px;display:inline-block}
+.state.ok{background:var(--ok-soft);color:var(--ok)}
+.state.amber{background:var(--warn-soft);color:var(--warn)}
+.state.block{background:var(--stop-soft);color:var(--stop)}
+@media (max-width:520px){.rx-line{grid-template-columns:1.8rem minmax(0,1fr)}.rx-line .state{grid-column:2;justify-self:start}}
+
+/* ---------- worked arithmetic ---------- */
+.formula-line{margin:1rem 0 .75rem;line-height:1.65}
+.formula-line b{color:var(--ink)}
+.calc{border:1px solid var(--rule);border-radius:var(--radius);background:var(--surface);padding:1rem 1.1rem 1.05rem;margin:1rem 0 1.25rem}
+.calc-title{margin:0 0 .55rem;font-size:.95rem;font-weight:700;color:var(--ink)}
+.calc ol{list-style:none;margin:0;padding:0}
+.calc li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1.25rem;align-items:baseline;padding:.6rem 0;border-top:1px solid var(--rule)}
+.calc li.start{border-top:0}
+.calc li.start .what{font-weight:700}
+.calc .op{color:var(--rx);white-space:nowrap}
+.calc .what{font-size:.98rem;line-height:1.5;color:var(--ink)}
+.calc .what small{display:block;color:var(--muted);font-size:.82rem;margin-top:.15rem}
+.calc .res{font-variant-numeric:tabular-nums;font-weight:700;text-align:right;max-width:16rem;overflow-wrap:anywhere}
+.calc li.total{border-top:2px solid var(--ink)}
+.calc li.total .res{color:var(--rx-strong);font-size:1.08rem}
+.calc-note{margin:.7rem 0 0;font-size:.86rem;color:var(--muted);line-height:1.55}
+.calc-pair{display:grid;gap:1rem}
+.calc-pair .calc{margin:0}
+@media (max-width:520px){.calc li{grid-template-columns:minmax(0,1fr);row-gap:.15rem}.calc .res{text-align:left}}
+
+/* ---------- citations ---------- */
+a.cite{font-size:.7em;font-weight:700;text-decoration:none;padding:0 .12em;vertical-align:super}
+#sources>h2{font-size:1.35rem}
+.refs{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.6rem;font-size:.9rem;counter-reset:r;color:var(--muted)}
+.refs li{display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:.25rem;counter-increment:r;line-height:1.5}
+.refs li::before{content:counter(r);font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.refs li:target{background:var(--rx-soft);border-radius:6px}
+.refs .ref-body{min-width:0}
+.refs a{overflow-wrap:anywhere;font-weight:700}
+
+/* ---------- pager ---------- */
+.partnav{margin-top:3rem;padding:1.1rem 1.25rem;border:1px solid var(--rule);border-radius:var(--radius);background:var(--wash)}
+.partnav ol{font-size:var(--s-sm);margin:.6rem 0 .7rem;padding-left:1.3rem;display:grid;gap:.3rem}
+.partnav a[aria-current=page]{font-weight:700;color:var(--ink);text-decoration:none}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:3.5rem;padding-top:1.5rem;border-top:1px solid var(--rule)}
+.pager a{display:flex;flex-direction:column;gap:.2rem;border:1px solid var(--rule);border-radius:var(--radius);padding:1rem 1.15rem;text-decoration:none;color:var(--ink);font-family:var(--f-display);font-size:1.15rem;font-weight:600;line-height:1.3;min-width:0;background:var(--surface)}
+.pager a:hover{border-color:var(--rx);color:var(--rx-strong)}
+.pager a.next{text-align:right;grid-column:2}
+.pager span{font-family:var(--f-body);font-size:var(--s-xs);font-weight:700;color:var(--muted)}
+@media (max-width:520px){.pager{grid-template-columns:1fr}.pager a.next{grid-column:1}}
+
+/* ---------- cards and lists ---------- */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.card{display:flex;flex-direction:column;gap:.5rem;padding:1.2rem 1.25rem;border:1px solid var(--rule);border-radius:var(--radius);background:var(--surface);color:inherit;text-decoration:none;min-width:0}
+a.card:hover{border-color:var(--rx)}
+a.card:hover h3{color:var(--rx-strong)}
+.card .num{font-size:var(--s-xs);font-weight:700;color:var(--rx)}
+.card h3{margin:0;font-family:var(--f-display);font-size:1.25rem;font-weight:600;line-height:1.25}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card h3 a:hover{color:var(--rx-strong)}
+.card p{font-size:var(--s-sm);line-height:1.6}
+.card .go{margin-top:auto;font-size:var(--s-sm);color:var(--rx);padding-top:.35rem;font-weight:700}
+@media (max-width:640px){.cards{grid-template-columns:1fr}}
+.cards.paths{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards.paths ol{margin:.4rem 0 0;padding-left:1.15rem;display:flex;flex-direction:column;gap:.35rem}
+@media (max-width:860px){.cards.paths{grid-template-columns:1fr}}
+
+.dated{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:1.5rem}
+.dated>li{display:grid;grid-template-columns:6.75rem minmax(0,1fr);gap:1rem}
+.dated .when{font-size:var(--s-xs);font-weight:700;color:var(--muted);padding-top:.32rem;font-variant-numeric:tabular-nums}
+.dated .what{min-width:0;display:flex;flex-direction:column;gap:.4rem}
+.dated p.what{display:block}
+.dated .what h3{margin:0}
+.dated .what h3 a{color:var(--ink);text-decoration:none}
+.dated .what h3 a:hover{color:var(--rx);text-decoration:underline}
+@media (max-width:640px){.dated>li{grid-template-columns:1fr;gap:.15rem}.dated .when{padding-top:0}}
+
+.tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.tag{font-size:.78rem;font-weight:700;line-height:1.5;padding:.08rem .5rem;border-radius:999px;background:var(--wash);color:var(--muted)}
+.tag.wip{background:var(--warn-soft);color:var(--warn)}
+.tag.live{background:var(--ok-soft);color:var(--ok)}
+
+
+dl.glossary{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:.6rem 1rem;font-size:var(--s-sm)}
+dl.glossary dt{font-weight:700;color:var(--ink)}
+dl.glossary dd{margin:0}
+@media (max-width:520px){dl.glossary{grid-template-columns:1fr;gap:.1rem}dl.glossary dd{margin-bottom:.6rem}}
+abbr[title]{text-decoration:underline dotted;text-underline-offset:.2em;cursor:help}
+
+.pitch{display:grid;margin:0;border-top:1px solid var(--rule)}
+.pitch>div{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:1.25rem;padding:1rem 0;border-bottom:1px solid var(--rule)}
+.pitch dt{font-weight:700;color:var(--ink)}
+.pitch dd{margin:0}
+@media (max-width:600px){.pitch>div{grid-template-columns:1fr;gap:.25rem}}
+
+/* buttons, pills */
+.btns{display:flex;flex-wrap:wrap;gap:.6rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;padding:.5rem 1.1rem;border:1px solid var(--rule-strong);border-radius:8px;color:var(--ink);background:var(--surface);text-decoration:none;font-weight:700;font-size:var(--s-sm);line-height:1.2}
+.btn:hover{border-color:var(--rx);color:var(--rx-strong)}
+.btn.primary{background:var(--rx);border-color:var(--rx);color:#fff}
+.btn.primary:hover{background:var(--rx-strong);border-color:var(--rx-strong);color:#fff}
+:root[data-theme="dark"] .btn.primary,:root[data-theme="dark"] .btn.primary:hover{color:#06261b}
+.status{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:0}
+.pill{display:inline-block;font-size:var(--s-xs);font-weight:700;line-height:1.4;padding:.18rem .65rem;border-radius:999px;background:var(--wash);color:var(--muted)}
+.pill.wip{background:var(--warn-soft);color:var(--warn)}
+.pill.live{background:var(--ok-soft);color:var(--ok)}
+
+/* timeline, cv, skills */
+.timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--rule);display:flex;flex-direction:column;gap:1.1rem}
+.timeline li{position:relative;display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:1rem;padding-left:1.25rem}
+.timeline li::before{content:"";position:absolute;left:-.4rem;top:.5rem;width:.7rem;height:.7rem;border-radius:999px;background:var(--paper);border:2px solid var(--rx)}
+.timeline li:first-child::before{background:var(--rx)}
+.timeline .when{font-size:var(--s-xs);font-weight:700;color:var(--muted);padding-top:.3rem;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.timeline li{grid-template-columns:1fr;gap:.1rem}.timeline .when{padding-top:0}}
+.cv{list-style:none;margin:0;padding:0}
+.cv li{padding:1.1rem 0;border-bottom:1px solid var(--rule)}
+.cv li:first-child{padding-top:.2rem}
+.cv-head{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1rem;row-gap:.1rem;align-items:baseline}
+.cv-head h3{margin:0;font-family:var(--f-display);font-size:1.3rem;font-weight:600}
+.cv-org{grid-column:1;color:var(--rx-strong);font-weight:700;font-size:var(--s-sm)}
+.cv-when{grid-column:2;grid-row:1;font-size:var(--s-xs);font-weight:700;color:var(--muted);white-space:nowrap}
+.cv p{margin:.5rem 0 0;font-size:var(--s-sm);line-height:1.65}
+.skills{margin:0;border-top:1px solid var(--rule)}
+.skills>div{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--rule)}
+.skills dt{font-weight:700;font-size:var(--s-sm);color:var(--ink)}
+.skills dd{margin:0;font-size:var(--s-sm)}
+@media (max-width:640px){.skills>div{grid-template-columns:1fr;gap:.15rem}}
+
+/* ---------- home ---------- */
+.home section{margin-top:4.5rem}
+.home section>h2{font-size:2rem}
+.home section>p,.home section>.flow,.home .project,.home .cv,.home .skills,.home .timeline,.home .principles{max-width:46rem}
+
+/* intro: name, mission, portrait */
+.intro{display:grid;grid-template-columns:minmax(0,1fr) 24rem;gap:3.5rem;align-items:center;padding-top:.75rem}
+.intro-text{display:flex;flex-direction:column;gap:1.15rem;min-width:0}
+.intro .nameline{display:flex;flex-direction:column;gap:.15rem}
+.intro .nameline b{font-size:1.25rem;line-height:1.3}
+.intro .nameline span{font-size:var(--s-sm);font-weight:700;line-height:1.4;color:var(--rx-strong)}
+.intro h1{font-size:clamp(2.3rem, 1.4rem + 3.4vw, 3.9rem);line-height:1.05;letter-spacing:-.02em}
+.intro .lede{font-size:1.2rem;line-height:1.6;color:var(--ink);max-width:36rem}
+.intro .creds{display:flex;flex-wrap:wrap;gap:.5rem;font-size:var(--s-sm);color:var(--muted)}
+.intro .creds span{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .8rem;border:1px solid var(--rule);border-radius:999px;background:var(--surface);color:var(--ink);font-weight:700}
+.intro .creds span i{font-style:normal;font-weight:400;color:var(--muted)}
+.intro .btns{margin-top:.25rem}
+.portrait{margin:0;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -32px rgba(15,31,41,.45);border:1px solid var(--rule);background:var(--wash);aspect-ratio:4 / 5}
+.portrait img,.portrait picture{display:block;width:100%;height:100%;object-fit:cover}
+@media (max-width:1040px){.intro{grid-template-columns:minmax(0,1fr) 18rem;gap:2.5rem}}
+@media (max-width:820px){.intro{grid-template-columns:minmax(0,1fr) 13rem;gap:1.75rem;align-items:start}}
+@media (max-width:640px){.intro{grid-template-columns:minmax(0,1fr);gap:1.75rem;padding-top:0}.portrait{max-width:26rem}}
+
+/* project block */
+.project{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem}
+.project-body{min-width:0;display:flex;flex-direction:column;gap:.75rem}
+section .project-body h3{margin:0;font-family:var(--f-display);font-size:1.55rem;font-weight:600;line-height:1.2}
+.project-body h3 a{color:var(--ink);text-decoration:none}
+.project-body h3 a:hover{color:var(--rx-strong)}
+.apk{font-size:var(--s-sm);padding:.7rem .9rem;border:1px dashed var(--rule-strong);border-radius:8px;color:var(--muted)}
+.apk b{color:var(--ink)}
+.proto-link{display:flex;align-items:center;justify-content:space-between;gap:1rem 1.5rem;flex-wrap:wrap;padding:1.2rem 1.3rem;border:1px solid var(--rule);border-radius:var(--radius);background:var(--surface);}
+.proto-link>div{flex:1 1 18rem;min-width:0}
+.proto-link p{font-size:var(--s-sm);color:var(--muted);margin-top:.25rem}
+
+/* ---------- 1Heath hub: a wide overview page ---------- */
+.hub-top{padding-block:2.5rem 2.25rem;display:flex;flex-direction:column;gap:.85rem}
+.hub-top h1{font-size:clamp(2.3rem, 1.5rem + 3vw, 3.6rem);max-width:20ch}
+.hub-top .dek{max-width:44rem}
+main.pad:has(>.hub){padding-top:0}
+.hub>section:first-child{margin-top:2.75rem}
+.hub section{margin-top:4.5rem}
+.hub section>h2{font-size:2rem}
+.hub section>*{max-width:48rem}
+.hub section>.cards,.hub section>figure.fig:has(.flowchart){max-width:none}
+.hub .cards{grid-template-columns:repeat(auto-fit,minmax(min(15.5rem,100%),1fr))}
+.hub h3.group{margin-top:2.25rem}
+.hub section>p+.btns{margin-top:1.1rem}
+@media (min-width:900px){.hub .cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:900px){
+  .hub .flowchart:is([style*="--n:5"],[style*="--n:6"]){grid-template-columns:repeat(5,minmax(0,1fr));gap:.9rem}
+  .hub .flowchart:is([style*="--n:5"],[style*="--n:6"]) li{display:flex;flex-direction:column;gap:.3rem;padding:1rem .95rem}
+  .hub .flowchart:is([style*="--n:5"],[style*="--n:6"]) li+li::before{left:-.9rem;top:50%;width:.9rem;height:2px}
+}
+
+/* email */
+.email{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.email .mono{font-family:var(--f-body);font-size:1em;font-weight:700;overflow-wrap:anywhere;min-width:0}
+.copy{font:700 .84rem var(--f-body);background:var(--surface);border:1px solid var(--rule-strong);color:var(--ink);border-radius:8px;padding:.5rem .9rem;min-height:2.6rem;cursor:pointer}
+.copy:hover{border-color:var(--rx)}
+
+/* numbers strip */
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:3rem}
+.strip>div{padding:1.15rem 1.1rem 1.2rem;border-left:1px solid var(--rule);display:flex;flex-direction:column;gap:.3rem;min-width:0}
+.strip>div:first-child{border-left:0;padding-left:0}
+.strip .n{font-family:var(--f-display);font-weight:600;font-size:2rem;line-height:1;color:var(--rx-strong)}
+.strip .t{font-size:.875rem;line-height:1.45;color:var(--muted)}
+@media (max-width:760px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.strip>div:nth-child(3){border-left:0;padding-left:0}.strip>div:nth-child(n+3){border-top:1px solid var(--rule)}}
+
+/* the three doors */
+.doors{display:flex;flex-direction:column;border-top:1px solid var(--rule)}
+.door{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.5rem 2.5rem;padding:1.6rem 0;border-bottom:1px solid var(--rule)}
+.door h3{margin:0 0 .4rem;font-family:var(--f-display);font-size:1.6rem;font-weight:600;line-height:1.2}
+.door h3 a{color:var(--ink);text-decoration:none}
+.door h3 a:hover{color:var(--rx-strong)}
+.door p{color:var(--muted)}
+.door ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.door li a{display:block;padding:.45rem 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);font-weight:700;font-size:var(--s-sm)}
+.door li:last-child a{border-bottom:0}
+.door li a:hover{color:var(--rx-strong)}
+@media (max-width:760px){.door{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- footer ---------- */
+footer{margin-top:5rem;border-top:1px solid var(--rule);background:var(--wash)}
+footer .wide{padding-block:2.25rem 2.5rem;display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:1.5rem 2.5rem;font-size:var(--s-sm);color:var(--muted)}
+footer .f-name{font-family:var(--f-display);font-size:1.2rem;font-weight:600;color:var(--ink);display:block;margin-bottom:.35rem}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.3rem}
+footer .f-h{font-weight:700;color:var(--ink);margin-bottom:.35rem;display:block}
+footer a{color:var(--body);text-decoration:none}
+footer a:hover{color:var(--rx-strong);text-decoration:underline}
+footer .f-legal{grid-column:1 / -1;border-top:1px solid var(--rule);padding-top:1rem;font-size:var(--s-xs);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1.5rem}
+@media (max-width:700px){footer .wide{grid-template-columns:repeat(2,minmax(0,1fr))}footer .f-about{grid-column:1 / -1}}
+
+@media (min-width:1600px){:root{--s-0:1.1875rem}}
+@media (prefers-reduced-motion:no-preference){a,.card,.pager a,.btn,.menu a{transition:color .15s,border-color .15s,background-color .15s}}
+@media (forced-colors:active){.fill{background:CanvasText;forced-color-adjust:none}.state,.chip,.tag,.pill{border:1px solid CanvasText}}
+@media print{
+  :root{--paper:#fff;--wash:#fff;--surface:#fff;--ink:#000;--body:#111;--muted:#444}
+  .topbar,.skip,.copy,.theme,.toc-rail,.toc,.pager,body::before,footer{display:none!important}
+  body{font-size:11pt}
+  a{color:#000}
+  section,figure,.rx-line,tr,.card{break-inside:avoid}
+}
+
+@media (max-width:350px){.menu a{padding:.45rem .3rem;font-size:.875rem}.brand .mark{display:none}}
+.axis div:last-child{gap:.5rem;flex-wrap:wrap}
+.meta .pill{align-self:center}
+
+[id]{scroll-margin-top:7rem}
+
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Connecting to ABDM: What It Takes, Step by Step", "description": "What joining India's national health record system takes: building blocks, milestones M1 to M3, audits, standards, consent, incentives, and 1Heath's status.", "author": {"@type": "Person", "name": "Pawan Kalyan", "alternateName": "Pavan Kumar Gurram", "url": "https://pawankalyan.dev/", "image": "https://pawankalyan.dev/pawan-kalyan.jpg"}, "dateModified": "2026-12-11", "inLanguage": "en-IN", "datePublished": "2026-12-11"}</script>
+<style id="v2-skin">
+/* v2 preview skin: v2 palette and type over the shared page components */
+:root{--paper:#FFFFFF;--surface:#FFFFFF;--wash:#F5F7FA;--ink:#191B1F;--body:#2A2F36;--muted:#4C535C;
+ --rule:#E3E7EC;--rule-strong:#CDD3DA;--rx:#1A5FD1;--rx-strong:#0F4AA8;--rx-soft:#E8F0FD;
+ --ok:#137333;--ok-soft:#E6F4EA;--warn:#8A4B00;--warn-soft:#FEF3DC;--stop:#B3261E;--stop-soft:#FCE8E6;
+ --data:#1A5FD1;--data-other:#B8C2CE;
+ --f-display:Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+ --f-body:Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--radius:16px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#111315;--surface:#1A1D21;--wash:#1A1D21;
+ --ink:#E9ECEF;--body:#CDD3DA;--muted:#B5BCC5;--rule:#2C3137;--rule-strong:#3B424A;--rx:#8AB4F8;--rx-strong:#AECBFA;
+ --rx-soft:#1C2C45;--ok:#81C995;--ok-soft:#16301F;--warn:#F6C26B;--warn-soft:#33270F;--stop:#F28B82;--stop-soft:#3A1A18;
+ --data:#8AB4F8;--data-other:#3B424A}}
+:root[data-theme="dark"]{--paper:#111315;--surface:#1A1D21;--wash:#1A1D21;--ink:#E9ECEF;--body:#CDD3DA;--muted:#B5BCC5;
+ --rule:#2C3137;--rule-strong:#3B424A;--rx:#8AB4F8;--rx-strong:#AECBFA;--rx-soft:#1C2C45;--ok:#81C995;--ok-soft:#16301F;
+ --warn:#F6C26B;--warn-soft:#33270F;--stop:#F28B82;--stop-soft:#3A1A18;--data:#8AB4F8;--data-other:#3B424A}
+h1,h2,h3{letter-spacing:-.015em;font-weight:600}
+h1{font-weight:700;letter-spacing:-.025em}
+/* layout: one reading column centred on the page; text stays left-aligned inside it */
+.layout{display:block!important;max-width:var(--measure)!important;margin:0 auto!important;position:relative}
+.layout>.col{max-width:none;margin:0}
+.toc-rail{display:none!important}
+.toc-top{display:block!important}
+@media (min-width:80rem){
+ .layout>.toc-rail{display:block!important;position:absolute;top:0;bottom:0;right:calc(100% + 3rem);width:13rem}
+ .layout>.toc-rail>.toc{position:sticky;top:5.5rem;max-height:calc(100vh - 7rem);overflow:auto}
+ .toc-top{display:none!important}
+}
+main.col section>.table-wrap{margin-right:0!important}
+@media (min-width:64rem){main.col section>.table-wrap{margin-inline:-3rem!important}}
+.band .hub-top{max-width:48rem;margin-inline:auto}
+.hub section>*{margin-inline:auto}
+.hub section>.cards,.hub section>figure.fig:has(.flowchart){max-width:none}
+/* flow diagrams: a connected, numbered stepper on every page */
+main ol.flowchart{counter-reset:fc;gap:0!important;max-width:none}
+main ol.flowchart>li{counter-increment:fc;background:none!important;border:0!important;box-shadow:none!important;padding:0 0 1.4rem 3.6rem!important;display:flex!important;flex-direction:column;gap:.2rem;position:relative;text-align:left}
+main ol.flowchart>li::before{content:counter(fc)!important;position:absolute!important;left:0!important;top:0!important;width:2.5rem!important;height:2.5rem!important;border-radius:50%;background:var(--rx)!important;color:#fff;display:grid;place-items:center;font-weight:700;font-size:1rem;box-shadow:0 0 0 5px var(--rx-soft)}
+main ol.flowchart>li:not(:last-child)::after{content:"";position:absolute;left:1.2rem;top:2.9rem;bottom:.2rem;width:2px;background:var(--rx)}
+main ol.flowchart>li .k{font-size:.8rem;font-weight:700;color:var(--rx-strong);grid-row:auto!important;padding:0!important}
+main ol.flowchart>li b{font-size:1.02rem}
+main ol.flowchart>li span:not(.k){font-size:.92rem}
+main ol.flowchart>li.key::before{background:var(--ok)!important;box-shadow:0 0 0 5px var(--ok-soft)}
+@media (min-width:56rem){
+ main ol.flowchart{display:grid!important;grid-template-columns:repeat(var(--n,5),minmax(0,1fr))!important}
+ main ol.flowchart>li{padding:0 .7rem!important;align-items:center;text-align:center}
+ main ol.flowchart>li::before{position:relative!important;margin:0 auto .8rem}
+ main ol.flowchart>li>*{text-align:center!important;width:100%}
+ main ol.flowchart>li:not(:last-child)::after{left:calc(50% + 1.9rem);right:calc(-50% + 1.9rem);top:1.25rem;bottom:auto;width:auto;height:2px}
+}
+.v2bar{background:#FEF3DC;color:#8A4B00;font:400 14px/1.4 Figtree,system-ui,sans-serif}
+.v2bar div{max-width:1200px;margin:0 auto;padding:8px 20px;display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+.v2bar a{color:inherit;font-weight:600}
+.v2bar div{max-width:72rem!important}
+</style>
+<style id="v2-docs">
+/* Docs layout, as on Bootstrap, Flutter and React Native documentation:
+   page navigation on the left, the page in the centre, "On this page" on the right. */
+.topbar .wide{max-width:82rem}
+.menu a{font-weight:500;border-radius:999px}
+.menu a[aria-current="page"]{font-weight:600}
+.docs{max-width:calc(82rem + 2*var(--gutter));margin:0 auto}
+.docs>.docs-main{max-width:none!important;margin:0!important;min-width:0;padding:2rem 0 4rem!important;display:block!important}
+.docs-head{display:flex;flex-direction:column;gap:.8rem;padding-bottom:1.75rem;margin-bottom:2.25rem;border-bottom:1px solid var(--rule)}
+.docs-head h1{font-size:clamp(2rem,1.3rem + 2.2vw,2.9rem);line-height:1.12;letter-spacing:-.025em;margin:0;max-width:none}
+.docs-head .dek{max-width:none;margin:0}
+.docs-head .meta{margin-top:.2rem}
+main.col.docs-main section>.table-wrap{margin-inline:0!important;margin-right:0!important}
+.docs-main .hub section>*{max-width:none!important;margin-inline:0!important}
+.docs-main .hub{max-width:none!important;padding:0!important}
+.docs-main .hub>section:first-child{margin-top:0}
+.docs-side,.docs>.toc-rail{display:none!important}
+.docs-browse{margin:0 0 1.5rem;border:1px solid var(--rule);border-radius:12px;background:var(--surface)}
+.docs-browse>summary{cursor:pointer;padding:.75rem 1rem;font-weight:600;font-size:.95rem;color:var(--ink)}
+.docs-browse .side-nav{padding:.25rem .5rem .75rem}
+.side-group{margin:0 0 1.15rem}
+.side-title{margin:0 0 .3rem;padding:0 .65rem;font-size:.8125rem;font-weight:700;color:var(--ink);letter-spacing:.01em}
+.side-group ul{list-style:none;margin:0;padding:0}
+.side-group li{margin:0}
+.side-group a{display:block;padding:.32rem .65rem;border-radius:8px;font-size:.9rem;line-height:1.35;color:var(--muted);text-decoration:none}
+.side-group a:hover{background:var(--wash);color:var(--ink)}
+.side-group a[aria-current="page"]{background:var(--rx-soft);color:var(--rx-strong);font-weight:600}
+.docs>.toc-rail>.toc{border:0;background:none;padding:0;margin:0}
+.docs>.toc-rail>.toc>.label{display:block;font-size:.8rem;font-weight:700;color:var(--ink)}
+@media (min-width:64rem){
+ .docs{display:grid;grid-template-columns:14.5rem minmax(0,1fr);column-gap:3rem}
+ .docs-side{display:block!important;border-right:1px solid var(--rule)}
+ .docs-side .side-nav{position:sticky;top:4.25rem;max-height:calc(100vh - 4.75rem);overflow-y:auto;padding:2rem 1rem 2rem 0;overscroll-behavior:contain}
+ .docs-browse{display:none}
+}
+@media (min-width:80rem){
+ .docs{grid-template-columns:14.5rem minmax(0,1fr) 13.5rem}
+ .docs>.toc-rail{display:block!important}
+ .docs>.toc-rail>.toc{position:sticky;top:4.25rem;max-height:calc(100vh - 4.75rem);overflow-y:auto;padding:2rem 0 2rem!important}
+ .docs-main .toc-top{display:none!important}
+}
+ .docs-side .side-nav{margin-left:-.65rem}
+.v2bar div{max-width:calc(82rem + 40px)!important}
+/* theme button: the same on every page; it shows what a click will switch to */
+.theme .sun{display:none!important}.theme .moon{display:block!important}
+:root[data-theme="dark"] .theme .sun{display:block!important}:root[data-theme="dark"] .theme .moon{display:none!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .theme .sun{display:block!important}:root:not([data-theme="light"]) .theme .moon{display:none!important}}
+/* one-page sections (World Healthcare, Investor Questions): no page list, content and On This Page centred */
+@media (min-width:64rem){.docs.no-side{grid-template-columns:minmax(0,1fr);max-width:calc(52rem + 2*var(--gutter))}}
+@media (min-width:80rem){.docs.no-side{grid-template-columns:minmax(0,1fr) 13.5rem;max-width:calc(68rem + 2*var(--gutter))}}
+.docs-browse>summary{list-style:none}.docs-browse>summary::-webkit-details-marker{display:none}
+.docs-browse>summary::after{content:"";float:right;margin-top:.45rem;width:.5rem;height:.5rem;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg)}
+.docs-browse[open]>summary::after{transform:rotate(-135deg);margin-top:.7rem}
+/* header identical to the home page */
+.topbar .wide{min-height:64px!important;gap:20px}
+.brand{font-size:18px!important;gap:10px!important;padding:0!important}
+.brand .mark{width:30px!important;height:30px!important;border-radius:9px!important;font:700 13px/1 var(--f-body)!important;color:#fff!important}
+.theme{width:40px!important;height:40px!important;background:transparent!important;color:var(--muted)!important;border:1px solid var(--rule)!important}
+.theme svg{width:18px!important;height:18px!important}
+.menu a{font-size:15px!important;padding:8px 12px!important}
+.v2bar{font-size:14px!important}.v2bar div{padding-top:8px!important;padding-bottom:8px!important;line-height:1.6!important}
+@media print{.docs-side,.docs-browse,.docs>.toc-rail{display:none!important}.docs{display:block}}
+</style>
+<style id="v2-hdr-match">
+/* header and preview bar: the same rules as the home page at every width */
+.v2bar>div,.topbar .wide{max-width:calc(82rem + 48px)!important;padding-left:24px!important;padding-right:24px!important;margin-left:auto!important;margin-right:auto!important}
+.topbar.pad{padding-left:0!important;padding-right:0!important}
+.topbar .wide{display:flex!important;align-items:center;gap:20px;height:64px;min-height:0!important;flex-wrap:nowrap}
+.brand{line-height:1.65!important}
+.menu{margin-left:auto!important}
+@media (max-width:900px){
+ .topbar .wide{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:6px;row-gap:4px}
+ .theme{margin-left:auto!important}
+ .menu{display:flex!important;order:3;width:100%;margin:0 -10px!important;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap!important;justify-content:space-between;gap:4px}
+ .menu::-webkit-scrollbar{display:none}
+ .menu li{flex:none}
+ .menu a{font-size:14px!important;padding:6px 10px!important}
+ .menu .lg{display:none!important}.menu .sm{display:inline!important}
+}
+.v2bar{padding:8px 0!important;font-size:14px!important}
+.v2bar>div{padding-top:0!important;padding-bottom:0!important;line-height:1.65!important;row-gap:12px!important;column-gap:12px!important}
+@media (max-width:640px){.brand{font-size:17px!important}}
+</style>
+<style id="v2-bar-dark">
+:root[data-theme="dark"] .v2bar{background:#33270F!important;color:#F6C26B!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .v2bar{background:#33270F!important;color:#F6C26B!important}}
+</style>
+<style id="v2-review-fixes">
+/* ChatGPT + Gemini review, 1 Dec: plain TOC, header not pinned on phones, all five links fit at 360 px */
+.toc li::before{content:none!important;display:none!important}
+.toc ol{list-style:none!important;padding-left:0!important}
+.toc li{display:block!important;grid-template-columns:none!important}
+@media (max-width:900px){.topbar{position:relative!important;top:auto!important}html{scroll-padding-top:1rem!important}section[id],h2[id],h3[id]{scroll-margin-top:1rem!important}}
+@media (max-width:400px){.menu{gap:0!important}.menu a{padding:6px 7px!important}}
+@media (max-width:900px){footer.pad{padding-left:0!important;padding-right:0!important}footer.pad>.wide{padding-left:24px!important;padding-right:24px!important}}
+footer .f-name{font-size:18px!important}
+</style>
+<style id="brand-mark">.brand .mark{background:#1A5FD1!important;color:#fff!important}</style>
+<style id="flow-words">main ol.flowchart>li b{overflow-wrap:normal!important;word-break:normal!important;hyphens:manual}@media (min-width:56rem){main ol.flowchart>li{padding:0 .4rem!important}}</style>
+<style id="hl">/* key-phrase highlight: bold + soft full-height tint (not an underline, so it never looks like a link); under 10% of text */
+strong.hl{font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--rx,var(--blue)) 13%,transparent);padding:.04em .22em;margin:0 -.04em;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+@media (forced-colors:active){strong.hl{background:none}}@media print{strong.hl{background:none}}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar pad"><nav class="wide" aria-label="Site"><a class="brand" href="/"><span class="mark" aria-hidden="true">PK</span>Pawan Kalyan</a><ul class="menu"><li><a href="/1heath.html" aria-current="page">1Heath</a></li><li><a href="/india-health.html"><span class="lg">Indian Healthcare</span> <span class="sm">India</span></a></li><li><a href="/health-systems-compared.html"><span class="lg">World Healthcare</span> <span class="sm">World</span></a></li><li><a href="/1heath-investor-faq.html"><span class="lg">Investor Questions</span> <span class="sm">Investors</span></a></li><li><a href="/#contact">Contact</a></li></ul><button class="theme" type="button" id="theme" aria-label="Switch to dark theme" title="Switch theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></nav></header>
+<div class="docs pad"><aside class="docs-side"><nav class="side-nav" aria-label="Pages in this section"><div class="side-group"><p class="side-title">1Heath</p><ul><li><a href="/1heath.html">Overview</a></li><li><a href="/1heath-prototype.html">Design prototype</a></li><li><a href="/1heath-app.html">Android app</a></li></ul></div><div class="side-group"><p class="side-title">The Problem</p><ul><li><a href="/1heath-india-problems.html">The Big Picture</a></li><li><a href="/1heath-problem.html">The Problem</a></li><li><a href="/1heath-history-cases.html">Real Cases</a></li><li><a href="/1heath-record-gap.html">Accounts Are Not Histories</a></li><li><a href="/1heath-burden.html">The Burden</a></li><li><a href="/1heath-impact.html">The Impact</a></li></ul></div><div class="side-group"><p class="side-title">The Product</p><ul><li><a href="/1heath-solution.html">The Solution</a></li><li><a href="/1heath-design.html">Product Design</a></li><li><a href="/1heath-medicine-systems.html">Every System of Medicine</a></li><li><a href="/1heath-models-data.html">Models and Data</a></li><li><a href="/1heath-architecture.html">Architecture</a></li></ul></div><div class="side-group"><p class="side-title">The Apps</p><ul><li><a href="/1heath-apps.html">The Four Apps</a></li><li><a href="/1heath-doctor-app.html">Doctor App</a></li><li><a href="/1heath-desk-app.html">Desk App</a></li><li><a href="/1heath-pharmacy-app.html">Pharmacy App</a></li><li><a href="/1heath-patient-app.html">Patient App</a></li><li><a href="/1heath-devices.html">Phones and Tablets</a></li></ul></div><div class="side-group"><p class="side-title">Safety and Law</p><ul><li><a href="/1heath-security-privacy.html">Security and Privacy</a></li><li><a href="/1heath-legal.html">Legal and Certifications</a></li><li><a href="/1heath-simple-compliance.html">Compliance Made Simple</a></li><li><a href="/1heath-launch.html">Launch Readiness</a></li></ul></div><div class="side-group"><p class="side-title">The Business</p><ul><li><a href="/1heath-viewpoints.html">Four Points of View</a></li><li><a href="/1heath-business.html">Business Model</a></li><li><a href="/1heath-assumptions.html">Every Assumption</a></li><li><a href="/1heath-ai-costs.html">AI and Running Costs</a></li><li><a href="/1heath-revenue.html">Who Pays</a></li><li><a href="/1heath-supply.html">Medicine Supply</a></li><li><a href="/1heath-pharmacy-money.html">Pharmacy Money</a></li><li><a href="/1heath-small-pharma.html">Small Medicine Makers</a></li><li><a href="/1heath-go-to-market.html">Go to Market</a></li><li><a href="/1heath-finance.html">Finance</a></li></ul></div><div class="side-group"><p class="side-title">What Comes Next</p><ul><li><a href="/1heath-roadmap.html">Roadmap</a></li><li><a href="/1heath-vision.html">The Next Ten Years</a></li><li><a href="/1heath-early-warning.html">Early Warning</a></li></ul></div><div class="side-group"><p class="side-title">Deeper Evidence</p><ul><li><a href="/1heath-competition.html">Competitors</a></li><li><a href="/1heath-clinic-economics.html">Clinic Economics</a></li><li><a href="/1heath-pilot.html">Clinic Research and Pilot</a></li><li><a href="/1heath-transaction-model.html">Order and Money Flow</a></li><li><a href="/1heath-labs.html">Diagnostic Labs</a></li><li><a href="/1heath-drug-quality.html">Medicine Quality</a></li><li><a href="/1heath-clinical-validation.html">Clinical Validation</a></li><li><a href="/1heath-clinical-governance.html">Clinical Governance</a></li><li><a href="/1heath-patient-identity.html">Right Patient, Right Record</a></li><li><a href="/1heath-security-assurance.html">Proving the Security</a></li><li><a href="/1heath-data-governance.html">Data Governance</a></li><li><a href="/1heath-abdm.html" aria-current="page">Connecting to ABDM</a></li><li><a href="/1heath-patient-adoption.html">How Patients Will Use It</a></li><li><a href="/1heath-opd-insurance.html">Doctor Visits and Insurance</a></li><li><a href="/1heath-beyond-clinics.html">Beyond Small Clinics</a></li></ul></div></nav></aside><main id="main" class="col docs-main"><details class="docs-browse"><summary>Pages in this section</summary><nav class="side-nav" aria-label="Pages in this section"><div class="side-group"><p class="side-title">1Heath</p><ul><li><a href="/1heath.html">Overview</a></li><li><a href="/1heath-prototype.html">Design prototype</a></li><li><a href="/1heath-app.html">Android app</a></li></ul></div><div class="side-group"><p class="side-title">The Problem</p><ul><li><a href="/1heath-india-problems.html">The Big Picture</a></li><li><a href="/1heath-problem.html">The Problem</a></li><li><a href="/1heath-history-cases.html">Real Cases</a></li><li><a href="/1heath-record-gap.html">Accounts Are Not Histories</a></li><li><a href="/1heath-burden.html">The Burden</a></li><li><a href="/1heath-impact.html">The Impact</a></li></ul></div><div class="side-group"><p class="side-title">The Product</p><ul><li><a href="/1heath-solution.html">The Solution</a></li><li><a href="/1heath-design.html">Product Design</a></li><li><a href="/1heath-medicine-systems.html">Every System of Medicine</a></li><li><a href="/1heath-models-data.html">Models and Data</a></li><li><a href="/1heath-architecture.html">Architecture</a></li></ul></div><div class="side-group"><p class="side-title">The Apps</p><ul><li><a href="/1heath-apps.html">The Four Apps</a></li><li><a href="/1heath-doctor-app.html">Doctor App</a></li><li><a href="/1heath-desk-app.html">Desk App</a></li><li><a href="/1heath-pharmacy-app.html">Pharmacy App</a></li><li><a href="/1heath-patient-app.html">Patient App</a></li><li><a href="/1heath-devices.html">Phones and Tablets</a></li></ul></div><div class="side-group"><p class="side-title">Safety and Law</p><ul><li><a href="/1heath-security-privacy.html">Security and Privacy</a></li><li><a href="/1heath-legal.html">Legal and Certifications</a></li><li><a href="/1heath-simple-compliance.html">Compliance Made Simple</a></li><li><a href="/1heath-launch.html">Launch Readiness</a></li></ul></div><div class="side-group"><p class="side-title">The Business</p><ul><li><a href="/1heath-viewpoints.html">Four Points of View</a></li><li><a href="/1heath-business.html">Business Model</a></li><li><a href="/1heath-assumptions.html">Every Assumption</a></li><li><a href="/1heath-ai-costs.html">AI and Running Costs</a></li><li><a href="/1heath-revenue.html">Who Pays</a></li><li><a href="/1heath-supply.html">Medicine Supply</a></li><li><a href="/1heath-pharmacy-money.html">Pharmacy Money</a></li><li><a href="/1heath-small-pharma.html">Small Medicine Makers</a></li><li><a href="/1heath-go-to-market.html">Go to Market</a></li><li><a href="/1heath-finance.html">Finance</a></li></ul></div><div class="side-group"><p class="side-title">What Comes Next</p><ul><li><a href="/1heath-roadmap.html">Roadmap</a></li><li><a href="/1heath-vision.html">The Next Ten Years</a></li><li><a href="/1heath-early-warning.html">Early Warning</a></li></ul></div><div class="side-group"><p class="side-title">Deeper Evidence</p><ul><li><a href="/1heath-competition.html">Competitors</a></li><li><a href="/1heath-clinic-economics.html">Clinic Economics</a></li><li><a href="/1heath-pilot.html">Clinic Research and Pilot</a></li><li><a href="/1heath-transaction-model.html">Order and Money Flow</a></li><li><a href="/1heath-labs.html">Diagnostic Labs</a></li><li><a href="/1heath-drug-quality.html">Medicine Quality</a></li><li><a href="/1heath-clinical-validation.html">Clinical Validation</a></li><li><a href="/1heath-clinical-governance.html">Clinical Governance</a></li><li><a href="/1heath-patient-identity.html">Right Patient, Right Record</a></li><li><a href="/1heath-security-assurance.html">Proving the Security</a></li><li><a href="/1heath-data-governance.html">Data Governance</a></li><li><a href="/1heath-abdm.html" aria-current="page">Connecting to ABDM</a></li><li><a href="/1heath-patient-adoption.html">How Patients Will Use It</a></li><li><a href="/1heath-opd-insurance.html">Doctor Visits and Insurance</a></li><li><a href="/1heath-beyond-clinics.html">Beyond Small Clinics</a></li></ul></div></nav></details><header class="docs-head"><ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/1heath.html">1Heath</a></li><li>Deeper Evidence</li><li aria-current="page">Connecting to ABDM</li></ol><h1>Connecting to ABDM: What It Takes, Step by Step</h1><p class="dek">What joining India&#x27;s national health record system takes: building blocks, milestones M1 to M3, audits, standards, consent, incentives, and 1Heath&#x27;s status.</p><p class="meta"><span>By <a href="/">Pawan Kalyan</a></span> <span>Updated 11 December 2026</span> <span>18-minute read</span> <span>30 sources</span></p></header><div class="tldr"><span class="label">In Short</span><ul>
+<li>ABDM is a set of public rails, not a store of records: the ABHA health ID, registries of facilities and professionals, a consent manager and a gateway that move records between providers when the patient agrees. By 12 August 2026 there were <b>96.43 crore ABHA numbers and over 110 crore linked records</b><a class="cite" href="#ref-1" aria-label="Source 1">[1]</a>. The site's later dashboard reading (99 crore and 133.5 crore, 7 December 2026) fits that trend but could not be re-opened today.</li>
+<li>To go live, software must pass any two of three milestones (M1 ABHA, M2 sharing records as a provider, M3 fetching them as a user), a functional test and a web application security audit by a CERT-In empanelled auditor, then an NHA committee<a class="cite" href="#ref-2" aria-label="Source 2">[2]</a>. Our estimate for a small team: about 3 to 6 months of calendar time and ₹1 to 5 lakh in audit fees for a web app and an Android app.</li>
+<li>Records travel as FHIR R4 bundles in national profiles such as OPConsultRecord and PrescriptionRecord<a class="cite" href="#ref-3" aria-label="Source 3">[3]</a>, coded in SNOMED CT, which India has licensed nationally since March 2014<a class="cite" href="#ref-4" aria-label="Source 4">[4]</a>.</li>
+<li>The incentive scheme pays the clinic and its software company for each eligible ABHA-linked record above 100 a month (rates on <a href="/1heath-revenue.html">Business: Revenue</a>). Payouts so far went mostly to hospitals: over ₹107 crore, against ₹2.95 crore for all labs and pharmacies, by 18 June 2026<a class="cite" href="#ref-5" aria-label="Source 5">[5]</a>.</li>
+<li>The government already gives away pieces of the stack: eSushrut@Clinic software, AI decision support on 28.2 crore eSanjeevani consultations<a class="cite" href="#ref-1" aria-label="Source 1">[1]</a>, and an AI scribe for public-sector doctors. Public rails have rarely reached the private clinic's daily routine; that is where 1Heath has to earn its place.</li>
+<li>Every ABDM capability 1Heath has chosen is <b>Planned or Designed</b> today; the Doctor app that would create the records is a working prototype. Our recommended order: registries and sandbox, then M1 with M2, audit and go-live, then M3.</li>
+</ul></div><div class="toc-top"><nav class="toc" aria-label="On this page"><span class="label">On This Page</span><ol><li><a href="#why-h">Why This Matters for 1Heath</a></li><li><a href="#ground-h">The Ground Reality: Building Blocks and Numbers</a></li><li><a href="#milestones-h">From Sandbox to Production: M1, M2 and M3</a></li><li><a href="#standards-h">Records in a Common Language: FHIR, SNOMED CT and the Drug Registry</a></li><li><a href="#consent-h">Consent, Revocation and the Hard Cases</a></li><li><a href="#rules-h">The Rules: Law, Conditions, Standards and the Incentive</a></li><li><a href="#free-h">What If the Government Builds It Free?</a></li><li><a href="#critics-h">What Experienced Critics Will Ask</a></li><li><a href="#status-h">What 1Heath Has Today, and the Order of Work</a></li><li><a href="#risks-h">Key Risks and How Each Would Show Up Early</a></li><li><a href="#next-h">Open Questions and Next Steps</a></li><li><a href="#sources">Sources</a></li></ol></nav></div>
+
+<section id="why" aria-labelledby="why-h">
+  <h2 id="why-h">Why This Matters for 1Heath</h2>
+<p>1Heath's core promise is a signed record that follows the patient: to the clinic pharmacy, to the family and to the next doctor. Inside 1Heath, the record moves through 1Heath's own server, which is planned (<a href="/1heath-architecture.html">Architecture</a>). To reach a doctor who does not use 1Heath, the record has to travel on the Ayushman Bharat Digital Mission (ABDM), the government's national system for linking and exchanging health records. ABDM is the national, consent-based route by which a 1Heath record reaches other providers' systems; the patient can also carry a copy or share a 24-hour code (<a href="/1heath-patient-app.html">Patient app</a>).</p><p>For a private clinic, joining ABDM is voluntary. The <a href="/1heath-legal.html">Legal and Certifications</a> page already says it plainly: joining is necessary for 1Heath, but it is not an advantage, because ABDM connects every competitor too. Why linked accounts are not yet complete histories is argued on <a href="/1heath-record-gap.html">Accounts Are Not Histories</a> and is not repeated here.</p><p>This page answers four practical questions. What exactly must be built and certified, and in what order? What does it cost a small team in time and money? What goes wrong with consent, identity and offline patients? And what happens to 1Heath if the government gives the same tools away free?</p><p class="callout"><b>The short version.</b> ABDM supplies the identity, the registries and the pipes. It does not write the doctor's note. 1Heath writes and signs the note; ABDM carries it, with the patient's consent.</p>
+</section>
+
+<section id="ground" aria-labelledby="ground-h">
+  <h2 id="ground-h">The Ground Reality: Building Blocks and Numbers</h2>
+<h3>The Building Blocks in Plain Words</h3><div class="table-wrap"><table class="stack"><thead><tr><th scope="col">Block</th><th scope="col">What it does</th><th scope="col">What 1Heath would do with it</th></tr></thead><tbody><tr><td>ABHA <small class="block muted">Ayushman Bharat Health Account</small></td><td data-label="What it does">A health ID number, plus a readable ABHA address, that records are linked to<a class="cite" href="#ref-6" aria-label="Source 6">[6]</a></td><td data-label="What 1Heath would do with it">Find, verify or create it at the desk, with the patient's consent; never required</td></tr><tr><td>HFR <small class="block muted">Health Facility Registry</small></td><td data-label="What it does">A verified list of clinics, hospitals, labs and pharmacies<a class="cite" href="#ref-7" aria-label="Source 7">[7]</a></td><td data-label="What 1Heath would do with it">Each clinic registers itself; needed before production and before incentives</td></tr><tr><td>HPR <small class="block muted">Healthcare Professionals Registry</small></td><td data-label="What it does">A verified list of doctors, nurses and pharmacists<a class="cite" href="#ref-7" aria-label="Source 7">[7]</a></td><td data-label="What 1Heath would do with it">Check a doctor's identity; the council registration is still checked separately</td></tr><tr><td>Health Information Provider (HIP)</td><td data-label="What it does">Holds records and sends them when the patient consents<a class="cite" href="#ref-6" aria-label="Source 6">[6]</a></td><td data-label="What 1Heath would do with it">Act as provider on the clinic's behalf (milestone M2)</td></tr><tr><td>Health Information User (HIU)</td><td data-label="What it does">Asks for records from other providers, with consent<a class="cite" href="#ref-6" aria-label="Source 6">[6]</a></td><td data-label="What 1Heath would do with it">Bring earlier history to the doctor before signing (milestone M3)</td></tr><tr><td>Consent manager <small class="block muted">HIE-CM</small></td><td data-label="What it does">Shows the patient each request, records approval or revocation, and tells providers<a class="cite" href="#ref-8" aria-label="Source 8">[8]</a></td><td data-label="What 1Heath would do with it">Send requests and obey every consent and revocation</td></tr><tr><td>Gateway</td><td data-label="What it does">Routes requests and replies between providers, users and the consent manager; operated by NHA<a class="cite" href="#ref-9" aria-label="Source 9">[9]</a></td><td data-label="What 1Heath would do with it">Connect once, with production credentials</td></tr><tr><td>Unified Health Interface (UHI)</td><td data-label="What it does">An open network for finding and booking services; five services live in July 2026<a class="cite" href="#ref-5" aria-label="Source 5">[5]</a></td><td data-label="What 1Heath would do with it">Not yet decided</td></tr><tr><td>National Health Claims Exchange (NHCX)</td><td data-label="What it does">A common pipe for insurance claims between hospitals and insurers<a class="cite" href="#ref-9" aria-label="Source 9">[9]</a> (<a href="/india-health-insurance.html">Health Insurance</a>)</td><td data-label="What 1Heath would do with it">Not yet decided</td></tr><tr><td>National Drug Registry</td><td data-label="What it does">One reference list of medicines, built by CDSCO and NRCeS<a class="cite" href="#ref-7" aria-label="Source 7">[7]</a></td><td data-label="What 1Heath would do with it">Replace the demo medicine list before any pilot (<a href="/1heath-models-data.html">Models and Data</a>)</td></tr></tbody></table></div><p>The National Health Authority (NHA), which runs ABDM, keeps no patient records centrally. Records stay with the provider and move only on consent (<a href="/1heath-launch.html">Launch Readiness</a>).</p><h3>The Numbers, With Dates</h3><div class="facts"><div class="fact"><span class="n">96.43 crore</span> <span class="t">ABHA numbers, 12 August 2026</span> <span class="src">PIB<a class="cite" href="#ref-1" aria-label="Source 1">[1]</a></span></div><div class="fact"><span class="n">110 crore+</span> <span class="t">records linked to ABHA, 12 August 2026</span> <span class="src">PIB<a class="cite" href="#ref-1" aria-label="Source 1">[1]</a></span></div><div class="fact"><span class="n">5.47 lakh</span> <span class="t">facilities registered, 12 August 2026</span> <span class="src">PIB<a class="cite" href="#ref-1" aria-label="Source 1">[1]</a></span></div><div class="fact"><span class="n">2.72 lakh</span> <span class="t">facilities using ABDM-enabled software, July 2026</span> <span class="src">PIB<a class="cite" href="#ref-10" aria-label="Source 10">[10]</a></span></div></div><div class="table-wrap"><table class="stack"><thead><tr><th scope="col">Measure</th><th scope="col" class="num">10 July 2026 release</th><th scope="col" class="num">12 August 2026</th><th scope="col" class="num">7 December 2026 (site)</th></tr></thead><tbody><tr><td>ABHA numbers</td><td data-label="10 July 2026 release" class="num">93.95 crore<a class="cite" href="#ref-10" aria-label="Source 10">[10]</a></td><td data-label="12 August 2026" class="num">96.43 crore<a class="cite" href="#ref-1" aria-label="Source 1">[1]</a></td><td data-label="7 December 2026 (site)" class="num">99 crore</td></tr><tr><td>Linked records</td><td data-label="10 July 2026 release" class="num">105 crore<a class="cite" href="#ref-10" aria-label="Source 10">[10]</a></td><td data-label="12 August 2026" class="num">over 110 crore<a class="cite" href="#ref-1" aria-label="Source 1">[1]</a></td><td data-label="7 December 2026 (site)" class="num">133.5 crore</td></tr><tr><td>Facilities registered</td><td data-label="10 July 2026 release" class="num">5.33 lakh<a class="cite" href="#ref-10" aria-label="Source 10">[10]</a></td><td data-label="12 August 2026" class="num">over 5.47 lakh<a class="cite" href="#ref-1" aria-label="Source 1">[1]</a></td><td data-label="7 December 2026 (site)" class="num">not re-read</td></tr><tr><td>Professionals registered</td><td data-label="10 July 2026 release" class="num">9.85 lakh<a class="cite" href="#ref-10" aria-label="Source 10">[10]</a></td><td data-label="12 August 2026" class="num">over 10.50 lakh<a class="cite" href="#ref-1" aria-label="Source 1">[1]</a></td><td data-label="7 December 2026 (site)" class="num">not re-read</td></tr></tbody></table></div><p><small>The 7 December column is the NHA dashboard reading on <a href="/1heath-record-gap.html">Accounts Are Not Histories</a>. The dashboard refused this browser on 11 December 2026, so it is not re-cited here. The July release gives no as-on dates.</small></p><p><b>Do the figures agree?</b> In direction, yes. From August to December, ABHA numbers grew by about 2.6 crore and linked records by about 23.5 crore, roughly 6 crore records a month over those four months, close to the July to August pace of about 5 crore (our arithmetic). Records per ABHA rose from about 1.14 in August to about 1.35 in December (our arithmetic).</p><p><b>What no release counts.</b> Neither 2026 release we opened reports how many consents were granted or how many records another provider actually fetched<a class="cite" href="#ref-5" aria-label="Source 5">[5]</a><a class="cite" href="#ref-10" aria-label="Source 10">[10]</a>. A linked record has been filed; nobody publishes how often one is read. And only about half of registered facilities had adopted ABDM-enabled software in July: 2.72 lakh, against 5.33 lakh registered (our arithmetic).</p><p><b>At the front desk.</b> Scan and Share, where a patient scans a QR code to share their ABHA profile at registration, had issued over 23.21 crore tokens by 18 June 2026, and the government cites a study in which waiting time fell from about an hour to 2 to 5 minutes<a class="cite" href="#ref-5" aria-label="Source 5">[5]</a>. Field studies are less bright. At AIIMS Kalyani, 30,786 tokens produced 13,085 completed linkages from 80,497 visits<a class="cite" href="#ref-11" aria-label="Source 11">[11]</a>. At RIMS Ranchi only 6.0% of 400 outpatients had created an account themselves<a class="cite" href="#ref-12" aria-label="Source 12">[12]</a>. In rural East Singhbhum, 16.8% of 262 people reported services they linked to the ABHA card<a class="cite" href="#ref-13" aria-label="Source 13">[13]</a>. Health workers in Assam describe duplicate reporting systems and weak interoperability<a class="cite" href="#ref-14" aria-label="Source 14">[14]</a>.</p>
+</section>
+
+<section id="milestones" aria-labelledby="milestones-h">
+  <h2 id="milestones-h">From Sandbox to Production: M1, M2 and M3</h2>
+<p>NHA certifies software, not clinics. A developer builds against a test environment (the sandbox), proves the features in milestones, and then passes outside checks before NHA issues production credentials.</p><div class="table-wrap"><table class="stack"><thead><tr><th scope="col">Milestone</th><th scope="col">What has to be built</th><th scope="col">What the tests look for</th></tr></thead><tbody><tr><td>M1 <small class="block muted">ABHA and identity</small></td><td data-label="What has to be built">Search for an existing ABHA before creating one; create through Aadhaar OTP or mobile OTP; create an ABHA address; accept a Scan and Share QR at registration; map each ABHA to the clinic's own patient ID<a class="cite" href="#ref-6" aria-label="Source 6">[6]</a></td><td data-label="What the tests look for">Creation, verification, Scan and Share and linking pass NHA's test cases</td></tr><tr><td>M2 <small class="block muted">Provider (HIP)</small></td><td data-label="What has to be built">Link each visit, report or prescription to the ABHA as a "care context"; on a request, check consent purpose, dates and expiry; send an encrypted FHIR bundle; keep an audit trail<a class="cite" href="#ref-6" aria-label="Source 6">[6]</a></td><td data-label="What the tests look for">Consent checks, valid bundles, encrypted push. The gateway does not warn providers when a consent expires, so the provider must check expiry itself<a class="cite" href="#ref-6" aria-label="Source 6">[6]</a></td></tr><tr><td>M3 <small class="block muted">User (HIU)</small></td><td data-label="What has to be built">Raise a consent request, receive the consent artefact, fetch the data, decrypt it with a fresh key pair for each request (Curve25519 and AES-GCM, ABDM's "Fidelius" method)<a class="cite" href="#ref-6" aria-label="Source 6">[6]</a></td><td data-label="What the tests look for">Key exchange, decryption, defensive parsing of other systems' bundles, consent logging</td></tr><tr><td>HFR and HPR</td><td data-label="What has to be built">Facility registered and verified; clinicians on the professionals registry<a class="cite" href="#ref-15" aria-label="Source 15">[15]</a></td><td data-label="What the tests look for">Part of the exit file; each facility mapped before go-live<a class="cite" href="#ref-2" aria-label="Source 2">[2]</a></td></tr></tbody></table></div><p>To leave the sandbox, software must complete <b>any two of the three milestones</b>; M1 alone is not enough<a class="cite" href="#ref-2" aria-label="Source 2">[2]</a>.</p><ol class="flowchart" style="--n:5"><li><b>Sandbox</b> <span>Register, get test credentials, decide whether the product is a provider, a user or both.</span></li><li><b>Two milestones</b> <span>Build and demonstrate any two of M1, M2 and M3.</span></li><li><b>Functional test</b> <span>An NHA-empanelled agency runs NHA's test cases; self-certifying is not allowed.</span></li><li><b>Security audit</b> <span>A web application security audit (WASA) by a CERT-In empanelled auditor ends in a Safe-to-Host certificate.</span></li><li><b>Committee and keys</b> <span>NHA reviews the exit file, issues production credentials, and each clinic is mapped in the facility registry.</span></li></ol><p>The functional test is expected to finish within 7 working days of onboarding<a class="cite" href="#ref-15" aria-label="Source 15">[15]</a>. The audit covers the staging build; the website, the Android app and the iOS app each need their own audit, and a major change after the audit needs a new one<a class="cite" href="#ref-2" aria-label="Source 2">[2]</a>. The exit file includes the test report, the audit certificates, a signed undertaking sent by post, the GST certificate and HFR and HPR registration<a class="cite" href="#ref-15" aria-label="Source 15">[15]</a>. Production keys arrived within days of committee approval in one integrator's experience, and the listing on the ABDM website about three weeks later<a class="cite" href="#ref-2" aria-label="Source 2">[2]</a>.</p><h3>Time and Cost for a Small Team</h3><div class="table-wrap"><table class="stack"><thead><tr><th scope="col">Step</th><th scope="col">Published figure</th><th scope="col">Our planning figure</th></tr></thead><tbody><tr><td>Build M1</td><td data-label="Published figure">A working M1 demo in about a week (a vendor's claim)<a class="cite" href="#ref-6" aria-label="Source 6">[6]</a></td><td data-label="Our planning figure">2 to 4 weeks for one engineer, with the desk screens (our estimate)</td></tr><tr><td>Build M2</td><td data-label="Published figure">None published</td><td data-label="Our planning figure">4 to 8 weeks; needs the record server and FHIR mapping first (our estimate)</td></tr><tr><td>Build M3</td><td data-label="Published figure">None published</td><td data-label="Our planning figure">4 to 6 weeks (our estimate)</td></tr><tr><td>Functional test</td><td data-label="Published figure">About 7 working days<a class="cite" href="#ref-15" aria-label="Source 15">[15]</a>; paid by the integrator<a class="cite" href="#ref-2" aria-label="Source 2">[2]</a>. The site's Legal page says both: in one place that it is paid to the empanelled agency, in others that it is now free through NHA's FT AI Agent</td><td data-label="Our planning figure">Confirm in writing with NHA before budgeting</td></tr><tr><td>Security audit, per app</td><td data-label="Published figure">₹45,000 to ₹1.8 lakh or more, 10 to 18 business days<a class="cite" href="#ref-16" aria-label="Source 16">[16]</a>; ₹80,000 to ₹2.5 lakh<a class="cite" href="#ref-17" aria-label="Source 17">[17]</a></td><td data-label="Our planning figure">₹1.6 to 5 lakh for a web app and an Android app, as in the text of <a href="/1heath-legal.html">Legal</a> (its cost table says ₹1 to 5 lakh), until written quotes arrive</td></tr><tr><td>Committee, keys, listing</td><td data-label="Published figure">Keys within days of approval; listing about three weeks later<a class="cite" href="#ref-2" aria-label="Source 2">[2]</a></td><td data-label="Our planning figure">2 to 6 weeks (our estimate)</td></tr><tr><td>Whole sandbox exit</td><td data-label="Published figure">"May take months", set by fix and retest cycles<a class="cite" href="#ref-15" aria-label="Source 15">[15]</a></td><td data-label="Our planning figure">About 3 to 6 months of calendar time for M1 and M2 (our estimate)</td></tr></tbody></table></div><p class="callout warn"><b>Watch out.</b> The target moves. A team that built ABDM for Andhra Pradesh found that M1 requirements kept changing and that Aadhaar-based ABHA creation became mandatory only during functional testing<a class="cite" href="#ref-18" aria-label="Source 18">[18]</a>; a developer later reported the word "Optional" quietly removed from the M1 documents<a class="cite" href="#ref-19" aria-label="Source 19">[19]</a>. The same team met callback-style APIs, encryption libraries that did not match common ones, and record mapping that lost detail<a class="cite" href="#ref-18" aria-label="Source 18">[18]</a>. Plan one full fix and retest cycle, and freeze the audited build.</p><p>The audit sources are vendors that sell audits, and they disagree on whether an STQC empanelled agency is accepted<a class="cite" href="#ref-15" aria-label="Source 15">[15]</a><a class="cite" href="#ref-17" aria-label="Source 17">[17]</a>. 1Heath should use a CERT-In empanelled auditor, which every source accepts.</p>
+</section>
+
+<section id="standards" aria-labelledby="standards-h">
+  <h2 id="standards-h">Records in a Common Language: FHIR, SNOMED CT and the Drug Registry</h2>
+<p>Two clinics' software can only exchange a record if both describe it the same way. ABDM uses FHIR R4 (Fast Healthcare Interoperability Resources, an international format for health records) with national profiles published by NRCeS (the National Resource Centre for EHR Standards at C-DAC Pune). The current guide is version 6.5.0 on FHIR 4.0.1<a class="cite" href="#ref-3" aria-label="Source 3">[3]</a>.</p><div class="table-wrap"><table class="stack"><thead><tr><th scope="col">What 1Heath signs</th><th scope="col">FHIR profile</th><th scope="col">Codes to use</th></tr></thead><tbody><tr><td>Visit note</td><td data-label="FHIR profile">OPConsultRecord: complaints, examination, diagnosis, medicines, advice<a class="cite" href="#ref-3" aria-label="Source 3">[3]</a></td><td data-label="Codes to use">SNOMED CT for findings and diagnoses; ICD for reporting</td></tr><tr><td>Prescription</td><td data-label="FHIR profile">PrescriptionRecord, in line with Pharmacy Council of India guidance, with MedicationRequest lines<a class="cite" href="#ref-3" aria-label="Source 3">[3]</a></td><td data-label="Codes to use">SNOMED CT India Drug Extension, matched to the National Drug Registry</td></tr><tr><td>Patient's own medicines, including Ayurveda and homeopathy</td><td data-label="FHIR profile">MedicationStatement<a class="cite" href="#ref-3" aria-label="Source 3">[3]</a></td><td data-label="Codes to use">Drug and AYUSH extensions where a code exists; free text where none does</td></tr><tr><td>Allergies</td><td data-label="FHIR profile">AllergyIntolerance<a class="cite" href="#ref-3" aria-label="Source 3">[3]</a></td><td data-label="Codes to use">SNOMED CT</td></tr><tr><td>Lab report from a partner lab</td><td data-label="FHIR profile">DiagnosticReportRecord<a class="cite" href="#ref-3" aria-label="Source 3">[3]</a></td><td data-label="Codes to use">LOINC (Logical Observation Identifiers Names and Codes) for tests</td></tr><tr><td>Photo of a paper report</td><td data-label="FHIR profile">HealthDocumentRecord<a class="cite" href="#ref-3" aria-label="Source 3">[3]</a></td><td data-label="Codes to use">Document type only</td></tr></tbody></table></div><p>The guide itself says its terminology bindings "will be provided with subsequent updates"<a class="cite" href="#ref-20" aria-label="Source 20">[20]</a>. In practice, much of the coding choice still falls to each software maker, and two certified systems can code the same diagnosis differently.</p><p><b>SNOMED CT</b> (a coded clinical dictionary of findings, diagnoses and medicines) is licensed nationally: India has been a member of SNOMED International since March 2014, with NRCeS as its national release centre<a class="cite" href="#ref-4" aria-label="Source 4">[4]</a>. The India Drug Extension of 15 June 2026 lists 93,019 branded medicines, 10,174 generics with the international edition, and 8,121 suppliers<a class="cite" href="#ref-21" aria-label="Source 21">[21]</a>. NRCeS also published AYUSH and patient-instruction language extensions in 2026, distributed to registered affiliates<a class="cite" href="#ref-22" aria-label="Source 22">[22]</a>.</p><p>The <b>National Drug Registry</b>, launched on 29 June 2026, was reported to hold more than 1,23,000 branded and over 10,000 generic medicines and nearly 29,000 substances, built on SNOMED CT and meant to plug into e-prescription software<a class="cite" href="#ref-23" aria-label="Source 23">[23]</a>. Those reported counts are larger than the June extension's, so 1Heath should take its codes from whichever source NHA's validators check, and test that choice in the sandbox.</p><p>The older <b>EHR Standards for India 2016</b> (version 2.0) still matter for two rules: they name SNOMED CT as the primary coding system, LOINC for lab results and ICD-10 for statistics, and they say an electronic prescription is digitally signed by a registered practitioner and records are kept for the patient's lifetime<a class="cite" href="#ref-24" aria-label="Source 24">[24]</a>. They predate FHIR and recommend HL7 version 2 messaging instead<a class="cite" href="#ref-24" aria-label="Source 24">[24]</a>; ABDM's guide is what certification tests. 1Heath's stack already names SNOMED CT India extensions, NAMASTE codes for AYUSH and ICD-11 (<a href="/1heath-architecture.html">Architecture</a>).</p><p class="callout"><b>Keep the signed original.</b> The Andhra Pradesh build found that national profiles carried only part of what the hospital system held<a class="cite" href="#ref-18" aria-label="Source 18">[18]</a>. 1Heath should store the doctor's signed record unchanged and treat each FHIR bundle as an export, never as the record itself.</p>
+</section>
+
+<section id="consent" aria-labelledby="consent-h">
+  <h2 id="consent-h">Consent, Revocation and the Hard Cases</h2>
+<p>A <b>consent artefact</b> is a signed digital permission. It states who is asking, why (a purpose code such as care management, public health or "break the glass" for emergencies), which kinds of record, from which dates, how long the requester may keep the copy, and how often it may fetch<a class="cite" href="#ref-8" aria-label="Source 8">[8]</a>. The requester sets the expiry<a class="cite" href="#ref-25" aria-label="Source 25">[25]</a>. The patient can revoke at any time; the user must then remove its copy, and the consent manager tells every provider holding linked records<a class="cite" href="#ref-8" aria-label="Source 8">[8]</a>. Providers must enforce expiry themselves<a class="cite" href="#ref-6" aria-label="Source 6">[6]</a>.</p><div class="table-wrap"><table class="stack"><thead><tr><th scope="col">Situation</th><th scope="col">What happens in ABDM</th><th scope="col">1Heath's design (site)</th></tr></thead><tbody><tr><td>No phone, or no signal</td><td data-label="What happens in ABDM">The patient cannot approve; at AIIMS Kalyani, no signal caused 41.3% and no smartphone 30.7% of failed linkages<a class="cite" href="#ref-11" aria-label="Source 11">[11]</a></td><td data-label="1Heath's design (site)">The record is still signed and kept in 1Heath; ABHA is offered, never required (<a href="/1heath-desk-app.html">Desk app</a>). Linking later: to be designed</td></tr><tr><td>Patient says no</td><td data-label="What happens in ABDM">Refusal caused 22.2% of failures at Kalyani<a class="cite" href="#ref-11" aria-label="Source 11">[11]</a></td><td data-label="1Heath's design (site)">Treatment never depends on consent; nothing is linked</td></tr><tr><td>Two ABHAs for one person</td><td data-label="What happens in ABDM">M1 requires a search before creating a new ABHA<a class="cite" href="#ref-6" aria-label="Source 6">[6]</a>; some people still hold more than one</td><td data-label="1Heath's design (site)">The desk confirms each returning patient; nothing is merged automatically (<a href="/1heath-patient-identity.html">Patient Identity</a>)</td></tr><tr><td>Record linked to the wrong person</td><td data-label="What happens in ABDM">We found no published NHA procedure for unlinking in the sources we could open today</td><td data-label="1Heath's design (site)">Open question; corrections as new signed entries, never silent edits</td></tr><tr><td>Emergency, patient unconscious</td><td data-label="What happens in ABDM">A "break the glass" purpose code exists; no special workflow is described<a class="cite" href="#ref-8" aria-label="Source 8">[8]</a></td><td data-label="1Heath's design (site)">An emergency card on the patient's own phone, Designed (<a href="/1heath-patient-app.html">Patient app</a>); legal opinion needed before any access without consent</td></tr></tbody></table></div><h3>How ABDM Consent Sits Beside the DPDP Act</h3><p>The Digital Personal Data Protection Rules were notified in November 2025 with an eighteen-month phase-in<a class="cite" href="#ref-26" aria-label="Source 26">[26]</a>; the exact dates are on <a href="/1heath-legal.html">Legal</a>. The Rules also create "consent managers", India-based platforms through which people give, review and withdraw consent<a class="cite" href="#ref-27" aria-label="Source 27">[27]</a>. So a 1Heath patient meets two layers of consent: the clinic's notice and purpose-wise choices at the desk (recording, sharing, reminders, each separate), and an ABDM consent for each request to move records. Three legal points are open: whether ABDM's consent manager must also register under the DPDP Rules; who is the data fiduciary for an ABDM-linked record, the clinic or 1Heath; and what may lawfully happen in an emergency without consent. Verifiable parental consent is not required where processing relates to essential services such as healthcare<a class="cite" href="#ref-26" aria-label="Source 26">[26]</a>; the Patient app still plans it for children's family profiles, a stricter choice counsel should confirm is needed.</p>
+</section>
+
+<section id="rules" aria-labelledby="rules-h">
+  <h2 id="rules-h">The Rules: Law, Conditions, Standards and the Incentive</h2>
+<div class="table-wrap"><table class="stack"><thead><tr><th scope="col">Kind</th><th scope="col">Instrument</th><th scope="col">What it asks of 1Heath</th></tr></thead><tbody><tr><td>Binding law</td><td data-label="Instrument">DPDP Act 2023 and DPDP Rules 2025, phased<a class="cite" href="#ref-26" aria-label="Source 26">[26]</a>; the IT Act rules until then and CERT-In directions of 28 April 2022 (<a href="/1heath-legal.html">Legal</a>)</td><td data-label="What it asks of 1Heath">Notices, consent, breach reporting, logs, a grievance officer</td></tr><tr><td>Condition of joining, not law</td><td data-label="Instrument">ABDM sandbox exit: two milestones, functional test, CERT-In empanelled audit, committee review<a class="cite" href="#ref-2" aria-label="Source 2">[2]</a></td><td data-label="What it asks of 1Heath">Certification before any production record moves</td></tr><tr><td>Incentive notice</td><td data-label="Instrument">Digital Health Incentive Scheme, revised by corrigenda</td><td data-label="What it asks of 1Heath">KYC-verified ABHA links and monthly baselines (below)</td></tr><tr><td>Technical standards</td><td data-label="Instrument">NRCeS FHIR guide v6.5.0<a class="cite" href="#ref-3" aria-label="Source 3">[3]</a>; EHR Standards 2016<a class="cite" href="#ref-24" aria-label="Source 24">[24]</a></td><td data-label="What it asks of 1Heath">FHIR profiles, SNOMED CT, LOINC, signed prescriptions, lifetime retention</td></tr><tr><td>Industry code, voluntary</td><td data-label="Instrument">NABH digital health standards for clinic software (<a href="/1heath-legal.html">Legal</a>)</td><td data-label="What it asks of 1Heath">Needs 10 clinic deployments and ABDM M3 first</td></tr></tbody></table></div><p>ABDM's own policy documents (the sandbox guidelines, the guidelines for providers and users, and the Health Data Management Policy) are published on abdm.gov.in, which refused this environment on 11 December 2026. Their requirements above are taken from integrators' and auditors' accounts and must be re-read from the originals before 1Heath relies on them.</p><h3>The Digital Health Incentive Scheme</h3><p>The scheme pays a health facility, and the software company whose system it uses, for each eligible record linked to a patient's ABHA above a baseline of 100 a month. Only KYC-verified (identity-checked) ABHA links count, and consent-based sharing also counts<a class="cite" href="#ref-28" aria-label="Source 28">[28]</a>. The site's <a href="/1heath-revenue.html">Revenue</a> page records Corrigendum 8 of 27 October 2026: ₹10 to the clinic and ₹2.50 to the software company per eligible record, from 1 October 2026 to 31 March 2027, with limits of one ABHA a day and five a month. We could not open the notice itself today; two independent pages still describe the previous notice, Corrigendum 7, for April to September 2026<a class="cite" href="#ref-29" aria-label="Source 29">[29]</a><a class="cite" href="#ref-28" aria-label="Source 28">[28]</a>, which fits a new notice from October. Any cap on what one software company can earn is not publicly established from the documents we could open.</p><p>By 18 June 2026 the scheme had paid hospitals over ₹107 crore, software companies over ₹26 crore, and all diagnostics, labs and pharmacies together ₹2.95 crore<a class="cite" href="#ref-5" aria-label="Source 5">[5]</a>. On the Revenue page's illustration, one busy clinic might earn about ₹3,500 a month and 1Heath about ₹875 from it. 1Heath counts none of this in its numbers, because each notice runs about six months.</p>
+</section>
+
+<section id="free" aria-labelledby="free-h">
+  <h2 id="free-h">What If the Government Builds It Free?</h2>
+<p>It already does, in parts. eSushrut@Clinic, the government's clinic software, had over 2,200 facilities onboarded<a class="cite" href="#ref-5" aria-label="Source 5">[5]</a>. eSanjeevani, the free national telemedicine service, ran AI-enabled clinical decision support on 28.2 crore consultations between April 2023 and November 2025<a class="cite" href="#ref-1" aria-label="Source 1">[1]</a>. Two further AI initiatives, SAHI and BODH, were launched in February 2026<a class="cite" href="#ref-5" aria-label="Source 5">[5]</a>. In November 2026 NHA chose a private company's ambient AI scribe for doctors in public facilities, with each note reviewed by the doctor and linked to ABHA (<a href="/1heath-record-gap.html">Accounts Are Not Histories</a>). Open Indian speech models, such as AI4Bharat's MIT-licensed IndicConformer, are free to use (<a href="/1heath-architecture.html">Architecture</a>). What Bhashini, the national language platform, offers clinics today is not publicly established from sources we opened.</p><h3>Where Public Infrastructure Has Stopped Before</h3><p>India's pattern is that the state builds rails and registries, and most daily use runs through software that states and private companies build on top of them. ABDM's own figures show it. eSushrut@Clinic had generated over 1,633 records<a class="cite" href="#ref-5" aria-label="Source 5">[5]</a>, while more than 110 crore records were linked overall<a class="cite" href="#ref-1" aria-label="Source 1">[1]</a>; almost every linked record came from software other than the government's clinic app (our arithmetic, though eSushrut@Clinic launched only in June 2026). In July, 2.72 lakh facilities were using ABDM-enabled software<a class="cite" href="#ref-10" aria-label="Source 10">[10]</a>.</p><p>Payments are the usual comparison: NPCI runs UPI and the government has its own app, BHIM, while private apps are widely reported to carry most payments. We could not open NPCI's app-wise figures today (the page refused this browser on 11 December 2026), so treat that comparison as unverified here and give it no number. The UPI story also carries a warning: the government made UPI free to merchants (<a href="/1heath-business.html">Business Model</a>), which removed a fee that payment companies might otherwise have charged.</p><h3>What It Means for 1Heath</h3><ul><li><b>The scribe alone is not a moat.</b> If the government offers a free scribe to private clinics, a ₹499 membership paid only for note-taking would be hard to defend. 1Heath's membership rests on cheaper buying for the clinic pharmacy as well (<a href="/1heath-revenue.html">Revenue</a>), which no public scheme offers.</li><li><b>Public rails help 1Heath.</b> Every free registry, drug list and consent flow is something 1Heath does not have to build, and the incentive pays the clinic for using them.</li><li><b>The gap is the private clinic's routine.</b> Public tools reach public facilities first. A two-minute private visit in Telugu, with a clinic pharmacy and the patient's homeopathy, is where 1Heath has to prove it is better, not merely available.</li></ul><p>Options for Pawan: (1) stay a private clinic product that is fully ABDM-native, so every public improvement helps it (our recommendation); (2) also offer the Doctor app to state programmes as a certified provider, which adds slow procurement; (3) position as a layer on top of free government software, which depends on interfaces the government may not open.</p>
+</section>
+
+<section id="critics" aria-labelledby="critics-h">
+  <h2 id="critics-h">What Experienced Critics Will Ask</h2>
+<p><b>"ABDM is voluntary. Why would a busy private doctor link records?"</b> Because the clinic is paid for it and the patient's next doctor benefits. But that is not proven for small clinics: incentives have gone mostly to hospitals, and by June 2026 labs and pharmacies together had earned ₹2.95 crore<a class="cite" href="#ref-5" aria-label="Source 5">[5]</a>. The share of visits a clinic actually links is a pilot measure (<a href="/1heath-pilot.html">Pilot</a>).</p><p><b>"Linked records are not read. Where are the exchange numbers?"</b> There are none published in the releases we opened<a class="cite" href="#ref-5" aria-label="Source 5">[5]</a><a class="cite" href="#ref-10" aria-label="Source 10">[10]</a>. 1Heath should report its own: records linked, records fetched by another provider, and how often the doctor saw earlier history before signing.</p><p><b>"You have no record server, so you cannot be a provider."</b> True today. M2 waits for the server, which is Planned. The order below puts the server first.</p><p><b>"Your patients will not have ABHA, phones or signal."</b> The Kalyani and Ranchi studies agree<a class="cite" href="#ref-11" aria-label="Source 11">[11]</a><a class="cite" href="#ref-12" aria-label="Source 12">[12]</a>. That is why 1Heath never makes ABHA a condition of care and keeps the signed record inside 1Heath first.</p><p><b>"Is an AI-drafted note fit for the national record?"</b> Only what the doctor has checked and signed would ever be linked. How well the drafting works is measured on <a href="/1heath-clinical-validation.html">Clinical Validation</a>.</p><p><b>"Certification keeps changing and costs a small team months."</b> Yes<a class="cite" href="#ref-18" aria-label="Source 18">[18]</a><a class="cite" href="#ref-15" aria-label="Source 15">[15]</a>. The answer is to start the sandbox early, alongside the pilot, and to budget a retest.</p><p><b>"A national exchange is a large attack surface."</b> Researchers have called for a cyber resilience framework across all ABDM partners<a class="cite" href="#ref-30" aria-label="Source 30">[30]</a>. 1Heath's security plan is on <a href="/1heath-security-assurance.html">Security Assurance</a>.</p>
+</section>
+
+<section id="status" aria-labelledby="status-h">
+  <h2 id="status-h">What 1Heath Has Today, and the Order of Work</h2>
+<div class="table-wrap"><table class="stack"><thead><tr><th scope="col">ABDM capability</th><th scope="col">1Heath status</th><th scope="col">Where the site says so</th></tr></thead><tbody><tr><td>Signed visit note and prescription, the source of every record</td><td data-label="1Heath status">Working prototype</td><td data-label="Where the site says so"><a href="/1heath-doctor-app.html">Doctor app</a></td></tr><tr><td>Desk screens: ABHA offered, purpose-wise consent, no automatic merge</td><td data-label="1Heath status">Designed</td><td data-label="Where the site says so"><a href="/1heath-desk-app.html">Desk app</a></td></tr><tr><td>Patient consent, ABHA and sharing screens</td><td data-label="1Heath status">Designed</td><td data-label="Where the site says so"><a href="/1heath-patient-app.html">Patient app</a></td></tr><tr><td>M1: find, verify or create ABHA</td><td data-label="1Heath status">Planned</td><td data-label="Where the site says so"><a href="/1heath-legal.html">Legal</a></td></tr><tr><td>Scan and Share at the desk</td><td data-label="1Heath status">Not yet decided</td><td data-label="Where the site says so">Not on the site</td></tr><tr><td>HFR entry for each clinic; HPR check for each doctor</td><td data-label="1Heath status">Planned; manual council check in the pilot</td><td data-label="Where the site says so"><a href="/1heath-legal.html">Legal</a></td></tr><tr><td>Record server in India</td><td data-label="1Heath status">Planned</td><td data-label="Where the site says so"><a href="/1heath-architecture.html">Architecture</a></td></tr><tr><td>FHIR R4 export in NRCeS profiles</td><td data-label="1Heath status">Planned</td><td data-label="Where the site says so"><a href="/1heath-architecture.html">Architecture</a></td></tr><tr><td>M2: share records as a provider</td><td data-label="1Heath status">Planned; needs the record server</td><td data-label="Where the site says so"><a href="/1heath-legal.html">Legal</a></td></tr><tr><td>M3: fetch records as a user</td><td data-label="1Heath status">Planned</td><td data-label="Where the site says so"><a href="/1heath-legal.html">Legal</a></td></tr><tr><td>National Drug Registry lookups</td><td data-label="1Heath status">Planned, before any pilot</td><td data-label="Where the site says so"><a href="/1heath-models-data.html">Models and Data</a></td></tr><tr><td>Functional test, audit, go-live</td><td data-label="1Heath status">Planned</td><td data-label="Where the site says so"><a href="/1heath-roadmap.html">Roadmap</a></td></tr><tr><td>Incentive claims</td><td data-label="1Heath status">Planned, after certification; not counted</td><td data-label="Where the site says so"><a href="/1heath-revenue.html">Revenue</a></td></tr><tr><td>UHI and NHCX</td><td data-label="1Heath status">Not yet decided</td><td data-label="Where the site says so">Not on the site</td></tr></tbody></table></div><h3>The Recommended Order</h3><ol class="flowchart" style="--n:5"><li><b>Registries and sandbox</b> <span>Register 1Heath in the sandbox; pilot clinics register in HFR, doctors in HPR; map the signed note to OPConsultRecord and PrescriptionRecord in tests.</span></li><li><b>Server and M1</b> <span>Build the record server; add ABHA search, verify and create to the Desk app, with Scan and Share if chosen.</span></li><li><b>M2</b> <span>Link each signed visit as a care context and serve it on consent. M1 with M2 meets the two-milestone rule and the incentive's needs.</span></li><li><b>Test, audit, go-live</b> <span>Functional test, audits of the web app and the Android app, committee, production keys.</span></li><li><b>M3 and the Patient app</b> <span>Fetch earlier history for the doctor; certify the Patient app as a personal health record app.</span></li></ol><p>Why M1 and M2 first: they make 1Heath's own signed records count nationally and for the incentive, and they need nothing from other providers. M3 brings in other providers' records, which matters most once enough clinics link. Two other orders are possible: M2 and M3 first, to show doctors outside history sooner, though it puts off ABHA creation at the desk; or no ABDM work until after the feasibility pilot, which is cheaper but leaves records unshareable at the first clinical release. We recommend M1 with M2.</p>
+</section>
+
+<section id="risks" aria-labelledby="risks-h">
+  <h2 id="risks-h">Key Risks and How Each Would Show Up Early</h2>
+<div class="table-wrap"><table class="stack"><thead><tr><th scope="col">Risk</th><th scope="col">Early sign</th><th scope="col">Response</th></tr></thead><tbody><tr><td>Certification takes longer than planned</td><td data-label="Early sign">Functional test slot not booked within a month of the build; repeated audit findings</td><td data-label="Response">Book agencies early; freeze the audited build; keep the record useful inside 1Heath meanwhile</td></tr><tr><td>Few patients can link</td><td data-label="Early sign">Pilot share of visits linked well below the AIIMS Kalyani rate<a class="cite" href="#ref-11" aria-label="Source 11">[11]</a></td><td data-label="Response">Assisted linking at the desk; link later when the patient has signal</td></tr><tr><td>Incentive cut or not renewed</td><td data-label="Early sign">No new notice before 31 March 2027</td><td data-label="Response">Already excluded from 1Heath's numbers</td></tr><tr><td>Coding mismatch between systems</td><td data-label="Early sign">Validator errors or other providers unable to read bundles</td><td data-label="Response">Test bundles against NRCeS examples; keep the signed original</td></tr><tr><td>Wrong patient linked</td><td data-label="Early sign">Any report of a stranger's record in a patient's ABHA</td><td data-label="Response">Stop linking at that clinic; investigate; correct by signed entry</td></tr><tr><td>Free government scribe for private clinics</td><td data-label="Early sign">NHA or a state announcing private-clinic access</td><td data-label="Response">Compete on verification, pharmacy and patient value, not on note-taking</td></tr></tbody></table></div>
+</section>
+
+<section id="next" aria-labelledby="next-h">
+  <h2 id="next-h">Open Questions and Next Steps</h2>
+<div class="table-wrap"><table class="stack"><thead><tr><th scope="col">Question</th><th scope="col">Decide, measure or confirm</th><th scope="col">Who</th></tr></thead><tbody><tr><td>Corrigendum 8 terms, and any cap per software company</td><td data-label="Decide, measure or confirm">Confirm from the NHA notice</td><td data-label="Who">Pawan</td></tr><tr><td>Is the functional test free or paid today?</td><td data-label="Decide, measure or confirm">Confirm in writing with NHA Integration Support</td><td data-label="Who">Pawan</td></tr><tr><td>Which two milestones first</td><td data-label="Decide, measure or confirm">Decide; recommended M1 with M2</td><td data-label="Who">Pawan</td></tr><tr><td>Does Scan and Share belong in the Desk app?</td><td data-label="Decide, measure or confirm">Decide</td><td data-label="Who">Pawan, with pilot clinics</td></tr><tr><td>Who is the data fiduciary for ABDM-linked records; is ABDM's consent manager a DPDP consent manager; emergency access</td><td data-label="Decide, measure or confirm">Confirm</td><td data-label="Who">A lawyer</td></tr><tr><td>How slide-to-sign meets the digital signature rule for e-prescriptions</td><td data-label="Decide, measure or confirm">Confirm (already in the signature opinion on <a href="/1heath-legal.html">Legal</a>)</td><td data-label="Who">A lawyer</td></tr><tr><td>Share of visits linked; records fetched by other providers; history seen before signing</td><td data-label="Decide, measure or confirm">To be measured in the pilot</td><td data-label="Who">Pilot team</td></tr><tr><td>Audit price for the web app and the Android app</td><td data-label="Decide, measure or confirm">Two written quotes from CERT-In empanelled auditors</td><td data-label="Who">Pawan</td></tr><tr><td>Procedure to unlink a wrongly linked record</td><td data-label="Decide, measure or confirm">Confirm with NHA</td><td data-label="Who">Engineering lead</td></tr></tbody></table></div><p>Related pages: <a href="/1heath-data-governance.html">Data Governance</a>, <a href="/1heath-competition.html">Competition</a>, <a href="/india-telemedicine.html">Telemedicine</a>.</p>
+</section>
+
+<section id="sources" aria-labelledby="sources-h"><h2 id="sources-h">Sources</h2><ol class="refs"><li id="ref-1"><span class="ref-body">Press Information Bureau. Factsheet: Affordable and Accessible Healthcare for All (as of 12 August 2026: 96.43 crore ABHA numbers, over 110 crore linked records, over 5.47 lakh facilities and more than 10.50 lakh professionals registered; eSanjeevani over 49 crore consultations as on 11 August 2026, of which 28.2 crore from April 2023 to November 2025 supported by AI-enabled clinical decision support), 12 August 2026. <a class="ref-link" href="https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/aug/doc2026812952101.pdf">static.pib.gov.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-2"><span class="ref-body">Nirmitee (an ABDM integrator, quoting NHA Integration Support). ABDM certification process, sandbox to production (any two of M1 to M3 to exit the sandbox; functional test by an NHA-empanelled agency, paid by the integrator; WASA by a CERT-In empanelled auditor with a Safe-to-Host certificate; separate audits for website, Android and iOS; committee review; production keys within days of approval; listing about three weeks later), updated 29 September 2026, facts checked 8 November 2026. <a class="ref-link" href="https://nirmitee.io/blog/abdm-certification-process-sandbox-to-production-guide/">nirmitee.io<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-3"><span class="ref-body">National Resource Centre for EHR Standards (NRCeS). FHIR Implementation Guide for ABDM, version 6.5.0, FHIR R4 4.0.1, profiles page (OPConsultRecord, PrescriptionRecord, DiagnosticReportRecord, DischargeSummaryRecord, ImmunizationRecord, WellnessRecord, HealthDocumentRecord, InvoiceRecord, AllergyIntolerance, MedicationRequest, MedicationStatement), generated 8 May 2025, opened 11 December 2026. <a class="ref-link" href="https://www.nrces.in/ndhm/fhir/r4/profiles.html">nrces.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-4"><span class="ref-body">SNOMED International. Member profile: India (Member since March 2014; NRCeS at C-DAC Pune is the National Release Centre), opened 11 December 2026. <a class="ref-link" href="https://www.snomed.org/members/india">snomed.org<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-5"><span class="ref-body">Press Information Bureau. Backgrounder: Ayushman Bharat Digital Mission, India's Digital Health Backbone (over 23.21 crore ABHA-linked Scan and Share tokens and incentive payouts of over ₹107 crore to hospitals, ₹2.95 crore to diagnostics, labs and pharmacies and over ₹26 crore to digital solution companies, all as on 18 June 2026; eSushrut@Clinic over 2,200 facilities and over 1,633 records; five live UHI services; SAHI and BODH launched February 2026), 6 July 2026. <a class="ref-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2281466">pib.gov.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-6"><span class="ref-body">Astra Security (a security audit vendor). ABDM compliance checklist: M1 to M3 milestones and the security audit (M1 search before create, Aadhaar or mobile OTP, Scan and Share; M2 care contexts and consent expiry checks, the gateway does not notify providers of expired consents; M3 fresh Curve25519 key pair per request and AES-GCM decryption; an M1 demo within a week), updated 4 December 2026. <a class="ref-link" href="https://www.getastra.com/blog/compliance/abdm-compliance-checklist/">getastra.com<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-7"><span class="ref-body">Telangana Today. JP Nadda launches Ayushman Sarathi WhatsApp chatbot, Drug Registry and UHI (registry as a single source of truth for medicines, built with CDSCO and NRCeS Pune; UHI as the interoperable network for digital health services; ABHA, HPR, HFR and the health information exchange named as building blocks), 29 June 2026. <a class="ref-link" href="https://telanganatoday.com/jp-nadda-launches-ayushman-sarathi-whatsapp-chatbot-drug-registry-and-uhi">telanganatoday.com<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-8"><span class="ref-body">ABDM Community developer documentation (community-maintained, not an NHA page). Understanding consents (purpose codes including CAREMGT, PUBHLTH and BTG, record types, date range, dataEraseAt, frequency; revocation at any time; the user's data to be removed on revocation; providers notified on grant and revoke), opened 11 December 2026. <a class="ref-link" href="https://kiranma72.github.io/abdm-docs/3-milestone2/understanding-consents">kiranma72.github.io<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-9"><span class="ref-body">Press Information Bureau. Ayushman Bharat Digital Mission: India's Digital Health Backbone, PDF backgrounder (UHI requests routed through a common gateway operated by the National Health Authority; NHCX described as a building block; no consent or exchange counts), 6 July 2026. <a class="ref-link" href="https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jul/doc202676912801.pdf">static.pib.gov.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-10"><span class="ref-body">Press Information Bureau. Union Health Minister chairs 3rd Mission Steering Group meeting of the Ayushman Bharat Digital Mission (over 93.95 crore ABHA, 105 crore linked records, 5.33 lakh facilities and 9.85 lakh professionals registered, 2.72 lakh facilities using ABDM-enabled software, about 24 crore Scan and Register tokens; no as-on dates given), 10 July 2026. <a class="ref-link" href="https://pib.gov.in/PressReleasePage.aspx?PRID=2283272">pib.gov.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-11"><span class="ref-body">Dagar V, Mitra S, Singh R, Mallick A, Guru RR. ABHA integration in action: identifying operational barriers at a tertiary care center in Eastern India. Cureus 2026;18(2):e103882 (AIIMS Kalyani, 19 June to 29 November 2024: 80,497 outpatient visits, 30,786 tokens, 13,085 linkages; failures: no signal 41.3%, no smartphone 30.7%, refusal 22.2%), via PubMed, 18 February 2026. <a class="ref-link" href="https://doi.org/10.7759/cureus.103882">doi.org<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-12"><span class="ref-body">Sharan E, Singh B, Singh SB. Awareness, registration status, and perceived barriers to ABHA adoption among patients in Jharkhand. Cureus 2026;18(10):e117541 (RIMS Ranchi, May to July 2026, 400 outpatients: 46.8% had heard of ABHA, 6.0% had created an account), via PubMed, 6 October 2026. <a class="ref-link" href="https://doi.org/10.7759/cureus.117541">doi.org<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-13"><span class="ref-body">Raj R, Begum J, Ali SI, et al. Utilisation and perception towards ABHA card in rural areas of East Singhbhum. Indian Journal of Medical Research 2026;164(6):876 to 881 (44 of 262 participants, 16.8%, reported services they linked to the ABHA card), via PubMed, December 2026. <a class="ref-link" href="https://doi.org/10.25259/IJMR_208_2026">doi.org<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-14"><span class="ref-body">Paul S, Saha P, Bharali MD, et al. Frontline health workers' perceptions of digital health platforms: qualitative insights from the North Guwahati block in Assam. Cureus 2026;18(7):e112153 (duplication of reporting systems, poor connectivity, limited interoperability), via PubMed, 6 July 2026. <a class="ref-link" href="https://doi.org/10.7759/cureus.112153">doi.org<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-15"><span class="ref-body">Astra Security (a security audit vendor). ABDM sandbox exit process: where VAPT fits (functional test expected within 7 working days of onboarding; exit documents including a signed undertaking sent by post, GSTIN, HFR and HPR registration; Health Tech Committee review; full exit may take months; refers to CERT-In or STQC empanelled agencies), updated 4 December 2026. <a class="ref-link" href="https://www.getastra.com/blog/compliance/abdm-sandbox/">getastra.com<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-16"><span class="ref-body">Qualysec (a security audit vendor). ABDM security audit (price tiers ₹45,000 to ₹75,000 for core APIs, ₹80,000 to ₹1,50,000 for a web app and APIs, ₹1,80,000 and more for a full platform; 10 to 18 business days), 2 September 2026. <a class="ref-link" href="https://qualysec.com/abdm-security-audit/">qualysec.com<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-17"><span class="ref-body">Astra Security (a security audit vendor). How to get your ABHA web application security certificate (only CERT-In empanelled auditors accepted, STQC and internal audits not valid; vendor estimate ₹80,000 to ₹2,50,000 including two rescans; 10 to 15 business days), updated 10 December 2025. <a class="ref-link" href="https://www.getastra.com/blog/compliance/abha-web-application-security-certificate">getastra.com<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-18"><span class="ref-body">Medblocks. Case study: implementing ABDM for the Government of Andhra Pradesh (M1 requirements kept changing; Aadhaar-based ABHA creation became mandatory during functional testing; webhook callbacks; encryption library and nonce-size problems; FHIR mapping needed SNOMED CT and LOINC; exchange between systems was lossy; M1 link tokens valid 24 hours), 2 August 2022. <a class="ref-link" href="https://medblocks.com/blog/abdm-for-the-ap-government-a-honest-review">medblocks.com<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-19"><span class="ref-body">ABDM Developer Forum. Know about milestones (a developer reports that the word Optional was removed from ABHA number creation in the Milestone 1 documents; no NHA reply shown), undated, opened 11 December 2026. <a class="ref-link" href="https://devforum.abdm.gov.in/t/know-about-milestones/3124">devforum.abdm.gov.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-20"><span class="ref-body">National Resource Centre for EHR Standards (NRCeS). FHIR Implementation Guide for ABDM, home page, version 6.5.0 (states that terminology value set bindings and examples will be provided with subsequent updates), opened 11 December 2026. <a class="ref-link" href="https://nrces.in/ndhm/fhir/r4/index.html">nrces.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-21"><span class="ref-body">NRCeS. SNOMED CT India Drug Extension release notes (release date 15 June 2026: 93,019 branded medicines, 10,174 generic medicines with the International Edition, 8,121 suppliers, 71,503 product names), 15 June 2026. <a class="ref-link" href="https://www.nrces.in/download/files/pdf/doc_SnomedCT-IndiaDrugExtension-PRODUCTION-ReleaseNotes_Current-en-US_IN1000189_20260615.pdf">nrces.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-22"><span class="ref-body">NRCeS. National releases (India Drug, AYUSH and Patient Instructions Language extensions with 2026 release notes; distribution to Affiliate Licensees through the Member Licensing and Distribution Service), opened 11 December 2026. <a class="ref-link" href="https://nrces.in/services/national-releases">nrces.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-23"><span class="ref-body">Medical Dialogues (reported by). Health Ministry launches Drug Registry to standardise medicine data (more than 1,23,000 branded medicines, over 10,000 generics, nearly 29,000 drug substances; built on SNOMED CT; meant for HMIS, e-prescription and doctor-facing apps), 30 June 2026. <a class="ref-link" href="https://medicaldialogues.in/news/industry/pharma/health-ministry-launches-drug-registry-to-standardise-medicine-data-174015">medicaldialogues.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-24"><span class="ref-body">Ministry of Health and Family Welfare, e-Health Division. Electronic Health Record Standards for India 2016, version 2.0 (SNOMED CT as the primary internal coding system and LOINC for laboratory and imaging, p.12; WHO classifications such as ICD-10 for statistics, p.12 to 13; DICOM, p.13; HL7 version 2.8.2 for messaging, p.14; e-prescriptions digitally signed by a registered medical practitioner, p.15; consent, p.20 to 21; lifetime retention, p.22), 2016. <a class="ref-link" href="https://esanjeevani.mohfw.gov.in/assets/guidelines/ehr_guidlines.pdf">esanjeevani.mohfw.gov.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-25"><span class="ref-body">ABDM Developer Forum. Default expiration time of consent request (a community reply: the expiry is the one set by the requesting user, and the consent manager's scheduler sends the expiry notice; not an NHA answer), undated, opened 11 December 2026. <a class="ref-link" href="https://devforum.abdm.gov.in/t/default-expiration-time-of-consent-request/3991">devforum.abdm.gov.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-26"><span class="ref-body">Press Information Bureau. Digital Personal Data Protection Rules, 2025 notified (Rules notified 14 November 2025 with an eighteen-month period for phased compliance; verifiable parental consent not needed where processing relates to essential services such as healthcare), 17 November 2025. <a class="ref-link" href="https://pib.gov.in/PressReleasePage.aspx?PRID=2190655">pib.gov.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-27"><span class="ref-body">Press Information Bureau. Backgrounder on the DPDP Rules, 2025 (a consent manager is an India-based entity providing a single, transparent and interoperable platform to give, manage, review or withdraw consent; penalty of up to ₹200 crore for failing to report a breach), 17 November 2025. <a class="ref-link" href="https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf">static.pib.gov.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-28"><span class="ref-body">Startup Grants India. Digital Health Incentive Scheme (incentive above 100 transactions a month; only KYC-verified, ABHA-linked records count; consent-based record-sharing transactions eligible; notice for April to September 2026), retrieved 5 December 2026. <a class="ref-link" href="https://www.startupgrantsindia.com/providers/national-health-authority/digital-health-incentive-scheme-dhis">startupgrantsindia.com<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-29"><span class="ref-body">The Secretariat. Digital Health Incentive Scheme for ABDM adoption (scheme effective April to September 2026 as per Corrigendum 7), opened 11 December 2026. <a class="ref-link" href="https://thesecretariat.in/policy/digital-health-incentive-scheme-for-abdm-adoption">thesecretariat.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-30"><span class="ref-body">Renukappa S, Subbarao C, Suresh S, et al. An assessment of cyber security and resilience of the National Digital Health Mission of India. Oxford Open Digital Health 2026;4:oqag012 (further work needed on a cyber resilience framework covering all ecosystem partners), via PubMed, 7 June 2026. <a class="ref-link" href="https://doi.org/10.1093/oodh/oqag012">doi.org<span aria-hidden="true"> ↗</span></a></span></li></ol></section><nav class="partnav" aria-label="Deeper Evidence"><span class="label">Deeper Evidence: All 15 Pages</span><ol><li><a href="/1heath-competition.html">Competitors</a></li><li><a href="/1heath-clinic-economics.html">Clinic Economics</a></li><li><a href="/1heath-pilot.html">Clinic Research and Pilot</a></li><li><a href="/1heath-transaction-model.html">Order and Money Flow</a></li><li><a href="/1heath-labs.html">Diagnostic Labs</a></li><li><a href="/1heath-drug-quality.html">Medicine Quality</a></li><li><a href="/1heath-clinical-validation.html">Clinical Validation</a></li><li><a href="/1heath-clinical-governance.html">Clinical Governance</a></li><li><a href="/1heath-patient-identity.html">Right Patient, Right Record</a></li><li><a href="/1heath-security-assurance.html">Proving the Security</a></li><li><a href="/1heath-data-governance.html">Data Governance</a></li><li><a href="/1heath-abdm.html" aria-current="page">Connecting to ABDM</a></li><li><a href="/1heath-patient-adoption.html">How Patients Will Use It</a></li><li><a href="/1heath-opd-insurance.html">Doctor Visits and Insurance</a></li><li><a href="/1heath-beyond-clinics.html">Beyond Small Clinics</a></li></ol><a class="small" href="/1heath.html#read">All five parts</a></nav><nav class="pager" aria-label="Pages in this section"><a class="prev" href="/1heath-data-governance.html"><span>← Previous</span>Data Governance</a><a class="next" href="/1heath-patient-adoption.html"><span>Next →</span>How Patients Will Use It</a></nav></main><aside class="toc-rail"><nav class="toc" aria-label="On this page"><span class="label">On This Page</span><ol><li><a href="#why-h">Why This Matters for 1Heath</a></li><li><a href="#ground-h">The Ground Reality: Building Blocks and Numbers</a></li><li><a href="#milestones-h">From Sandbox to Production: M1, M2 and M3</a></li><li><a href="#standards-h">Records in a Common Language: FHIR, SNOMED CT and the Drug Registry</a></li><li><a href="#consent-h">Consent, Revocation and the Hard Cases</a></li><li><a href="#rules-h">The Rules: Law, Conditions, Standards and the Incentive</a></li><li><a href="#free-h">What If the Government Builds It Free?</a></li><li><a href="#critics-h">What Experienced Critics Will Ask</a></li><li><a href="#status-h">What 1Heath Has Today, and the Order of Work</a></li><li><a href="#risks-h">Key Risks and How Each Would Show Up Early</a></li><li><a href="#next-h">Open Questions and Next Steps</a></li><li><a href="#sources">Sources</a></li></ol></nav></aside></div>
+<footer class="pad"><div class="wide"><div class="f-about"><span class="f-name">Pawan Kalyan</span><p>ML/AI engineer and founder of 1Heath, an AI health platform for Indian healthcare.</p></div><div><span class="f-h">Read</span><ul><li><a href="/1heath.html">1Heath</a></li><li><a href="/india-health.html">Indian Healthcare</a></li><li><a href="/health-systems-compared.html">World Healthcare</a></li><li><a href="/1heath-prototype.html">Prototype</a></li><li><a href="/1heath-app.html">Android app</a></li></ul></div><div><span class="f-h">Contact</span><ul><li><a href="mailto:hello@pawankalyan.dev">Email</a></li><li><a href="https://www.linkedin.com/in/pavankumar-gurram/">LinkedIn</a></li><li><a href="https://github.com/pawankalyan-gurram">GitHub</a></li><li><a href="https://www.instagram.com/pawan_kalyan.official/">Instagram</a></li></ul></div><div class="f-legal"><span>© 2026 Pawan Kalyan. Updated 6 December 2026.</span> <span>1Heath is in pre-launch development; clinical use begins once every approval is in place. Not affiliated with any public figure of the same name.</span></div></div></footer>
+<script>
+(function(){var d=document.documentElement,b=document.getElementById('theme');
+function sync(){var dark=(d.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark';if(b){b.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');b.setAttribute('aria-pressed',dark?'true':'false')}}
+sync();if(b)b.addEventListener('click',function(){var t=(d.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark'?'light':'dark';d.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}sync()});
+var c=document.getElementById('copy-email'),e=document.getElementById('email');
+if(c&&e){c.hidden=false;c.addEventListener('click',function(){var t=e.textContent;function ok(){c.textContent='Copied';setTimeout(function(){c.textContent='Copy'},1500)}
+function sel(){var r=document.createRange();r.selectNodeContents(e);var s=window.getSelection();s.removeAllRanges();s.addRange(r)}
+try{navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t).then(ok,sel):sel()}catch(x){sel()}})}
+var links=[].slice.call(document.querySelectorAll('.toc-rail .toc a'));
+if(links.length&&'IntersectionObserver' in window){var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){links.forEach(function(a){a.classList.remove('active')});var a=map[x.target.id];if(a)a.classList.add('active')}})},{rootMargin:'-20% 0px -70% 0px'});
+Object.keys(map).forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s)})}
+})();
+</script>
+<script id="v2-docs-js">(function(){var a=document.querySelector('.docs-side a[aria-current="page"]');var n=document.querySelector('.docs-side .side-nav');if(a&&n&&n.scrollHeight>n.clientHeight&&a.offsetTop+a.offsetHeight>n.clientHeight-24){var t=a.offsetTop-n.clientHeight/3;n.scrollTop=t>0?t:0}})();</script>
+</body>
+</html>

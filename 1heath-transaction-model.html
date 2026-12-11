@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Order and Money Flow · 1Heath · Pawan Kalyan</title>
+<link rel="canonical" href="https://pawankalyan.dev/1heath-transaction-model">
+<meta name="description" content="One clinic medicine order traced through payment, invoice, delivery, settlement, GST, returns and fees, with the RBI, GST and Drugs Act rules and the open legal questions.">
+
+<meta name="author" content="Pawan Kalyan">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pawan Kalyan">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Order and Money Flow · 1Heath · Pawan Kalyan">
+<meta property="og:description" content="One clinic medicine order traced through payment, invoice, delivery, settlement, GST, returns and fees, with the RBI, GST and Drugs Act rules and the open legal questions.">
+<meta property="og:url" content="https://pawankalyan.dev/1heath-transaction-model">
+<meta property="og:image" content="https://pawankalyan.dev/og-v6.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pawan Kalyan holding a microphone, beside the line: No doctor in India should have to treat a patient without their history">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="/favicon.ico?v=5" sizes="32x32">
+<link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5">
+<script>(function(){var d=document.documentElement;try{var s=localStorage.getItem('theme');if(s==='dark'||s==='light')d.setAttribute('data-theme',s)}catch(e){}})();</script>
+<meta name="build" content="dbb5427d11b4"><script>(function(){var m=document.querySelector('meta[name=build]'),cur=m&&m.content;if(!cur||cur.indexOf('__')===0||!window.fetch)return;var was=null;try{var u=new URL(location.href);was=u.searchParams.get('fresh');if(was!==null){u.searchParams.delete('fresh');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}var K='pk-fresh',hid=0,busy=0;function check(){if(busy)return;busy=1;fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(!j||!j.v||j.v===cur||j.v===was)return;var t=null;try{t=JSON.parse(sessionStorage.getItem(K))}catch(e){}if(t&&t.v===j.v&&Date.now()-t.at<120000)return;try{sessionStorage.setItem(K,JSON.stringify({v:j.v,at:Date.now()}))}catch(e){}var plain=location.href.split('#')[0],next=location.pathname+(location.search?location.search+'&':'?')+'fresh='+j.v+location.hash;fetch(plain,{cache:'reload'}).catch(function(){}).then(function(){location.replace(next)})}).catch(function(){busy=0})}check();addEventListener('pageshow',function(e){if(e.persisted)check()});document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>30000)check()});addEventListener('online',check)})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>/* pawankalyan.dev design system, v2 (17 Nov 2026)
+   Paper and ink of a prescription; one accent, the green of an Indian chemist's cross.
+   Body: Atkinson Hyperlegible Next (built for legibility). Headings: Newsreader. */
+:root{
+  --paper:#fbfcfb; --surface:#ffffff; --wash:#f0f5f3; --ink:#0f1f29; --body:#26343d; --muted:#5a6a72;
+  --rule:#dbe4e0; --rule-strong:#c4d1cc;
+  --rx:#0a7656; --rx-strong:#075c43; --rx-soft:#e2f2eb;
+  --ok:#11734d; --ok-soft:#e3f3ea; --warn:#93570a; --warn-soft:#fbf0dc; --stop:#b02a22; --stop-soft:#fbe7e5;
+  --data:#0a7656; --data-other:#a9b8b3;
+  --f-display:"Newsreader", "Iowan Old Style", Georgia, serif;
+  --f-body:"Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+  --f-mono:ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --f-te:"Noto Sans Telugu", "Telugu Sangam MN", "Nirmala UI", sans-serif;
+  --s-xs:.8125rem; --s-sm:.9375rem; --s-0:1.125rem; --s-1:1.3125rem; --s-2:1.75rem; --s-3:clamp(2.15rem, 1.5rem + 2.6vw, 3.15rem);
+  --gutter:20px; --measure:42rem; --radius:10px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0d1416; --surface:#121b1e; --wash:#162225; --ink:#e9efed; --body:#cdd7d4; --muted:#93a39f;
+  --rule:#243236; --rule-strong:#33454a; --rx:#5fd4a8; --rx-strong:#86e2bf; --rx-soft:#123029;
+  --ok:#6ad7a3; --ok-soft:#12291f; --warn:#f0b864; --warn-soft:#2a2112; --stop:#ff9089; --stop-soft:#2e1717;
+  --data:#5fd4a8; --data-other:#3e5257; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0d1416; --surface:#121b1e; --wash:#162225; --ink:#e9efed; --body:#cdd7d4; --muted:#93a39f;
+  --rule:#243236; --rule-strong:#33454a; --rx:#5fd4a8; --rx-strong:#86e2bf; --rx-soft:#123029;
+  --ok:#6ad7a3; --ok-soft:#12291f; --warn:#f0b864; --warn-soft:#2a2112; --stop:#ff9089; --stop-soft:#2e1717;
+  --data:#5fd4a8; --data-other:#3e5257; color-scheme:dark}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:5rem}
+body{margin:0;background:var(--paper);color:var(--body);font:400 var(--s-0)/1.72 var(--f-body);-webkit-font-smoothing:antialiased;overflow-wrap:break-word;font-kerning:normal}
+img,svg{max-width:100%;height:auto}
+a{color:var(--rx);text-decoration-thickness:1px;text-underline-offset:.22em;text-decoration-color:color-mix(in srgb, var(--rx) 40%, transparent)}
+a:hover{color:var(--rx-strong);text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--rx);outline-offset:3px;border-radius:3px}
+h1,h2,h3,h4{color:var(--ink);margin:0;text-wrap:balance}
+h1{font-family:var(--f-display);font-size:var(--s-3);font-weight:600;line-height:1.08;letter-spacing:-.018em}
+h2{font-family:var(--f-display);font-size:var(--s-2);font-weight:600;line-height:1.18;letter-spacing:-.01em}
+h3{font-family:var(--f-body);font-size:1.1875rem;font-weight:700;line-height:1.35}
+h4{font-family:var(--f-body);font-size:var(--s-0);font-weight:700}
+p,ul,ol,figure,dl,dd{margin:0}
+b,strong{font-weight:700;color:var(--ink)}
+sup{line-height:0}
+.flow>*+*{margin-top:1.05rem}
+.muted{color:var(--muted)}
+.small{font-size:var(--s-sm);line-height:1.6}
+.mono{font-family:var(--f-mono);font-size:.86em}
+.label{font-size:var(--s-xs);font-weight:700;color:var(--muted)}
+[lang="te"]{font-family:var(--f-te)}
+.nowrap{white-space:nowrap}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--paper);padding:.6rem 1rem;z-index:20}
+.skip:focus{left:var(--gutter);top:.5rem}
+.pad{padding-left:max(var(--gutter), env(safe-area-inset-left, 0px));padding-right:max(var(--gutter), env(safe-area-inset-right, 0px))}
+.col{max-width:var(--measure);margin:0 auto}
+.wide{max-width:72rem;margin:0 auto}
+main{padding-block:2.5rem 1rem}
+
+/* ---------- top bar ---------- */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:10;background:var(--paper)}
+.topbar{position:sticky;top:0;top:env(safe-area-inset-top, 0px);z-index:9;background:color-mix(in srgb, var(--paper) 92%, transparent);border-bottom:1px solid var(--rule);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.topbar .wide{display:flex;align-items:center;gap:1rem;min-height:3.75rem}
+.brand{display:flex;align-items:center;gap:.6rem;font-family:var(--f-display);font-weight:600;font-size:1.2rem;color:var(--ink);text-decoration:none;white-space:nowrap;margin-right:auto;padding:.5rem 0}
+.brand:hover{color:var(--ink)}
+.brand .mark{display:inline-grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:7px;background:var(--rx);color:#fff;font:700 .8rem/1 var(--f-body);letter-spacing:.02em}
+:root[data-theme="dark"] .brand .mark{color:#08241b}
+.menu{display:flex;flex-wrap:wrap;list-style:none;margin:0;padding:0;gap:.15rem}
+.menu a{display:block;padding:.55rem .7rem;border-radius:8px;font-size:var(--s-sm);font-weight:700;color:var(--muted);text-decoration:none;white-space:nowrap}
+.menu a:hover{color:var(--ink);background:var(--wash)}
+.menu a[aria-current="page"]{color:var(--rx-strong);background:var(--rx-soft)}
+.menu .sm{display:none}
+.theme{display:inline-flex;align-items:center;justify-content:center;width:2.6rem;height:2.6rem;border:1px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:999px;cursor:pointer;flex:none}
+.theme:hover{border-color:var(--rule-strong)}
+.theme svg{width:1.1rem;height:1.1rem}
+.theme .moon{display:none}
+:root[data-theme="dark"] .theme .sun{display:none}
+:root[data-theme="dark"] .theme .moon{display:block}
+@media (max-width:860px){
+  .topbar .wide{flex-wrap:wrap;gap:0 .5rem;padding-top:.3rem}
+  .menu{order:3;width:100%;margin:0 0 .35rem -.55rem}
+  .menu a{padding:.45rem .55rem}
+}
+@media (max-width:560px){
+  .menu .lg{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .menu .sm{display:inline}
+  .menu{gap:0;margin-left:-.4rem}
+  .menu a{padding:.45rem .4rem}
+  .brand{white-space:normal}
+}
+
+/* ---------- sections ---------- */
+section{margin-top:3.75rem}
+section>h2{margin-bottom:1.15rem}
+section>h2+p{margin-top:-.2rem}
+section h3{margin-top:2rem;margin-bottom:.7rem}
+section>h2+h3,section h3:first-child{margin-top:.5rem}
+h3.group{font-size:var(--s-sm);font-weight:700;color:var(--muted);margin:2rem 0 .6rem}
+ul.plain,ol.plain{padding-left:1.25rem;display:flex;flex-direction:column;gap:.6rem}
+ul.plain li::marker{color:var(--rx)}
+section>ol:not([class]),section>ul:not([class]){padding-left:1.4rem;display:flex;flex-direction:column;gap:.6rem}
+section>ul:not([class]) li::marker{color:var(--rx)}
+ol li::marker{color:var(--muted);font-weight:700}
+
+/* vertical rhythm: every block inside a section gets the same gap from the block
+   above it; components never collide (the class in :not() lifts specificity above
+   component resets such as .flowchart{margin:0}) */
+section>*+*:not(h2,h3,.rhythm-skip){margin-top:1.15rem}
+section>*+:is(figure.fig,.table-wrap,.facts,.cards,.flowchart,.calc,.calc-pair,.callout,.principles,details,.layers,.rx,.proto-link,.doors):not(.rhythm-skip){margin-top:1.5rem}
+section>:is(h2,h3)+*:not(.rhythm-skip){margin-top:0}
+section>.group+*:not(.rhythm-skip){margin-top:0}
+
+/* ---------- article header ---------- */
+.band{border-bottom:1px solid var(--rule)}
+.band .band-grid>.col{padding-block:2.75rem 2.25rem;display:flex;flex-direction:column;gap:.85rem}
+.crumbs{display:flex;flex-wrap:wrap;gap:.2rem .5rem;font-size:var(--s-sm);font-weight:700;color:var(--muted);list-style:none;padding:0;margin:0}
+.crumbs li+li::before{content:"/";margin-right:.5rem;color:var(--rule-strong);font-weight:400}
+.crumbs a{color:var(--rx);text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.dek{font-size:1.25rem;line-height:1.55;color:var(--muted);max-width:38rem}
+.meta{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;font-size:var(--s-sm);color:var(--muted);margin-top:.35rem}
+.meta b{color:var(--ink);font-weight:700}
+
+/* "In short" summary */
+.tldr{margin-top:2rem;background:var(--rx-soft);border-radius:var(--radius);padding:1.3rem 1.4rem 1.35rem;display:flex;flex-direction:column;gap:.6rem;border:1px solid color-mix(in srgb, var(--rx) 22%, transparent)}
+.tldr>.label{font-family:var(--f-display);font-size:1.25rem;font-weight:600;color:var(--ink)}
+.tldr ul{margin:0;padding-left:1.15rem;display:flex;flex-direction:column;gap:.55rem}
+.tldr li{line-height:1.6}
+.tldr li::marker{color:var(--rx)}
+
+.toc-top+section{margin-top:2.25rem}
+/* contents */
+.layout{display:block}
+.toc{margin-top:1.5rem;border:1px solid var(--rule);border-radius:var(--radius);padding:1rem 1.2rem;background:var(--surface)}
+.toc>.label{font-size:var(--s-sm);color:var(--ink)}
+.toc ol{list-style:none;margin:.5rem 0 0;padding:0;display:flex;flex-direction:column;counter-reset:t}
+.toc li{counter-increment:t;display:grid;grid-template-columns:1.7rem minmax(0,1fr);font-size:var(--s-sm)}
+.toc li::before{content:counter(t);font-size:.8rem;font-weight:700;color:var(--muted);padding-top:.42rem;font-variant-numeric:tabular-nums}
+.toc a{display:block;padding:.32rem 0;color:var(--body);text-decoration:none;line-height:1.4}
+.toc a:hover{color:var(--rx)}
+.toc a.active{color:var(--rx-strong);font-weight:700}
+@media (min-width:1180px){
+  .layout{display:grid;grid-template-columns:14.5rem minmax(0,var(--measure));gap:4rem;max-width:calc(var(--measure) + 18.5rem);margin:0 auto}
+  .layout>.col{margin:0;max-width:none;min-width:0}
+  .toc-rail{position:relative}
+  .toc{position:sticky;top:5.5rem;margin-top:2.5rem;border:0;padding:0;background:none;max-height:calc(100vh - 7rem);overflow:auto}
+  .toc li{border-left:2px solid var(--rule);padding-left:.75rem;grid-template-columns:1.5rem minmax(0,1fr)}
+  .toc li:has(a.active){border-left-color:var(--rx)}
+  .toc-top{display:none}
+}
+@media (max-width:1179px){.toc-rail{display:none}}
+/* wide tables may use the empty space to the right of the reading column */
+@media (min-width:1400px){main.col section>.table-wrap{margin-right:-8rem}}
+
+/* ---------- figures, charts, diagrams ---------- */
+figure.fig{margin-top:1.75rem;display:flex;flex-direction:column;gap:.8rem;padding:1.25rem;border:1px solid var(--rule);border-radius:var(--radius);background:var(--surface)}
+figcaption{font-size:var(--s-sm);color:var(--muted);line-height:1.55}
+figcaption b{color:var(--ink)}
+figure.fig + p, figure.fig + ul, .table-wrap + p{margin-top:1.25rem}
+
+.bars{display:flex;flex-direction:column;gap:.8rem}
+.bar{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:.9rem;align-items:center}
+.bar .name{font-size:var(--s-sm);line-height:1.3;color:var(--ink);font-weight:700}
+.bar .name small{display:block;color:var(--muted);font-size:.82rem;margin-top:.1rem;font-weight:400;font-variant-numeric:tabular-nums}
+.track{position:relative;height:1.35rem;background:var(--wash);border-radius:4px;overflow:hidden}
+.fill{position:absolute;top:0;bottom:0;left:0;background:var(--data);border-radius:0 4px 4px 0}
+.fill.range{opacity:.3}
+.fill.warn{background:var(--warn)}
+.fill.muted{background:var(--data-other)}
+.axis{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:.9rem}
+.axis div:last-child{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+@media (max-width:560px){.bar,.axis{grid-template-columns:1fr;gap:.3rem}.axis div:first-child{display:none}figure.fig{padding:1rem}}
+
+.flowchart{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:.7rem}
+.flowchart li{position:relative;background:var(--surface);border:1px solid var(--rule-strong);border-radius:var(--radius);padding:.85rem .8rem;display:flex;flex-direction:column;gap:.3rem;min-width:0}
+.flowchart li b{font-size:var(--s-sm);line-height:1.3}
+.flowchart li span{font-size:.86rem;color:var(--muted);line-height:1.45}
+.flowchart li .k{font-size:.78rem;font-weight:700;color:var(--rx)}
+.flowchart li.key{border-color:var(--rx);box-shadow:inset 0 0 0 1px var(--rx)}
+.flowchart li+li::before{content:"";position:absolute;left:-.7rem;top:50%;width:.7rem;height:2px;background:var(--rule-strong)}
+.flowchart:is([style*="--n:5"],[style*="--n:6"]){grid-template-columns:1fr}
+.flowchart:is([style*="--n:5"],[style*="--n:6"]) li{display:grid;grid-template-columns:4.4rem minmax(0,1fr);column-gap:.7rem;row-gap:.15rem;align-items:start}
+.flowchart:is([style*="--n:5"],[style*="--n:6"]) li .k{grid-row:1 / span 2;padding-top:.15rem}
+.flowchart:is([style*="--n:5"],[style*="--n:6"]) li b,.flowchart:is([style*="--n:5"],[style*="--n:6"]) li span:not(.k){grid-column:2}
+.flowchart:is([style*="--n:5"],[style*="--n:6"]) li+li::before{left:2.6rem;top:-.7rem;width:2px;height:.7rem}
+@media (max-width:760px){
+  .flowchart{grid-template-columns:1fr}
+  .flowchart li{display:grid;grid-template-columns:4.4rem minmax(0,1fr);column-gap:.7rem;row-gap:.15rem;align-items:start}
+  .flowchart li .k{grid-row:1 / span 2;padding-top:.15rem}
+  .flowchart li b,.flowchart li span:not(.k){grid-column:2}
+  .flowchart li+li::before{left:2.6rem;top:-.7rem;width:2px;height:.7rem}
+}
+
+.layers{display:flex;flex-direction:column;gap:.6rem}
+.layer{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:.8rem;align-items:stretch}
+.layer>.lname{font-size:.84rem;font-weight:700;color:var(--muted);padding-top:.7rem}
+.layer>.boxes{display:flex;flex-wrap:wrap;gap:.5rem;min-width:0}
+.box{flex:1 1 9rem;border:1px solid var(--rule-strong);background:var(--surface);border-radius:8px;padding:.65rem .8rem;display:flex;flex-direction:column;gap:.15rem;min-width:0}
+.box b{font-size:var(--s-sm)}
+.box span{font-size:.86rem;color:var(--muted);line-height:1.45}
+.box.plan{border-style:dashed}
+.box.key{border-color:var(--rx);box-shadow:inset 0 0 0 1px var(--rx)}
+.down{text-align:center;color:var(--muted);font-size:.85rem;line-height:1}
+@media (max-width:640px){.layer{grid-template-columns:1fr;gap:.3rem}.layer>.lname{padding-top:0}}
+
+/* ---------- tables ---------- */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--rule);border-radius:var(--radius);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:var(--s-sm);line-height:1.55}
+th,td{text-align:left;vertical-align:top;padding:.8rem .95rem;border-bottom:1px solid var(--rule)}
+th{font-size:.86rem;font-weight:700;color:var(--ink);background:var(--wash);line-height:1.35}
+tbody tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;color:var(--ink)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td.num{white-space:nowrap}
+td.num small{display:block;color:var(--muted);font-size:.8em;margin-top:.1rem;font-weight:400}
+td .tag{white-space:nowrap}
+td.range{min-width:9.5rem;font-variant-numeric:tabular-nums}
+td.range b{display:block;white-space:nowrap}
+td.range small{display:block;color:var(--muted);font-size:.82em;margin-top:.1rem}
+table.compact th small{display:block;font-weight:400;color:var(--muted);font-size:.78rem;margin-top:.1rem}
+table.compact th,table.compact td{padding-inline:.6rem}
+small.block{display:block;font-size:.82rem;font-weight:400;margin-top:.1rem}
+@media (min-width:601px){table.stack td:first-child{min-width:8.5rem}}
+@media (min-width:601px) and (max-width:760px){table.compact th,table.compact td{padding-inline:.4rem;font-size:.86rem}table.compact td:first-child{min-width:6.5rem}}
+@media (max-width:600px){
+  table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  table.stack tr{display:block;padding:.85rem 1rem;border-bottom:1px solid var(--rule)}
+  table.stack tbody tr:last-child{border-bottom:0}
+  table.stack td{display:block;border:0;padding:.18rem 0;text-align:left}
+  table.stack td:first-child{font-size:1rem;padding-bottom:.35rem}
+  table.stack td[data-label]::before{content:attr(data-label);display:block;font-size:.78rem;font-weight:700;color:var(--muted)}
+  td.num,td.range{white-space:normal}
+}
+
+/* ---------- key figures ---------- */
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:var(--radius);overflow:hidden}
+.facts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fact{background:var(--surface);padding:1.15rem 1.2rem 1.2rem;display:flex;flex-direction:column;gap:.35rem;min-width:0}
+.fact .n{font-family:var(--f-display);font-size:2.1rem;font-weight:600;line-height:1.05;color:var(--rx-strong);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.fact .t{font-size:var(--s-sm);line-height:1.5;color:var(--ink)}
+.fact .src{font-size:.8rem;color:var(--muted);margin-top:auto}
+@media (max-width:760px){.facts.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.facts,.facts.three{grid-template-columns:1fr}.fact .n{font-size:1.8rem}}
+
+/* ---------- callouts, boxes ---------- */
+.callout{border-left:3px solid var(--rx);background:var(--surface);border-top:1px solid var(--rule);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:1rem 1.2rem;border-radius:0 var(--radius) var(--radius) 0}
+.callout.warn{border-left-color:var(--warn);background:var(--warn-soft);border-color:color-mix(in srgb, var(--warn) 25%, transparent);border-left-color:var(--warn)}
+.feature{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);padding:1.4rem;display:flex;flex-direction:column;gap:.8rem}
+details.more{border:1px solid var(--rule);border-radius:var(--radius);background:var(--surface);margin-top:1rem}
+details.more>summary{cursor:pointer;padding:.9rem 1.1rem;font-weight:700;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:1rem}
+details.more>summary{overflow-wrap:anywhere;hyphens:auto;min-width:0}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:"+";color:var(--rx);font-weight:700}
+details.more[open]>summary::after{content:"\2212"}
+details.more>div{padding:0 1.1rem 1.1rem}
+
+.principles{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:1rem}
+.principles li{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.6rem}
+.principles li>span{display:inline-grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:999px;background:var(--rx-soft);color:var(--rx-strong);font-size:.84rem;font-weight:700;margin-top:.15rem}
+
+/* ---------- prescription specimen ---------- */
+.rx{background:var(--surface);border:1px solid var(--rule-strong);border-radius:var(--radius);overflow:hidden}
+.rx-head{display:flex;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;padding:.8rem 1.1rem;border-bottom:1px dashed var(--rule-strong);background:var(--wash)}
+.rx-line{display:grid;grid-template-columns:2.1rem minmax(0,1fr) auto;gap:.85rem;padding:1rem 1.1rem;border-bottom:1px solid var(--rule);align-items:start}
+.rx-line:last-child{border-bottom:0}
+.rx-sym{font-family:var(--f-display);font-style:italic;font-weight:600;font-size:1.15rem;color:var(--rx);line-height:1.4}
+.rx-brand{font-weight:700;color:var(--ink)}
+.rx-generic{font-size:.86rem;color:var(--muted)}
+.rx-dose{font-size:.9rem;margin-top:.25rem;color:var(--ink)}
+.rx-pt{font-size:var(--s-sm);color:var(--muted);margin-top:.2rem}
+.rx-said{font-size:.9rem;color:var(--muted);font-style:italic;margin-top:.35rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.55rem}
+.chip{font-size:.8rem;font-weight:700;padding:.28rem .7rem;border:1px solid var(--warn);color:var(--warn);border-radius:999px}
+.state{font-size:.78rem;font-weight:700;padding:.15rem .55rem;border-radius:999px;display:inline-block}
+.state.ok{background:var(--ok-soft);color:var(--ok)}
+.state.amber{background:var(--warn-soft);color:var(--warn)}
+.state.block{background:var(--stop-soft);color:var(--stop)}
+@media (max-width:520px){.rx-line{grid-template-columns:1.8rem minmax(0,1fr)}.rx-line .state{grid-column:2;justify-self:start}}
+
+/* ---------- worked arithmetic ---------- */
+.formula-line{margin:1rem 0 .75rem;line-height:1.65}
+.formula-line b{color:var(--ink)}
+.calc{border:1px solid var(--rule);border-radius:var(--radius);background:var(--surface);padding:1rem 1.1rem 1.05rem;margin:1rem 0 1.25rem}
+.calc-title{margin:0 0 .55rem;font-size:.95rem;font-weight:700;color:var(--ink)}
+.calc ol{list-style:none;margin:0;padding:0}
+.calc li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1.25rem;align-items:baseline;padding:.6rem 0;border-top:1px solid var(--rule)}
+.calc li.start{border-top:0}
+.calc li.start .what{font-weight:700}
+.calc .op{color:var(--rx);white-space:nowrap}
+.calc .what{font-size:.98rem;line-height:1.5;color:var(--ink)}
+.calc .what small{display:block;color:var(--muted);font-size:.82rem;margin-top:.15rem}
+.calc .res{font-variant-numeric:tabular-nums;font-weight:700;text-align:right;max-width:16rem;overflow-wrap:anywhere}
+.calc li.total{border-top:2px solid var(--ink)}
+.calc li.total .res{color:var(--rx-strong);font-size:1.08rem}
+.calc-note{margin:.7rem 0 0;font-size:.86rem;color:var(--muted);line-height:1.55}
+.calc-pair{display:grid;gap:1rem}
+.calc-pair .calc{margin:0}
+@media (max-width:520px){.calc li{grid-template-columns:minmax(0,1fr);row-gap:.15rem}.calc .res{text-align:left}}
+
+/* ---------- citations ---------- */
+a.cite{font-size:.7em;font-weight:700;text-decoration:none;padding:0 .12em;vertical-align:super}
+#sources>h2{font-size:1.35rem}
+.refs{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.6rem;font-size:.9rem;counter-reset:r;color:var(--muted)}
+.refs li{display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:.25rem;counter-increment:r;line-height:1.5}
+.refs li::before{content:counter(r);font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.refs li:target{background:var(--rx-soft);border-radius:6px}
+.refs .ref-body{min-width:0}
+.refs a{overflow-wrap:anywhere;font-weight:700}
+
+/* ---------- pager ---------- */
+.partnav{margin-top:3rem;padding:1.1rem 1.25rem;border:1px solid var(--rule);border-radius:var(--radius);background:var(--wash)}
+.partnav ol{font-size:var(--s-sm);margin:.6rem 0 .7rem;padding-left:1.3rem;display:grid;gap:.3rem}
+.partnav a[aria-current=page]{font-weight:700;color:var(--ink);text-decoration:none}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:3.5rem;padding-top:1.5rem;border-top:1px solid var(--rule)}
+.pager a{display:flex;flex-direction:column;gap:.2rem;border:1px solid var(--rule);border-radius:var(--radius);padding:1rem 1.15rem;text-decoration:none;color:var(--ink);font-family:var(--f-display);font-size:1.15rem;font-weight:600;line-height:1.3;min-width:0;background:var(--surface)}
+.pager a:hover{border-color:var(--rx);color:var(--rx-strong)}
+.pager a.next{text-align:right;grid-column:2}
+.pager span{font-family:var(--f-body);font-size:var(--s-xs);font-weight:700;color:var(--muted)}
+@media (max-width:520px){.pager{grid-template-columns:1fr}.pager a.next{grid-column:1}}
+
+/* ---------- cards and lists ---------- */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.card{display:flex;flex-direction:column;gap:.5rem;padding:1.2rem 1.25rem;border:1px solid var(--rule);border-radius:var(--radius);background:var(--surface);color:inherit;text-decoration:none;min-width:0}
+a.card:hover{border-color:var(--rx)}
+a.card:hover h3{color:var(--rx-strong)}
+.card .num{font-size:var(--s-xs);font-weight:700;color:var(--rx)}
+.card h3{margin:0;font-family:var(--f-display);font-size:1.25rem;font-weight:600;line-height:1.25}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card h3 a:hover{color:var(--rx-strong)}
+.card p{font-size:var(--s-sm);line-height:1.6}
+.card .go{margin-top:auto;font-size:var(--s-sm);color:var(--rx);padding-top:.35rem;font-weight:700}
+@media (max-width:640px){.cards{grid-template-columns:1fr}}
+.cards.paths{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards.paths ol{margin:.4rem 0 0;padding-left:1.15rem;display:flex;flex-direction:column;gap:.35rem}
+@media (max-width:860px){.cards.paths{grid-template-columns:1fr}}
+
+.dated{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:1.5rem}
+.dated>li{display:grid;grid-template-columns:6.75rem minmax(0,1fr);gap:1rem}
+.dated .when{font-size:var(--s-xs);font-weight:700;color:var(--muted);padding-top:.32rem;font-variant-numeric:tabular-nums}
+.dated .what{min-width:0;display:flex;flex-direction:column;gap:.4rem}
+.dated p.what{display:block}
+.dated .what h3{margin:0}
+.dated .what h3 a{color:var(--ink);text-decoration:none}
+.dated .what h3 a:hover{color:var(--rx);text-decoration:underline}
+@media (max-width:640px){.dated>li{grid-template-columns:1fr;gap:.15rem}.dated .when{padding-top:0}}
+
+.tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.tag{font-size:.78rem;font-weight:700;line-height:1.5;padding:.08rem .5rem;border-radius:999px;background:var(--wash);color:var(--muted)}
+.tag.wip{background:var(--warn-soft);color:var(--warn)}
+.tag.live{background:var(--ok-soft);color:var(--ok)}
+
+
+dl.glossary{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:.6rem 1rem;font-size:var(--s-sm)}
+dl.glossary dt{font-weight:700;color:var(--ink)}
+dl.glossary dd{margin:0}
+@media (max-width:520px){dl.glossary{grid-template-columns:1fr;gap:.1rem}dl.glossary dd{margin-bottom:.6rem}}
+abbr[title]{text-decoration:underline dotted;text-underline-offset:.2em;cursor:help}
+
+.pitch{display:grid;margin:0;border-top:1px solid var(--rule)}
+.pitch>div{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:1.25rem;padding:1rem 0;border-bottom:1px solid var(--rule)}
+.pitch dt{font-weight:700;color:var(--ink)}
+.pitch dd{margin:0}
+@media (max-width:600px){.pitch>div{grid-template-columns:1fr;gap:.25rem}}
+
+/* buttons, pills */
+.btns{display:flex;flex-wrap:wrap;gap:.6rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;padding:.5rem 1.1rem;border:1px solid var(--rule-strong);border-radius:8px;color:var(--ink);background:var(--surface);text-decoration:none;font-weight:700;font-size:var(--s-sm);line-height:1.2}
+.btn:hover{border-color:var(--rx);color:var(--rx-strong)}
+.btn.primary{background:var(--rx);border-color:var(--rx);color:#fff}
+.btn.primary:hover{background:var(--rx-strong);border-color:var(--rx-strong);color:#fff}
+:root[data-theme="dark"] .btn.primary,:root[data-theme="dark"] .btn.primary:hover{color:#06261b}
+.status{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:0}
+.pill{display:inline-block;font-size:var(--s-xs);font-weight:700;line-height:1.4;padding:.18rem .65rem;border-radius:999px;background:var(--wash);color:var(--muted)}
+.pill.wip{background:var(--warn-soft);color:var(--warn)}
+.pill.live{background:var(--ok-soft);color:var(--ok)}
+
+/* timeline, cv, skills */
+.timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--rule);display:flex;flex-direction:column;gap:1.1rem}
+.timeline li{position:relative;display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:1rem;padding-left:1.25rem}
+.timeline li::before{content:"";position:absolute;left:-.4rem;top:.5rem;width:.7rem;height:.7rem;border-radius:999px;background:var(--paper);border:2px solid var(--rx)}
+.timeline li:first-child::before{background:var(--rx)}
+.timeline .when{font-size:var(--s-xs);font-weight:700;color:var(--muted);padding-top:.3rem;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.timeline li{grid-template-columns:1fr;gap:.1rem}.timeline .when{padding-top:0}}
+.cv{list-style:none;margin:0;padding:0}
+.cv li{padding:1.1rem 0;border-bottom:1px solid var(--rule)}
+.cv li:first-child{padding-top:.2rem}
+.cv-head{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1rem;row-gap:.1rem;align-items:baseline}
+.cv-head h3{margin:0;font-family:var(--f-display);font-size:1.3rem;font-weight:600}
+.cv-org{grid-column:1;color:var(--rx-strong);font-weight:700;font-size:var(--s-sm)}
+.cv-when{grid-column:2;grid-row:1;font-size:var(--s-xs);font-weight:700;color:var(--muted);white-space:nowrap}
+.cv p{margin:.5rem 0 0;font-size:var(--s-sm);line-height:1.65}
+.skills{margin:0;border-top:1px solid var(--rule)}
+.skills>div{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--rule)}
+.skills dt{font-weight:700;font-size:var(--s-sm);color:var(--ink)}
+.skills dd{margin:0;font-size:var(--s-sm)}
+@media (max-width:640px){.skills>div{grid-template-columns:1fr;gap:.15rem}}
+
+/* ---------- home ---------- */
+.home section{margin-top:4.5rem}
+.home section>h2{font-size:2rem}
+.home section>p,.home section>.flow,.home .project,.home .cv,.home .skills,.home .timeline,.home .principles{max-width:46rem}
+
+/* intro: name, mission, portrait */
+.intro{display:grid;grid-template-columns:minmax(0,1fr) 24rem;gap:3.5rem;align-items:center;padding-top:.75rem}
+.intro-text{display:flex;flex-direction:column;gap:1.15rem;min-width:0}
+.intro .nameline{display:flex;flex-direction:column;gap:.15rem}
+.intro .nameline b{font-size:1.25rem;line-height:1.3}
+.intro .nameline span{font-size:var(--s-sm);font-weight:700;line-height:1.4;color:var(--rx-strong)}
+.intro h1{font-size:clamp(2.3rem, 1.4rem + 3.4vw, 3.9rem);line-height:1.05;letter-spacing:-.02em}
+.intro .lede{font-size:1.2rem;line-height:1.6;color:var(--ink);max-width:36rem}
+.intro .creds{display:flex;flex-wrap:wrap;gap:.5rem;font-size:var(--s-sm);color:var(--muted)}
+.intro .creds span{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .8rem;border:1px solid var(--rule);border-radius:999px;background:var(--surface);color:var(--ink);font-weight:700}
+.intro .creds span i{font-style:normal;font-weight:400;color:var(--muted)}
+.intro .btns{margin-top:.25rem}
+.portrait{margin:0;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -32px rgba(15,31,41,.45);border:1px solid var(--rule);background:var(--wash);aspect-ratio:4 / 5}
+.portrait img,.portrait picture{display:block;width:100%;height:100%;object-fit:cover}
+@media (max-width:1040px){.intro{grid-template-columns:minmax(0,1fr) 18rem;gap:2.5rem}}
+@media (max-width:820px){.intro{grid-template-columns:minmax(0,1fr) 13rem;gap:1.75rem;align-items:start}}
+@media (max-width:640px){.intro{grid-template-columns:minmax(0,1fr);gap:1.75rem;padding-top:0}.portrait{max-width:26rem}}
+
+/* project block */
+.project{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem}
+.project-body{min-width:0;display:flex;flex-direction:column;gap:.75rem}
+section .project-body h3{margin:0;font-family:var(--f-display);font-size:1.55rem;font-weight:600;line-height:1.2}
+.project-body h3 a{color:var(--ink);text-decoration:none}
+.project-body h3 a:hover{color:var(--rx-strong)}
+.apk{font-size:var(--s-sm);padding:.7rem .9rem;border:1px dashed var(--rule-strong);border-radius:8px;color:var(--muted)}
+.apk b{color:var(--ink)}
+.proto-link{display:flex;align-items:center;justify-content:space-between;gap:1rem 1.5rem;flex-wrap:wrap;padding:1.2rem 1.3rem;border:1px solid var(--rule);border-radius:var(--radius);background:var(--surface);}
+.proto-link>div{flex:1 1 18rem;min-width:0}
+.proto-link p{font-size:var(--s-sm);color:var(--muted);margin-top:.25rem}
+
+/* ---------- 1Heath hub: a wide overview page ---------- */
+.hub-top{padding-block:2.5rem 2.25rem;display:flex;flex-direction:column;gap:.85rem}
+.hub-top h1{font-size:clamp(2.3rem, 1.5rem + 3vw, 3.6rem);max-width:20ch}
+.hub-top .dek{max-width:44rem}
+main.pad:has(>.hub){padding-top:0}
+.hub>section:first-child{margin-top:2.75rem}
+.hub section{margin-top:4.5rem}
+.hub section>h2{font-size:2rem}
+.hub section>*{max-width:48rem}
+.hub section>.cards,.hub section>figure.fig:has(.flowchart){max-width:none}
+.hub .cards{grid-template-columns:repeat(auto-fit,minmax(min(15.5rem,100%),1fr))}
+.hub h3.group{margin-top:2.25rem}
+.hub section>p+.btns{margin-top:1.1rem}
+@media (min-width:900px){.hub .cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:900px){
+  .hub .flowchart:is([style*="--n:5"],[style*="--n:6"]){grid-template-columns:repeat(5,minmax(0,1fr));gap:.9rem}
+  .hub .flowchart:is([style*="--n:5"],[style*="--n:6"]) li{display:flex;flex-direction:column;gap:.3rem;padding:1rem .95rem}
+  .hub .flowchart:is([style*="--n:5"],[style*="--n:6"]) li+li::before{left:-.9rem;top:50%;width:.9rem;height:2px}
+}
+
+/* email */
+.email{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.email .mono{font-family:var(--f-body);font-size:1em;font-weight:700;overflow-wrap:anywhere;min-width:0}
+.copy{font:700 .84rem var(--f-body);background:var(--surface);border:1px solid var(--rule-strong);color:var(--ink);border-radius:8px;padding:.5rem .9rem;min-height:2.6rem;cursor:pointer}
+.copy:hover{border-color:var(--rx)}
+
+/* numbers strip */
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:3rem}
+.strip>div{padding:1.15rem 1.1rem 1.2rem;border-left:1px solid var(--rule);display:flex;flex-direction:column;gap:.3rem;min-width:0}
+.strip>div:first-child{border-left:0;padding-left:0}
+.strip .n{font-family:var(--f-display);font-weight:600;font-size:2rem;line-height:1;color:var(--rx-strong)}
+.strip .t{font-size:.875rem;line-height:1.45;color:var(--muted)}
+@media (max-width:760px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.strip>div:nth-child(3){border-left:0;padding-left:0}.strip>div:nth-child(n+3){border-top:1px solid var(--rule)}}
+
+/* the three doors */
+.doors{display:flex;flex-direction:column;border-top:1px solid var(--rule)}
+.door{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.5rem 2.5rem;padding:1.6rem 0;border-bottom:1px solid var(--rule)}
+.door h3{margin:0 0 .4rem;font-family:var(--f-display);font-size:1.6rem;font-weight:600;line-height:1.2}
+.door h3 a{color:var(--ink);text-decoration:none}
+.door h3 a:hover{color:var(--rx-strong)}
+.door p{color:var(--muted)}
+.door ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.door li a{display:block;padding:.45rem 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);font-weight:700;font-size:var(--s-sm)}
+.door li:last-child a{border-bottom:0}
+.door li a:hover{color:var(--rx-strong)}
+@media (max-width:760px){.door{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- footer ---------- */
+footer{margin-top:5rem;border-top:1px solid var(--rule);background:var(--wash)}
+footer .wide{padding-block:2.25rem 2.5rem;display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:1.5rem 2.5rem;font-size:var(--s-sm);color:var(--muted)}
+footer .f-name{font-family:var(--f-display);font-size:1.2rem;font-weight:600;color:var(--ink);display:block;margin-bottom:.35rem}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.3rem}
+footer .f-h{font-weight:700;color:var(--ink);margin-bottom:.35rem;display:block}
+footer a{color:var(--body);text-decoration:none}
+footer a:hover{color:var(--rx-strong);text-decoration:underline}
+footer .f-legal{grid-column:1 / -1;border-top:1px solid var(--rule);padding-top:1rem;font-size:var(--s-xs);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1.5rem}
+@media (max-width:700px){footer .wide{grid-template-columns:repeat(2,minmax(0,1fr))}footer .f-about{grid-column:1 / -1}}
+
+@media (min-width:1600px){:root{--s-0:1.1875rem}}
+@media (prefers-reduced-motion:no-preference){a,.card,.pager a,.btn,.menu a{transition:color .15s,border-color .15s,background-color .15s}}
+@media (forced-colors:active){.fill{background:CanvasText;forced-color-adjust:none}.state,.chip,.tag,.pill{border:1px solid CanvasText}}
+@media print{
+  :root{--paper:#fff;--wash:#fff;--surface:#fff;--ink:#000;--body:#111;--muted:#444}
+  .topbar,.skip,.copy,.theme,.toc-rail,.toc,.pager,body::before,footer{display:none!important}
+  body{font-size:11pt}
+  a{color:#000}
+  section,figure,.rx-line,tr,.card{break-inside:avoid}
+}
+
+@media (max-width:350px){.menu a{padding:.45rem .3rem;font-size:.875rem}.brand .mark{display:none}}
+.axis div:last-child{gap:.5rem;flex-wrap:wrap}
+.meta .pill{align-self:center}
+
+[id]{scroll-margin-top:7rem}
+
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How One Order Moves: Money, Invoices, Credit and Returns", "description": "One clinic medicine order traced through payment, invoice, delivery, settlement, GST, returns and fees, with the RBI, GST and Drugs Act rules and the open legal questions.", "author": {"@type": "Person", "name": "Pawan Kalyan", "alternateName": "Pavan Kumar Gurram", "url": "https://pawankalyan.dev/", "image": "https://pawankalyan.dev/pawan-kalyan.jpg"}, "dateModified": "2026-12-11", "inLanguage": "en-IN", "datePublished": "2026-12-11"}</script>
+<style id="v2-skin">
+/* v2 preview skin: v2 palette and type over the shared page components */
+:root{--paper:#FFFFFF;--surface:#FFFFFF;--wash:#F5F7FA;--ink:#191B1F;--body:#2A2F36;--muted:#4C535C;
+ --rule:#E3E7EC;--rule-strong:#CDD3DA;--rx:#1A5FD1;--rx-strong:#0F4AA8;--rx-soft:#E8F0FD;
+ --ok:#137333;--ok-soft:#E6F4EA;--warn:#8A4B00;--warn-soft:#FEF3DC;--stop:#B3261E;--stop-soft:#FCE8E6;
+ --data:#1A5FD1;--data-other:#B8C2CE;
+ --f-display:Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+ --f-body:Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--radius:16px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#111315;--surface:#1A1D21;--wash:#1A1D21;
+ --ink:#E9ECEF;--body:#CDD3DA;--muted:#B5BCC5;--rule:#2C3137;--rule-strong:#3B424A;--rx:#8AB4F8;--rx-strong:#AECBFA;
+ --rx-soft:#1C2C45;--ok:#81C995;--ok-soft:#16301F;--warn:#F6C26B;--warn-soft:#33270F;--stop:#F28B82;--stop-soft:#3A1A18;
+ --data:#8AB4F8;--data-other:#3B424A}}
+:root[data-theme="dark"]{--paper:#111315;--surface:#1A1D21;--wash:#1A1D21;--ink:#E9ECEF;--body:#CDD3DA;--muted:#B5BCC5;
+ --rule:#2C3137;--rule-strong:#3B424A;--rx:#8AB4F8;--rx-strong:#AECBFA;--rx-soft:#1C2C45;--ok:#81C995;--ok-soft:#16301F;
+ --warn:#F6C26B;--warn-soft:#33270F;--stop:#F28B82;--stop-soft:#3A1A18;--data:#8AB4F8;--data-other:#3B424A}
+h1,h2,h3{letter-spacing:-.015em;font-weight:600}
+h1{font-weight:700;letter-spacing:-.025em}
+/* layout: one reading column centred on the page; text stays left-aligned inside it */
+.layout{display:block!important;max-width:var(--measure)!important;margin:0 auto!important;position:relative}
+.layout>.col{max-width:none;margin:0}
+.toc-rail{display:none!important}
+.toc-top{display:block!important}
+@media (min-width:80rem){
+ .layout>.toc-rail{display:block!important;position:absolute;top:0;bottom:0;right:calc(100% + 3rem);width:13rem}
+ .layout>.toc-rail>.toc{position:sticky;top:5.5rem;max-height:calc(100vh - 7rem);overflow:auto}
+ .toc-top{display:none!important}
+}
+main.col section>.table-wrap{margin-right:0!important}
+@media (min-width:64rem){main.col section>.table-wrap{margin-inline:-3rem!important}}
+.band .hub-top{max-width:48rem;margin-inline:auto}
+.hub section>*{margin-inline:auto}
+.hub section>.cards,.hub section>figure.fig:has(.flowchart){max-width:none}
+/* flow diagrams: a connected, numbered stepper on every page */
+main ol.flowchart{counter-reset:fc;gap:0!important;max-width:none}
+main ol.flowchart>li{counter-increment:fc;background:none!important;border:0!important;box-shadow:none!important;padding:0 0 1.4rem 3.6rem!important;display:flex!important;flex-direction:column;gap:.2rem;position:relative;text-align:left}
+main ol.flowchart>li::before{content:counter(fc)!important;position:absolute!important;left:0!important;top:0!important;width:2.5rem!important;height:2.5rem!important;border-radius:50%;background:var(--rx)!important;color:#fff;display:grid;place-items:center;font-weight:700;font-size:1rem;box-shadow:0 0 0 5px var(--rx-soft)}
+main ol.flowchart>li:not(:last-child)::after{content:"";position:absolute;left:1.2rem;top:2.9rem;bottom:.2rem;width:2px;background:var(--rx)}
+main ol.flowchart>li .k{font-size:.8rem;font-weight:700;color:var(--rx-strong);grid-row:auto!important;padding:0!important}
+main ol.flowchart>li b{font-size:1.02rem}
+main ol.flowchart>li span:not(.k){font-size:.92rem}
+main ol.flowchart>li.key::before{background:var(--ok)!important;box-shadow:0 0 0 5px var(--ok-soft)}
+@media (min-width:56rem){
+ main ol.flowchart{display:grid!important;grid-template-columns:repeat(var(--n,5),minmax(0,1fr))!important}
+ main ol.flowchart>li{padding:0 .7rem!important;align-items:center;text-align:center}
+ main ol.flowchart>li::before{position:relative!important;margin:0 auto .8rem}
+ main ol.flowchart>li>*{text-align:center!important;width:100%}
+ main ol.flowchart>li:not(:last-child)::after{left:calc(50% + 1.9rem);right:calc(-50% + 1.9rem);top:1.25rem;bottom:auto;width:auto;height:2px}
+}
+.v2bar{background:#FEF3DC;color:#8A4B00;font:400 14px/1.4 Figtree,system-ui,sans-serif}
+.v2bar div{max-width:1200px;margin:0 auto;padding:8px 20px;display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+.v2bar a{color:inherit;font-weight:600}
+.v2bar div{max-width:72rem!important}
+</style>
+<style id="v2-docs">
+/* Docs layout, as on Bootstrap, Flutter and React Native documentation:
+   page navigation on the left, the page in the centre, "On this page" on the right. */
+.topbar .wide{max-width:82rem}
+.menu a{font-weight:500;border-radius:999px}
+.menu a[aria-current="page"]{font-weight:600}
+.docs{max-width:calc(82rem + 2*var(--gutter));margin:0 auto}
+.docs>.docs-main{max-width:none!important;margin:0!important;min-width:0;padding:2rem 0 4rem!important;display:block!important}
+.docs-head{display:flex;flex-direction:column;gap:.8rem;padding-bottom:1.75rem;margin-bottom:2.25rem;border-bottom:1px solid var(--rule)}
+.docs-head h1{font-size:clamp(2rem,1.3rem + 2.2vw,2.9rem);line-height:1.12;letter-spacing:-.025em;margin:0;max-width:none}
+.docs-head .dek{max-width:none;margin:0}
+.docs-head .meta{margin-top:.2rem}
+main.col.docs-main section>.table-wrap{margin-inline:0!important;margin-right:0!important}
+.docs-main .hub section>*{max-width:none!important;margin-inline:0!important}
+.docs-main .hub{max-width:none!important;padding:0!important}
+.docs-main .hub>section:first-child{margin-top:0}
+.docs-side,.docs>.toc-rail{display:none!important}
+.docs-browse{margin:0 0 1.5rem;border:1px solid var(--rule);border-radius:12px;background:var(--surface)}
+.docs-browse>summary{cursor:pointer;padding:.75rem 1rem;font-weight:600;font-size:.95rem;color:var(--ink)}
+.docs-browse .side-nav{padding:.25rem .5rem .75rem}
+.side-group{margin:0 0 1.15rem}
+.side-title{margin:0 0 .3rem;padding:0 .65rem;font-size:.8125rem;font-weight:700;color:var(--ink);letter-spacing:.01em}
+.side-group ul{list-style:none;margin:0;padding:0}
+.side-group li{margin:0}
+.side-group a{display:block;padding:.32rem .65rem;border-radius:8px;font-size:.9rem;line-height:1.35;color:var(--muted);text-decoration:none}
+.side-group a:hover{background:var(--wash);color:var(--ink)}
+.side-group a[aria-current="page"]{background:var(--rx-soft);color:var(--rx-strong);font-weight:600}
+.docs>.toc-rail>.toc{border:0;background:none;padding:0;margin:0}
+.docs>.toc-rail>.toc>.label{display:block;font-size:.8rem;font-weight:700;color:var(--ink)}
+@media (min-width:64rem){
+ .docs{display:grid;grid-template-columns:14.5rem minmax(0,1fr);column-gap:3rem}
+ .docs-side{display:block!important;border-right:1px solid var(--rule)}
+ .docs-side .side-nav{position:sticky;top:4.25rem;max-height:calc(100vh - 4.75rem);overflow-y:auto;padding:2rem 1rem 2rem 0;overscroll-behavior:contain}
+ .docs-browse{display:none}
+}
+@media (min-width:80rem){
+ .docs{grid-template-columns:14.5rem minmax(0,1fr) 13.5rem}
+ .docs>.toc-rail{display:block!important}
+ .docs>.toc-rail>.toc{position:sticky;top:4.25rem;max-height:calc(100vh - 4.75rem);overflow-y:auto;padding:2rem 0 2rem!important}
+ .docs-main .toc-top{display:none!important}
+}
+ .docs-side .side-nav{margin-left:-.65rem}
+.v2bar div{max-width:calc(82rem + 40px)!important}
+/* theme button: the same on every page; it shows what a click will switch to */
+.theme .sun{display:none!important}.theme .moon{display:block!important}
+:root[data-theme="dark"] .theme .sun{display:block!important}:root[data-theme="dark"] .theme .moon{display:none!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .theme .sun{display:block!important}:root:not([data-theme="light"]) .theme .moon{display:none!important}}
+/* one-page sections (World Healthcare, Investor Questions): no page list, content and On This Page centred */
+@media (min-width:64rem){.docs.no-side{grid-template-columns:minmax(0,1fr);max-width:calc(52rem + 2*var(--gutter))}}
+@media (min-width:80rem){.docs.no-side{grid-template-columns:minmax(0,1fr) 13.5rem;max-width:calc(68rem + 2*var(--gutter))}}
+.docs-browse>summary{list-style:none}.docs-browse>summary::-webkit-details-marker{display:none}
+.docs-browse>summary::after{content:"";float:right;margin-top:.45rem;width:.5rem;height:.5rem;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg)}
+.docs-browse[open]>summary::after{transform:rotate(-135deg);margin-top:.7rem}
+/* header identical to the home page */
+.topbar .wide{min-height:64px!important;gap:20px}
+.brand{font-size:18px!important;gap:10px!important;padding:0!important}
+.brand .mark{width:30px!important;height:30px!important;border-radius:9px!important;font:700 13px/1 var(--f-body)!important;color:#fff!important}
+.theme{width:40px!important;height:40px!important;background:transparent!important;color:var(--muted)!important;border:1px solid var(--rule)!important}
+.theme svg{width:18px!important;height:18px!important}
+.menu a{font-size:15px!important;padding:8px 12px!important}
+.v2bar{font-size:14px!important}.v2bar div{padding-top:8px!important;padding-bottom:8px!important;line-height:1.6!important}
+@media print{.docs-side,.docs-browse,.docs>.toc-rail{display:none!important}.docs{display:block}}
+</style>
+<style id="v2-hdr-match">
+/* header and preview bar: the same rules as the home page at every width */
+.v2bar>div,.topbar .wide{max-width:calc(82rem + 48px)!important;padding-left:24px!important;padding-right:24px!important;margin-left:auto!important;margin-right:auto!important}
+.topbar.pad{padding-left:0!important;padding-right:0!important}
+.topbar .wide{display:flex!important;align-items:center;gap:20px;height:64px;min-height:0!important;flex-wrap:nowrap}
+.brand{line-height:1.65!important}
+.menu{margin-left:auto!important}
+@media (max-width:900px){
+ .topbar .wide{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:6px;row-gap:4px}
+ .theme{margin-left:auto!important}
+ .menu{display:flex!important;order:3;width:100%;margin:0 -10px!important;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap!important;justify-content:space-between;gap:4px}
+ .menu::-webkit-scrollbar{display:none}
+ .menu li{flex:none}
+ .menu a{font-size:14px!important;padding:6px 10px!important}
+ .menu .lg{display:none!important}.menu .sm{display:inline!important}
+}
+.v2bar{padding:8px 0!important;font-size:14px!important}
+.v2bar>div{padding-top:0!important;padding-bottom:0!important;line-height:1.65!important;row-gap:12px!important;column-gap:12px!important}
+@media (max-width:640px){.brand{font-size:17px!important}}
+</style>
+<style id="v2-bar-dark">
+:root[data-theme="dark"] .v2bar{background:#33270F!important;color:#F6C26B!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .v2bar{background:#33270F!important;color:#F6C26B!important}}
+</style>
+<style id="v2-review-fixes">
+/* ChatGPT + Gemini review, 1 Dec: plain TOC, header not pinned on phones, all five links fit at 360 px */
+.toc li::before{content:none!important;display:none!important}
+.toc ol{list-style:none!important;padding-left:0!important}
+.toc li{display:block!important;grid-template-columns:none!important}
+@media (max-width:900px){.topbar{position:relative!important;top:auto!important}html{scroll-padding-top:1rem!important}section[id],h2[id],h3[id]{scroll-margin-top:1rem!important}}
+@media (max-width:400px){.menu{gap:0!important}.menu a{padding:6px 7px!important}}
+@media (max-width:900px){footer.pad{padding-left:0!important;padding-right:0!important}footer.pad>.wide{padding-left:24px!important;padding-right:24px!important}}
+footer .f-name{font-size:18px!important}
+</style>
+<style id="brand-mark">.brand .mark{background:#1A5FD1!important;color:#fff!important}</style>
+<style id="flow-words">main ol.flowchart>li b{overflow-wrap:normal!important;word-break:normal!important;hyphens:manual}@media (min-width:56rem){main ol.flowchart>li{padding:0 .4rem!important}}</style>
+<style id="hl">/* key-phrase highlight: bold + soft full-height tint (not an underline, so it never looks like a link); under 10% of text */
+strong.hl{font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--rx,var(--blue)) 13%,transparent);padding:.04em .22em;margin:0 -.04em;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+@media (forced-colors:active){strong.hl{background:none}}@media print{strong.hl{background:none}}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar pad"><nav class="wide" aria-label="Site"><a class="brand" href="/"><span class="mark" aria-hidden="true">PK</span>Pawan Kalyan</a><ul class="menu"><li><a href="/1heath.html" aria-current="page">1Heath</a></li><li><a href="/india-health.html"><span class="lg">Indian Healthcare</span> <span class="sm">India</span></a></li><li><a href="/health-systems-compared.html"><span class="lg">World Healthcare</span> <span class="sm">World</span></a></li><li><a href="/1heath-investor-faq.html"><span class="lg">Investor Questions</span> <span class="sm">Investors</span></a></li><li><a href="/#contact">Contact</a></li></ul><button class="theme" type="button" id="theme" aria-label="Switch to dark theme" title="Switch theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></nav></header>
+<div class="docs pad"><aside class="docs-side"><nav class="side-nav" aria-label="Pages in this section"><div class="side-group"><p class="side-title">1Heath</p><ul><li><a href="/1heath.html">Overview</a></li><li><a href="/1heath-prototype.html">Design prototype</a></li><li><a href="/1heath-app.html">Android app</a></li></ul></div><div class="side-group"><p class="side-title">The Problem</p><ul><li><a href="/1heath-india-problems.html">The Big Picture</a></li><li><a href="/1heath-problem.html">The Problem</a></li><li><a href="/1heath-history-cases.html">Real Cases</a></li><li><a href="/1heath-record-gap.html">Accounts Are Not Histories</a></li><li><a href="/1heath-burden.html">The Burden</a></li><li><a href="/1heath-impact.html">The Impact</a></li></ul></div><div class="side-group"><p class="side-title">The Product</p><ul><li><a href="/1heath-solution.html">The Solution</a></li><li><a href="/1heath-design.html">Product Design</a></li><li><a href="/1heath-medicine-systems.html">Every System of Medicine</a></li><li><a href="/1heath-models-data.html">Models and Data</a></li><li><a href="/1heath-architecture.html">Architecture</a></li></ul></div><div class="side-group"><p class="side-title">The Apps</p><ul><li><a href="/1heath-apps.html">The Four Apps</a></li><li><a href="/1heath-doctor-app.html">Doctor App</a></li><li><a href="/1heath-desk-app.html">Desk App</a></li><li><a href="/1heath-pharmacy-app.html">Pharmacy App</a></li><li><a href="/1heath-patient-app.html">Patient App</a></li><li><a href="/1heath-devices.html">Phones and Tablets</a></li></ul></div><div class="side-group"><p class="side-title">Safety and Law</p><ul><li><a href="/1heath-security-privacy.html">Security and Privacy</a></li><li><a href="/1heath-legal.html">Legal and Certifications</a></li><li><a href="/1heath-simple-compliance.html">Compliance Made Simple</a></li><li><a href="/1heath-launch.html">Launch Readiness</a></li></ul></div><div class="side-group"><p class="side-title">The Business</p><ul><li><a href="/1heath-viewpoints.html">Four Points of View</a></li><li><a href="/1heath-business.html">Business Model</a></li><li><a href="/1heath-assumptions.html">Every Assumption</a></li><li><a href="/1heath-ai-costs.html">AI and Running Costs</a></li><li><a href="/1heath-revenue.html">Who Pays</a></li><li><a href="/1heath-supply.html">Medicine Supply</a></li><li><a href="/1heath-pharmacy-money.html">Pharmacy Money</a></li><li><a href="/1heath-small-pharma.html">Small Medicine Makers</a></li><li><a href="/1heath-go-to-market.html">Go to Market</a></li><li><a href="/1heath-finance.html">Finance</a></li></ul></div><div class="side-group"><p class="side-title">What Comes Next</p><ul><li><a href="/1heath-roadmap.html">Roadmap</a></li><li><a href="/1heath-vision.html">The Next Ten Years</a></li><li><a href="/1heath-early-warning.html">Early Warning</a></li></ul></div><div class="side-group"><p class="side-title">Deeper Evidence</p><ul><li><a href="/1heath-competition.html">Competitors</a></li><li><a href="/1heath-clinic-economics.html">Clinic Economics</a></li><li><a href="/1heath-pilot.html">Clinic Research and Pilot</a></li><li><a href="/1heath-transaction-model.html" aria-current="page">Order and Money Flow</a></li><li><a href="/1heath-labs.html">Diagnostic Labs</a></li><li><a href="/1heath-drug-quality.html">Medicine Quality</a></li><li><a href="/1heath-clinical-validation.html">Clinical Validation</a></li><li><a href="/1heath-clinical-governance.html">Clinical Governance</a></li><li><a href="/1heath-patient-identity.html">Right Patient, Right Record</a></li><li><a href="/1heath-security-assurance.html">Proving the Security</a></li><li><a href="/1heath-data-governance.html">Data Governance</a></li><li><a href="/1heath-abdm.html">Connecting to ABDM</a></li><li><a href="/1heath-patient-adoption.html">How Patients Will Use It</a></li><li><a href="/1heath-opd-insurance.html">Doctor Visits and Insurance</a></li><li><a href="/1heath-beyond-clinics.html">Beyond Small Clinics</a></li></ul></div></nav></aside><main id="main" class="col docs-main"><details class="docs-browse"><summary>Pages in this section</summary><nav class="side-nav" aria-label="Pages in this section"><div class="side-group"><p class="side-title">1Heath</p><ul><li><a href="/1heath.html">Overview</a></li><li><a href="/1heath-prototype.html">Design prototype</a></li><li><a href="/1heath-app.html">Android app</a></li></ul></div><div class="side-group"><p class="side-title">The Problem</p><ul><li><a href="/1heath-india-problems.html">The Big Picture</a></li><li><a href="/1heath-problem.html">The Problem</a></li><li><a href="/1heath-history-cases.html">Real Cases</a></li><li><a href="/1heath-record-gap.html">Accounts Are Not Histories</a></li><li><a href="/1heath-burden.html">The Burden</a></li><li><a href="/1heath-impact.html">The Impact</a></li></ul></div><div class="side-group"><p class="side-title">The Product</p><ul><li><a href="/1heath-solution.html">The Solution</a></li><li><a href="/1heath-design.html">Product Design</a></li><li><a href="/1heath-medicine-systems.html">Every System of Medicine</a></li><li><a href="/1heath-models-data.html">Models and Data</a></li><li><a href="/1heath-architecture.html">Architecture</a></li></ul></div><div class="side-group"><p class="side-title">The Apps</p><ul><li><a href="/1heath-apps.html">The Four Apps</a></li><li><a href="/1heath-doctor-app.html">Doctor App</a></li><li><a href="/1heath-desk-app.html">Desk App</a></li><li><a href="/1heath-pharmacy-app.html">Pharmacy App</a></li><li><a href="/1heath-patient-app.html">Patient App</a></li><li><a href="/1heath-devices.html">Phones and Tablets</a></li></ul></div><div class="side-group"><p class="side-title">Safety and Law</p><ul><li><a href="/1heath-security-privacy.html">Security and Privacy</a></li><li><a href="/1heath-legal.html">Legal and Certifications</a></li><li><a href="/1heath-simple-compliance.html">Compliance Made Simple</a></li><li><a href="/1heath-launch.html">Launch Readiness</a></li></ul></div><div class="side-group"><p class="side-title">The Business</p><ul><li><a href="/1heath-viewpoints.html">Four Points of View</a></li><li><a href="/1heath-business.html">Business Model</a></li><li><a href="/1heath-assumptions.html">Every Assumption</a></li><li><a href="/1heath-ai-costs.html">AI and Running Costs</a></li><li><a href="/1heath-revenue.html">Who Pays</a></li><li><a href="/1heath-supply.html">Medicine Supply</a></li><li><a href="/1heath-pharmacy-money.html">Pharmacy Money</a></li><li><a href="/1heath-small-pharma.html">Small Medicine Makers</a></li><li><a href="/1heath-go-to-market.html">Go to Market</a></li><li><a href="/1heath-finance.html">Finance</a></li></ul></div><div class="side-group"><p class="side-title">What Comes Next</p><ul><li><a href="/1heath-roadmap.html">Roadmap</a></li><li><a href="/1heath-vision.html">The Next Ten Years</a></li><li><a href="/1heath-early-warning.html">Early Warning</a></li></ul></div><div class="side-group"><p class="side-title">Deeper Evidence</p><ul><li><a href="/1heath-competition.html">Competitors</a></li><li><a href="/1heath-clinic-economics.html">Clinic Economics</a></li><li><a href="/1heath-pilot.html">Clinic Research and Pilot</a></li><li><a href="/1heath-transaction-model.html" aria-current="page">Order and Money Flow</a></li><li><a href="/1heath-labs.html">Diagnostic Labs</a></li><li><a href="/1heath-drug-quality.html">Medicine Quality</a></li><li><a href="/1heath-clinical-validation.html">Clinical Validation</a></li><li><a href="/1heath-clinical-governance.html">Clinical Governance</a></li><li><a href="/1heath-patient-identity.html">Right Patient, Right Record</a></li><li><a href="/1heath-security-assurance.html">Proving the Security</a></li><li><a href="/1heath-data-governance.html">Data Governance</a></li><li><a href="/1heath-abdm.html">Connecting to ABDM</a></li><li><a href="/1heath-patient-adoption.html">How Patients Will Use It</a></li><li><a href="/1heath-opd-insurance.html">Doctor Visits and Insurance</a></li><li><a href="/1heath-beyond-clinics.html">Beyond Small Clinics</a></li></ul></div></nav></details><header class="docs-head"><ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/1heath.html">1Heath</a></li><li>Deeper Evidence</li><li aria-current="page">Order and Money Flow</li></ol><h1>How One Order Moves: Money, Invoices, Credit and Returns</h1><p class="dek">One clinic medicine order traced through payment, invoice, delivery, settlement, GST, returns and fees, with the RBI, GST and Drugs Act rules and the open legal questions.</p><p class="meta"><span>By <a href="/">Pawan Kalyan</a></span> <span>Updated 11 December 2026</span> <span>18-minute read</span> <span>25 sources</span></p></header><div class="tldr"><span class="label">In Short</span><ul>
+<li>In the main model one order has three separate money paths: the clinic pays the <b>partner stockist</b> for the medicines, the stockist pays the maker, and 1Heath invoices only its own fees (₹100 an order from the stockist in the founder's case, and a maker service fee). 1Heath holds no stock and never holds medicine money (<a href="/1heath-supply.html">Medicine Supply</a>).</li>
+<li>RBI's payment aggregator rules, last updated 11 November 2026, say a non-bank that collects and settles money for merchants needs authorisation, a separate escrow account and ₹15 crore of net worth at application, and that an aggregator may not itself run a marketplace<a class="cite" href="#ref-1" aria-label="Source 1">[1]</a><a class="cite" href="#ref-2" aria-label="Source 2">[2]</a>. Keeping the stockist as the payment provider's own merchant is what keeps 1Heath outside.</li>
+<li>Medicines carry 5% GST since 22 September 2025, with listed life-saving medicines at nil (the government's summary names 33 moved from 12% to nil; Grant Thornton counts 36 in all); 1Heath's fees carry 18%<a class="cite" href="#ref-3" aria-label="Source 3">[3]</a><a class="cite" href="#ref-4" aria-label="Source 4">[4]</a><a class="cite" href="#ref-5" aria-label="Source 5">[5]</a>. GST collected at source under section 52 applies only where the operator collects the payment<a class="cite" href="#ref-6" aria-label="Source 6">[6]</a>, so in the main model 1Heath should not collect it. Our chartered accountant confirms this in writing.</li>
+<li>Paying on order replaces trade credit worth about <b>0.8% to 1.3% of an order</b> at 12% a year (our arithmetic for 25 to 40 days). A card costs about 2.36% with GST. So the 5% cheaper buying the clinic is promised must come mainly from makers, not from removing credit.</li>
+<li>If NPCI's proposed 0.4% fee on UPI merchant payments above ₹2,000 starts, an ₹11,250 order would cost the stockist ₹45, beside 1Heath's ₹100 fee<a class="cite" href="#ref-7" aria-label="Source 7">[7]</a><a class="cite" href="#ref-8" aria-label="Source 8">[8]</a>. It was deferred in October 2026; no new date had been announced by 11 November 2026, the latest report we could read.</li>
+<li>Returns and short supply run on GST credit notes, which must be declared by 30 November after the financial year; since 1 October 2025 the seller may cut its tax only if the buyer reverses the matching credit<a class="cite" href="#ref-9" aria-label="Source 9">[9]</a><a class="cite" href="#ref-10" aria-label="Source 10">[10]</a>.</li>
+<li>The hardest open point is legal, not technical: whether a maker paying 1Heath a share of order value makes 1Heath the maker's "agent for the distribution", which would remove the Drugs Act defence in section 19(3) and bring the 2024 marketing code into play<a class="cite" href="#ref-11" aria-label="Source 11">[11]</a>. That is a question for counsel before the first maker pays.</li>
+</ul></div><div class="toc-top"><nav class="toc" aria-label="On this page"><span class="label">On This Page</span><ol><li><a href="#why-h">Why the Money Path Matters for 1Heath</a></li><li><a href="#flow-h">One Order, From Tap to Settlement</a></li><li><a href="#ground-h">The Ground Reality in Numbers</a></li><li><a href="#rules-h">The Rules: Payments, Tax and Drug Law</a></li><li><a href="#trade-h">Credit, Returns and the Daily Trade</a></li><li><a href="#fees-h">Maker Fees: Questions for Counsel, Not Conclusions</a></li><li><a href="#options-h">Three Ways to Structure the Flow</a></li><li><a href="#critics-h">What Experienced Critics Will Ask</a></li><li><a href="#today-h">What 1Heath Has Today</a></li><li><a href="#risks-h">Key Risks and How Each Would Show Up Early</a></li><li><a href="#next-h">Open Questions and Next Steps</a></li><li><a href="#sources">Sources</a></li></ol></nav></div>
+
+<section id="why" aria-labelledby="why-h">
+  <h2 id="why-h">Why the Money Path Matters for 1Heath</h2>
+
+<p>1Heath's revenue rests on medicine orders: in the founder's case, order fees (₹560) and maker fees (₹567) are more than half of the ₹2,023 a month earned per active doctor (<a href="/1heath-business.html">Business Model</a>). Those fees are only safe if every rupee of the order moves the way the law expects. Three things decide that: who sells the medicine, who touches the money, and what 1Heath is paid for.</p>
+<p>The site's main model is clear on all three. A licensed partner stockist in each city owns the stock, raises the invoice and is paid by the clinic through a licensed payment provider, where the stockist is onboarded as the seller. An unpaid order is not placed. 1Heath never holds the money and takes only its fee. Its own licensed premises, buying and reselling as principal (in its own name, as the owner of the goods), is an optional later stage, only where volume makes it unavoidable (<a href="/1heath-supply.html">Medicine Supply</a>).</p>
+<p class="callout warn"><b>One line on the site reads against this.</b> The In Short "wall" line on Medicine Supply says "1Heath buys and resells in its own name". That describes the optional own-stock stage, not the main model. This page follows the main model, as the rest of the site does, and treats buying and reselling as the optional stage.</p>
+<p>This page follows one order from the clinic's tap to the maker's bank account and names the law at each step. It is research for planning, not legal or tax advice.</p>
+
+</section>
+
+<section id="flow" aria-labelledby="flow-h">
+  <h2 id="flow-h">One Order, From Tap to Settlement</h2>
+
+<p>The example is the founder's case order on the <a href="/1heath-pharmacy-money.html">Pharmacy Money</a> page: ₹11,250 of medicines, 3 in 10 rupees of it from small and mid-size makers.</p>
+<h3>The goods and the invoice</h3>
+<ol class="flowchart" style="--n:4"><li><b>Order</b> <span>The clinic pharmacy builds the order in the Pharmacy app. 1Heath checks both licences first: the stockist's wholesale licence and the clinic's retail licence, or the doctor's Schedule K own-dispensing route.</span></li><li><b>Pay</b> <span>The clinic pays the stockist through the payment provider's checkout. The money lands in the provider's escrow account, credited to the stockist as merchant. 1Heath never receives it.</span></li><li><b>Invoice and dispatch</b> <span>The stockist raises a tax invoice to the clinic at 5% GST, with the buyer's licence number, batch and maker, packs and dispatches. Ownership moves to the clinic on delivery, unless the stockist's terms say otherwise.</span></li><li><b>Receive</b> <span>The clinic checks the delivery against the order, line by line. Short, wrong or damaged lines become a refund or a credit note from the stockist.</span></li></ol>
+<h3>The money after delivery</h3>
+<ol class="flowchart" style="--n:4"><li><b>Settle to stockist</b> <span>The provider settles the escrow balance to the stockist's own bank account on the timeline in their agreement; RBI sets no fixed day<a class="cite" href="#ref-1" aria-label="Source 1">[1]</a>.</span></li><li><b>Stockist pays maker</b> <span>In a separate payment, at once, as the partner agreement with 1Heath requires. The law's outer limit for a micro or small maker is 45 days<a class="cite" href="#ref-12" aria-label="Source 12">[12]</a>.</span></li><li><b>1Heath bills its fees</b> <span>Monthly invoices: ₹100 per billable order to the stockist and the agreed service fee to each maker, each with 18% GST on top<a class="cite" href="#ref-5" aria-label="Source 5">[5]</a>.</span></li><li><b>Reconcile</b> <span>Orders, deliveries, invoices and payments are matched every night; a fee is earned only on an order that was accepted, delivered, invoiced and not reversed.</span></li></ol>
+<h3>Who Answers for What</h3>
+<div class="table-wrap"><table class="stack"><thead><tr><th scope="col">Item</th><th scope="col">Who</th><th scope="col">Note</th></tr></thead><tbody>
+<tr><td>Invoice for the medicines</td><td data-label="Who">Stockist to clinic pharmacy</td><td data-label="Note">Tax invoice at 5%, with the particulars Rule 65 of the Drugs Rules requires</td></tr>
+<tr><td>Invoice for 1Heath's fees</td><td data-label="Who">1Heath to stockist, and 1Heath to each maker</td><td data-label="Note">Fees only; never the price of a medicine</td></tr>
+<tr><td>Drug licence</td><td data-label="Who">Stockist (wholesale, Forms 20B and 21B); clinic (retail, or Schedule K)</td><td data-label="Note">1Heath holds none in the main model (<a href="/1heath-pharmacy-app.html">Pharmacy App</a>)</td></tr>
+<tr><td>Who owns the stock</td><td data-label="Who">Maker, then stockist, then clinic</td><td data-label="Note">1Heath never owns it in the main model</td></tr>
+<tr><td>Who holds the money</td><td data-label="Who">Payment provider's escrow, for the stockist</td><td data-label="Note">Settled only to the onboarded merchant's own account<a class="cite" href="#ref-1" aria-label="Source 1">[1]</a></td></tr>
+<tr><td>A bad batch</td><td data-label="Who">Maker for the product; stockist as seller</td><td data-label="Note">1Heath blocks the batch and finds every clinic that received it the same day</td></tr>
+<tr><td>Refund</td><td data-label="Who">Stockist, through the provider</td><td data-label="Note">To the original method of payment unless the payer asks otherwise<a class="cite" href="#ref-1" aria-label="Source 1">[1]</a></td></tr>
+<tr><td>Short supply</td><td data-label="Who">Stockist</td><td data-label="Note">Refund or credit note; no 1Heath fee on undelivered lines</td></tr>
+<tr><td>Damage or broken cold chain in delivery</td><td data-label="Who">Stockist, which runs the delivery</td><td data-label="Note">Photo on receipt; item refused and replaced</td></tr>
+<tr><td>Chargeback on a card payment</td><td data-label="Who">Raised against the stockist as merchant</td><td data-label="Note">Customers' chargeback rights are unaffected by the escrow rules<a class="cite" href="#ref-1" aria-label="Source 1">[1]</a>; 1Heath's fee on a reversed order is reversed</td></tr>
+</tbody></table></div>
+<h3>GST on Each Leg</h3>
+<div class="table-wrap"><table class="stack"><thead><tr><th scope="col">Leg</th><th scope="col">GST</th><th scope="col">Who can claim it back</th></tr></thead><tbody>
+<tr><td>Maker to stockist, medicines</td><td data-label="GST">5%; nil for listed life-saving medicines (33 or 36, see above)<a class="cite" href="#ref-13" aria-label="Source 13">[13]</a><a class="cite" href="#ref-4" aria-label="Source 4">[4]</a></td><td data-label="Who can claim it back">Stockist, as input tax credit</td></tr>
+<tr><td>Stockist to clinic pharmacy</td><td data-label="GST">5% on the price after any discount shown on the invoice<a class="cite" href="#ref-14" aria-label="Source 14">[14]</a></td><td data-label="Who can claim it back">Clinic pharmacy, if registered for GST</td></tr>
+<tr><td>Clinic counter to patient</td><td data-label="GST">5%, already inside the printed price</td><td data-label="Who can claim it back">No one; the patient is the final buyer</td></tr>
+<tr><td>1Heath order fee to stockist (₹100)</td><td data-label="GST">18% on top, ₹18<a class="cite" href="#ref-5" aria-label="Source 5">[5]</a></td><td data-label="Who can claim it back">Stockist; but see the caveat below</td></tr>
+<tr><td>1Heath service fee to maker</td><td data-label="GST">18% on top</td><td data-label="Who can claim it back">Maker; same caveat</td></tr>
+<tr><td>Doctor membership</td><td data-label="GST">18%, inside the ₹499 (₹423 to 1Heath)</td><td data-label="Who can claim it back">Not a consultation-only clinic; a registered counter may claim part (<a href="/1heath-finance.html">Finance</a>)</td></tr>
+</tbody></table></div>
+<p><b>The caveat.</b> A stockist or maker whose sales carry 5% and whose costs carry 18% can pile up input tax credit it cannot use. Grant Thornton notes that 18% on active ingredients against 5% on finished medicines may block working capital, and that the Council is prioritising faster refunds of this credit<a class="cite" href="#ref-4" aria-label="Source 4">[4]</a>. Whether the 18% on 1Heath's fee is a real cost to them, and can be refunded, is for our chartered accountant (our reading; not publicly established for this case).</p>
+
+</section>
+
+<section id="ground" aria-labelledby="ground-h">
+  <h2 id="ground-h">The Ground Reality in Numbers</h2>
+
+<div class="facts"><div class="fact"><span class="n">24.72 billion</span> <span class="t">UPI payments in November 2026, worth ₹31.13 lakh crore</span> <span class="src">Inc42<a class="cite" href="#ref-15" aria-label="Source 15">[15]</a></span></div><div class="fact"><span class="n">0.4%</span> <span class="t">Proposed fee on UPI merchant payments above ₹2,000, capped at ₹300; deferred, no new date</span> <span class="src">Business Today, Outlook Money<a class="cite" href="#ref-7" aria-label="Source 7">[7]</a><a class="cite" href="#ref-8" aria-label="Source 8">[8]</a></span></div><div class="fact"><span class="n">₹15 crore</span> <span class="t">Net worth a non-bank needs to apply as a payment aggregator; ₹25 crore by the third year</span> <span class="src">RBI<a class="cite" href="#ref-1" aria-label="Source 1">[1]</a></span></div><div class="fact"><span class="n">5%</span> <span class="t">GST on most medicines since 22 September 2025, down from 12%</span> <span class="src">PIB<a class="cite" href="#ref-3" aria-label="Source 3">[3]</a></span></div></div>
+<p><b>The trade runs on credit.</b> Pharmacies often pay stockists 25 to 40 days after delivery, and stockists pay makers in about 7 to 21 days, so the stockist funds the gap. India's largest listed distributor had 59 days of sales tied up in the quarter to March 2026. These figures and their sources are on <a href="/1heath-pharmacy-money.html">Pharmacy Money</a>; 1Heath's plan removes the clinic's credit and pays the maker at once.</p>
+<p><b>UPI was still free to merchants at the latest report we could read (11 November 2026), but may not stay free.</b> NPCI announced a 0.4% merchant fee on payments above ₹2,000 from 15 October 2026, capped at ₹300 for payments of ₹75,000 and more; small merchants taking up to ₹1 lakh a month through QR codes stay at zero, and merchants may not pass the fee to customers<a class="cite" href="#ref-7" aria-label="Source 7">[7]</a><a class="cite" href="#ref-16" aria-label="Source 16">[16]</a>. Traders' groups pushed back, and an exemption for businesses with turnover up to ₹40 lakh was reported under consideration<a class="cite" href="#ref-17" aria-label="Source 17">[17]</a>. The rollout was deferred; on 11 November 2026 NPCI had not announced a new date<a class="cite" href="#ref-8" aria-label="Source 8">[8]</a>. A stockist receiving many orders of ₹11,250 is well above the small-merchant limit, so it would pay ₹45 an order (our arithmetic).</p>
+<p><b>Prices change in the middle of orders.</b> When GST on medicines fell on 22 September 2025, NPPA asked makers to issue revised price lists to dealers and retailers; relabelling old stock was not required where makers could ensure the right price at the counter<a class="cite" href="#ref-18" aria-label="Source 18">[18]</a>. The order flow must therefore invoice at the price that is lawful on the day of supply, and flag a change before the clinic accepts the delivery.</p>
+<p><b>The trade is organised.</b> The chemists' association AIOCD long opposed supply outside appointed stockists. The Competition Commission closed its 14-year case on 29 June 2026, finding no breach proved, but its 2021 study found the old approval practice alive in pockets (sources on <a href="/1heath-supply.html">Medicine Supply</a>). The legal risk is lower; the commercial risk that stockists refuse to join remains, and the main model answers it by working through stockists, not around them.</p>
+<p><b>Stockists already run software.</b> Most stockists run pharmacy accounting software (<a href="/1heath-supply.html">Medicine Supply</a>). We could not open the site of Marg ERP, one such product, today, so we give no usage figure. The pilot records which software each partner runs, so 1Heath reads stock and prices from it instead of asking anyone to type an order twice.</p>
+
+</section>
+
+<section id="rules" aria-labelledby="rules-h">
+  <h2 id="rules-h">The Rules: Payments, Tax and Drug Law</h2>
+
+<p>Binding law, guidance and open questions are kept apart below. Commencement dates are given where we could read them.</p>
+<h3>Payments: Aggregator, Gateway or Marketplace</h3>
+<p>The <b>RBI Master Direction on Regulation of Payment Aggregator</b> was issued on 15 September 2025 and last updated on 11 November 2026; the update mainly aligned its references to newer RBI directions on KYC, net worth, cyber security and outsourcing<a class="cite" href="#ref-1" aria-label="Source 1">[1]</a><a class="cite" href="#ref-2" aria-label="Source 2">[2]</a>. Binding points for 1Heath:</p>
+<ul><li>A payment aggregator collects customer payments and settles them to merchants. A payment gateway only provides the technology to route payments, "without any involvement in handling of funds", and is outside the direction (paragraphs 4(i), 4(j) and 10(g)).</li><li>A non-bank aggregator keeps merchants' money in a separate escrow account with a scheduled commercial bank (paragraph 16(a)), and needs ₹15 crore of net worth to apply and ₹25 crore by the end of its third year (paragraph 6(a)).</li><li>An aggregator may not run a marketplace (10(b)), and must ensure a marketplace it onboards does not accept payments for sellers not onboarded on that marketplace (13(f)).</li><li>Refunds go to the original method of payment (10(f)). The escrow account may pay a third party only on the merchant's specific direction, where that party has turnover above ₹40 lakh and deals with the payer for the purchase or delivery (Table 1).</li><li>Settlement timing is "as per the agreement between the PA and the merchant"; there is no fixed T+1 rule in the direction. Cash on delivery may not run through the escrow account (18(b)).</li></ul>
+<p class="callout"><b>What this means.</b> If the clinic's money goes into the provider's escrow for the stockist, and 1Heath's software only builds the order and opens the checkout, 1Heath handles no funds. If 1Heath's account ever received the clinic's money, even for a day, it would be doing aggregator business. The site's Medicine Supply page cites paragraph 16(a) for the third-party payment rule; in the current text that rule sits in Table 1, and 16(a) is the escrow rule.</p>
+<p><b>Split settlement.</b> A provider can split one payment between merchants it has onboarded. Splitting 1Heath's fee out of the clinic's payment would make 1Heath a party to the collection, which is the marketplace structure (option B below) with its own tax result. The main model keeps the fee as a separate monthly invoice.</p>
+<h3>Late Payment to Small Makers</h3>
+<p>Under the MSMED Act 2006, a buyer that does not pay a micro or small enterprise by the agreed date (never more than 45 days after accepting the goods, and 15 days where nothing is agreed, as the site's Finance page records) owes compound interest at three times the RBI bank rate (sections 15 to 24)<a class="cite" href="#ref-12" aria-label="Source 12">[12]</a>. Section 43B(h) of the old Income-tax Act, carried into the 2025 Act, also stops the buyer deducting the cost that year (sources on <a href="/1heath-finance.html">Finance</a>). In 1Heath's flow the buyer of the maker's goods is the stockist, so the duty is the stockist's; paying the maker at once is well inside it.</p>
+<h3>Principal, Agent or Marketplace Under GST</h3>
+<ul><li><b>Section 52, collection at source.</b> Every electronic commerce operator, "not being an agent", must collect up to 1% (0.5% in all since 10 July 2024, as the site's Finance page records) on taxable supplies made through it by other suppliers "where the consideration with respect to such supplies is to be collected by the operator"<a class="cite" href="#ref-6" aria-label="Source 6">[6]</a>. In the main model the clinic pays the stockist through the stockist's own merchant account, so our reading is that 1Heath collects nothing and owes no collection at source.</li><li><b>Section 9(5)</b> moves the tax to the operator only for services the government notifies; the section 52 explanation leaves those services out<a class="cite" href="#ref-6" aria-label="Source 6">[6]</a>. Medicines are goods, so 9(5) does not reach these orders (our reading).</li><li><b>Income tax.</b> The 0.1% deduction by e-commerce operators, now section 393(1) of the Income-tax Act 2025, can apply even when the buyer pays the seller directly (<a href="/1heath-finance.html">Finance</a>). This one probably does reach 1Heath; the chartered accountant confirms.</li><li><b>If 1Heath ever sells as principal</b>, it is the supplier: it invoices at 5% and claims credit on its purchases, and collection at source does not arise on its own sales.</li></ul>
+<h3>Principal or Agent Under the Drugs Act</h3>
+<p>Section 19(3) of the Drugs and Cosmetics Act 1940 protects a seller of a sub-standard drug if it bought from a licensed source, could not have known, and stored the drug properly. The protection is for a person "not being the manufacturer of a drug or cosmetic or his agent for the distribution thereof"<a class="cite" href="#ref-11" aria-label="Source 11">[11]</a>. Section 18A also obliges such a person to tell an inspector where it bought the drug<a class="cite" href="#ref-19" aria-label="Source 19">[19]</a>. In the main model the stockist is the seller and keeps this defence. 1Heath neither stocks nor sells, but it takes a fee from makers for sales and marketing. Whether that makes it the maker's "agent for the distribution" is the most important open question on this page.</p>
+<h3>The E-Commerce Rules</h3>
+<p>The Consumer Protection Act 2019 came into force in July 2020, with e-commerce duties on returns, refunds and complaints to follow in rules<a class="cite" href="#ref-20" aria-label="Source 20">[20]</a><a class="cite" href="#ref-21" aria-label="Source 21">[21]</a>. The Consumer Protection (E-Commerce) Rules 2020 protect consumers, and the Act's definition of consumer leaves out a person who obtains goods "for resale or for any commercial purpose"<a class="cite" href="#ref-22" aria-label="Source 22">[22]</a>. A clinic pharmacy buying stock to sell is outside it. But the same definition keeps inside it goods "bought and used by him exclusively for the purpose of earning his livelihood" by self-employment<a class="cite" href="#ref-22" aria-label="Source 22">[22]</a>, which may cover a single doctor buying medicines to dispense under Schedule K. We could not open the Rules' official text today, so whether they reach 1Heath's route is a lawyer question, not a conclusion.</p>
+
+</section>
+
+<section id="trade" aria-labelledby="trade-h">
+  <h2 id="trade-h">Credit, Returns and the Daily Trade</h2>
+
+<h3>What Discount Makes Paying on Order Rational</h3>
+<p>Money tied up for <i>d</i> days at a yearly rate <i>r</i> costs about <i>r</i> × <i>d</i> ÷ 365 of the order (our arithmetic). At 12% a year:</p>
+<div class="table-wrap"><table class="stack"><thead><tr><th scope="col">Credit the clinic gives up</th><th scope="col" class="num">Cost as a share of the order</th><th scope="col" class="num">On an ₹11,250 order</th></tr></thead><tbody>
+<tr><td>25 days</td><td data-label="Cost as a share of the order" class="num">0.82%</td><td data-label="On an ₹11,250 order" class="num">₹92</td></tr>
+<tr><td>30 days</td><td data-label="Cost as a share of the order" class="num">0.99%</td><td data-label="On an ₹11,250 order" class="num">₹111</td></tr>
+<tr><td>40 days</td><td data-label="Cost as a share of the order" class="num">1.32%</td><td data-label="On an ₹11,250 order" class="num">₹148</td></tr>
+<tr><td>50 days on a card, fee 2% plus GST</td><td data-label="Cost as a share of the order" class="num">2.36% paid, against 1.64% of value</td><td data-label="On an ₹11,250 order" class="num">₹266 paid</td></tr>
+</tbody></table></div>
+<p>So a clinic that pays on order should get at least about 1% to 1.3% off for the credit it gives up, and the stockist can afford that, because it saves the same interest and its bad debts. The government's own generic scheme gave distributors 1% off for paying in advance (<a href="/1heath-supply.html">Medicine Supply</a>). A card pays only for a clinic whose other money costs more than about 17% a year (2.36% ÷ 50 days × 365, our arithmetic). The 5% lower buying price the clinic is promised therefore has to come mostly from makers who save on representatives and new-state distributors. This arithmetic shows how little of it credit can carry.</p>
+<h3>Split Baskets</h3>
+<p>One clinic's day of prescriptions touches 10 to 30 companies (the site's estimate), and big companies sell only through their appointed stockists. The main model handles this by using a partner stockist that also carries the big brands, so most baskets are one order, one invoice and one payment. Where a line sits with a second stockist, the rule should be: two orders, two invoices, two payments, each straight to that stockist's own merchant account. 1Heath must never collect one payment and divide it, because that is aggregation.</p>
+<h3>Expiry, Returns and Credit Notes</h3>
+<p>CBIC Circular 72/46/2018 of 26 October 2018 gives two ways to return time-expired medicines: as a fresh supply on a new invoice, or with a delivery challan against a credit note under section 34; it also applies to returns for other reasons<a class="cite" href="#ref-23" aria-label="Source 23">[23]</a>. A credit note must be declared by 30 November after the end of the financial year, or the annual return if earlier<a class="cite" href="#ref-9" aria-label="Source 9">[9]</a>. Since 1 October 2025 the seller may reduce its tax on a credit note only if a registered buyer has reversed the matching credit<a class="cite" href="#ref-10" aria-label="Source 10">[10]</a>. The Finance Bill 2026 proposed letting post-supply discounts be settled by credit note without a prior agreement<a class="cite" href="#ref-24" aria-label="Source 24">[24]</a>; whether and from when that is in force, our chartered accountant confirms. Discounts and "10 + 1 free" schemes shown on the invoice reduce the taxable value, while discounts settled later do not unless the conditions are met<a class="cite" href="#ref-14" aria-label="Source 14">[14]</a>.</p>
+<p>The site's rule is that damaged or short-dated stock goes back against a credit note on the clinic's next order, never as unpaid credit. Under paid-on-order, a credit note is money the clinic has already paid and the stockist still holds. The design should let the clinic choose a refund to the original payment method instead, which the RBI rules expect for refunds<a class="cite" href="#ref-1" aria-label="Source 1">[1]</a>.</p>
+<h3>Breakage and the Cold Chain</h3>
+<p>The stockist runs the delivery, so breakage in transit is its loss, recorded by photo on receipt. Medicines that need a cold chain are not in the first year; later they come only from sellers with cold-chain delivery, with temperature checked on receipt and a broken chain refused and replaced (<a href="/1heath-supply.html">Medicine Supply</a>).</p>
+
+</section>
+
+<section id="fees" aria-labelledby="fees-h">
+  <h2 id="fees-h">Maker Fees: Questions for Counsel, Not Conclusions</h2>
+
+<p>The maker service fee is 2% to 5% of the value of orders placed for a maker's products (3% and 2% in the two cases), paid by the maker, never by or to a doctor, and never linked to a prescription (<a href="/1heath-business.html">Business Model</a>). The Doctor app never shows brands, prices or margins. The fee is charged only once a written legal opinion clears it; without it the founder's case at 1,000 doctors moves from −₹4.06 crore to about −₹4.74 crore.</p>
+<p>Three rules bear on it, and none has been tested against this exact design:</p>
+<ul><li><b>The Uniform Code for Pharmaceutical Marketing Practices 2024</b> binds makers and, as the site's Legal page records, their agents including distributors, wholesalers and retailers. It bars any money advantage or benefit in kind to a person qualified to prescribe or supply (<a href="/1heath-legal.html">Legal and Certifications</a>).</li><li><b>The NMC Guidelines on Ethical Advertising and Public Communication of 6 October 2026</b> bar commissions, referral and lead-generation fees and inducing discounts, and apply to platforms that host doctors (<a href="/1heath-revenue.html">Who Pays</a>).</li><li><b>The Drugs Act</b>, where a fee for sales and marketing could make 1Heath look like the maker's distribution agent<a class="cite" href="#ref-11" aria-label="Source 11">[11]</a>.</li></ul>
+<p>Why the fee is never linked to prescriptions: many buyers are counters owned by the prescribing doctor. A fee that rose with what a doctor prescribed would be a commission routed through a platform. So the fee follows orders placed by licensed pharmacies, makers get no reporting by doctor or by prescription, and every discount goes on the invoice to the licensed pharmacy business. On 8 October 2026 the Supreme Court asked the Centre to form a committee on binding rules for benefits from drug makers to doctors, with the case listed again on 29 January 2027 (<a href="/1heath-pharmacy-money.html">Pharmacy Money</a>). Contracts should be written to survive them.</p>
+<p class="callout"><b>Questions for counsel.</b> Does a percentage fee bring 1Heath within the 2024 code as the maker's agent? Does it make 1Heath an "agent for the distribution" under section 19(3)? If so, is a flat monthly fee per maker, or a fee per defined service (catalogue listing, stockist onboarding, order processing), safe? What must the maker contract and invoices say so that the fee can never be tied to a doctor?</p>
+
+</section>
+
+<section id="options" aria-labelledby="options-h">
+  <h2 id="options-h">Three Ways to Structure the Flow</h2>
+
+<div class="table-wrap"><table class="stack"><thead><tr><th scope="col">Question</th><th scope="col">A. Stockist sells, 1Heath bills its fees (main model)</th><th scope="col">B. 1Heath as a marketplace that collects</th><th scope="col">C. 1Heath buys and resells (optional, later)</th></tr></thead><tbody>
+<tr><td>Who invoices the clinic</td><td data-label="A. Stockist sells, 1Heath bills its fees (main model)">Stockist</td><td data-label="B. 1Heath as a marketplace that collects">Stockist</td><td data-label="C. 1Heath buys and resells (optional, later)">1Heath</td></tr>
+<tr><td>Who receives the clinic's money</td><td data-label="A. Stockist sells, 1Heath bills its fees (main model)">Provider's escrow, for the stockist as merchant</td><td data-label="B. 1Heath as a marketplace that collects">Provider's escrow, for 1Heath as marketplace merchant, settled to onboarded stockists<a class="cite" href="#ref-1" aria-label="Source 1">[1]</a></td><td data-label="C. 1Heath buys and resells (optional, later)">1Heath, as seller</td></tr>
+<tr><td>GST collection at source</td><td data-label="A. Stockist sells, 1Heath bills its fees (main model)">Not expected; operator does not collect<a class="cite" href="#ref-6" aria-label="Source 6">[6]</a></td><td data-label="B. 1Heath as a marketplace that collects">Yes, 0.5%, and registration from day one</td><td data-label="C. 1Heath buys and resells (optional, later)">No; 1Heath pays 5% GST as supplier</td></tr>
+<tr><td>Drug licence for 1Heath</td><td data-label="A. Stockist sells, 1Heath bills its fees (main model)">None expected</td><td data-label="B. 1Heath as a marketplace that collects">None expected; stronger case that it "distributes"</td><td data-label="C. 1Heath buys and resells (optional, later)">Wholesale licence and a competent person</td></tr>
+<tr><td>Stock, credit and batch risk</td><td data-label="A. Stockist sells, 1Heath bills its fees (main model)">Stockist</td><td data-label="B. 1Heath as a marketplace that collects">Stockist</td><td data-label="C. 1Heath buys and resells (optional, later)">1Heath; keeps the section 19(3) defence only if it is not the maker's agent<a class="cite" href="#ref-11" aria-label="Source 11">[11]</a></td></tr>
+<tr><td>Weak point</td><td data-label="A. Stockist sells, 1Heath bills its fees (main model)">1Heath must chase its own fee invoices</td><td data-label="B. 1Heath as a marketplace that collects">More tax and consumer-law duties; 1Heath looks like a seller's platform</td><td data-label="C. 1Heath buys and resells (optional, later)">Money tied up: about ₹7.3 crore at 1,000 doctors (Medicine Supply)</td></tr>
+</tbody></table></div>
+<p><b>Recommendation: A, as the site already decides,</b> with two additions. First, the partner agreement should let 1Heath's fee be paid by monthly auto-debit from the stockist, so fees are collected without 1Heath touching medicine money. Second, the payment provider should be chosen by the stockist, or contracted with the stockist as merchant, so the onboarding is plainly the stockist's. Keep B as a fallback only if fee collection fails in the pilot, and only after the chartered accountant sets up collection at source. C stays optional, behind the five tests on Medicine Supply, in the separate supply company the founder decided on 25 November 2026.</p>
+<p><b>Risks in A.</b> A provider may onboard the stockist under 1Heath's platform account by default, which turns A into B without anyone deciding it. A stockist may delay fee payments. And the 0.1% income-tax deduction may still apply to 1Heath as an operator, which needs a process even in A.</p>
+<h3>Telangana Licensing Steps</h3>
+<ol class="flowchart" style="--n:4"><li><b>Verify partners</b> <span>Check each stockist's wholesale licence and each clinic's licence on Telangana's online licensing system, whose third-party verification page the DCA asked sellers and buyers to use in March 2025<a class="cite" href="#ref-25" aria-label="Source 25">[25]</a>.</span></li><li><b>Own premises only for C</b> <span>Apply through the same online system for a wholesale licence: premises of at least 10 square metres and a competent person in charge (Rule 64, on Medicine Supply).</span></li><li><b>Inspection</b> <span>A drugs inspector checks the premises, storage and the competent person before the licence issues. Fees and timelines are to be read on the portal; we could not open it today.</span></li><li><b>Keep it</b> <span>Rule 65 particulars on every invoice, registers kept, and licences rechecked on a schedule, because a licence can be suspended while its paper copy looks valid.</span></li></ol>
+<p>Separate sale licences apply to homeopathic medicines, and the Telangana AYUSH directorate licenses Ayurvedic, Unani and homeopathic sale (<a href="/1heath-supply.html">Medicine Supply</a>).</p>
+
+</section>
+
+<section id="critics" aria-labelledby="critics-h">
+  <h2 id="critics-h">What Experienced Critics Will Ask</h2>
+
+<ul>
+<li><b>"Your checkout is in your app. Aren't you an aggregator?"</b> Not if the money never reaches a 1Heath account and the provider's merchant is the stockist. A gateway that only routes payments is outside the direction<a class="cite" href="#ref-1" aria-label="Source 1">[1]</a>. The test is the bank account, not the screen.</li>
+<li><b>"Then you are a marketplace and must collect GST at source."</b> Section 52 bites where the operator collects the payment<a class="cite" href="#ref-6" aria-label="Source 6">[6]</a>. In option A it does not. The income-tax deduction is a separate rule and may still apply; we plan for it.</li>
+<li><b>"Why would a stockist pay ₹100 an order, and maybe ₹45 of UPI fees?"</b> It gains orders it did not have, paid up front with no bad debt, saving about ₹111 of credit cost on a ₹11,250 order at 12% a year (our arithmetic). Whether that is enough is measured in the pilot; the cautious case uses ₹75.</li>
+<li><b>"Clinics live on credit. They will not pay on order."</b> This is the least tested assumption here. Credit can come from the clinic's bank or card, but a card at 2.36% costs more than 50 days of credit is worth at 12%. The share of clinics willing to pay on order is not yet a named assumption on <a href="/1heath-assumptions.html">Every Assumption</a>; it should be, with a pilot gate.</li>
+<li><b>"A maker paying you a share of sales makes you its distributor."</b> Possibly. That is why the fee waits for the legal opinion and has a flat-fee fallback.</li>
+<li><b>"The chemists' associations will stop you."</b> The legal case against them closed in June 2026 with no breach proved; the commercial risk is real, which is why stockists are partners, not competitors.</li>
+<li><b>"Who pays when a batch is bad?"</b> The maker and the stockist, as maker and seller. 1Heath's duty is speed: block the batch and reach every clinic the same day.</li>
+</ul>
+
+</section>
+
+<section id="today" aria-labelledby="today-h">
+  <h2 id="today-h">What 1Heath Has Today</h2>
+
+<div class="table-wrap"><table class="stack"><thead><tr><th scope="col">Part</th><th scope="col">Status</th><th scope="col">Note</th></tr></thead><tbody>
+<tr><td>Doctor app</td><td data-label="Status">Working prototype</td><td data-label="Note">Android; shows no brands, prices or margins</td></tr>
+<tr><td>Pharmacy app ordering, goods received, credit notes, returns</td><td data-label="Status">Designed</td><td data-label="Note">In the design prototype (<a href="/1heath-pharmacy-app.html">Pharmacy App</a>)</td></tr>
+<tr><td>Payment flow with the stockist as the provider's merchant</td><td data-label="Status">Designed</td><td data-label="Note">Specified on Medicine Supply; no provider or stockist signed</td></tr>
+<tr><td>Nightly reconciliation of orders, deliveries, invoices and payments</td><td data-label="Status">Designed</td><td data-label="Note">Untested with a real stockist</td></tr>
+<tr><td>GST registration and invoice design for fees</td><td data-label="Status">Planned</td><td data-label="Note">Legal page gate before the first order</td></tr>
+<tr><td>Legal opinion on payments, maker fee and membership</td><td data-label="Status">Planned</td><td data-label="Note">Not yet asked</td></tr>
+<tr><td>Partner stockist agreement, with paying makers at once</td><td data-label="Status">Planned</td><td data-label="Note">Fee per order to be found in the pilot</td></tr>
+<tr><td>Own licensed premises, and a bank card for clinics</td><td data-label="Status">Research</td><td data-label="Note">Optional; not in the main model</td></tr>
+</tbody></table></div>
+
+</section>
+
+<section id="risks" aria-labelledby="risks-h">
+  <h2 id="risks-h">Key Risks and How Each Would Show Up Early</h2>
+
+<div class="table-wrap"><table class="stack"><thead><tr><th scope="col">Risk</th><th scope="col">Early signal</th><th scope="col">Answer</th></tr></thead><tbody>
+<tr><td>Clinics refuse to pay on order</td><td data-label="Early signal">Orders placed then abandoned at payment; requests for khata credit</td><td data-label="Answer">Offer bank or lender credit; measure the share willing to pay before launch</td></tr>
+<tr><td>Provider onboards stockists under 1Heath's account</td><td data-label="Early signal">Settlement reports in 1Heath's name</td><td data-label="Answer">Contract names the stockist as merchant; counsel reviews before go-live</td></tr>
+<tr><td>UPI fee starts</td><td data-label="Early signal">NPCI announces a date</td><td data-label="Answer">Agree with stockists who bears it; NEFT for large orders</td></tr>
+<tr><td>Credit notes pile up as unrefunded money</td><td data-label="Early signal">Open credit balances per clinic rising</td><td data-label="Answer">Refund to the original method on request; age every open credit</td></tr>
+<tr><td>Fees unpaid by stockists or makers</td><td data-label="Early signal">Fee invoices past 30 days</td><td data-label="Answer">Auto-debit mandate in the partner agreement</td></tr>
+<tr><td>Maker fee read as distribution agency</td><td data-label="Early signal">Counsel's opinion, or a maker contract asking for doctor-level data</td><td data-label="Answer">Flat or per-service fee; no data by doctor</td></tr>
+<tr><td>Stockist's GST credit piles up on 1Heath's 18%</td><td data-label="Early signal">Stockist pushes back on the fee with GST</td><td data-label="Answer">Chartered accountant reviews; price the fee knowing it</td></tr>
+</tbody></table></div>
+
+</section>
+
+<section id="next" aria-labelledby="next-h">
+  <h2 id="next-h">Open Questions and Next Steps</h2>
+
+<div class="table-wrap"><table class="stack"><thead><tr><th scope="col">Question</th><th scope="col">Who answers</th><th scope="col">Before</th></tr></thead><tbody>
+<tr><td>With the stockist onboarded as the provider's merchant, does 1Heath stay outside aggregator authorisation, and who may bear card and UPI fees?</td><td data-label="Who answers">Payments counsel</td><td data-label="Before">Choosing a provider</td></tr>
+<tr><td>Is 1Heath an e-commerce operator for section 52 collection and for the 0.1% income-tax deduction, in option A and in option B?</td><td data-label="Who answers">Chartered accountant, in writing</td><td data-label="Before">First order</td></tr>
+<tr><td>Does a percentage maker fee make 1Heath the maker's agent under section 19(3) and the 2024 code? Which fee form is safe?</td><td data-label="Who answers">Drugs and pharma counsel</td><td data-label="Before">First maker pays</td></tr>
+<tr><td>Do the E-Commerce Rules reach a single doctor buying to dispense under Schedule K?</td><td data-label="Who answers">Consumer-law counsel</td><td data-label="Before">First Schedule K order</td></tr>
+<tr><td>Can stockists use the credit for 18% GST on 1Heath's fees, and does the Finance Bill 2026 discount change apply yet?</td><td data-label="Who answers">Chartered accountant</td><td data-label="Before">Fee pricing</td></tr>
+<tr><td>Share of clinics willing to pay on order, and the cash discount stockists give for it</td><td data-label="Who answers">Pilot, from paid orders</td><td data-label="Before">Scaling beyond the pilot city</td></tr>
+<tr><td>Which software each stockist and counter runs, and whether stock and prices can be read from it</td><td data-label="Who answers">Pilot interviews</td><td data-label="Before">First partner agreement</td></tr>
+<tr><td>Telangana licence fees and timelines for own premises</td><td data-label="Who answers">Read on the state portal</td><td data-label="Before">Any step towards option C</td></tr>
+</tbody></table></div>
+<p>Pawan decides three things before the first order: whether option A is fixed, whether the partner agreement carries a fee auto-debit and a pay-the-maker-at-once clause, and whether "share of clinics willing to pay on order" becomes a named assumption with a pilot gate.</p>
+
+</section>
+
+<section id="sources" aria-labelledby="sources-h"><h2 id="sources-h">Sources</h2><ol class="refs"><li id="ref-1"><span class="ref-body">Reserve Bank of India. Master Direction on Regulation of Payment Aggregator (PA), RBI/DPSS/2025-26/141, issued 15 September 2025, updated 11 November 2026 (paragraphs 4(i), 4(j), 6(a), 10(b), 10(f), 10(g), 13(f), 16(a), 18(b), 18(h) and Table 1 on permitted escrow debits), opened 11 December 2026. <a class="ref-link" href="https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12896">rbi.org.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-2"><span class="ref-body">TeamLease RegTech. RBI issued an update to the Master Direction on Regulation of Payment Aggregator (update of 11 November 2026 replaces references to KYC, net-worth, cyber security and outsourcing directions), 12 November 2026. <a class="ref-link" href="https://teamleaseregtech.com/updates/article/61230/rbi-issued-an-update-to-the-master-direction-on-regulation-of-payment-">teamleaseregtech.com<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-3"><span class="ref-body">Press Information Bureau. GST Reforms 2025 (most medicines, including Ayurvedic, Unani and homeopathic, from 12% to 5%; 33 life-saving medicines and diagnostic kits from 12% to nil; revised rates from 22 September 2025), 4 September 2025. <a class="ref-link" href="https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/sep/doc202594628501.pdf">static.pib.gov.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-4"><span class="ref-body">Grant Thornton Bharat. 56th GST Council: health sector (nil GST on 36 life-saving medicines; other medicines 5%; APIs stay at 18%, which may block working capital), September 2025. <a class="ref-link" href="https://www.grantthornton.in/globalassets/1.-member-firms/india/assets/pdfs/industries/56-gst-council-health-sector.pdf">grantthornton.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-5"><span class="ref-body">GST Council. Rates for services (heading 9985, other support services, and heading 9983, other professional services: 9% CGST plus 9% SGST, 18% in all), opened 11 December 2026. <a class="ref-link" href="https://www.gstcouncil.gov.in/sites/default/files/2024-02/gstservicerates.pdf">gstcouncil.gov.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-6"><span class="ref-body">CBIC. Central Goods and Services Tax Act 2017, section 52(1) and its explanation (operator "not being an agent" collects up to 1% where the consideration is to be collected by the operator; services notified under section 9(5) excluded), opened 11 December 2026. <a class="ref-link" href="https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_CGST_act/active/chapter10/section52_v1.00.html">taxinformation.cbic.gov.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-7"><span class="ref-body">Business Today. UPI MDR rules: ₹12 on ₹3,000, ₹200 on ₹50,000 and ₹300 cap on ₹75,000 payments (0.4% on merchant payments above ₹2,000 from 15 October 2026; small merchants up to ₹1 lakh a month exempt; no pass-through to customers), 15 September 2026. <a class="ref-link" href="https://www.businesstoday.in/personal-finance/story/upi-mdr-rules-rs12-on-rs3000-rs200-on-rs50000-and-rs300-cap-on-rs75000-payments-check-faqs-555724-2026-09-15">businesstoday.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-8"><span class="ref-body">Outlook Money. UPI MDR charges: when will new merchant transaction fees take effect (rollout of 15 October 2026 postponed; NPCI statement of 13 October 2026; no final date announced), 11 November 2026. <a class="ref-link" href="https://www.outlookmoney.com/banking/upi-mdr-charges-when-will-new-merchant-transaction-fees-take-effect">outlookmoney.com<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-9"><span class="ref-body">CBIC. Central Goods and Services Tax Act 2017, section 34(1) and 34(2) (credit notes declared by 30 November after the financial year or the annual return, as amended from 1 October 2022), opened 11 December 2026. <a class="ref-link" href="https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_CGST_act/active/chapter7/section34_v1.00.html">taxinformation.cbic.gov.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-10"><span class="ref-body">TaxGuru. GST amendments of the Finance Act 2025 effective 1 October 2025 (Notification 16/2025-Central Tax of 17 September 2025; new proviso to section 34(2): no reduction of tax unless the registered recipient reverses the matching credit), 17 September 2025. <a class="ref-link" href="https://taxguru.in/goods-and-service-tax/gst-amendments-finance-act-2025-effective-oct-1-2025-notified.html">taxguru.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-11"><span class="ref-body">Drugs and Cosmetics Act 1940, section 19(3) (defence for a person "not being the manufacturer of a drug or cosmetic or his agent for the distribution thereof" who bought from a licensed source, could not have known and stored properly), bare act via AdvocateKhoj, opened 11 December 2026. <a class="ref-link" href="https://www.advocatekhoj.com/library/bareacts/drugsandcosmetics/19.php">advocatekhoj.com<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-12"><span class="ref-body">Ministry of MSME. MSME Samadhaan, Micro and Small Enterprise Facilitation Council (MSMED Act 2006, sections 15 to 24: compound interest at three times the bank rate if not paid within 45 days of acceptance), opened 11 December 2026. <a class="ref-link" href="https://samadhaan.msme.gov.in/MyMsme/MSEFC/MSEFC_Welcome.aspx">samadhaan.msme.gov.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-13"><span class="ref-body">GST Council. FAQs on the rate changes of the 56th meeting (Q1: effective 22 September 2025; Q22: all drugs and medicines at 5% except those at nil), opened 11 December 2026. <a class="ref-link" href="https://gstcouncil.gov.in/sites/default/files/2025-09/faq.pdf">gstcouncil.gov.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-14"><span class="ref-body">CBIC. Circular 92/11/2019-GST, 7 March 2019, on sales promotion schemes (para 2.B: buy one get one free is two supplies for one price; para 2.C: discounts on the invoice excluded from value; para 2.D: later discounts not excluded unless section 15(3) is met). <a class="ref-link" href="https://gstcouncil.gov.in/sites/default/files/2024-06/circular-cgst-92.pdf">gstcouncil.gov.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-15"><span class="ref-body">Inc42. UPI transactions fall 2.9% month on month to 24.72 billion in November (value ₹31.13 lakh crore), 1 December 2026. <a class="ref-link" href="https://inc42.com/buzz/upi-transactions-fall-2-9-mom-to-24-72-bn-in-november/">inc42.com<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-16"><span class="ref-body">Drishti IAS. NPCI introduces MDR on high-value merchant UPI transactions (0.4% above ₹2,000; P2P and small merchants exempt; merchants pay; about 4% of merchant transactions affected, per the Finance Ministry), 16 September 2026. <a class="ref-link" href="https://www.drishtiias.com/daily-updates/daily-news-analysis/npci-introduces-mdr-on-high-value-merchant-upi-transactions">drishtiias.com<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-17"><span class="ref-body">Inc42. UPI MDR rollout may be deferred to January 2027 amid pushback by retailers (exemption up to ₹40 lakh turnover under consideration; AIMRA and AICPDF objections), 8 October 2026. <a class="ref-link" href="https://inc42.com/?p=575088">inc42.com<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-18"><span class="ref-body">Governance Now. New GST rates: should medicines be recalled for relabelling MRP? (NPPA office memorandums of 12 and 13 September 2025: revised price lists in Form V or VI; relabelling old stock not mandatory if price compliance at the retailer is ensured), opened 11 December 2026. <a class="ref-link" href="https://www.governancenow.com/news/regular-story/new-gst-rates-should-medicines-be-recalled-for-relabeling-mrp">governancenow.com<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-19"><span class="ref-body">Drugs and Cosmetics Act 1940, section 18A (a person not being the manufacturer or his distribution agent must disclose to an inspector from whom the drug was acquired), bare act via AdvocateKhoj, opened 11 December 2026. <a class="ref-link" href="https://www.advocatekhoj.com/library/bareacts/drugsandcosmetics/18A.php">advocatekhoj.com<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-20"><span class="ref-body">Press Information Bureau. Consumer Protection Act 2019 comes into force from today (e-commerce entities to give return, refund and exchange information; complaints acknowledged within 48 hours and resolved within one month; e-commerce rules under publication), 20 July 2020. <a class="ref-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=1639925">pib.gov.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-21"><span class="ref-body">India Code. The Consumer Protection Act 2019, Act 35 of 2019 (enforcement note: S.O. 2421(E) of 23 July 2020 brought listed clauses into force on 24 July 2020), opened 11 December 2026. <a class="ref-link" href="https://www.indiacode.nic.in/handle/123456789/15256">indiacode.nic.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-22"><span class="ref-body">Consumer Protection Act 2019, section 2(7) (consumer excludes a person who obtains goods for resale or any commercial purpose; explanation (a): goods used exclusively to earn a livelihood by self-employment are not a commercial purpose), bare act via AdvocateKhoj, opened 11 December 2026. <a class="ref-link" href="https://www.advocatekhoj.com/library/bareacts/consumerprotection2019/2.php">advocatekhoj.com<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-23"><span class="ref-body">CBIC. Circular 72/46/2018-GST, 26 October 2018, procedure for return of time-expired drugs or medicines (para 3(A): return as a fresh supply; para 3(B): credit note under section 34; also applies to returns for other reasons). <a class="ref-link" href="https://gstcouncil.gov.in/sites/default/files/2024-06/circular-no-72_new.pdf">gstcouncil.gov.in<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-24"><span class="ref-body">The Chartered Accountant (ICAI journal). GST amendments proposed through the Finance Bill 2026 (clause 137: post-supply discounts by credit note without prior agreement, with recipient's credit reversal; clause 138: section 34(1)), March 2026. <a class="ref-link" href="https://cajournal.icai.org/article-details/gst-amendments-proposed-through-the-finance-bill-2026">cajournal.icai.org<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-25"><span class="ref-body">Drugs Control Administration, Government of Telangana. Home page (press note of 5 March 2025 on the third-party verification feature of the online drugs licensing system; link to odls.telangana.gov.in), opened 11 December 2026. <a class="ref-link" href="https://dca.telangana.gov.in/">dca.telangana.gov.in<span aria-hidden="true"> ↗</span></a></span></li></ol></section><nav class="partnav" aria-label="Deeper Evidence"><span class="label">Deeper Evidence: All 15 Pages</span><ol><li><a href="/1heath-competition.html">Competitors</a></li><li><a href="/1heath-clinic-economics.html">Clinic Economics</a></li><li><a href="/1heath-pilot.html">Clinic Research and Pilot</a></li><li><a href="/1heath-transaction-model.html" aria-current="page">Order and Money Flow</a></li><li><a href="/1heath-labs.html">Diagnostic Labs</a></li><li><a href="/1heath-drug-quality.html">Medicine Quality</a></li><li><a href="/1heath-clinical-validation.html">Clinical Validation</a></li><li><a href="/1heath-clinical-governance.html">Clinical Governance</a></li><li><a href="/1heath-patient-identity.html">Right Patient, Right Record</a></li><li><a href="/1heath-security-assurance.html">Proving the Security</a></li><li><a href="/1heath-data-governance.html">Data Governance</a></li><li><a href="/1heath-abdm.html">Connecting to ABDM</a></li><li><a href="/1heath-patient-adoption.html">How Patients Will Use It</a></li><li><a href="/1heath-opd-insurance.html">Doctor Visits and Insurance</a></li><li><a href="/1heath-beyond-clinics.html">Beyond Small Clinics</a></li></ol><a class="small" href="/1heath.html#read">All five parts</a></nav><nav class="pager" aria-label="Pages in this section"><a class="prev" href="/1heath-pilot.html"><span>← Previous</span>Clinic Research and Pilot</a><a class="next" href="/1heath-labs.html"><span>Next →</span>Diagnostic Labs</a></nav></main><aside class="toc-rail"><nav class="toc" aria-label="On this page"><span class="label">On This Page</span><ol><li><a href="#why-h">Why the Money Path Matters for 1Heath</a></li><li><a href="#flow-h">One Order, From Tap to Settlement</a></li><li><a href="#ground-h">The Ground Reality in Numbers</a></li><li><a href="#rules-h">The Rules: Payments, Tax and Drug Law</a></li><li><a href="#trade-h">Credit, Returns and the Daily Trade</a></li><li><a href="#fees-h">Maker Fees: Questions for Counsel, Not Conclusions</a></li><li><a href="#options-h">Three Ways to Structure the Flow</a></li><li><a href="#critics-h">What Experienced Critics Will Ask</a></li><li><a href="#today-h">What 1Heath Has Today</a></li><li><a href="#risks-h">Key Risks and How Each Would Show Up Early</a></li><li><a href="#next-h">Open Questions and Next Steps</a></li><li><a href="#sources">Sources</a></li></ol></nav></aside></div>
+<footer class="pad"><div class="wide"><div class="f-about"><span class="f-name">Pawan Kalyan</span><p>ML/AI engineer and founder of 1Heath, an AI health platform for Indian healthcare.</p></div><div><span class="f-h">Read</span><ul><li><a href="/1heath.html">1Heath</a></li><li><a href="/india-health.html">Indian Healthcare</a></li><li><a href="/health-systems-compared.html">World Healthcare</a></li><li><a href="/1heath-prototype.html">Prototype</a></li><li><a href="/1heath-app.html">Android app</a></li></ul></div><div><span class="f-h">Contact</span><ul><li><a href="mailto:hello@pawankalyan.dev">Email</a></li><li><a href="https://www.linkedin.com/in/pavankumar-gurram/">LinkedIn</a></li><li><a href="https://github.com/pawankalyan-gurram">GitHub</a></li><li><a href="https://www.instagram.com/pawan_kalyan.official/">Instagram</a></li></ul></div><div class="f-legal"><span>© 2026 Pawan Kalyan. Updated 6 December 2026.</span> <span>1Heath is in pre-launch development; clinical use begins once every approval is in place. Not affiliated with any public figure of the same name.</span></div></div></footer>
+<script>
+(function(){var d=document.documentElement,b=document.getElementById('theme');
+function sync(){var dark=(d.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark';if(b){b.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');b.setAttribute('aria-pressed',dark?'true':'false')}}
+sync();if(b)b.addEventListener('click',function(){var t=(d.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark'?'light':'dark';d.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}sync()});
+var c=document.getElementById('copy-email'),e=document.getElementById('email');
+if(c&&e){c.hidden=false;c.addEventListener('click',function(){var t=e.textContent;function ok(){c.textContent='Copied';setTimeout(function(){c.textContent='Copy'},1500)}
+function sel(){var r=document.createRange();r.selectNodeContents(e);var s=window.getSelection();s.removeAllRanges();s.addRange(r)}
+try{navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t).then(ok,sel):sel()}catch(x){sel()}})}
+var links=[].slice.call(document.querySelectorAll('.toc-rail .toc a'));
+if(links.length&&'IntersectionObserver' in window){var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){links.forEach(function(a){a.classList.remove('active')});var a=map[x.target.id];if(a)a.classList.add('active')}})},{rootMargin:'-20% 0px -70% 0px'});
+Object.keys(map).forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s)})}
+})();
+</script>
+<script id="v2-docs-js">(function(){var a=document.querySelector('.docs-side a[aria-current="page"]');var n=document.querySelector('.docs-side .side-nav');if(a&&n&&n.scrollHeight>n.clientHeight&&a.offsetTop+a.offsetHeight>n.clientHeight-24){var t=a.offsetTop-n.clientHeight/3;n.scrollTop=t>0?t:0}})();</script>
+</body>
+</html>
