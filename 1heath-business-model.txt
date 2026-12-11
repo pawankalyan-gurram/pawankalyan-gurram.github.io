@@ -1,12 +1,13 @@
-# 1Heath business model v7 (7 December 2026). Run with: python3 1heath-business-model.txt
+# 1Heath business model v8 (11 December 2026). Run with: python3 1heath-business-model.txt
 # Reproduces every figure on pawankalyan.dev/1heath-business (supply through partner stockists, no stock held).
+# Changes from v7: membership is Rs 499 a month including GST (was Rs 299).
 # Changes from v6: maker service fee added (3% founder's case, 2% cautious, on the makers' share of orders);
 # WhatsApp at Meta's utility rate of Rs 0.115 a message before GST, 9 in 10 visits sent (was Rs 51 a doctor a month);
 # one-year cost sheet at 1,000 doctors with a core team of up to 10 (Rs 5.03 crore).
 CR = 1e7; GST = 1.18; PAYFEE = 0.0236; MSG = 0.115; SENT = 0.9
 cases = {
- 'founder':  dict(pay=.7, clinics=.7, buy=150000, share=.6, orders=8, fee=100, mk_share=.3, mk_fee=.03, labs=40, lab_m=15000, visits=9000, ai=1.50, price=299),
- 'cautious': dict(pay=.6, clinics=.5, buy=100000, share=.5, orders=6, fee=75,  mk_share=.2, mk_fee=.02, labs=30, lab_m=15000, visits=7500, ai=1.50, price=299),
+ 'founder':  dict(pay=.7, clinics=.7, buy=150000, share=.6, orders=8, fee=100, mk_share=.3, mk_fee=.03, labs=40, lab_m=15000, visits=9000, ai=1.50, price=499),
+ 'cautious': dict(pay=.6, clinics=.5, buy=100000, share=.5, orders=6, fee=75,  mk_share=.2, mk_fee=.02, labs=30, lab_m=15000, visits=7500, ai=1.50, price=499),
 }
 # Inputs, in words: share of doctors paying the membership; share of clinics with a counter that order; what that pharmacy
 # buys a month from everyone; share it orders through 1Heath; orders a month; fixed fee per order paid by the stockist;
@@ -49,5 +50,5 @@ if __name__ == '__main__':
         for d in (1e3, 1e4, 1e5, 1e6): print('  kept by 1Heath at %9s doctors: Rs %.1f crore' % (f'{d:,.0f}', year(c, d)['revenue']))
     base = year(cases['founder'])['result']
     print('\nLevers, founder\'s case at 1,000 doctors (change in result, Rs crore):')
-    for k, v in [('ai', 1.0), ('mk_fee', .05), ('fee', 150), ('mk_share', .4), ('price', 499), ('price', 199), ('mk_fee', .01), ('pay', .4)]:
+    for k, v in [('ai', 1.0), ('mk_fee', .05), ('fee', 150), ('mk_share', .4), ('price', 299), ('price', 199), ('mk_fee', .01), ('pay', .4)]:
         print('  %s = %s: %+.2f' % (k, v, year(dict(cases['founder'], **{k: v}))['result'] - base))
