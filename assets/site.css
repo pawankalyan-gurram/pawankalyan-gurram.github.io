@@ -763,3 +763,5 @@ h2:hover>.h-anchor,h3:hover>.h-anchor,.h-anchor:focus-visible{opacity:1}
 .side-group.folded .side-toggle::after{transform:rotate(-45deg)}
 .side-group.folded ul{display:none}
 .side-toggle:focus-visible{outline:2px solid var(--rx);outline-offset:2px;border-radius:6px}
+/* contents rail: one line only (the link carries it) */
+.toc-rail .toc li,.toc-rail .toc li:has(a.active){border-left:0!important;padding-left:0!important}
