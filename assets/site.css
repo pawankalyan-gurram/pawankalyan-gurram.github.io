@@ -753,3 +753,13 @@ body{line-height:1.65}
 .docs-main .cards .card .msi{font-size:22px}
 .docs-main h3.group{margin-top:2rem;font-size:1.1rem}
 
+/* reading aids (site.js) */
+.h-anchor{margin-left:.45rem;opacity:0;color:var(--rx);text-decoration:none;font-weight:400;transition:opacity .15s}
+h2:hover>.h-anchor,h3:hover>.h-anchor,.h-anchor:focus-visible{opacity:1}
+@media (hover:none){.h-anchor{opacity:.45}}
+.ref-back{margin-left:.45rem;text-decoration:none;color:var(--rx)}
+.side-toggle{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:.5rem;width:100%;cursor:pointer}
+.side-toggle::after{content:"";margin-left:auto;margin-right:.2rem;border:solid currentColor;border-width:0 1.5px 1.5px 0;padding:2.5px;transform:rotate(45deg);opacity:.5}
+.side-group.folded .side-toggle::after{transform:rotate(-45deg)}
+.side-group.folded ul{display:none}
+.side-toggle:focus-visible{outline:2px solid var(--rx);outline-offset:2px;border-radius:6px}

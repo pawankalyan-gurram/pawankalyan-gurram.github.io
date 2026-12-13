@@ -1,0 +1,58 @@
+/* Small reading aids shared by every page. Runs after the page has loaded; the page works without it. */
+(function () {
+  var main = document.querySelector('main');
+  if (!main) return;
+
+  /* 1. A copy-link anchor on every section heading, so a reader can share a section. */
+  main.querySelectorAll('h2[id], h3[id], section[id] > h2, section[id] > h3').forEach(function (h) {
+    var id = h.id || (h.parentElement && h.parentElement.id);
+    if (!id || h.querySelector('.h-anchor') || id === 'sources-h') return;
+    var a = document.createElement('a');
+    a.className = 'h-anchor';
+    a.href = '#' + id;
+    a.setAttribute('aria-label', 'Link to this section: ' + h.textContent.trim());
+    a.textContent = '#';
+    h.appendChild(a);
+  });
+
+  /* 2. Each source gets a back-link to where it was first cited. */
+  var firstCite = {};
+  main.querySelectorAll('a.cite[href^="#ref-"]').forEach(function (a, i) {
+    var target = a.getAttribute('href').slice(1);
+    if (!a.id) a.id = 'cite-' + i;
+    if (!firstCite[target]) firstCite[target] = a.id;
+  });
+  Object.keys(firstCite).forEach(function (refId) {
+    var li = document.getElementById(refId);
+    if (!li || li.querySelector('.ref-back')) return;
+    var b = document.createElement('a');
+    b.className = 'ref-back';
+    b.href = '#' + firstCite[refId];
+    b.setAttribute('aria-label', 'Back to where this source is cited');
+    b.textContent = '↩';
+    li.appendChild(b);
+  });
+
+  /* 3. Long section menus: show the reader's own group open and fold the rest. */
+  document.querySelectorAll('.docs-side .side-nav, .docs-browse .side-nav').forEach(function (navEl) {
+    var groups = navEl.querySelectorAll('.side-group');
+    if (navEl.querySelectorAll('.side-group a').length < 30) return;
+    groups.forEach(function (g) {
+      var title = g.querySelector('.side-title');
+      var list = g.querySelector('ul');
+      if (!title || !list) return;
+      var open = !!g.querySelector('[aria-current="page"]');
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'side-toggle';
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      while (title.firstChild) btn.appendChild(title.firstChild);
+      title.appendChild(btn);
+      if (!open) g.classList.add('folded');
+      btn.addEventListener('click', function () {
+        var nowOpen = g.classList.toggle('folded') === false;
+        btn.setAttribute('aria-expanded', nowOpen ? 'true' : 'false');
+      });
+    });
+  });
+})();
