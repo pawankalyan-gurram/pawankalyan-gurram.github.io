@@ -753,6 +753,7 @@ body{line-height:1.65}
 .docs-main .cards .card .msi{font-size:22px}
 .docs-main h3.group{margin-top:2rem;font-size:1.1rem}
 
+
 /* reading aids (site.js) */
 .h-anchor{margin-left:.45rem;opacity:0;color:var(--rx);text-decoration:none;font-weight:400;transition:opacity .15s}
 h2:hover>.h-anchor,h3:hover>.h-anchor,.h-anchor:focus-visible{opacity:1}
@@ -765,3 +766,4 @@ h2:hover>.h-anchor,h3:hover>.h-anchor,.h-anchor:focus-visible{opacity:1}
 .side-toggle:focus-visible{outline:2px solid var(--rx);outline-offset:2px;border-radius:6px}
 /* contents rail: one line only (the link carries it) */
 .toc-rail .toc li,.toc-rail .toc li:has(a.active){border-left:0!important;padding-left:0!important}
+
