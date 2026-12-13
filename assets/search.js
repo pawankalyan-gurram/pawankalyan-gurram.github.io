@@ -2,7 +2,7 @@
    Opens with the Search button, "/" or Ctrl/Cmd+K. The index loads only when search is first opened. */
 (function () {
   'use strict';
-  var INDEX_URL = '/assets/search-index.json?v=1213s';
+  var INDEX_URL = '/assets/search-index.json?v=1213t';
   var docs = null, loading = null, df = {}, N = 0, avgLen = {};
 
   /* Words investors and doctors use, mapped to the words the site uses. Each group is searched together. */
@@ -48,14 +48,19 @@
     ['mortality', 'deaths', 'die', 'causes of death', 'disease burden'],
     ['out of pocket', 'oop', 'health spending', 'expenditure', 'national health accounts'],
     ['medical tourism', 'foreign patients', 'medical visa'],
-    ['contact', 'email', 'reach', 'get in touch', 'demo request']
+    ['contact', 'email', 'reach', 'get in touch', 'demo request'],
+    ['take rate', 'take', 'gmv', 'order fee', 'order fees', 'platform fee', 'maker fee', 'per order'],
+    ['burn', 'burn rate', 'runway', 'cash', 'spend', 'spending', 'budget', 'capital', 'costs to build', 'how much money', 'how much do you need'],
+    ['kickback', 'kickbacks', 'bribe', 'bribes', 'commission', 'commissions', 'referral fee', 'conflict of interest', 'firewall', 'ucpmp', 'inducement', 'gifts', 'ethics'],
+    ['e-sushrut', 'esushrut', 'sushrut', 'government software', 'c-dac', 'cdac'],
+    ['validation', 'clinical validation', 'evidence', 'accuracy', 'accurate', 'tested', 'testing', 'trial', 'proof']
   ];
   /* The best page for each intent, lifted to the top when the intent is asked. */
   var PINS = {
     'business model': ['/1heath-business.html', '/1heath-revenue.html'], 'unit economics': ['/1heath-business.html', '/1heath-revenue.html'],
     'competitors': ['/1heath-compare.html', '/1heath-competition.html'], 'moat': ['/1heath-compare.html', '/1heath-competition.html'],
     'market size': ['/1heath-clinic-economics.html'], 'funding': ['/1heath-finance.html', '/1heath-investor-faq.html'],
-    'team': ['/1heath-investor-faq.html'], 'traction': ['/1heath.html'], 'roadmap': ['/1heath-roadmap.html', '/1heath-vision.html'],
+    'team': ['/1heath-investor-faq.html', '/#building-h'], 'traction': ['/1heath.html'], 'roadmap': ['/1heath-roadmap.html', '/1heath-vision.html'],
     'go to market': ['/1heath-go-to-market.html', '/1heath-pilot.html'], 'risk': ['/1heath-investor-faq.html', '/1heath-competition.html'],
     'regulation': ['/1heath-legal.html', '/1heath-simple-compliance.html'], 'privacy': ['/1heath-data-governance.html', '/1heath-security-privacy.html'],
     'abha': ['/1heath-abdm.html', '/guide-abha.html', '/1heath-patient-identity.html'], 'ehr': ['/1heath-ehr-standards.html', '/1heath-ehr-market.html'],
@@ -69,7 +74,9 @@
     'phone': ['/1heath-platforms.html', '/1heath-devices.html'], 'ai costs': ['/1heath-ai-costs.html'], 'blood': ['/guide-blood-bank.html'],
     'medical tourism': ['/india-medical-tourism.html'], 'out of pocket': ['/world-paying-for-care.html', '/india-health-insurance.html'],
     'mortality': ['/india-diseases.html', '/india-health.html'], 'hospital': ['/india-hospitals-labs.html', '/1heath-beyond-clinics.html'],
-    'contact': ['/#contact']
+    'contact': ['/#contact'], 'take rate': ['/1heath-business.html', '/1heath-transaction-model.html'],
+    'burn': ['/1heath-finance.html', '/1heath-business.html'], 'kickback': ['/1heath-business.html', '/1heath-legal.html'],
+    'e-sushrut': ['/1heath-compare.html'], 'validation': ['/1heath-clinical-validation.html', '/1heath-pilot.html']
   };
   var SYN = {};
   GROUPS.forEach(function (g) {

@@ -506,6 +506,9 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
 strong.hl{font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--rx,var(--blue)) 13%,transparent);padding:.04em .22em;margin:0 -.04em;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 @media (forced-colors:active){strong.hl{background:none}}@media print{strong.hl{background:none}}</style>
 <style id="home-connected">
+.hero .stand b{display:inline}
+.hero .stand{display:block!important;max-width:62ch;margin:16px auto 0;text-align:left;padding:10px 14px;border-left:3px solid var(--blue);background:var(--blue-soft);border-radius:0 8px 8px 0;font-size:.95rem;line-height:1.5}
+
 .glance-h{text-align:center;font-size:clamp(22px,2.4vw,28px);margin:0 0 22px}
 .glance{list-style:none;margin:0 auto;padding:0;max-width:1040px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .glance li{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:20px 18px;display:flex;flex-direction:column;gap:8px}
@@ -577,7 +580,8 @@ strong.hl{font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--rx
   <div class="wrap">
     <p class="who"><b>Pawan Kalyan</b> · ML/AI Engineer · Founder, 1Heath</p>
     <h1 id="h1">Everything in an Indian Clinic, Connected in One Record</h1>
-    <p class="lede">Today the doctor's notes, the front desk, the pharmacy counter, the stock, the bills and the medicine orders sit on paper, WhatsApp and separate software. The clinic types everything twice, and the patient's history is lost. 1Heath is an <strong class="hl">AI health platform for Indian healthcare</strong> that connects all of it: the doctor talks as usual, 1Heath writes and checks the note and prescription, and the desk, pharmacy, stock, billing and orders run from that same signed record.</p>
+    <p class="lede">Today the doctor's notes, the front desk, the pharmacy counter, the stock, the bills and the medicine orders sit on paper, WhatsApp and separate software. The clinic types everything twice, and the patient's history is lost. 1Heath is an <strong class="hl">AI health platform for Indian healthcare</strong> built to connect all of it: the doctor talks as usual, 1Heath writes and checks the note and prescription, and the desk, pharmacy, stock, billing and orders run from that same signed record.</p>
+    <p class="stand"><b>Where it stands:</b> the Doctor app works today as an Android prototype, tested on 14 simulated consultations. The Desk, Pharmacy and Patient apps are designed in full. A pilot in real clinics comes next.</p>
     <ul class="systems" aria-label="Systems of medicine"><li>Allopathy</li><li>Ayurveda</li><li>Homeopathy</li></ul>
     <div class="btns">
       <a class="btn primary" href="#glance">1Heath in one minute</a>
@@ -590,10 +594,10 @@ strong.hl{font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--rx
   <div class="wrap">
     <h2 id="glance-h" class="glance-h">1Heath in One Minute</h2>
     <ol class="glance">
-      <li><span class="gk">The problem</span><b>Nothing in the clinic connects</b><span>Records, pharmacy billing, stock, orders and patient messages are separate products or paper, so history is lost and every job is done twice.</span><a href="#problem">The problem</a></li>
-      <li><span class="gk">What 1Heath does</span><b>One record for the whole clinic</b><span>Desk, doctor, pharmacy, stock, orders, payments, labs and patient, on one signed record. The doctor speaks; AI drafts; rules check every line; the doctor signs.</span><a href="#connect">What it connects</a></li>
+      <li><span class="gk">The problem</span><b>The clinic's jobs do not connect</b><span>In most small clinics, records, pharmacy billing, stock, orders and patient messages sit on paper or in separate products, so history is lost and every job is done twice.</span><a href="#problem">The problem</a></li>
+      <li><span class="gk">What 1Heath does</span><b>One record for the whole clinic</b><span>Desk, doctor, pharmacy, stock, orders, payments, labs and patient, designed to share one signed record. The doctor speaks; AI drafts; rules check every line; the doctor signs.</span><a href="#connect">What it connects</a></li>
       <li><span class="gk">Why it costs less</span><b>₹4,999 a year, not ₹20,000 to ₹62,000</b><span>Core apps are free. Fees on the clinic's medicine orders, paid by stockists and makers, cover most of the cost, so the doctor pays little.</span><a href="#money">The business model</a></li>
-      <li><span class="gk">Where it stands</span><b>A working Doctor app today</b><span>Desk, Pharmacy and Patient apps designed in full, 112 screens. Raising a first round to build all four and run a clinic pilot.</span><a href="#evidence">Where we stand</a></li>
+      <li><span class="gk">Where it stands</span><b>A working Doctor app today</b><span>Tested on 14 simulated consultations, an engineering test, not clinical proof. Desk, Pharmacy and Patient apps designed in full, 112 screens. Raising a first round to build all four and run a clinic pilot.</span><a href="#evidence">Where we stand</a></li>
     </ol>
   </div>
 </section>
@@ -690,19 +694,21 @@ strong.hl{font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--rx
 
 <section id="today" aria-labelledby="today-h">
   <div class="wrap">
-    <div class="head"><p class="kicker">Today's software</p><h2 id="today-h">Why Existing Software Has Not Fixed It</h2><p class="lede">Good clinic software exists. It is <strong class="hl">sold in pieces, priced for the doctor to pay</strong>, and it organises the clinic's records more than it improves the clinic's income.</p></div>
+    <div class="head"><p class="kicker">Today's software</p><h2 id="today-h">Why Existing Software Has Not Fixed It</h2><p class="lede">Good clinic software exists, and the leaders already join records, billing, the queue and a pharmacy module. It is <strong class="hl">sold in pieces, priced for the doctor to pay</strong>, and it organises the clinic's records more than it improves the clinic's income.</p></div>
     <figure class="pbars" aria-labelledby="pbars-cap">
       <ol>
-        <li style="--w:100%"><span class="pl">Eka Care, connected: records + in-clinic pharmacy + WhatsApp from the clinic's number</span><span class="pb"><i></i><b>₹62,536</b></span></li>
+        <li style="--w:100%"><span class="pl">Eka Care, records + in-clinic pharmacy + WhatsApp from the clinic's own number</span><span class="pb"><i></i><b>₹62,536</b></span></li>
+        <li style="--w:52.8%"><span class="pl">Eka Care, records + in-clinic pharmacy</span><span class="pb"><i></i><b>₹33,038</b></span></li>
         <li style="--w:35.4%"><span class="pl">Eka Doc Pro, records only</span><span class="pb"><i></i><b>₹22,124</b></span></li>
         <li style="--w:32.1%"><span class="pl">Eka Doc Plus, records only</span><span class="pb"><i></i><b>₹20,059</b></span></li>
         <li style="--w:28.8%"><span class="pl">HealthPlix Elite, records and scribe</span><span class="pb"><i></i><b>₹17,999</b></span></li>
         <li class="us" style="--w:8%"><span class="pl">1Heath: Doctor, Desk and Pharmacy apps free; membership with the scribe and cheaper medicine buying</span><span class="pb"><i></i><b>₹4,999</b></span></li>
+        <li style="--w:5.7%"><span class="pl">e-Sushrut@Clinic (government), records and billing, no pharmacy, after subsidy</span><span class="pb"><i></i><b>₹3,588</b></span></li>
       </ol>
-      <figcaption id="pbars-cap" class="tiny">Price a year for one doctor. Eka Care's published prices plus 18% GST (pharmacy add-on from ₹10,999 and own WhatsApp and SMS from ₹24,999 before GST); HealthPlix as published; 1Heath including GST. Opened 13 December 2026. <a href="/1heath-compare.html">Every price and feature, line by line</a></figcaption>
+      <figcaption id="pbars-cap" class="tiny">Price a year for one doctor. Eka Care's published prices plus 18% GST (pharmacy add-on from ₹10,999 and own WhatsApp and SMS from ₹24,999 before GST); HealthPlix as published; e-Sushrut@Clinic at ₹299 a month after the government subsidy; 1Heath including GST. Opened 13 December 2026. <a href="/1heath-compare.html">Every price and feature, line by line</a></figcaption>
     </figure>
     <ol class="wins">
-      <li><b>Sold in pieces</b> <span>The pharmacy, WhatsApp, a website and extra staff seats are each an add-on, so a connected clinic pays three or four times the headline price.</span></li>
+      <li><b>Sold in pieces</b> <span>At the market leader, the pharmacy, WhatsApp from the clinic's number, a website and extra staff seats are each an add-on, so a connected clinic pays two to three times the headline price.</span></li>
       <li><b>Paid by the doctor</b> <span>Software that earns only from the doctor has to charge the doctor more each year, or sell advertising to the doctor inside the prescription screen.</span></li>
       <li><b>Saves time, not money</b> <span>A record helps the doctor write, but it does not lower what the clinic pays for medicines, its biggest bill. So most doctors never pay for it.</span></li>
     </ol>
@@ -740,7 +746,7 @@ strong.hl{font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--rx
         <div><b>1. Listen</b>English and 22 Indian languages, or a mix</div>
         <div><b>2. Write</b>The note and the prescription</div>
         <div class="rule"><b>3. Check</b>Every line against what was said, the medicines and the patient's record</div>
-        <div><b>4. Sign</b>The doctor reviews and slides to sign</div>
+        <div><b>4. Sign</b>The doctor reviews and slides to sign; the legal e-signature behind the slide follows NMC's October 2026 advisory (<a href="/1heath-legal.html">legal</a>)</div>
       </div>
       <div class="rx">
         <div class="rxl"><div><div class="nm">Paracetamol 650 mg, three times a day, 3 days</div><div class="said">Speech check: the line matches what was said (illustrative)</div></div><span class="state ok">Matches what was said</span></div>
@@ -877,8 +883,8 @@ strong.hl{font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--rx
     <div class="head"><p class="kicker">Progress</p><h2 id="evidence-h">Where 1Heath Stands Today</h2><p class="lede">A working Doctor app today; the Desk, Pharmacy and Patient apps designed in full around one record; the next build phase connects all four for the pilot.</p></div>
     <div class="tests" aria-label="Doctor app results">
       <div><b>Working</b> <span>Doctor app on Android: speak, check, sign, PDF</span></div>
-      <div><b>0</b><span>tested high-risk errors escaped the checks in 14 simulated cases: allergy clashes, refused medicines, wrong doses</span></div>
-      <div><b>23</b><span>languages understood: English and 22 Indian languages, mixed in one consultation; tested first in Hindi and Telugu, with English mixed in</span></div>
+      <div><b>0</b><span>tested high-risk errors escaped the checks in 14 simulated cases: allergy clashes, refused medicines, wrong doses. An engineering test, not clinical validation; real clinics come next</span></div>
+      <div><b>23</b><span>languages the speech model takes: English and 22 Indian languages, mixed in one consultation; tested so far in Hindi and Telugu, with English mixed in</span></div>
       <div><b>112</b><span>screens designed across four apps and a booking page</span></div>
     </div>
     <p class="tiny" style="text-align:center;margin:-20px 0 40px">Tested on 14 unseen simulated consultations in Hindi and Telugu; fact capture and medicine-name matching are measured on the <a href="/1heath-models-data.html">results page</a> and improve next on real consultations. · <a href="/1heath-app.html">Try it on Android</a> · <a href="/1heath-prototype.html">Open the prototype</a></p>
@@ -1108,6 +1114,6 @@ strong.hl{font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--rx
   }
 })();
 </script>
-<script src="/assets/search.js?v=1213s" defer></script>
+<script src="/assets/search.js?v=1213t" defer></script>
 </body>
 </html>
