@@ -2,7 +2,7 @@
    Opens with the Search button, "/" or Ctrl/Cmd+K. The index loads only when search is first opened. */
 (function () {
   'use strict';
-  var INDEX_URL = '/assets/search-index.json?v=1214h';
+  var INDEX_URL = '/assets/search-index.json?v=1215p';
   var docs = null, loading = null, df = {}, N = 0, avgLen = {};
 
   /* Words investors and doctors use, mapped to the words the site uses. Each group is searched together. */
@@ -55,6 +55,7 @@
     ['burn', 'burn rate', 'runway', 'cash', 'spend', 'spending', 'budget', 'capital', 'costs to build', 'how much money', 'how much do you need'],
     ['kickback', 'kickbacks', 'bribe', 'bribes', 'commission', 'commissions', 'referral fee', 'conflict of interest', 'firewall', 'ucpmp', 'inducement', 'gifts', 'ethics'],
     ['e-sushrut', 'esushrut', 'sushrut', 'government software', 'c-dac', 'cdac'],
+    ['launch price', 'standard price', 'list price', 'discount', 'trial', 'free trial', 'free months', 'trial period', 'server', 'servers', 'server cost', 'salaries', 'salary', 'recurring costs', 'monthly costs', 'app store', 'play store', '999', '499'],
     ['validation', 'clinical validation', 'evidence', 'accuracy', 'accurate', 'tested', 'testing', 'trial', 'proof']
   ];
   /* The best page for each intent, lifted to the top when the intent is asked. */
@@ -79,7 +80,8 @@
     'occupancy': ['/india-hospital-management.html'], 'nabh': ['/india-hospital-management.html', '/1heath-beyond-clinics.html'],
     'contact': ['/#contact'], 'take rate': ['/1heath-business.html', '/1heath-transaction-model.html'],
     'burn': ['/1heath-finance.html', '/1heath-business.html'], 'kickback': ['/1heath-business.html', '/1heath-legal.html'],
-    'e-sushrut': ['/1heath-compare.html'], 'validation': ['/1heath-clinical-validation.html', '/1heath-pilot.html']
+    'e-sushrut': ['/1heath-compare.html'], 'validation': ['/1heath-clinical-validation.html', '/1heath-pilot.html'],
+    'launch price': ['/1heath-pricing.html', '/1heath-business.html']
   };
   var SYN = {};
   GROUPS.forEach(function (g) {
