@@ -1,5 +1,5 @@
 /* Site search (loaded separately so pages stay light). */
-(function () { var s = document.createElement('script'); s.src = '/assets/search.js?v=1215h'; s.defer = true; document.head.appendChild(s); })();
+(function () { var s = document.createElement('script'); s.src = '/assets/search.js?v=1215s'; s.defer = true; document.head.appendChild(s); })();
 /* Small reading aids shared by every page. Runs after the page has loaded; the page works without it. */
 (function () {
   var main = document.querySelector('main');

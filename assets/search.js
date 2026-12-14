@@ -2,7 +2,7 @@
    Opens with the Search button, "/" or Ctrl/Cmd+K. The index loads only when search is first opened. */
 (function () {
   'use strict';
-  var INDEX_URL = '/assets/search-index.json?v=1215h';
+  var INDEX_URL = '/assets/search-index.json?v=1215s';
   var docs = null, loading = null, df = {}, N = 0, avgLen = {};
 
   /* Words investors and doctors use, mapped to the words the site uses. Each group is searched together. */
@@ -10,6 +10,7 @@
     ['business model', 'revenue model', 'monetisation', 'monetization', 'how you make money', 'make money', 'making money', 'how it earns', 'earn', 'earns', 'revenue', 'income', 'who pays', 'pricing', 'price', 'prices', 'cost', 'fees', 'fee', 'membership', 'subscription'],
     ['unit economics', 'per doctor', 'per active doctor', 'margin', 'margins', 'contribution', 'ltv', 'cac', 'payback', 'profit', 'profitability', 'break even', 'breakeven'],
     ['competitors', 'competition', 'competitor', 'rivals', 'alternatives', 'compare', 'comparison', 'eka', 'eka care', 'healthplix', 'practo', 'mocdoc', 'marg', 'versus', 'vs'],
+    ['pcd', 'pcd pharma', 'franchise', 'pharma franchise', 'small pharma', 'small makers', 'mid-size makers', 'medium pharma', 'msme pharma', 'pharma companies', 'how many pharma companies', 'pharma market size', 'ipm', 'mat', 'trade generics'],
     ['moat', 'defensibility', 'differentiation', 'different', 'why win', 'advantage', 'unique', 'usp'],
     ['market size', 'market', 'tam', 'sam', 'som', 'opportunity', 'how many doctors', 'clinics in india'],
     ['funding', 'raise', 'raising', 'investment', 'investor', 'investors', 'round', 'valuation', 'ask', 'use of funds', 'seed'],
@@ -81,7 +82,9 @@
     'contact': ['/#contact'], 'take rate': ['/1heath-business.html', '/1heath-transaction-model.html'],
     'burn': ['/1heath-finance.html', '/1heath-business.html'], 'kickback': ['/1heath-business.html', '/1heath-legal.html'],
     'e-sushrut': ['/1heath-compare.html'], 'validation': ['/1heath-clinical-validation.html', '/1heath-pilot.html'],
-    'launch price': ['/1heath-pricing.html', '/1heath-business.html']
+    'launch price': ['/1heath-pricing.html', '/1heath-business.html'],
+    'pcd': ['/1heath-small-pharma.html'], 'pharma companies': ['/1heath-small-pharma.html', '/india-pharma-industry.html'],
+    'msme': ['/1heath-small-pharma.html'], 'pharma market': ['/1heath-small-pharma.html', '/india-pharma-industry.html']
   };
   var SYN = {};
   GROUPS.forEach(function (g) {
