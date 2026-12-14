@@ -2,7 +2,7 @@
    Opens with the Search button, "/" or Ctrl/Cmd+K. The index loads only when search is first opened. */
 (function () {
   'use strict';
-  var INDEX_URL = '/assets/search-index.json?v=1213t';
+  var INDEX_URL = '/assets/search-index.json?v=1214h';
   var docs = null, loading = null, df = {}, N = 0, avgLen = {};
 
   /* Words investors and doctors use, mapped to the words the site uses. Each group is searched together. */
@@ -42,7 +42,9 @@
     ['phone', 'phones', 'tablet', 'ipad', 'android', 'iphone', 'web app', 'hardware', 'device tiers', 'platforms'],
     ['doctors', 'doctor', 'physician', 'physicians', 'gp', 'clinician', 'clinicians'],
     ['patients', 'patient', 'family', 'families'],
-    ['hospital', 'hospitals', 'his', 'hmis', 'corporate hospitals', 'nursing home'],
+    ['hospital', 'hospitals', 'his', 'hmis', 'corporate hospitals', 'nursing home', 'nursing homes', 'hospital management', 'hospital administration', 'healthcare management', 'hospital software', 'hims', 'ehospital', 'e-hospital', 'karexpert', 'suvarna', 'akhil', 'lifeline', 'insta'],
+    ['occupancy', 'arpob', 'alos', 'length of stay', 'bed occupancy', 'payer mix', 'hospital revenue', 'hospital margins', 'apollo', 'max healthcare', 'kims', 'narayana', 'aravind', 'fortis'],
+    ['nabh', 'accreditation', 'nqas', 'jci', 'quality', 'tpa', 'pre-authorisation', 'preauthorisation', 'discharge', 'nurse attrition', 'nurses'],
     ['ai costs', 'cost per visit', 'running costs', 'cloud', 'server', 'infrastructure', 'architecture'],
     ['blood', 'blood bank', 'eraktkosh', 'transfusion'],
     ['mortality', 'deaths', 'die', 'causes of death', 'disease burden'],
@@ -73,7 +75,8 @@
     'insurance': ['/guide-ayushman-card.html', '/india-health-insurance.html'], 'offline': ['/1heath-architecture.html', '/1heath-platforms.html'],
     'phone': ['/1heath-platforms.html', '/1heath-devices.html'], 'ai costs': ['/1heath-ai-costs.html'], 'blood': ['/guide-blood-bank.html'],
     'medical tourism': ['/india-medical-tourism.html'], 'out of pocket': ['/world-paying-for-care.html', '/india-health-insurance.html'],
-    'mortality': ['/india-diseases.html', '/india-health.html'], 'hospital': ['/india-hospitals-labs.html', '/1heath-beyond-clinics.html'],
+    'mortality': ['/india-diseases.html', '/india-health.html'], 'hospital': ['/india-hospital-management.html', '/india-hospitals-labs.html', '/1heath-beyond-clinics.html'],
+    'occupancy': ['/india-hospital-management.html'], 'nabh': ['/india-hospital-management.html', '/1heath-beyond-clinics.html'],
     'contact': ['/#contact'], 'take rate': ['/1heath-business.html', '/1heath-transaction-model.html'],
     'burn': ['/1heath-finance.html', '/1heath-business.html'], 'kickback': ['/1heath-business.html', '/1heath-legal.html'],
     'e-sushrut': ['/1heath-compare.html'], 'validation': ['/1heath-clinical-validation.html', '/1heath-pilot.html']
