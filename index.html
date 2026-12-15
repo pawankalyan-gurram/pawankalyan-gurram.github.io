@@ -417,6 +417,7 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
 .mwall svg{color:var(--ok);flex:none;margin-top:2px}
 .mflow figcaption{grid-column:1/-1;text-align:center;margin-top:12px}
 .mkt{margin:0 auto 40px;max-width:900px;display:grid;grid-template-columns:300px 1fr;gap:40px;align-items:center}
+.mkt-bars{display:flex;flex-direction:column;gap:14px;width:100%}.mkt-bars .mb span{display:block;font-size:14px;color:var(--muted);margin-bottom:4px}.mkt-bars .mb b{color:var(--ink);font-size:15px}.mkt-bars .tr{height:14px;background:var(--blue-soft);border-radius:7px;overflow:hidden}.mkt-bars .fl{height:100%;background:var(--blue);border-radius:7px;min-width:8px}
 .mkt-rings{display:flex;justify-content:center}
 .r1,.r2,.r3{border-radius:50%;display:flex;align-items:flex-end;justify-content:center}
 .r1{width:280px;height:280px;background:var(--blue-soft);padding-bottom:16px}
@@ -859,15 +860,18 @@ h2{font-size:clamp(30px,1rem + 2.2vw,42px)}
   <div class="wrap">
     <div class="head"><p class="kicker">8 · The market</p><h2 id="market-h">How Big 1Heath Can Be</h2><p class="lede">1Heath is built for doctors in small private clinics, in every system of medicine; the first customers are clinics with their own pharmacy in the Telugu states. In the founder's case <strong class="hl">one active doctor brings about ₹24,280 a year</strong>, of which ₹10,272 is the core case of membership and stockist fees. The orders come from a <strong class="hl">₹2.69 lakh crore</strong> yearly chemist market.</p><p class="go"><a href="/1heath-clinic-economics.html">Clinic types and market size</a><a href="/1heath-small-pharma.html">How big Indian pharma is</a></p></div>
 <figure class="mkt" aria-labelledby="mkt-cap">
-  <div class="mkt-rings" aria-hidden="true">
-    <div class="r1"><div class="r2"><div class="r3"></div></div></div>
+  <div class="mkt-bars" role="img" aria-label="Revenue a year: national Allopathy about 3,000 crore rupees; AYUSH up to about 1,460 crore; founder's target about 243 crore; first region about 160 crore">
+    <div class="mb"><span>National, Allopathy <b>~₹3,000 cr</b></span><div class="tr"><div class="fl" style="width:100%"></div></div></div>
+    <div class="mb"><span>National, AYUSH <b>up to ~₹1,460 cr</b></span><div class="tr"><div class="fl" style="width:48.7%"></div></div></div>
+    <div class="mb"><span>Founder's target, 1 lakh doctors <b>~₹243 cr</b></span><div class="tr"><div class="fl" style="width:8.1%"></div></div></div>
+    <div class="mb"><span>First region, Telugu states <b>~₹160 cr</b></span><div class="tr"><div class="fl" style="width:5.3%"></div></div></div>
   </div>
   <ol class="mkt-list">
     <li><i class="d1"></i><div><span class="mlab">National potential</span><b>~12.3 lakh</b> Allopathic doctors in practice, and <b>~6 lakh</b> AYUSH practitioners<span>about ₹3,000 crore a year of revenue from Allopathy, and up to about ₹1,460 crore more across Ayurveda, Homeopathy and the other AYUSH systems</span><a href="/india-health-workforce.html">How many doctors India has</a> <a href="/1heath-three-practices.html">Ayurveda and Homeopathy practice</a></div></li>
     <li><i class="d2"></i><div><span class="mlab">First region, our estimate</span><b>~66,000</b> doctors in small private clinics in the two Telugu states<span>about ₹160 crore a year of revenue; half of about 1.32 lakh registered doctors (2024 count)</span><a href="/1heath-go-to-market.html">How 1Heath reaches them</a></div></li>
     <li><i class="d3"></i><div><span class="mlab">The founder's target</span><b>1 lakh</b> doctors<span>about ₹243 crore a year of revenue</span><a href="/1heath-business.html">The business at each size</a></div></li>
   </ol>
-  <figcaption id="mkt-cap" class="tiny" style="grid-column:1/-1;text-align:center">Our model: about ₹24,280 of revenue a year per active doctor, with partner stockists holding the stock. 15.35 lakh Allopathic doctors and 7.52 lakh AYUSH practitioners are registered; 8 in 10 in practice is the government's own convention (Lok Sabha, July 2026). Rings not to scale.</figcaption>
+  <figcaption id="mkt-cap" class="tiny" style="grid-column:1/-1;text-align:center">Our model: about ₹24,280 of revenue a year per active doctor, with partner stockists holding the stock. 15.35 lakh Allopathic doctors and 7.52 lakh AYUSH practitioners are registered; 8 in 10 in practice is the government's own convention (Lok Sabha, July 2026). Bars drawn to scale, revenue a year.</figcaption>
 </figure>
 <figure class="sizes" aria-labelledby="sizes-cap">
   <ol class="szrow">
