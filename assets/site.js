@@ -58,3 +58,12 @@
     });
   });
 })();
+
+/* print and Save as PDF: open every collapsed answer, then restore */
+(function () {
+  var opened = [];
+  window.addEventListener('beforeprint', function () {
+    opened = [].filter.call(document.querySelectorAll('details:not([open])'), function (d) { d.open = true; return true; });
+  });
+  window.addEventListener('afterprint', function () { opened.forEach(function (d) { d.open = false; }); opened = []; });
+})();
