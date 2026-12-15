@@ -770,7 +770,7 @@ h2:hover>.h-anchor,h3:hover>.h-anchor,.h-anchor:focus-visible{opacity:1}
 
 /* ===== Large screens (27-inch and up), 15 Dec 2026 =====
    The page keeps one centred block: menu, reading column and "On this page" sit together,
-   the header lines up with that block, and the type grows a little on very wide screens. */
+   the header lines up with that block, text stays the same size, as on Stripe, Apple and Google docs. */
 .docs-main>*,.docs-main section,.docs-main .docs-head,.docs-main .tldr,.docs-main .pager{margin-left:auto;margin-right:auto}
 @media (min-width:80rem){
  :root{--docs-max:calc(var(--side-w) + var(--doc-max) + 7rem + var(--rail-w))}
@@ -781,6 +781,8 @@ h2:hover>.h-anchor,h3:hover>.h-anchor,.h-anchor:focus-visible{opacity:1}
  .docs-side{border-left:1px solid var(--rule)}
  .docs>.toc-rail{border-right:1px solid var(--rule)}
 }
-@media screen and (min-width:1900px){html{zoom:1.1}}
-@media screen and (min-width:2300px){html{zoom:1.2}}
-@media screen and (min-width:3200px){html{zoom:1.6}}
+/* source numbers stay readable and tappable */
+a.cite{font-size:max(.75em,11px)!important}
+/* header between tablet and laptop widths: short menu labels so it stays on one row */
+.srch-btn{white-space:nowrap}
+@media (min-width:901px) and (max-width:1199px){.menu .lg,.nav .lg{display:none!important}.menu .sm,.nav .sm{display:inline!important}.srch-btn kbd{display:none!important}}

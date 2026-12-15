@@ -565,9 +565,21 @@ html body .glance,html body .silo,html body .connect,html body .pbars,html body 
 @media (max-width:620px){.silo li{flex-basis:100%}}
 @media (max-width:900px){.tests{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:420px){.tests{grid-template-columns:1fr}}
 @media (min-width:1800px){header .wrap.hdr,.subnav .wrap{max-width:1760px}}
-@media screen and (min-width:1900px){html{zoom:1.1}}
-@media screen and (min-width:2300px){html{zoom:1.2}}
-@media screen and (min-width:3200px){html{zoom:1.6}}
+/* section menu: always one row; scrolls sideways when it does not fit, centred when it does */
+.subnav .wrap{flex-wrap:nowrap!important;overflow-x:auto!important;justify-content:flex-start!important}
+.subnav .wrap>a:first-child{margin-left:auto}.subnav .wrap>a:last-child{margin-right:auto}
+.subnav .wrap{max-width:calc(82rem + 48px);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%)}
+@media (min-width:1800px){header .wrap.hdr,.subnav .wrap{max-width:1760px}}
+a.cite{font-size:max(.75em,11px)}
+/* money-flow figure between tablet and laptop widths */
+@media (min-width:861px) and (max-width:1100px){.mflow{grid-template-columns:minmax(0,1fr) 150px 170px 150px minmax(0,1fr)}.mnode.core{width:164px;height:164px}.mnode.core b{font-size:21px}.marrows{padding:0 10px}.ma span{font-size:12px}}
+/* revenue bar on the narrowest phones: one row per part */
+@media (max-width:400px){.sbar{flex-direction:column;border-radius:12px}.sbar span{width:auto!important;display:flex;justify-content:space-between;align-items:baseline;gap:8px}.sbar span b{display:inline}}
+/* header between tablet and laptop widths: short menu labels so it stays on one row */
+.srch-btn{white-space:nowrap}
+@media (min-width:901px) and (max-width:1199px){.menu .lg,.nav .lg{display:none!important}.menu .sm,.nav .sm{display:inline!important}.srch-btn kbd{display:none!important}}
+/* short screens (phones held sideways): the header scrolls away so the page keeps its height */
+@media (max-height:500px){header{position:relative!important;top:auto!important}html{scroll-padding-top:1rem!important}}
 </style>
 </head>
 <body>
@@ -1147,7 +1159,7 @@ s.was{color:var(--muted);font-weight:500;text-decoration-thickness:2px;margin-ri
   /* highlight current section in the on-page nav */
   var links=[].slice.call(document.querySelectorAll('.subnav a'));
   if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id);});}});},{rootMargin:'-45% 0px -50% 0px'});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){var on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on){var w=a.parentNode;if(w.scrollWidth>w.clientWidth+1){var ra=a.getBoundingClientRect(),rw=w.getBoundingClientRect();var x=w.scrollLeft+(ra.left-rw.left)-(w.clientWidth-ra.width)/2;try{w.scrollTo({left:x,behavior:'smooth'});}catch(_){w.scrollLeft=x;}}}});}});},{rootMargin:'-45% 0px -50% 0px'});
     links.forEach(function(a){var t=document.querySelector(a.getAttribute('href'));if(t)io.observe(t);});
   }
 })();
