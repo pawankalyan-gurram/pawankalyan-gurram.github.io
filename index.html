@@ -555,6 +555,20 @@ strong.hl{font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--rx
 @media (max-width:960px){.glance,.silo,.connect{grid-template-columns:1fr 1fr}.why3{grid-template-columns:1fr}}
 @media (max-width:620px){.glance,.silo,.connect,.wins.costs{grid-template-columns:1fr}.pbars li{grid-template-columns:1fr;gap:6px}.sbar span{font-size:12px;padding:10px 6px}.sbar b{font-size:12px}}
 </style>
+<style id="wide-css">
+/* Large screens, 15 Dec 2026: two widths only (1100px for figures and cards, 760px for reading text), everything centred */
+html body .glance,html body .silo,html body .connect,html body .pbars,html body .msplit,html body .abha,html body .worked3,html body .sizes,html body .nowgrid,html body .stand,html body .wins,html body .ladder,html body .hubfig,html body .gantt,html body .founder,html body .mkt{max-width:1100px}
+#pbars-cap,#split-cap,#gantt-cap{text-align:center}
+.silo{display:flex;flex-wrap:wrap;justify-content:center}
+.silo li{flex:0 0 calc((100% - 42px)/4);box-sizing:border-box}
+@media (max-width:960px){.silo li{flex-basis:calc((100% - 14px)/2)}}
+@media (max-width:620px){.silo li{flex-basis:100%}}
+@media (max-width:900px){.tests{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:420px){.tests{grid-template-columns:1fr}}
+@media (min-width:1800px){header .wrap.hdr,.subnav .wrap{max-width:1760px}}
+@media screen and (min-width:1900px){html{zoom:1.1}}
+@media screen and (min-width:2300px){html{zoom:1.2}}
+@media screen and (min-width:3200px){html{zoom:1.6}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
