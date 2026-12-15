@@ -2,7 +2,7 @@
    Opens with the Search button, "/" or Ctrl/Cmd+K. The index loads only when search is first opened. */
 (function () {
   'use strict';
-  var INDEX_URL = '/assets/search-index.json?v=1215x';
+  var INDEX_URL = '/assets/search-index.json?v=1215h2';
   var docs = null, loading = null, df = {}, N = 0, avgLen = {};
 
   /* Words investors and doctors use, mapped to the words the site uses. Each group is searched together. */
@@ -72,7 +72,7 @@
     'ai': ['/1heath-models-data.html', '/1heath-ai-costs.html'], 'safety': ['/1heath-clinical-validation.html', '/1heath-clinical-governance.html'],
     'pharmacy': ['/1heath-pharmacy-app.html', '/1heath-pharmacy-money.html'], 'stock': ['/1heath-pharmacy-app.html', '/1heath-supply.html'],
     'stockist': ['/1heath-supply.html', '/1heath-transaction-model.html'], 'makers': ['/1heath-small-pharma.html'], 'credit': ['/1heath-clinic-credit.html'],
-    'payments': ['/1heath-integrations.html', '/1heath-supply.html'], 'whatsapp': ['/1heath-integrations.html', '/1heath-patient-app.html'],
+    'payments': ['/1heath-integrations.html', '/1heath-supply.html'], 'whatsapp': ['/1heath-integrations.html', '/1heath-health-app.html'],
     'devices': ['/1heath-integrations.html'], 'labs': ['/1heath-labs.html'], 'ayurveda': ['/1heath-medicine-systems.html', '/traditional-medicine.html'],
     'insurance': ['/guide-ayushman-card.html', '/india-health-insurance.html'], 'offline': ['/1heath-architecture.html', '/1heath-platforms.html'],
     'phone': ['/1heath-platforms.html', '/1heath-devices.html'], 'ai costs': ['/1heath-ai-costs.html'], 'blood': ['/guide-blood-bank.html'],
@@ -83,7 +83,7 @@
     'burn': ['/1heath-finance.html', '/1heath-business.html'], 'kickback': ['/1heath-business.html', '/1heath-legal.html'],
     'e-sushrut': ['/1heath-compare.html'], 'validation': ['/1heath-clinical-validation.html', '/1heath-pilot.html'],
     'launch price': ['/1heath-pricing.html', '/1heath-business.html'],
-    'pcd': ['/1heath-small-pharma.html'], 'phr': ['/1heath-patient-app.html', '/1heath-abdm.html'], 'personal health record': ['/1heath-patient-app.html'], 'pharma companies': ['/1heath-small-pharma.html', '/india-pharma-industry.html'],
+    'pcd': ['/1heath-small-pharma.html'], 'phr': ['/1heath-health-app.html', '/1heath-abdm.html'], 'patient app': ['/1heath-health-app.html'], 'health app': ['/1heath-health-app.html'], 'personal health record': ['/1heath-health-app.html'], 'pharma companies': ['/1heath-small-pharma.html', '/india-pharma-industry.html'],
     'msme': ['/1heath-small-pharma.html'], 'pharma market': ['/1heath-small-pharma.html', '/india-pharma-industry.html']
   };
   var SYN = {};

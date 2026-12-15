@@ -585,7 +585,7 @@ strong.hl{font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--rx
     <p class="sysline">One AI health platform for every system of medicine</p>
     <ul class="systems" aria-label="Systems of medicine 1Heath is built for"><li>Allopathy</li><li>Ayurveda</li><li>Homeopathy</li></ul>
     <p class="lede">Indian clinics run on paper, WhatsApp and separate software, so the patient's history is lost and every job is done twice. <strong class="hl">1Heath is building one signed record for the whole clinic</strong>: the doctor talks as usual, AI drafts the note and prescription, fixed rules check it, the doctor reviews and signs, and the desk, pharmacy and medicine orders will run from that record.</p>
-    <p class="stand"><b>Where it stands:</b> a prototype of the Doctor app runs on Android with fictional patients. It is not production-ready and has not been used with real patients. The Desk, Pharmacy and Patient apps are designed, not yet built. We are raising a first round to build all four apps and run a clinic pilot.</p>
+    <p class="stand"><b>Where it stands:</b> a prototype of the Doctor app runs on Android with fictional patients. It is not production-ready and has not been used with real patients. The Desk, Pharmacy and Health apps are designed, not yet built. We are raising a first round to build all four apps and run a clinic pilot.</p>
     <div class="btns">
       <a class="btn primary" href="#problem">Start with the problem</a>
       <a class="btn" href="/1heath-app.html">See the prototype</a>
@@ -854,7 +854,7 @@ strong.hl{font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--rx
       </ul></div>
       <div><h3>What does not exist yet</h3><ul>
         <li>A production app: the prototype runs only demo consultations with fictional patients.</li>
-        <li>The Desk, Pharmacy and Patient apps, and the medicine ordering with partner stockists.</li>
+        <li>The Desk, Pharmacy and Health apps, and the medicine ordering with partner stockists.</li>
         <li>Approvals: ethics committee, CDSCO, ABDM certification and drug licences.</li>
         <li>Paying customers or a clinic pilot.</li>
       </ul></div>
@@ -1116,7 +1116,7 @@ s.was{color:var(--muted);font-weight:500;text-decoration-thickness:2px;margin-ri
   /* questions by team: from the investor questions page */
   var F='/1heath-investor-faq.html';
   var T={
-    'Technical':{a:'#technical-h',q:[['What exists today?','A prototype of the Doctor app on Android that anyone can install as a demo with made-up patients: speak, check, sign and a PDF prescription. It is not production-ready. The Desk, Pharmacy and Patient apps and the booking page are designed, 112 screens you can click through, but not built.'],['How do you stop the AI from inventing things?','Every line of the draft is checked against what was actually said, the medicine catalogue and the patient\u2019s record. A prescription line comes only from the doctor\u2019s own words, and anything uncertain comes to the doctor as a choice.'],['What does the AI cost per visit?','About ₹1 to ₹1.74 for a typical 2-minute visit today, falling to about ₹0.06 to ₹0.35 as speech moves to our own model and the note is written on the doctor\u2019s phone.']]},
+    'Technical':{a:'#technical-h',q:[['What exists today?','A prototype of the Doctor app on Android that anyone can install as a demo with made-up patients: speak, check, sign and a PDF prescription. It is not production-ready. The Desk, Pharmacy and Health apps and the booking page are designed, 112 screens you can click through, but not built.'],['How do you stop the AI from inventing things?','Every line of the draft is checked against what was actually said, the medicine catalogue and the patient\u2019s record. A prescription line comes only from the doctor\u2019s own words, and anything uncertain comes to the doctor as a choice.'],['What does the AI cost per visit?','About ₹1 to ₹1.74 for a typical 2-minute visit today, falling to about ₹0.06 to ₹0.35 as speech moves to our own model and the note is written on the doctor\u2019s phone.']]},
     'Clinical':{a:'#clinical-h',q:[['How is it made safe for patients?','Before release: ethics committee approval, registration on the Clinical Trials Registry of India, the CDSCO route for medical device software, and real consultations with consenting patients, each note checked by an independent doctor.'],['What does the doctor still decide?','Everything clinical. 1Heath writes and checks what was said and flags clashes with the record; the doctor diagnoses, prescribes and signs.'],['Which languages work?','The doctor can speak English, Hindi, Telugu or a mix in one sentence; the speech service behind 1Heath covers English and 22 Indian languages, and each new language is tested before it goes to clinics.']]},
     'Business':{a:'#commercial-h',q:[['Who pays, and for what?','The doctor who owns a clinic with its own pharmacy pays a flat membership, ₹499 a month at launch (standard ₹999); the clinic buys its medicines at better discounts, and the scribe, record and checks come included. Partner stockists and small makers pay a fee on each order.'],['Will doctors pay?','We expect so when their clinic benefits, and the pilot tests it. In early conversations, doctors said they would pay a membership that gets their clinic pharmacy lower buying prices; none has paid yet. In the founder\'s model, a clinic buying ₹90,000 a month would save about ₹4,500 if prices are 5% lower.'],['How is prescribing kept separate from selling?','By design. The Doctor app never shows prices, brands or margins, stock never shapes a prescription, and no doctor is ever paid for sales.']]},
     'Finance':{a:'#finance-h',q:[['Is it profitable, and when?','We show it by size, so it can be read at any growth pace. With our own speech model, what is left after running costs is about ₹19 to ₹22 crore a year at 10,000 doctors and ₹198 to ₹226 crore at 1 lakh doctors, before the core team. On stockist fees and memberships alone, the company\u2019s full costs are covered at about 6,800 to 11,100 doctors with our own speech model; maker and lab fees, if a legal opinion clears them, bring that to about 2,200 to 2,600.'],['Which numbers move the result most?','The AI cost per visit, order volume and the maker service fee. The membership price moves it little.'],['Can we check the model ourselves?','Yes. The full model is a short Python file you can run.']]},
@@ -1138,6 +1138,6 @@ s.was{color:var(--muted);font-weight:500;text-decoration-thickness:2px;margin-ri
   }
 })();
 </script>
-<script src="/assets/search.js?v=1215x" defer></script>
+<script src="/assets/search.js?v=1215h2" defer></script>
 </body>
 </html>

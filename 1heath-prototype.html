@@ -5860,7 +5860,7 @@ class Component extends DCLogic{
     this.sec('SHARE'),
     this.rows([{icon:I.doc,iconTone:'plain',title:'Print A5',sub:'Sends to the clinic printer',chevron:1},
      {icon:I.phone,iconTone:'ok',title:'Send on WhatsApp',sub:'To +91 90000 00025',chevron:1},
-     {icon:I.patients,iconTone:'ok',title:'1Heath patient app',sub:'Already delivered',chevron:1}])],
+     {icon:I.patients,iconTone:'ok',title:'1Heath Health app',sub:'Already delivered',chevron:1}])],
     cta:{label:'Next patient',onClick:G('d1')}};}
    return{bar:{back:1,title:'Review & sign',sub:'Nothing is filed until you sign',
     actions:[{icon:I.print,onClick:()=>this.setState({snack:{text:'Prescription sent to the clinic printer'}})}]},blocks:[
@@ -5973,7 +5973,7 @@ class Component extends DCLogic{
    this.sec('WHEN TO RETURN'),
    this.kv([{l:'After 3 days, or sooner if worse'}]),
    {t:'banner',tone:'red',title:'Go to hospital immediately if:',body:'Bleeding from gums/nose, severe stomach pain, black stools, unable to keep water down.',fg:'#B3261E'},
-   this.rows([{icon:I.doc,iconTone:'plain',title:'Print A5',chevron:1},{icon:I.phone,iconTone:'ok',title:'Send on WhatsApp',chevron:1},{icon:I.patients,iconTone:'ok',title:'1Heath patient app',chevron:1}])]};}
+   this.rows([{icon:I.doc,iconTone:'plain',title:'Print A5',chevron:1},{icon:I.phone,iconTone:'ok',title:'Send on WhatsApp',chevron:1},{icon:I.patients,iconTone:'ok',title:'1Heath Health app',chevron:1}])]};}
 
   case 'cxhistdrawer':{
    const rf=s.histFilter,rm=s.histRemoved;
