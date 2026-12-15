@@ -2,7 +2,7 @@
    Opens with the Search button, "/" or Ctrl/Cmd+K. The index loads only when search is first opened. */
 (function () {
   'use strict';
-  var INDEX_URL = '/assets/search-index.json?v=1215s';
+  var INDEX_URL = '/assets/search-index.json?v=1215x';
   var docs = null, loading = null, df = {}, N = 0, avgLen = {};
 
   /* Words investors and doctors use, mapped to the words the site uses. Each group is searched together. */
