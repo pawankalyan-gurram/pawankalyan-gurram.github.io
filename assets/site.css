@@ -794,3 +794,6 @@ a.cite{font-size:max(.75em,11px)!important}
 @media (min-width:64rem){.docs>.docs-main{padding-left:3rem!important;padding-right:max(3rem,env(safe-area-inset-right,0px))!important}}
 @media (min-width:80rem){.docs>.docs-main{padding-left:3.5rem!important;padding-right:3.5rem!important}}
 @media print{details>*{display:block!important}strong.hl{padding:0!important;margin:0!important}}
+/* an odd last fact fills the row instead of leaving an empty grey cell */
+.facts:not(.three)>.fact:last-child:nth-child(odd){grid-column:1/-1}
+
