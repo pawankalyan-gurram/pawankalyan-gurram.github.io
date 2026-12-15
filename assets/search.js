@@ -83,7 +83,7 @@
     'burn': ['/1heath-finance.html', '/1heath-business.html'], 'kickback': ['/1heath-business.html', '/1heath-legal.html'],
     'e-sushrut': ['/1heath-compare.html'], 'validation': ['/1heath-clinical-validation.html', '/1heath-pilot.html'],
     'launch price': ['/1heath-pricing.html', '/1heath-business.html'],
-    'pcd': ['/1heath-small-pharma.html'], 'pharma companies': ['/1heath-small-pharma.html', '/india-pharma-industry.html'],
+    'pcd': ['/1heath-small-pharma.html'], 'phr': ['/1heath-patient-app.html', '/1heath-abdm.html'], 'personal health record': ['/1heath-patient-app.html'], 'pharma companies': ['/1heath-small-pharma.html', '/india-pharma-industry.html'],
     'msme': ['/1heath-small-pharma.html'], 'pharma market': ['/1heath-small-pharma.html', '/india-pharma-industry.html']
   };
   var SYN = {};
