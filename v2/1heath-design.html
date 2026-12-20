@@ -1,1 +1,89 @@
-<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><title>Moved to pawankalyan.dev</title><meta name="robots" content="noindex"><link rel="canonical" href="https://pawankalyan.dev/1heath-design"><script>location.replace("/1heath-design.html"+location.search+location.hash)</script><meta http-equiv="refresh" content="0; url=/1heath-design.html"></head><body><p>This page is now at <a href="/1heath-design.html">pawankalyan.dev/1heath-design</a>.</p></body></html>
+<!DOCTYPE html>
+<html lang="en-IN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Four Apps, One Record: The Product Design · 1Heath</title><meta content="Keep the patient identity, draft status and unsaved edits on screen. Test a queue interruption before assuming a polished demo is usable during clinic hours." name="description"/><link href="https://pawankalyan.dev/v2/1heath-design.html" rel="canonical"/><link href="./style.css?v=4" rel="stylesheet"/><script defer="" src="./app.js?v=4"></script></head><body class="reader"><a class="skip" href="#main">Skip to content</a><header><nav><a class="brand" href="./#main"><svg aria-hidden="true" height="32" viewbox="0 0 32 32" width="32"><rect fill="#174fdc" height="32" rx="10" width="32"></rect><path d="M16 6v20M6 16h20" stroke="white" stroke-width="5"></path><circle cx="24" cy="8" fill="#69e6c0" r="4"></circle></svg>1Heath</a>
+<a class="library" href="./library.html">Library</a><div class="links"><a href="./#problem">Problem</a><a href="./#product">Product</a><a href="./#trust">Safety</a><a href="./#business">Business</a><a href="./#plan">Pilot</a></div>
+<button aria-haspopup="dialog" aria-label="Search all chapters" id="lookup"><svg fill="none" height="19" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="19"><circle cx="10" cy="10" r="7"></circle><path d="M15 15l7 7"></path></svg><span>Search</span><kbd>⌘ K</kbd></button><a class="btn" href="./#contact">Get in touch</a></nav><div id="progress"></div></header><main id="main"><div class="frame"><div class="crumb"><a href="./library.html">Library</a>　/　<a href="./library.html#group2">Product design</a>　/　13 of 96</div><div class="layout"><aside><details open=""><summary>On this page</summary><div><a href="#evidence-check">Prototype check</a><a href="#prototype-h">Open the Prototype</a><a href="#principles-h">Design Principles</a><a href="#apps-h">The Four Apps</a><a href="#flows-h">What Crosses Between Apps, and What Never Does</a><a href="#review-h">The Review Screen, in Detail</a><a href="#pdf-h">The Prescription PDF</a></div></details><a href="./library.html#group2">More in this topic →</a></aside><div class="copy"><div class="intro"><small>Prototype &amp; proposed workflows · 5 min read</small><h1>Four Apps, One Record: The Product Design</h1><p class="lead">Keep the patient identity, draft status and unsaved edits on screen. Test a queue interruption before assuming a polished demo is usable during clinic hours.</p><ol class="route"><li>Patient context</li><li>Draft</li><li>Clinician approval</li></ol></div><div class="examined" id="evidence-check"><small>Prototype check · 20 December 2026</small><h2>What was demonstrated</h2><p>The simulator exposes phone and tablet controls. A width selector does not establish accessibility at 200% text size or usability in a clinic. Those claims require device and user tests.</p><div><a href="./1heath-prototype.html#interactive">Open the simulator ↗</a></div></div><p class="boundary">The revenue, rollout and clinical performance figures that follow are scenarios or founder reports unless a specific external source is identified. <a href="./evidence.html#scope">Review limits</a></p><details id="short"><summary>Chapter summary</summary><div class="tldr"><ul>
+<li>Four apps and a public booking page on one record: Doctor, Desk, Patient and Pharmacy.</li>
+<li>Each app sees only what its user needs; <strong class="hl">clinical notes never reach the desk or the pharmacy</strong>.</li>
+<li>The interactive design prototype shows the screens and flows of all four apps; all names and numbers in it are fictional. Only the Doctor app is built so far, as a prototype.</li>
+</ul></div></details>
+<section aria-labelledby="prototype-h" id="prototype">
+<h2 id="prototype-h">Open the Prototype</h2>
+<div class="feature">
+<div class="tags"><span class="tag wip">Design Prototype</span><span class="tag">Phone and Tablet</span><span class="tag">Fictional Data</span></div>
+<p>The simulator presents the proposed four apps at widths of 393 and 430 points (iPhone), 412 dp (Android) and 834 points (iPad). Pick an app and a screen from the panel on the left. It works best on a laptop or tablet.</p>
+<p><a href="./1heath-prototype.html"><b>Open the interactive prototype →</b></a></p>
+<p class="muted small">It loads its interface library from a public CDN, so it needs an internet connection.</p>
+</div>
+</section>
+<section aria-labelledby="principles-h" id="principles">
+<h2 id="principles-h">Design Principles</h2>
+<ul class="principles">
+<li><span>1</span><p><b>The doctor's attention is the scarcest resource.</b> Every screen is judged by how few seconds and taps it costs in a two-minute visit.</p></li>
+<li><span>2</span><p><b>Show what needs the doctor, hide what does not.</b> Verified lines are quiet; only decisions stand out.</p></li>
+<li><span>3</span><p><b>One way to do each thing.</b> One edit button per section; no duplicated controls or hidden second paths.</p></li>
+<li><span>4</span><p><b>The doctor's words are always visible.</b> Every prescription line shows what was said beside what the app understood.</p></li>
+<li><span>5</span><p><b>Nothing is chosen for the doctor.</b> Uncertain names, strengths and durations appear as one-tap choices; none is pre-selected.</p></li>
+<li><span>6</span><p><b>Familiar and readable.</b> Material-style components any Android user knows; targeting layouts that remain usable at 200% text size and on tablets; Indian languages first.</p></li>
+</ul>
+</section>
+<section aria-labelledby="apps-h" id="apps">
+<h2 id="apps-h">The Four Apps</h2>
+<p>Only the Doctor app exists today, as a prototype on an Android phone (<a href="./1heath-app.html">install the demo</a>). The Desk, Pharmacy and Health apps and the booking page are designed and exist only in the prototype. Every feature of each app, with who it helps and when it comes, is on <a href="./1heath-apps.html">The Four Apps, Feature by Feature</a>.</p>
+<div aria-label="Data table, scroll horizontally for more columns" class="table-wrap" role="region" tabindex="0"><table class="stack">
+<thead><tr><th scope="col">App</th><th scope="col">Who uses it</th><th scope="col">Main screens</th></tr></thead>
+<tbody>
+<tr><td>Doctor</td><td data-label="Who">Doctors</td><td data-label="Screens">OPD queue, patient context, live consultation, review and sign, signed record, patient copy, practice view</td></tr>
+<tr><td>Desk</td><td data-label="Who">Receptionist or nurse</td><td data-label="Screens">Queue and tokens, registration and ABHA link (the Aadhaar number is never stored), consent, vitals, payment</td></tr>
+<tr><td>Patient and family</td><td data-label="Who">Patients and relatives</td><td data-label="Screens">Visits explained simply, medicines and reminders, results, who opened my record, emergency card, family</td></tr>
+<tr><td>Pharmacy</td><td data-label="Who">Pharmacy counter</td><td data-label="Screens">Signed prescriptions, dispense against stock, substitution requests, stock and purchases</td></tr>
+<tr><td>Booking page</td><td data-label="Who">Anyone</td><td data-label="Screens">A public page per doctor to book a token</td></tr>
+</tbody>
+</table></div>
+</section>
+<section aria-labelledby="flows-h" id="flows">
+<h2 id="flows-h">What Crosses Between Apps, and What Never Does</h2>
+<p>The design starts from a privacy rule: each app sees only what its user needs.</p>
+<div aria-label="Data table, scroll horizontally for more columns" class="table-wrap" role="region" tabindex="0"><table class="stack">
+<thead><tr><th scope="col">From → to</th><th scope="col">What crosses</th></tr></thead>
+<tbody>
+<tr><td>Desk → Doctor</td><td data-label="Crosses">Token, arrival time, vitals, consent. Never a note.</td></tr>
+<tr><td>Doctor → Desk</td><td data-label="Crosses">Queue position and session state only</td></tr>
+<tr><td>Doctor → Pharmacy</td><td data-label="Crosses">The signed prescription: the patient's name and age, drug, dose, duration, prescriber, and any allergy flag on a line</td></tr>
+<tr><td>Pharmacy → Doctor</td><td data-label="Crosses">A request to amend a prescription, answered by the doctor with a new signed one; what was dispensed. Stock is never shown while the doctor decides</td></tr>
+<tr><td>Doctor ↔ Patient</td><td data-label="Crosses">The consented record, signed notes and the patient's copy</td></tr>
+<tr><td>Booking → Desk</td><td data-label="Crosses">The booked token, which joins the same queue</td></tr>
+</tbody>
+</table></div>
+<ul class="principles">
+<li><span>✕</span><p>Clinical notes never reach the desk or the pharmacy. A patient's history is seen only by the treating doctor and the patient; the desk and the pharmacy see only today's task.</p></li>
+<li><span>✕</span><p>The pharmacy sees the prescription, never the consultation.</p></li>
+<li><span>✕</span><p>A clinic administrator manages the clinic and never reads a record.</p></li>
+</ul>
+<p class="callout warn">Where the prototype and the current build differ, the build wins. For example, the prototype imagines the note never leaving the doctor's phone; the current build drafts the note with an India-hosted cloud model and verifies it on the phone, as described on the <a href="./1heath-architecture.html">architecture page</a>.</p>
+</section>
+<section aria-labelledby="review-h" id="review">
+<h2 id="review-h">The Review Screen, in Detail</h2>
+<figure class="fig">
+<div class="rx"><p class="prior">Fictional interface example. Do not use for treatment or dispensing.</p>
+<div class="rx-head"><span class="label">Review before signing</span><span class="label">2 lines need you</span></div>
+<div class="rx-line"><span aria-hidden="true" class="rx-sym">Rx</span><div><div class="rx-brand">Tab. Dolo 650</div><div class="rx-generic">PARACETAMOL 650 mg</div><div class="rx-dose">1-0-1 · after food · 3 days · Total 6 tablets</div><div class="rx-pt" lang="te">ఉదయం 1, రాత్రి 1 · భోజనం తర్వాత · 3 రోజులు</div><div class="rx-said">Said: "Dolo six-fifty morning evening food tharvatha, three days"</div></div><span class="state ok">Verified</span></div>
+<div class="rx-line"><span aria-hidden="true" class="rx-sym">Rx</span><div><div class="rx-brand">Tab. Pan</div><div class="rx-generic">PANTOPRAZOLE · strength not said</div><div class="rx-dose">1-0-0 · before food · 5 days</div><div class="rx-said">Said: "Pan, one before breakfast, five days"</div><div aria-label="Strength choices" class="chips"><span class="chip">Pan 20</span><span class="chip">Pan 40</span></div></div><span class="state amber">Confirm Strength</span></div>
+<div class="rx-line"><span aria-hidden="true" class="rx-sym">Rx</span><div><div class="rx-brand">Cap. Mox 500</div><div class="rx-generic">AMOXYCILLIN 500 mg</div><div class="rx-dose">Recorded allergy: penicillin. Amoxycillin is a penicillin.</div><div class="rx-said">Said: "Mox five hundred, three times a day"</div></div><span class="state block">Cannot Sign</span></div>
+</div>
+<figcaption><b>Figure 1.</b> Each line: brand as said, generic in capitals, dosing grid, food timing, duration, total quantity, an instruction in the patient's language, and the doctor's own words. Slide to sign stays disabled while anything blocks, and says how many lines remain.</figcaption>
+</figure>
+<h3>Rules the Screens Follow</h3>
+<ul class="plain">
+<li>A food timing that came from the catalogue, not from speech, is shown in grey as a default the doctor can change.</li>
+<li>A missing duration shows one-tap choices: 3 days, 5 days, 7 days, 1 month, continue.</li>
+<li>An uncertain name shows up to three candidates with their composition; look-alike pairs always appear together.</li>
+<li>A when-needed medicine without a condition shows: if fever, if pain, if needed.</li>
+<li>Status colours mean the same thing in every app: green verified, amber confirm, red cannot sign.</li>
+</ul>
+</section>
+<section aria-labelledby="pdf-h" id="pdf">
+<h2 id="pdf-h">The Prescription PDF</h2>
+<p>Designed to look like a real Indian prescription. It carries what the rules ask for: the doctor's name, recognised qualifications and registration number; the patient's name, age, sex and address; the date; each medicine's name, strength, dose and total quantity; and the signature. It adds fields for safety: weight for children, allergies shown prominently, vitals, complaints and diagnosis, the generic name in capitals, dosing in words, food timing, duration, a line in the patient's language, advice and the follow-up date. Four sample sheets are designed: adult, child, Ayurveda and homeopathy, and each is checked against its own system's rules before use.</p>
+<p>It is not printed by default. At launch, the signed prescription reaches the pharmacy through the Pharmacy app, and the patient through the Health app or a WhatsApp link. The Doctor app prototype already makes the PDF; sending is designed and comes with the Pharmacy and Health apps.</p>
+</section>
+<div class="turn"><div><small>Previous</small><a href="./1heath-solution.html">Visit workflow</a></div><div><small>Next</small><a href="./1heath-medicine-systems.html">Medication history</a></div></div></div></div></div></main><footer class="foot"><a href="./">1Heath overview</a><a href="./library.html">All chapters</a><a href="#main">Back to top ↑</a></footer><dialog aria-label="Search 1Heath"><div class="searchrow"><input aria-label="Search all 96 chapters" autocomplete="off" id="query" placeholder="Search 1Heath…" type="text"/><button id="close">Close ×</button></div><div class="hint">↑ ↓ Move　 Enter Open　 Esc Close</div><div id="matches"></div><div class="sr" id="announcer" role="status"></div></dialog></body></html>
