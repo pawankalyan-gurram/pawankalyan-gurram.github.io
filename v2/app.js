@@ -44,7 +44,7 @@ function loadIndex(){
   if(loading||catalog.length)return;
   failed=false;loading=true;
   const s=document.createElement('script');
-  s.src='./search-data.js?v=3';
+  s.src='./search-data.js?v=4';
   s.onload=()=>{
     catalog=window.catalog.map(([url,label,title,body])=>({url,label,title,body,key:clean(label+' '+title),text:clean(body)}));
     loading=false;if(dialog.open)render();

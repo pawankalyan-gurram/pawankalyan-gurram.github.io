@@ -219,3 +219,14 @@ h2,.source,summary,details p{overflow-wrap:anywhere}
 @media(min-width:851px) and (max-width:1100px){.copy .route{grid-template-columns:repeat(3,1fr)}.copy .route:has(li:nth-child(4)){grid-template-columns:repeat(4,1fr);gap:19px}.copy .route li{padding:12px 6px;font-size:14px}.copy .route li+li:before{left:-20px}}
 @media(max-width:420px){.reader .frame{width:89%}.reader h1{font-size:34px}.copy h2{font-size:27px}.reader .lead{font-size:18px}.copy td{font-size:15px}}
 @media print{header,.skip,aside,.foot,.turn,.further,.crumb{display:none!important}.layout,.shelf{display:block}.reader .frame{width:100%;padding:0}.reader h1{font-size:30pt}.reader h2{break-after:avoid;font-size:19pt}.copy .table-wrap{overflow:visible}.copy td,.copy th{min-width:0!important;font-size:9pt;padding:4px}.copy tr,.copy figure{break-inside:avoid}}
+
+.copy .examined{background:#ecf8f6;padding:22px 26px;border-radius:15px;margin:24px 0 16px}
+.copy .examined small{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:#006859}
+.copy .examined h2{margin:8px 0 12px;font-size:25px;line-height:1.25;letter-spacing:-.025em}
+.copy .examined p{font-size:17px;margin-bottom:14px}
+.examined div{display:flex;flex-wrap:wrap;gap:8px 18px}.examined a{font-size:15px;font-weight:600}
+.copy .boundary{font-size:15px;line-height:1.6;color:var(--muted);margin:0 0 30px}
+.copy .refs .source-state{display:block;color:#715118;font-size:13px;letter-spacing:normal;text-transform:none;font-weight:500;margin-top:4px}
+.evidence-type{color:#755209;font-size:15px;font-weight:600}
+.copy .examined:target{background:#def6f1}
+@media(max-width:550px){.copy .examined{padding:17px}.copy .examined h2{font-size:22px}.copy .examined p{font-size:16px}}
