@@ -1,1 +1,134 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><title>1Heath</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=./#architecture"><a href="./#architecture">Continue to 1Heath</a></html>
+<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Architecture: The High-Level Design · 1Heath</title><meta name="description" content="Keep an explicit pending state, a stable visit ID and a reconciliation log. Test a retry after the server saved a note but the phone never received confirmation."><link rel="canonical" href="https://pawankalyan.dev/v2/1heath-architecture.html"><link rel="stylesheet" href="./style.css?v=3"><script defer src="./app.js?v=3"></script></head><body class="reader"><a class="skip" href="#main">Skip to content</a><header><nav><a class="brand" href="./#main"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#174fdc"/><path stroke="white" stroke-width="5" d="M16 6v20M6 16h20"/><circle cx="24" cy="8" r="4" fill="#69e6c0"/></svg>1Heath</a>
+<a class="library" href="./library.html">Library</a><div class="links"><a href="./#problem">Problem</a><a href="./#product">Product</a><a href="./#trust">Safety</a><a href="./#business">Business</a><a href="./#plan">Pilot</a></div>
+<button id="lookup" aria-haspopup="dialog" aria-label="Search all chapters"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><span>Search</span><kbd>⌘ K</kbd></button><a class="btn" href="./#contact">Get in touch</a></nav><div id="progress"></div></header><main id="main"><div class="frame"><div class="crumb"><a href="./library.html">Library</a>　/　<a href="./library.html#group5">Technology and AI</a>　/　37 of 96</div><div class="layout"><aside><details open><summary>On this page</summary><div><a href="#hld-h">High-Level Design</a><a href="#flow-h">One Consultation, End to End</a><a href="#cost-h">Cost and Connectivity</a><a href="#ai-cost-h">How the AI Cost per Visit Can Fall Below ₹1</a><a href="#stack-h">Technology Stack</a><a href="#engineering-h">How It Is Built and Tested</a><a href="#blueprint-h">The Low-Level Design</a><a href="#sources-h">Sources</a></div></details><a href="./library.html#group5">More in this topic →</a></aside><div class="copy"><div class="intro"><small>Prototype &amp; proposed workflows · 10 min read · 11 references</small><h1>Architecture: The High-Level Design</h1><p class="lead">Keep an explicit pending state, a stable visit ID and a reconciliation log. Test a retry after the server saved a note but the phone never received confirmation.</p><ol class="route"><li>Device queue</li><li>Clinic service</li><li>Versioned record</li></ol><p class="fine">Product capabilities describe intended use unless explicitly demonstrated with fictional data. <a href="./evidence.html">How to read the figures</a></p></div><div class="review" id="chapter-review"><h2>What happens when the network drops?</h2><div class="context"><h3>Two minutes of speech</h3><p>At ₹0.49 per minute, one pass costs ₹0.98. Add an assumed ₹0.15 for drafting to reach ₹1.13. Repeating 62% of the audio raises that to ₹1.74. At ₹0.41 on Growth, one pass and drafting cost ₹0.97, before applicable taxes and plan costs. Sarvam lists ₹9,999 a month for Pro and ₹49,999 for Growth. Confirm usable credits before forecasting costs. Allocating a ₹49,999 commitment across 100 doctors is about ₹500 each. Count the subscription and uncovered usage once. <a href="https://docs.sarvam.ai/api/getting-started/pricing">Sarvam rate card ↗</a></p></div></div><details id="short"><summary>Chapter summary</summary><div class="tldr"><ul>
+<li>Four layers: apps, an on-phone engine and encrypted vault, an AI gateway, and a shared-record server designed to link with ABDM. The Doctor app, engine, vault and gateway run in the prototype; the server is designed.</li>
+<li>In production, <strong class="hl">the note is drafted on the doctor's phone</strong> by 1Heath's own model, an open-source model fine-tuned for our clinical use cases, and checked there. The prototype drafts on a server model, Sarvam-105B, through our gateway, and checks on the phone.</li>
+<li>Nothing reaches the signed record without passing the rules, and <strong class="hl">a signed record never changes</strong>.</li>
+</ul></div></details>
+<section aria-labelledby="hld-h" id="hld">
+<h2 id="hld-h">High-Level Design</h2>
+<figure class="fig">
+<div class="layers">
+<div class="layer"><div class="lname">Apps</div><div class="boxes">
+<div class="box key"><b>Doctor app</b> <span>Listen, review, sign, PDF · prototype</span></div>
+<div class="box plan"><b>Desk app</b> <span>Register, consent, vitals</span></div>
+<div class="box plan"><b>Pharmacy app</b> <span>Dispense what was signed</span></div>
+<div class="box plan"><b>Health app</b> <span>Record, reminders, emergency card</span></div>
+</div></div>
+<div aria-hidden="true" class="down">↓ ↑</div>
+<div class="layer"><div class="lname">On the phone</div><div class="boxes">
+<div class="box"><b>Audio pipeline</b><span>16 kHz capture, voice activity detection, chunks of up to ~10 s</span></div>
+<div class="box key"><b>Rules engine</b> <span>Name matching, verification, safety checks, note assembly</span></div>
+<div class="box plan"><b>Note model</b> <span>1Heath's own model, fine-tuned from an open-source model; drafts the note in production</span></div>
+<div class="box"><b>Encrypted vault</b> <span>Consultations, signed records, catalogue</span></div>
+</div></div>
+<div aria-hidden="true" class="down">↓ ↑ HTTPS</div>
+<div class="layer"><div class="lname">Gateway</div><div class="boxes">
+<div class="box"><b>AI gateway</b> <span>Holds all service keys, routes speech (and drafting in the prototype), meters usage, enforces limits</span></div>
+</div></div>
+<div aria-hidden="true" class="down">↓ ↑</div>
+<div class="layer"><div class="lname">AI services</div><div class="boxes">
+<div class="box"><b>Speech to text</b> <span>Translate and code-mixed modes; our contract must switch off transfer abroad and training</span></div>
+<div class="box"><b>Drafting model, prototype only</b> <span>Sarvam-105B; in production the note is drafted on the phone</span></div>
+</div></div>
+<div aria-hidden="true" class="down">· · ·</div>
+<div class="layer"><div class="lname">Designed server</div><div class="boxes">
+<div class="box plan"><b>Record server</b> <span>Sync, backup, sharing between apps · India region</span></div>
+<div class="box plan"><b>ABDM link</b> <span>ABHA, health facility and professional registries, FHIR R4, consent manager</span></div>
+<div class="box plan"><b>Drug registry</b> <span>National Drug Registry lookups</span></div>
+</div></div>
+</div>
+<figcaption><b>Figure 1.</b> Components. Solid boxes run in the prototype; dashed boxes are designed and built next. Keys for AI services live only in the gateway, never on the phone.</figcaption>
+</figure>
+<p class="callout"><b>Status words.</b> Each part of 1Heath carries one of five: <b>Prototype</b> (runs in the demo with fictional patients; not production-ready), <b>Tested component</b> (tested on its own, not yet in a clinic), <b>Designed</b> (screens or design done, not yet built), <b>Planned</b> (decided, not yet designed in full) and <b>Research</b> (being studied, not yet decided).</p>
+</section>
+<section aria-labelledby="flow-h" id="flow">
+<h2 id="flow-h">One Consultation, End to End</h2>
+<ol class="plain">
+<li><b>Swipe to start.</b> Consent is already recorded at the desk. Listening begins.</li>
+<li><b>Capture and chunk.</b> The phone records 16 kHz mono audio; a voice-activity detector cuts it at natural pauses into chunks of up to about 10 seconds.</li>
+<li><b>Transcribe.</b> Each chunk goes through the gateway to speech recognition in translate mode, which returns English in natural word order.</li>
+<li><b>Gate.</b> If the English contains a catalogue name, a molecule, a number or a dosing word, the same audio is sent once more in code-mixed mode to keep the original words and numbers. The last chunk after Stop is sent to both at once.</li>
+<li><b>Live strips.</b> As chunks return, the screen fills two strips: "Already taking" (what the patient says they take) and "Today's orders".</li>
+<li><b>Draft.</b> On Stop, both transcripts go to the note model (in the prototype, Sarvam-105B through the gateway; in production, the model on the doctor's phone), which returns a structured note: complaints, history, examination, diagnosis, current medicines with an action, and prescription lines with every field.</li>
+<li><b>Verify on the phone.</b> The rules engine checks each line and assigns a state: verified, confirm, or cannot sign.</li>
+<li><b>History paragraph.</b> Written only from verified facts.</li>
+<li><b>Fallback.</b> If the model fails or takes longer than 10 seconds, a rules-only note is shown and every medicine needs confirmation.</li>
+<li><b>Review and sign.</b> The doctor resolves flagged lines and slides to sign.</li>
+<li><b>Store and print.</b> The signed record, each line's spoken words, its interpretation, every reason given and the catalogue source are stored; the prescription PDF is generated.</li>
+</ol>
+<figure class="fig">
+<div aria-label="Data table, scroll horizontally for more columns" class="table-wrap" role="region" tabindex="0"><table class="stack">
+<thead><tr><th scope="col">Measure</th><th class="num" scope="col">Value</th><th scope="col">Status</th></tr></thead>
+<tbody>
+<tr><td>Name matching per consultation</td><td class="num" data-label="Value">about 0.16 s</td><td data-label="Status">Measured on a laptop; target under 0.2 s on the phone</td></tr>
+<tr><td>Note on screen after Stop</td><td class="num" data-label="Value">5 s or less</td><td data-label="Status">Target on the phone</td></tr>
+<tr><td>Model fallback threshold</td><td class="num" data-label="Value">10 s</td><td data-label="Status">Design rule</td></tr>
+<tr><td>Lines that block signing</td><td class="num" data-label="Value">3 or fewer</td><td data-label="Status">Target; a real block is never downgraded to meet it</td></tr>
+<tr><td>Invented medicines allowed</td><td class="num" data-label="Value">0</td><td data-label="Status">Any invention fails a test run</td></tr>
+</tbody>
+</table></div>
+<figcaption><b>Figure 2.</b> Performance targets and what has actually been measured.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="cost-h" id="cost">
+<h2 id="cost-h">Cost and Connectivity</h2>
+<div aria-label="Data table, scroll horizontally for more columns" class="table-wrap" role="region" tabindex="0"><table class="stack">
+<thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead>
+<tbody>
+<tr><td>Speech cost per consultation</td><td data-label="Answer">Sarvam charges ₹0.49 a minute before GST<a aria-label="Source 1" class="cite" href="#ref-1">[1]</a>. That is ₹0.49 a minute for translation alone, and about ₹0.79 a minute with the second original-language pass, which ran on about 62% of our synthetic audio<a aria-label="Source 2" class="cite" href="#ref-2">[2]</a>. A two- to five-minute consultation costs roughly ₹1 to ₹4 in speech fees.</td></tr>
+<tr><td>Drafting cost per consultation</td><td data-label="Answer">In production, none: the note is drafted on the doctor's phone. In the prototype, which drafts on a server, it is to be measured on cached transcripts. Modelled: if a note reads about 10,000 tokens (pieces of words) and writes about 2,000, it costs about ₹0.10 plus ₹0.05, so about 15 paise, at Sarvam's introductory price, which runs to the end of 2026, of ₹10 (input not cached) and ₹25 per 10 lakh tokens before GST<a aria-label="Source 1" class="cite" href="#ref-1">[1]</a>.</td></tr>
+<tr><td>What if the internet is slow or down?</td><td data-label="Answer">The demo needs internet to transcribe. If the drafting model fails or takes longer than 10 seconds, the doctor gets a rules-only note in which every medicine must be confirmed. 1Heath works online only, by design: recognising Indian languages, accents and mixed speech accurately needs the cloud today, and the doctor's flagship phone carries 4G or 5G.</td></tr>
+<tr><td>How many doctors at once?</td><td data-label="Answer">Sarvam's pay-as-you-go plan allows 150 speech requests a minute (checked 9 December 2026)<a aria-label="Source 1" class="cite" href="#ref-1">[1]</a>. With chunks of about 10 seconds and a second pass on about 62% of them, one doctor sends about 10 requests a minute (our estimate), so about 15 doctors can speak at the same moment before a higher plan is needed. The full path is load-tested before release.</td></tr>
+<tr><td>Where does the note model run?</td><td data-label="Answer">In production, on the doctor's phone, so the transcript stays on the device for drafting and there is no fee per visit. The prototype's drafting model, Sarvam-105B, has open weights under Apache 2.0<a aria-label="Source 3" class="cite" href="#ref-3">[3]</a><a aria-label="Source 4" class="cite" href="#ref-4">[4]</a> and could be hosted in India if a hospital or the law required it, though a model that size needs data-centre graphics processors.</td></tr>
+</tbody>
+</table></div>
+</section>
+<section aria-labelledby="ai-cost-h" id="ai-cost">
+<h2 id="ai-cost-h">How the AI Cost per Visit Can Fall Below ₹1</h2>
+<p>Almost all of the AI cost is speech recognition, and it is billed by the second of speech sent. The app already sends only speech, not silence. So the cost per visit depends on how long people talk. Our test consultations are 3.5 to 5 minutes of continuous talk and cost about ₹1.90 to ₹4.60 each in speech fees, which is where the ₹3.09 figure comes from<a aria-label="Source 5" class="cite" href="#ref-5">[5]</a>. Four Indian studies put a primary-care visit at 1.5 to 2.3 minutes<a aria-label="Source 6" class="cite" href="#ref-6">[6]</a>, so a real visit may cost less; the pilot will measure it.</p>
+<div aria-label="Data table, scroll horizontally for more columns" class="table-wrap" role="region" tabindex="0"><table class="stack">
+<thead><tr><th scope="col">Route, for a visit with 2 minutes of speech</th><th scope="col">Speech rate</th><th class="num" scope="col">AI cost per visit</th><th scope="col">Status</th></tr></thead>
+<tbody>
+<tr><td>Today: Sarvam, with a second pass on about 62% of speech</td><td data-label="Rate">₹0.49 a minute<a aria-label="Source 7" class="cite" href="#ref-7">[7]</a></td><td class="num" data-label="Per visit">about ₹1.74</td><td data-label="Status">In the demo</td></tr>
+<tr><td>Sarvam, one pass only</td><td data-label="Rate">₹0.49 a minute</td><td class="num" data-label="Per visit">about ₹1.13</td><td data-label="Status">Needs a check that accuracy holds without the second pass</td></tr>
+<tr><td>Sarvam Growth plan (₹49,999 a month), one pass</td><td data-label="Rate">₹0.41 a minute<a aria-label="Source 7" class="cite" href="#ref-7">[7]</a></td><td class="num" data-label="Per visit">about ₹0.97</td><td data-label="Status">A published plan price; volume discounts by request</td></tr>
+<tr><td>A lower-cost cloud service, such as Soniox at about ₹9 to ₹11 an hour (US$0.10 to US$0.12, at about ₹92 a dollar)</td><td data-label="Rate">about ₹0.15 to ₹0.20 a minute<a aria-label="Source 8" class="cite" href="#ref-8">[8]</a></td><td class="num" data-label="Per visit">about ₹0.50</td><td data-label="Status">Goes through our clinic-speech accuracy test before any use</td></tr>
+<tr><td>An open model on our own graphics card in India, such as AI4Bharat's IndicConformer (MIT licence, 22 languages)<a aria-label="Source 9" class="cite" href="#ref-9">[9]</a></td><td data-label="Rate">An L4 card costs ₹49 an hour<a aria-label="Source 10" class="cite" href="#ref-10">[10]</a></td><td class="num" data-label="Per visit">about ₹0.25 to ₹0.35</td><td data-label="Status">Goes through our clinic-speech accuracy test, with an engineer to run it</td></tr>
+<tr><td>Speech recognition on the doctor's phone</td><td data-label="Rate">No fee per minute</td><td class="num" data-label="Per visit">about ₹0.15</td><td data-label="Status">A later stage, on the AI chips of flagship phones; today the prototype needs the internet for speech. Eka Care has announced work with NVIDIA on an offline scribe on the phone<a aria-label="Source 11" class="cite" href="#ref-11">[11]</a></td></tr>
+</tbody>
+</table></div>
+<p class="small muted">Modelled. Each row adds about ₹0.15 for drafting the note on a server, as the prototype does, from token counts; drafting on the phone in production removes it; GST, retries and running costs are not included. Dollar prices use about ₹92 to the dollar (early December 2026). The own-card row takes the card as busy at least a fifth of the time and transcribing far faster than real time.</p>
+<p>The order to try: first measure real visit length in the pilot; then test one pass against two on the same recordings; then ask Sarvam for volume pricing; then test an open model and a lower-cost service on the same recordings, keeping the one that loses no allergy, dose or medicine name. Quality decides, not price: a lower-cost model that drops an allergy costs more in the end. In the longer run we plan our own medical speech model within one to two years (<a href="./1heath-roadmap.html#models">the plan</a>).</p>
+</section>
+<section aria-labelledby="stack-h" id="stack">
+<h2 id="stack-h">Technology Stack</h2>
+<div aria-label="Data table, scroll horizontally for more columns" class="table-wrap" role="region" tabindex="0"><table class="stack">
+<thead><tr><th scope="col">Layer</th><th scope="col">Technology</th></tr></thead>
+<tbody>
+<tr><td>Apps</td><td data-label="Technology">Flutter (Dart) with Kotlin for Android platform code; Material 3 design</td></tr>
+<tr><td>On-phone engine</td><td data-label="Technology">Python rules engine embedded in the app; Dart audio pipeline</td></tr>
+<tr><td>On-phone storage</td><td data-label="Technology">SQLCipher encrypted database</td></tr>
+<tr><td>Gateway</td><td data-label="Technology">Cloudflare Workers, with key-value storage for key state and a SQL database for usage metering</td></tr>
+<tr><td>AI services</td><td data-label="Technology">Sarvam speech recognition; Sarvam-105B drafts in the prototype, and 1Heath's own fine-tuned open-source model on the phone drafts in production</td></tr>
+<tr><td>Server (designed)</td><td data-label="Technology">Python and PostgreSQL in an India region; FHIR R4 for ABDM</td></tr>
+<tr><td>Standards</td><td data-label="Technology">ABHA, ABDM registries and consent, SNOMED CT India extensions, NAMASTE, ICD-11</td></tr>
+<tr><td>Wearables (planned)</td><td data-label="Technology">Android Health Connect and Apple HealthKit</td></tr>
+</tbody>
+</table></div>
+</section>
+<section aria-labelledby="engineering-h" id="engineering">
+<h2 id="engineering-h">How It Is Built and Tested</h2>
+<ul class="plain">
+<li><b>Rulings live in the repository.</b> Every product decision is written down, and a build checklist fails the build if a rule is broken.</li>
+<li><b>About 1,788 automated tests</b> across the apps and the engine, plus image tests that guard approved screens at normal size, 200% text, tablet and stress layouts.</li>
+<li><b>A frozen clinical test set</b> of 131 cases in eight languages, run next; any change to an existing test needs the founder's written acceptance. Results so far come from 14 unseen simulated consultations in Hindi and Telugu and 85 spoken prescription lines (see <a href="./1heath-models-data.html#results">models and data</a>).</li>
+<li><b>A benchmark harness</b> that replays cached transcripts, so most accuracy changes are measured without new speech costs.</li>
+<li><b>Done means verified on a real Android phone</b> through the real app with a real gesture.</li>
+</ul>
+</section>
+<section aria-labelledby="blueprint-h" id="blueprint">
+<h2 id="blueprint-h">The Low-Level Design</h2>
+<p>The detailed engineering design (the data model, how spoken medicine names are matched, every verification rule, encryption and keys, and how the system scales) is kept in a private blueprint, because it describes security in detail. It is shared with the team, technical advisers and investors on request; the contact details are on the <a href="./#contact">home page</a>.</p>
+</section>
+<section aria-labelledby="sources-h" id="sources"><h2 id="sources-h">Sources</h2><ol class="refs"><li id="ref-1"><span class="ref-body">Sarvam AI. API pricing (speech to text ₹0.49 a minute pay as you go, before GST, billed per second; Sarvam-105B ₹10 per 10 lakh input tokens and ₹25 per 10 lakh output tokens, introductory price to the end of 2026; speech-to-text 150 requests a minute and Sarvam-105B 60 requests a minute on pay as you go), opened 22 November 2026; speech limit checked again 9 December 2026. <a class="ref-link" href="https://docs.sarvam.ai/api/getting-started/pricing">docs.sarvam.ai<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-2"><span class="ref-body">1Heath internal benchmarks, October to November 2026. Synthetic consultations; method described on the Models and data page. <a class="ref-link" href="./1heath-models-data.html">pawankalyan.dev<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-3"><span class="ref-body">Artificial Analysis. Sarvam 105B and Sarvam 30B: everything you need to know, 2 April 2026. <a class="ref-link" href="https://artificialanalysis.ai/articles/sarvam-105b-Sarvam-30b-everything-you-need-to-know">artificialanalysis.ai<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-4"><span class="ref-body">Sarvam AI on Hugging Face. sarvam-105b model card (mixture-of-experts, 10.3B active parameters, about 106B in total; Apache 2.0 licence), opened 22 November 2026. <a class="ref-link" href="https://huggingface.co/sarvamai/sarvam-105b">huggingface.co<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-5"><span class="ref-body">1Heath results ledger, 7 to 13 November 2026: scripted test consultations of 3.5 to 5 minutes of continuous speech billed 230 to 560 seconds of speech recognition each (about ₹1.90 to ₹4.60 at ₹29.40 an hour); a short English consult cost about ₹0.19. Internal measurement on synthetic audio. <a class="ref-link" href="./1heath-models-data.html">pawankalyan.dev<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-6"><span class="ref-body">Irving G, Neves AL, Dambha-Miller H, et al. International variations in primary care physician consultation time: a systematic review of 67 countries. BMJ Open, 2017 (four Indian studies, 1.5 to 2.3 minutes). <a class="ref-link" href="https://bmjopen.bmj.com/content/7/10/e017902">bmjopen.bmj.com<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-7"><span class="ref-body">Sarvam AI. Pricing: speech to text ₹29.40 an hour pay as you go, ₹27.00 Pro, ₹24.60 Growth, before GST, billed per second, the same for real-time, streaming and batch; volume discounts by request. Opened 25 November 2026. <a class="ref-link" href="https://docs.sarvam.ai/api/getting-started/pricing">docs.sarvam.ai<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-8"><span class="ref-body">Soniox. Compare speech-to-text API pricing (public pay-as-you-go estimates, provider data dated 23 September 2026: Soniox batch $0.10 and real-time $0.12 an hour; ElevenLabs Scribe v2 batch $0.27; Google $0.30; Deepgram Nova-3 multilingual batch $0.39). A competitor's comparison page; Telugu listed as supported. Opened 25 November 2026. <a class="ref-link" href="https://soniox.com/compare/stt/pricing">soniox.com<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-9"><span class="ref-body">AI4Bharat. IndicConformer 600M multilingual speech recognition model on Hugging Face: MIT licence, 22 Indian languages, Hindi word error rate 13.2 on the Vaani benchmark. Opened 25 November 2026. <a class="ref-link" href="https://huggingface.co/ai4bharat/indic-conformer-600m-multilingual">huggingface.co<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-10"><span class="ref-body">E2E Networks. GPU price list: NVIDIA L4 ₹49 an hour and T4 ₹30 an hour on demand, before GST. Opened 25 November 2026. <a class="ref-link" href="https://www.e2enetworks.com/pricing">e2enetworks.com<span aria-hidden="true"> ↗</span></a></span></li><li id="ref-11"><span class="ref-body">Digital Health News. Eka Care and NVIDIA partner to develop an offline multilingual AI medical scribe for India, including a variant meant to run on a doctor's phone without the cloud. Updated 19 February 2026. <a class="ref-link" href="https://www.digitalhealthnews.com/eka-care-nvidia-partner-to-develop-offline-multilingual-ai-medical-scribe-for-india">digitalhealthnews.com<span aria-hidden="true"> ↗</span></a></span></li></ol></section><div class="turn"><div><small>Previous</small><a href="./1heath-models-data.html">AI models and data</a></div><div><small>Next</small><a href="./1heath-ai-costs.html">Speech and AI costs</a></div></div></div></div></div></main><footer class="foot"><a href="./">1Heath overview</a><a href="./library.html">All chapters</a><a href="#main">Back to top ↑</a></footer><dialog aria-label="Search 1Heath"><div class="searchrow"><input type="text" id="query" autocomplete="off" aria-label="Search all 96 chapters" placeholder="Search 1Heath…"><button id="close">Close ×</button></div><div class="hint">↑ ↓ Move　 Enter Open　 Esc Close</div><div id="matches"></div><div class="sr" role="status" id="announcer"></div></dialog></body></html>
