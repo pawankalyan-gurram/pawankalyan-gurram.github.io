@@ -768,6 +768,11 @@ h2:hover>.h-anchor,h3:hover>.h-anchor,.h-anchor:focus-visible{opacity:1}
 .toc-rail .toc li,.toc-rail .toc li:has(a.active){border-left:0!important;padding-left:0!important}
 
 
+/* 20 Dec: readability. Balanced headings; no short last lines in body text. */
+p,li,figcaption,dd,blockquote,td{text-wrap:pretty}
+h1,h2,h3,h4{text-wrap:balance}
+
+
 /* ===== Large screens (27-inch and up), 15 Dec 2026 =====
    The page keeps one centred block: menu, reading column and "On this page" sit together,
    the header lines up with that block, text stays the same size, as on Stripe, Apple and Google docs. */

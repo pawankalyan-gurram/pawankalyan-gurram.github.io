@@ -67,3 +67,11 @@
   });
   window.addEventListener('afterprint', function () { opened.forEach(function (d) { d.open = false; }); opened = []; });
 })();
+
+
+/* readability helpers: no single word alone on a line; plain explanations of terms such as ABHA */
+(function () {
+  var s = document.createElement('script');
+  s.src = '/assets/read.js?v=1220'; s.defer = true;
+  document.head.appendChild(s);
+})();

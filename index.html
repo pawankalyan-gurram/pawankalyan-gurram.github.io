@@ -601,6 +601,25 @@ h2{font-size:clamp(30px,1rem + 2.2vw,42px)}
 /* short screens (phones held sideways): the header scrolls away so the page keeps its height */
 @media (max-height:540px){header{position:relative!important;top:auto!important}html{scroll-padding-top:1rem!important}}
 </style>
+<style id="readability-css">
+/* 16 Dec: readability pass. Centre only short text; never leave one word alone on a line. */
+p,li,figcaption,dd,blockquote{text-wrap:pretty}
+h1,h2,h3,h4,.kicker{text-wrap:balance}
+.head .lede{max-width:46rem;margin-left:auto;margin-right:auto}
+@media (max-width:640px){.head .lede,.hero .lede{text-align:left}}
+.abha p{text-align:left}
+.abha p.go{margin:4px auto 0;justify-content:center;text-align:center}
+.mkt-list i.n{width:26px;height:26px;border-radius:50%;background:var(--blue-soft);color:var(--blue-ink);font-weight:700;font-size:14px;line-height:26px;font-style:normal;text-align:center;margin-top:0}
+.mkt-bars .mb span{font-weight:500}
+.ftry{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.ftry .btn{white-space:nowrap}
+.model-note{max-width:46rem;margin:48px auto 8px;padding:24px 28px;border-radius:16px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.model-note .subh{margin:0 0 8px;text-align:left}
+.model-note p{margin:0 0 12px}
+.model-note p.go{margin:0;justify-content:flex-start}
+.roadmap-now{max-width:46rem;margin:0 auto 28px;padding:16px 20px;border-left:4px solid var(--blue);background:var(--surface);border-radius:0 12px 12px 0}
+.gl-term{font-weight:600}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -630,7 +649,7 @@ h2{font-size:clamp(30px,1rem + 2.2vw,42px)}
     <h1 id="h1">Everything in an Indian Clinic, Connected in One Record</h1>
     <p class="sysline">One AI health platform for every system of medicine</p>
     <ul class="systems" aria-label="Systems of medicine 1Heath is built for"><li>Allopathy</li><li>Ayurveda</li><li>Homeopathy</li></ul>
-    <p class="lede">Indian clinics run on paper, WhatsApp and separate software, so the patient's history is lost and every job is done twice. <strong class="hl">1Heath is building one signed record for the whole clinic</strong>: the doctor talks as usual, AI drafts the note and prescription, fixed rules check it, the doctor reviews and signs, and the desk, pharmacy and medicine orders will run from that record.</p>
+    <p class="lede">Indian clinics run on paper, WhatsApp and separate software, so the patient's history is lost and every job is done twice. <strong class="hl">1Heath is building one signed record for the whole clinic</strong>: the doctor talks, AI drafts the note and prescription, rules check it, and the doctor signs. The desk, pharmacy and medicine orders run from that record.</p>
     <p class="stand"><b>Where it stands:</b> a prototype of the Doctor app runs on Android with fictional patients. It is not production-ready and has not been used with real patients. The Desk, Pharmacy and Health apps are designed, not yet built. We are raising a first round to build all four apps and run a clinic pilot.</p>
     <div class="btns">
       <a class="btn primary" href="#problem">Start with the problem</a>
@@ -725,19 +744,19 @@ h2{font-size:clamp(30px,1rem + 2.2vw,42px)}
 
 <section id="today" aria-labelledby="today-h">
   <div class="wrap">
-    <div class="head"><p class="kicker">2 · Today's software</p><h2 id="today-h">Why Software Has Not Fixed It</h2><p class="lede">Good clinic software exists. It is <strong class="hl">sold in pieces and priced for the doctor to pay</strong>, and it organises the clinic's records more than it improves the clinic's income.</p><p class="go"><a href="/1heath-compare.html">Every product, price and feature compared</a></p></div>
+    <div class="head"><p class="kicker">2 · Today's software</p><h2 id="today-h">Why Software Has Not Fixed It</h2><p class="lede">Most clinic software is built far from the ground reality of an Indian clinic. It <strong class="hl">adds typing to a two-minute visit, is sold in pieces and costs more each year</strong>, so most clinics and many hospitals still run on paper. It organises records; it does not make the clinic faster or cheaper to run.</p><p class="go"><a href="/1heath-compare.html">Every product, price and feature compared</a></p></div>
     <figure class="pbars" aria-labelledby="pbars-cap">
       <ol>
         <li style="--w:100%"><span class="pl">Advanced clinic software with pharmacy and WhatsApp add-ons</span><span class="pb"><i></i><b>up to ₹62,500</b></span></li>
         <li style="--w:35.4%"><span class="pl">Advanced clinic software, records only</span><span class="pb"><i></i><b>₹18,000 to ₹22,000</b></span></li>
-        <li class="us" style="--w:8%"><span class="pl">1Heath: core apps free; membership with the AI scribe and cheaper medicine buying (₹499 a month at launch)</span><span class="pb"><i></i><b>₹4,999</b></span></li>
+        <li class="us" style="--w:8%"><span class="pl">1Heath: basic apps free; membership with the AI scribe, the advanced features and cheaper medicine buying (₹499 a month at launch)</span><span class="pb"><i></i><b>₹4,999</b></span></li>
         <li style="--w:5.7%"><span class="pl">Government clinic software, no pharmacy, after subsidy</span><span class="pb"><i></i><b>₹3,588</b></span></li>
       </ol>
       <figcaption id="pbars-cap" class="tiny">Price a year for one doctor, including GST, from published price lists, December 2026.</figcaption>
     </figure>
     <ol class="wins">
-      <li><b>Sold in pieces</b> <span>At the market leader, the pharmacy, WhatsApp from the clinic's number, a website and extra staff seats are each an add-on, so a connected clinic pays two to three times the headline price.</span></li>
-      <li><b>Paid by the doctor</b> <span>Software that earns only from the doctor has to charge the doctor more each year, or sell advertising to the doctor inside the prescription screen.</span></li>
+      <li><b>Adds work, not speed</b> <span>Forms built for long visits slow a two-minute OPD, so many doctors use software only to print the slip, and the desk and counter type the patient in again.</span></li>
+      <li><b>Sold in pieces, paid by the doctor</b> <span>At the market leader, the pharmacy, WhatsApp, a website and extra staff seats are each an add-on, so a connected clinic pays two to three times the headline price, and the price rises each year.</span></li>
       <li><b>Saves time, not money</b> <span>A record helps the doctor write, but it does not lower the clinic's biggest bill: medicines. At a leading clinic-software company, fewer than 1 in 5 doctors who signed up pay.</span></li>
     </ol>
   </div>
@@ -789,7 +808,7 @@ h2{font-size:clamp(30px,1rem + 2.2vw,42px)}
 
 <section id="checks" aria-labelledby="checks-h">
   <div class="wrap">
-    <div class="head"><p class="kicker">5 · The technology</p><h2 id="checks-h">Advanced AI, Checked Before Every Signature</h2><p class="lede">1Heath listens in the doctor's own language, drafts the note and prescription, and <strong class="hl">checks each line</strong> against what was said, the medicine catalogue and the patient's record. Safety rules flag known conflicts, such as an allergy, before signing; anything uncertain comes to the doctor as a choice, and <strong class="hl">the doctor decides</strong>. The checks catch the conflicts they are built for, not every possible error.</p><p class="go"><a href="/1heath-clinical-validation.html">How the AI is tested</a><a href="/1heath-models-data.html">The models and the results</a></p></div>
+    <div class="head"><p class="kicker">5 · The technology</p><h2 id="checks-h">Advanced AI, Checked Before Every Signature</h2><p class="lede">1Heath listens in the doctor's own language, drafts the note and prescription, and <strong class="hl">checks each line</strong> against what was said, the medicine list and the patient's record. Known conflicts, such as an allergy, are flagged before signing, and <strong class="hl">the doctor decides</strong>. The checks catch the conflicts they are built for, not every possible error.</p><p class="go"><a href="/1heath-clinical-validation.html">How the AI is tested</a><a href="/1heath-models-data.html">The models and the results</a></p></div>
     <figure class="fig">
       <div class="pipe" aria-label="Pipeline">
         <div><b>1. Listen</b>English and 22 Indian languages, or a mix</div>
@@ -809,7 +828,7 @@ h2{font-size:clamp(30px,1rem + 2.2vw,42px)}
 
 <section id="money" class="alt" aria-labelledby="money-h">
   <div class="wrap">
-    <div class="head"><p class="kicker">6 · The business model</p><h2 id="money-h">How 1Heath Makes Money</h2><p class="lede">The doctor is not the main payer. Clinics buy medicines every week. When they buy through 1Heath from licensed partner stockists at lower prices, <strong class="hl">the stockist pays 1Heath a small fixed fee on each order</strong>. I asked doctors whether they would pay a membership that gets their clinic its medicines at better discounts than through medical representatives, distributors or the companies directly. They said yes: they will pay when the clinic benefits.</p><p class="go"><a href="/1heath-business.html">The business model, step by step</a><a href="/1heath-revenue.html">Who pays, and what similar companies earn</a></p></div>
+    <div class="head"><p class="kicker">6 · The business model</p><h2 id="money-h">How 1Heath Makes Money</h2><p class="lede">The doctor is not the main payer. Clinics buy medicines every week; when they buy through 1Heath from licensed partner stockists at lower prices, <strong class="hl">the stockist pays 1Heath a small fixed fee on each order</strong>. I asked doctors: with the membership, your clinic buys its medicines at better discounts. They said yes; they will pay when they benefit.</p><p class="go"><a href="/1heath-business.html">The business model, step by step</a><a href="/1heath-revenue.html">Who pays, and what similar companies earn</a></p></div>
     <figure class="mflow" aria-labelledby="mflow-cap">
   <div class="mnode doc"><span class="mk">The customer</span><b>Doctor who owns a clinic with its own pharmacy</b></div>
   <div class="marrows" aria-hidden="true"><div class="ma r"><span>Membership and medicine orders</span></div><div class="ma l"><span>Medicines at lower prices</span></div></div>
@@ -818,13 +837,18 @@ h2{font-size:clamp(30px,1rem + 2.2vw,42px)}
   <div class="mnode"><span class="mk">Supply</span><b>Partner stockists and small makers</b></div>
   <p class="mearn-h">How 1Heath earns</p>
   <div class="mearn">
-    <div><b>Membership</b><span>paid by the doctor; core apps free</span></div>
+    <div><b>Membership</b><span>paid by the doctor; basic apps free</span></div>
     <div><b>Fixed fee</b><span>per order, paid by the partner stockist</span></div>
     <div><b>2% to 5%</b><span>service fee from small and mid-size makers, on their share of each order</span></div>
   </div>
-  <div class="mwall"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg><span><b>The wall:</b> the Doctor app's prescribing screens never show prices, brand promotion or margins, and the membership never depends on what is prescribed.</span></div>
+  <div class="mwall"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg><span><b>The wall:</b> no prices, promotions or margins on the prescribing screen, and the membership never depends on what is prescribed.</span></div>
   
 </figure>
+    <div class="model-note">
+      <h3 class="subh">A Product Company, Not a Software Subscription</h3>
+      <p>1Heath is not sold seat by seat like most clinic software. Like Amazon, the product is the service: world-class apps that every clinic can use, paid for mostly by the medicine orders that flow through them. Investors call this <span class="gl-term">vertical software with embedded commerce</span>; Toast, the US restaurant platform, earned about 82% of its 2024 revenue from the payments its software carries rather than from subscriptions. It only works at scale, so everything is built to scale: no field force of our own, free basic apps, and a price every clinic can pay.</p>
+      <p class="go"><a href="/1heath-difference.html">How 1Heath is different, and how it scales</a><a href="/1heath-running-costs.html">Running costs at each size</a></p>
+    </div>
     <figure class="msplit" aria-labelledby="split-cap">
       <p class="sbar-h">Where the revenue from one active doctor comes from (founder's case)</p>
       <div class="sbar" role="img" aria-label="Where 1Heath's revenue per active doctor comes from: labs 30%, maker fees 28%, stockist order fees 28%, doctor's membership 15%">
@@ -839,10 +863,10 @@ h2{font-size:clamp(30px,1rem + 2.2vw,42px)}
 
 <section id="price" aria-labelledby="price-h">
   <div class="wrap">
-    <div class="head"><p class="kicker">7 · The price</p><h2 id="price-h">Free Apps, a Low-Cost Membership</h2><p class="lede">Every clinic gets the core apps free. Doctors who want the AI scribe and cheaper medicine buying pay a membership, at a <strong class="hl">launch price of ₹499 a month</strong>. These are planned prices; nothing is on sale yet.</p><p class="go"><a href="/1heath-pricing.html">Price, free months and the price rule</a></p></div>
+    <div class="head"><p class="kicker">7 · The price</p><h2 id="price-h">Free Apps, a Low-Cost Membership</h2><p class="lede">Every clinic gets the basic apps free, with every safety check. The membership adds the advanced features, from the AI scribe to photos compared over time, and cheaper medicine buying, at a <strong class="hl">launch price of ₹499 a month</strong>. These are planned prices; nothing is on sale yet.</p><p class="go"><a href="/1heath-pricing.html#tiers-h">What is free, what the membership adds</a><a href="/1heath-pricing.html#stores-h">How doctors pay</a></p></div>
     <ol class="worked3 pricing">
-      <li><span class="pk">Free</span><b>₹0</b><span>The Doctor, Desk and Pharmacy apps, with the safety checks, for every doctor</span></li>
-      <li class="star"><span class="pk">Membership <em class="off">Launch price</em></span><b>₹499<small> a month</small></b><span class="std">Standard price after launch: ₹999 a month</span><span>Adds the AI scribe and cheaper medicine buying. Yearly: ₹4,999 at launch (standard ₹9,999). Prices include GST</span></li>
+      <li><span class="pk">Free</span><b>₹0</b><span>The basic Doctor, Desk and Pharmacy apps: records, typed prescriptions, the queue, billing and stock, with every safety check</span></li>
+      <li class="star"><span class="pk">Membership <em class="off">Launch price</em></span><b>₹499<small> a month</small></b><span class="std">Standard price after launch: ₹999 a month</span><span>Adds the advanced features: the AI scribe in Indian languages, photos and scans compared over time, trends across years, new AI features as they release, and cheaper medicine buying. Yearly: ₹4,999 at launch (standard ₹9,999). Prices include GST; paid on the web by UPI or card</span></li>
       <li><span class="pk">Free months</span><b>3 months</b><span>For the first 10,000 doctors; 30 days for doctors after them. No card needed to start</span></li>
     </ol>
     <h3 class="subh" style="margin-top:64px;margin-bottom:12px">How the Running Cost Comes Down</h3>
@@ -850,37 +874,37 @@ h2{font-size:clamp(30px,1rem + 2.2vw,42px)}
     <p class="go" style="margin-bottom:28px"><a href="/1heath-ai-costs.html">AI and running costs at every size</a><a href="/1heath-pricing.html#company-h">Salaries and company costs</a></p>
     <ol class="worked3 pricing">
       <li><span class="pk">Today, estimated</span><b>₹825 to ₹1,430</b><span>Speech AI from a paid service. The core income of about ₹856 a month covers the bottom of this range, not the top, until our own speech model replaces it</span></li>
-      <li><span class="pk">Target: our own speech model</span><b>₹140 to ₹380</b><span>Trained on consented Indian clinic audio, with the note drafted on the doctor's phone. ₹499 would then cover it on its own</span></li>
-      <li><span class="pk">Later target: on the doctor's phone</span><b>About ₹150</b><span>Speech runs on the phone too; servers stay a small, fixed cost</span></li>
+      <li><span class="pk">Next: our own speech model</span><b>₹140 to ₹380</b><span>Trained on consented Indian clinic audio, with the note drafted on the doctor's phone. ₹499 would then cover it on its own</span></li>
+      <li><span class="pk">Later: on the doctor's phone</span><b>About ₹150</b><span>Speech runs on the phone too; servers stay a small, fixed cost</span></li>
     </ol>
   </div>
 </section>
 
 <section id="market" class="alt" aria-labelledby="market-h">
   <div class="wrap">
-    <div class="head"><p class="kicker">8 · The market</p><h2 id="market-h">How Big 1Heath Can Be</h2><p class="lede">1Heath is built for doctors in small private clinics, in every system of medicine; the first customers are clinics with their own pharmacy in the Telugu states. In the founder's case <strong class="hl">one active doctor brings about ₹24,280 a year</strong>, of which ₹10,272 is the core case of membership and stockist fees. The orders come from a <strong class="hl">₹2.69 lakh crore</strong> yearly chemist market.</p><p class="go"><a href="/1heath-clinic-economics.html">Clinic types and market size</a><a href="/1heath-small-pharma.html">How big Indian pharma is</a></p></div>
+    <div class="head"><p class="kicker">8 · The market</p><h2 id="market-h">How Big 1Heath Can Be</h2><p class="lede">1Heath starts with small clinics that run their own pharmacy in Andhra Pradesh and Telangana. In the founder's case <strong class="hl">one active doctor brings about ₹24,280 a year</strong>, ₹10,272 of it from the membership and stockist fees alone. The orders come from a <strong class="hl">₹2.69 lakh crore</strong> yearly chemist market.</p><p class="go"><a href="/1heath-clinic-economics.html">Clinic types and market size</a><a href="/1heath-small-pharma.html">How big Indian pharma is</a></p></div>
 <figure class="mkt" aria-labelledby="mkt-cap">
-  <div class="mkt-bars" role="img" aria-label="Revenue a year: national Allopathy about 3,000 crore rupees; AYUSH up to about 1,460 crore; founder's target about 243 crore; first region about 160 crore">
+  <div class="mkt-bars" role="img" aria-label="Revenue a year: national Allopathy about 3,000 crore rupees; AYUSH up to about 1,460 crore; first region about 160 crore; at 1 lakh doctors about 243 crore">
     <div class="mb"><span>National, Allopathy <b>~₹3,000 cr</b></span><div class="tr"><div class="fl" style="width:100%"></div></div></div>
     <div class="mb"><span>National, AYUSH <b>up to ~₹1,460 cr</b></span><div class="tr"><div class="fl" style="width:48.7%"></div></div></div>
-    <div class="mb"><span>Founder's target, 1 lakh doctors <b>~₹243 cr</b></span><div class="tr"><div class="fl" style="width:8.1%"></div></div></div>
     <div class="mb"><span>First region, Telugu states <b>~₹160 cr</b></span><div class="tr"><div class="fl" style="width:5.3%"></div></div></div>
+    <div class="mb"><span>At 1 lakh doctors <b>~₹243 cr</b></span><div class="tr"><div class="fl" style="width:8.1%"></div></div></div>
   </div>
   <ol class="mkt-list">
-    <li><i class="d1"></i><div><span class="mlab">National potential</span><b>~12.3 lakh</b> Allopathic doctors in practice, and <b>~6 lakh</b> AYUSH practitioners<span>about ₹3,000 crore a year of revenue from Allopathy, and up to about ₹1,460 crore more across Ayurveda, Homeopathy and the other AYUSH systems</span><a href="/india-health-workforce.html">How many doctors India has</a> <a href="/1heath-three-practices.html">Ayurveda and Homeopathy practice</a></div></li>
-    <li><i class="d2"></i><div><span class="mlab">First region, our estimate</span><b>~66,000</b> doctors in small private clinics in the two Telugu states<span>about ₹160 crore a year of revenue; half of about 1.32 lakh registered doctors (2024 count)</span><a href="/1heath-go-to-market.html">How 1Heath reaches them</a></div></li>
-    <li><i class="d3"></i><div><span class="mlab">The founder's target</span><b>1 lakh</b> doctors<span>about ₹243 crore a year of revenue</span><a href="/1heath-business.html">The business at each size</a></div></li>
+    <li><i class="n">1</i><div><span class="mlab">National potential</span><b>~12.3 lakh</b> Allopathic doctors in practice, and <b>~6 lakh</b> AYUSH practitioners<span>about ₹3,000 crore a year of revenue from Allopathy, and up to about ₹1,460 crore more across Ayurveda, Homeopathy and the other AYUSH systems</span><a href="/india-health-workforce.html">How many doctors India has</a> <a href="/1heath-three-practices.html">Ayurveda and Homeopathy practice</a></div></li>
+    <li><i class="n">2</i><div><span class="mlab">First region, our estimate</span><b>~66,000</b> doctors in small private clinics in the two Telugu states<span>about ₹160 crore a year of revenue; half of about 1.32 lakh registered doctors (2024 count)</span><a href="/1heath-go-to-market.html">How 1Heath reaches them</a></div></li>
+    <li><i class="n">3</i><div><span class="mlab">One size to read, not a target</span><b>1 lakh</b> doctors<span>about ₹243 crore a year of revenue; doctors may come faster or slower, so every size is shown</span><a href="/1heath-business.html#path">The business at each size</a></div></li>
   </ol>
   <figcaption id="mkt-cap" class="tiny" style="grid-column:1/-1;text-align:center">Our model: about ₹24,280 of revenue a year per active doctor, with partner stockists holding the stock. 15.35 lakh Allopathic doctors and 7.52 lakh AYUSH practitioners are registered; 8 in 10 in practice is the government's own convention (Lok Sabha, July 2026). Bars drawn to scale, revenue a year.</figcaption>
 </figure>
 <figure class="sizes" aria-labelledby="sizes-cap">
   <ol class="szrow">
+    <li><b>500</b><span>doctors</span><em>₹0.4 to ₹0.8&nbsp;cr</em> <small>cautious: −₹0.2 to ₹0.2&nbsp;cr</small></li>
     <li><b>1,000</b><span>doctors</span><em>₹1.4 to ₹2.0&nbsp;cr</em> <small>cautious: ₹0.2 to ₹0.8&nbsp;cr</small></li>
     <li><b>10,000</b><span>doctors</span><em>₹19 to ₹22&nbsp;cr</em> <small>cautious: ₹7 to ₹10&nbsp;cr</small></li>
     <li><b>1 lakh</b><span>doctors</span><em>₹198 to ₹226&nbsp;cr</em> <small>cautious: ₹78 to ₹106&nbsp;cr</small></li>
-    <li><b>10 lakh</b><span>doctors</span><em>₹1,980 to ₹2,280&nbsp;cr</em> <small>cautious: ₹780 to ₹1,080&nbsp;cr</small></li>
   </ol>
-  <figcaption id="sizes-cap" class="tiny" style="text-align:center;margin-top:12px">What could be left each year after running costs, before salaries and other company costs, with our own speech model: founder's case, and the cautious case below it. Our model, not a forecast. <a href="/1heath-business.html#path-h">The path to profit</a></figcaption>
+  <figcaption id="sizes-cap" class="tiny" style="text-align:center;margin-top:12px">What could be left each year after running costs, before salaries and other company costs, with our own speech model: founder's case, and the cautious case below it. Sizes, not targets: our model, not a forecast. <a href="/1heath-business.html#path-h">The path to profit</a> <a href="/1heath-running-costs.html">Running costs at each size</a></figcaption>
 </figure>
   </div>
 </section>
@@ -932,7 +956,7 @@ h2{font-size:clamp(30px,1rem + 2.2vw,42px)}
 
 <section id="win" class="alt" aria-labelledby="win-h">
   <div class="wrap">
-    <div class="head"><p class="kicker">11 · Competition</p><h2 id="win-h">Why 1Heath Can Win</h2><p class="lede">Strong clinic-software platforms already serve parts of the clinic: records, AI notes, patient apps and ABHA. 1Heath is built around a combination of its own.</p><p class="go"><a href="/1heath-compare.html">How 1Heath compares</a><a href="/1heath-competition.html">Competitors, and what failed startups teach</a></p></div>
+    <div class="head"><p class="kicker">11 · Competition</p><h2 id="win-h">Why 1Heath Can Win</h2><p class="lede">1Heath is built to the standard of the best product companies in the world: advanced AI that listens in Indian languages, checked by fixed rules, on the phone the doctor already carries. It is <strong class="hl">world-class and affordable at once</strong>, because medicine supply, not the doctor, pays for most of it. Others serve parts of the clinic; 1Heath connects all of it.</p><p class="go"><a href="/1heath-compare.html">How 1Heath compares</a><a href="/1heath-competition.html">Competitors, and what failed startups teach</a></p></div>
     <ol class="wins">
       <li><b><a href="/1heath-business.html">It pays for itself</a></b> <span>It is designed so savings on the clinic's own medicine buying cover the membership; supply, not the doctor's pocket, funds the product.</span></li>
       <li><b><a href="/1heath-apps.html">Everything connected</a></b> <span>Desk, doctor, pharmacy, stock, orders, payments, labs and patient on one signed record, so no one types twice and nothing is an add-on.</span></li>
@@ -960,7 +984,7 @@ h2{font-size:clamp(30px,1rem + 2.2vw,42px)}
       <div class="ftext">
         <p class="lede">1Heath is the <strong class="hl">first product of a healthcare research and development company</strong>: we take real problems in Indian healthcare, research them in depth, and build the tools that solve them.</p>
         <p>I am an ML and AI engineer. I <strong class="hl">built the Doctor app prototype myself</strong>, and designed all four apps, 112 screens, with doctors and pharmacists. 1Heath starts in small clinics and grows to corporate hospitals and employers, medical colleges, and government hospitals.</p>
-        <p class="small">Try the Doctor app prototype on Android with fictional patients, in about five minutes: <a href="/1heath-app.html">get the prototype</a>.</p>
+        <p class="small ftry">Try the Doctor app on Android with fictional patients, in about five minutes. <a class="btn primary" href="/1heath-app.html">Get&nbsp;the&nbsp;prototype</a></p>
       </div>
       <figure class="portrait">
         <picture>
@@ -974,7 +998,8 @@ h2{font-size:clamp(30px,1rem + 2.2vw,42px)}
 
 <section id="plan" aria-labelledby="plan-h">
   <div class="wrap">
-    <div class="head"><p class="kicker">13 · What comes next</p><h2 id="plan-h">Six Months From the Day the Team Starts</h2><p class="lede">A core team of up to 10 builds, tests and releases all four apps <strong class="hl">in six months</strong>. Approvals start in week 1 and are obtained in gates: before the pilot, before release, and before each later feature.</p><p class="go"><a href="/1heath-roadmap.html">The full roadmap</a><a href="/1heath-launch.html">Every approval, in order</a></p></div>
+    <div class="head"><p class="kicker">13 · What comes next</p><h2 id="plan-h">Six Months From the Day the Team Starts</h2><p class="lede">A core team of up to 10 builds, tests and releases all four apps <strong class="hl">in six months</strong>. Approvals start in week 1 and are secured in stages: before the pilot, before release, and before each later feature.</p><p class="go"><a href="/1heath-roadmap.html">The full roadmap</a><a href="/1heath-launch.html">Every approval, in order</a></p></div>
+    <p class="roadmap-now"><b>The main roadmap.</b> First, the four apps (Doctor, Desk, Pharmacy and Health) on one signed record, and medicine buying from partner stockists, including small and mid-size makers' products. Hospitals, labs and the rest of this site follow once clinics use these every day.</p>
     <figure class="gantt" aria-labelledby="gantt-cap">
   <div class="gscale" aria-hidden="true"><span></span><div class="gm"><span>Month 1</span><span>Month 2</span><span>Month 3</span><span>Month 4</span><span>Month 5</span><span>Month 6</span></div></div>
   <div class="grow"><span class="gl">Approvals</span><div class="gtrack"><span class="gbar a" style="--s:0;--e:6"><span class="lg">Ethics committee, CDSCO and the rest, started in week 1</span> <span class="sm">From week 1</span></span></div></div>
@@ -1170,7 +1195,7 @@ s.was{color:var(--muted);font-weight:500;text-decoration-thickness:2px;margin-ri
     'Business':{a:'#commercial-h',q:[['Who pays, and for what?','The doctor who owns a clinic with its own pharmacy pays a flat membership, ₹499 a month at launch (standard ₹999); the clinic buys its medicines at better discounts, and the scribe, record and checks come included. Partner stockists and small makers pay a fee on each order.'],['Will doctors pay?','We expect so when their clinic benefits, and the pilot tests it. Doctors I asked said they would pay a membership that gets their clinic pharmacy lower buying prices. In the founder\'s model, a clinic buying ₹90,000 a month would save about ₹4,500 if prices are 5% lower.'],['How is prescribing kept separate from selling?','By design. The Doctor app never shows prices, brands or margins, stock never shapes a prescription, and no doctor is ever paid for sales.']]},
     'Finance':{a:'#finance-h',q:[['Is it profitable, and when?','We show it by size, so it can be read at any growth pace. With our own speech model, what is left after running costs is about ₹19 to ₹22 crore a year at 10,000 doctors and ₹198 to ₹226 crore at 1 lakh doctors, before the core team. On stockist fees and memberships alone, the company\u2019s full costs are covered at about 6,800 to 11,100 doctors with our own speech model; maker and lab fees, if a legal opinion clears them, bring that to about 2,200 to 2,600.'],['Which numbers move the result most?','The AI cost per visit, order volume and the maker service fee. The membership price moves it little.'],['Can we check the model ourselves?','Yes. The full model is a short Python file you can run.']]},
     'Legal':{a:'#legal-h',q:[['Is it a medical device?','The safety checks and AI are medical device software, so 1Heath follows the CDSCO route: classification confirmed, then registration or licence before release.'],['How do you meet the DPDP Act?','Consent for each purpose in the patient\u2019s language, withdrawal at any time, data kept in India, a grievance officer, and a data processing agreement with every clinic, ready before the Act\u2019s full rules apply in May 2027.'],['Which licences do you need?','Every one, each before the step that needs it: CDSCO, ABDM, the doctor\u2019s e-signature, drug licences for clinic pharmacies, payments and more. The full list, in order, is on The Four Apps page.']]},
-    'Market':{a:'#market-h',q:[['How big is the market?','About 12 lakh practising Allopathic doctors in India, plus Ayurveda and Homeopathy practitioners, with about ₹24,280 of revenue a year per active doctor. The founder\u2019s target is 1 lakh doctors.'],['Why won\u2019t existing clinic software win?','It solves a different problem: a better clinic record, paid by the doctor or by pharma promotion. 1Heath builds the patient\u2019s history across every doctor, pharmacy and system of medicine, linked to ABHA, and the clinic\u2019s medicine savings pay for it.'],['What is the moat?','Four things that compound with every visit: accuracy on Indian clinic speech, our own speech model, records that follow patients to new doctors, and a supply route that funds the membership.']]}
+    'Market':{a:'#market-h',q:[['How big is the market?','About 12 lakh practising Allopathic doctors in India, plus Ayurveda and Homeopathy practitioners, with about ₹24,280 of revenue a year per active doctor. At 1 lakh doctors that is about \u20b9243 crore a year; 1Heath sets no target by a date.'],['Why won\u2019t existing clinic software win?','It solves a different problem: a better clinic record, paid by the doctor or by pharma promotion. 1Heath builds the patient\u2019s history across every doctor, pharmacy and system of medicine, linked to ABHA, and the clinic\u2019s medicine savings pay for it.'],['What is the moat?','Four things that compound with every visit: accuracy on Indian clinic speech, our own speech model, records that follow patients to new doctors, and a supply route that funds the membership.']]}
   };
   var tw=document.getElementById('teams'),qa=document.getElementById('qa'),cur='Business';
   function draw(){
@@ -1188,5 +1213,6 @@ s.was{color:var(--muted);font-weight:500;text-decoration-thickness:2px;margin-ri
 })();
 </script>
 <script src="/assets/search.js?v=1215h3" defer></script>
+<script src="/assets/read.js?v=1220" defer></script>
 </body>
 </html>
