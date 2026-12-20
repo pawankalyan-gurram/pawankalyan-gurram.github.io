@@ -15,17 +15,30 @@ function costs(v){
  return {carry,min,max,lo:v?240+carry+min+50:0,hi:v?540+carry+max+150:0}
 }
 function calculate(){
-  const uptake=+$('uptake').value,share=+$('share').value, basket=1560*uptake,routed=Math.round(basket*share/100),spread=Math.round(routed*.05);
-  $('rate').textContent=uptake+'%';
-  $('basket').textContent=money(basket)+' monthly basket at MRP';
-  const total=411+spread, low=total-980-costs(routed).hi, high=total-590-costs(routed).lo;
-  $('pct').textContent=share+'%';
-  $('gmv').textContent=money(routed);
-  $('spread').textContent=money(spread);
-  $('total').textContent=money(total);
-  $('part').style.width=41100/total+'%';
-  $('result').textContent='After estimated service and distribution costs: '+money(low)+' to '+money(high)+' per month, before overhead.';
+ const uptake=+$('uptake').value,share=+$('share').value,fee=+$('fee').value;
+ const basket=1560*uptake,routed=Math.round(basket*share/100),spread=Math.round(routed*.05);
+ const net=Math.round(fee/1.18-fee*.0236),total=net+spread,c=costs(routed),low=total-980-c.hi,high=total-590-c.lo;
+ for(const [k,v] of Object.entries({rate:uptake+'%',basket:money(basket)+' monthly basket at MRP',pct:share+'%',gmv:money(routed),spread:money(spread),total:money(total),feeLabel:money(fee),net:money(net),service:'₹590 – ₹980',distribution:routed?money(c.lo)+' – '+money(c.hi):'₹0',balance:money(low)+' to '+money(high)}))$(k).textContent=v;
+ $('balance').dataset.direction=high<0?'loss':low<0?'mixed':'gain';
+ $('part').style.width=(total?net*100/total:0)+'%';
+ $('part').parentElement.classList.toggle('empty',!total);
+ all('[data-fee]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.fee===fee)));
+ $('formula').replaceChildren();
+ for(const line of [
+  '20 visits × 26 days = 520 visits',
+  '520 × '+uptake+'% × ₹300 = '+money(basket)+' at printed price',
+  money(basket)+' × '+share+'% = '+money(routed)+' routed',
+  money(routed)+' × 5% ≈ '+money(spread)+' gross spread',
+  money(fee)+' ÷ 1.18 − '+money(fee)+' × 2.36% ≈ '+money(net)+' membership cash',
+  money(spread)+' + '+money(net)+' = '+money(total)+' before costs',
+  'Service estimate for 520 notes of two minutes each: ₹590–₹980. Amounts rounded to rupees.',
+  ...(routed?['Delivery 4 × ₹60 to 6 × ₹90. Warehouse and staff ₹50–₹150.','One month of inventory at 12% a year = '+money(routed)+' × 60% × 1% ≈ '+money(c.carry),'Expiry and returns = 0.5–1% of the clinic invoice = '+money(routed)+' × 65% × (0.5–1%) ≈ '+money(c.min)+'–'+money(c.max)]:['No distribution costs allocated without orders.']),
+  'Lower estimate = '+money(total)+' − ₹980 − '+money(c.hi)+' = '+money(low),
+  'Upper estimate = '+money(total)+' − ₹590 − '+money(c.lo)+' = '+money(high)
+ ]){const p=document.createElement('p');p.textContent=line;$('formula').append(p)}
 }
+all('[data-fee]').forEach(b=>b.onclick=()=>{$('fee').value=b.dataset.fee;calculate()});
+if($('fee'))$('fee').oninput=calculate;
 all('[data-n]').forEach(b=>b.onclick=()=>{$('share').value=b.dataset.n;calculate()});
 if($('share')){$('uptake').oninput=$('share').oninput=calculate;calculate()}
 function reveal(){
@@ -48,7 +61,7 @@ function loadIndex(){
   if(loading||catalog.length)return;
   failed=false;loading=true;
   const s=document.createElement('script');
-  s.src='./search-data.js?v=6';
+  s.src='./search-data.js?v=7';
   s.onload=()=>{
     catalog=window.catalog.map(([url,label,title,body])=>({url,label,title,body,key:clean(label+' '+title),text:clean(body)}));
     loading=false;if(dialog.open)render();
@@ -213,7 +226,7 @@ Object.assign(G,{
  '₹1,56,000':'20 visits × 26 days × ₹300 at full purchase uptake. An upper-bound monthly example.',
  '₹46,800':'₹1,56,000 × 30% routed through the platform at full purchase uptake. Printed value, not revenue.',
  '₹1,303.20':'750 notes × (2 minutes × ₹0.49 × 1.62 passes + ₹0.15 drafting). Excludes plan fees.',
- '₹4,999':'Proposed yearly price. Twelve monthly payments of ₹499 total ₹5,988. The difference is ₹989.',
+ '₹4,999':'Illustrative yearly price. Twelve monthly payments of ₹499 total ₹5,988. The difference is ₹989.',
  '₹72.15':'In this example, ₹100 ÷ 1.05 ÷ 1.20 ÷ 1.10. Tax and each markup use different bases.',
  '₹13.14':'₹100 ÷ 1.05 × 16 ÷ 116. The example uses a 16% markup on cost, not 16% of MRP.',
  '2.13%':'3,012 samples ÷ 1,41,322 tested × 100. This is a sample proportion.',
@@ -290,16 +303,6 @@ for(const scope of scopes){
  }
 }
 if(!document.querySelector('.term'))document.querySelector('.termhelp')?.remove();
-if($('working')){
- const update=()=>{
-  const pct=+$('uptake').value,route=+$('share').value,v=Math.round(156000*pct/100*route/100),spread=Math.round(v*.05);
-  $('formula').replaceChildren();const c=costs(v);
-  for(const line of ['20 visits × 26 days = 520 visits', '520 × '+pct+'% × ₹300 = '+money(1560*pct)+' at printed price',money(1560*pct)+' × '+route+'% = '+money(v)+' routed',money(v)+' × 5% ≈ '+money(spread)+' gross spread','₹499 ÷ 1.18 − ₹499 × 2.36% ≈ ₹411 membership cash',money(spread)+' + ₹411 = '+money(spread+411)+' before costs','Service ₹590–₹980. '+(v?'Delivery 4 × ₹60 to 6 × ₹90. Warehouse and staff ₹50–₹150.':'No delivery charge.')+' Amounts rounded to rupees.',...(v?['One month of inventory at 12% a year = '+money(v)+' × 60% × 1% ≈ '+money(c.carry),'Expiry and returns = 0.5–1% of the clinic invoice ('+money(v)+' × 65%) ≈ '+money(c.min)+'–'+money(c.max),'Total distribution = '+money(c.lo)+'–'+money(c.hi)]:[]),'Lower estimate = '+money(spread+411)+' − ₹980 − '+money(c.hi)+' = '+money(spread+411-980-c.hi),'Upper estimate = '+money(spread+411)+' − ₹590 − '+money(c.lo)+' = '+money(spread+411-590-c.lo)]){
-   const p=document.createElement('p');p.textContent=line;$('formula').append(p)
-  }
- };
- update();all('.calc input').forEach(x=>x.addEventListener('input',update));all('[data-n]').forEach(x=>x.addEventListener('click',update));
-}
 const currentChapter=document.querySelector('.chapnav a[aria-current]');
 if(currentChapter&&innerWidth>=1240){
  const panel=currentChapter.closest('.chapnav');
@@ -313,3 +316,14 @@ const wideCheck=new ResizeObserver(entries=>{
  }
 });
 all('.table-wrap table').forEach(t=>wideCheck.observe(t));
+
+const menus=all('.browse details');
+function closeMenus(except){menus.forEach(m=>{if(m!==except)m.open=false})}
+menus.forEach(m=>m.addEventListener('toggle',()=>{if(m.open)closeMenus(m)}));
+document.addEventListener('click',e=>{if(!e.target.closest('.browse')||e.target.closest('a'))closeMenus()});
+document.addEventListener('focusin',e=>{if(!e.target.closest('.browse'))closeMenus()});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!dialog.open){
+  const m=menus.find(m=>m.open);if(m){m.open=false;m.querySelector('summary').focus()}
+ }
+});
