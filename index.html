@@ -494,6 +494,56 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
 @media (max-width:860px){.gbar.r{padding:0}}@media (max-width:520px){.pipe{grid-template-columns:1fr!important}}
 
 html body .wins.wins3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1100px}@media (max-width:900px){html body .wins.wins3{grid-template-columns:minmax(0,1fr)}}
+/* visit walkthrough and ₹100 explorer */
+html body .walk,html body .r100{display:block;width:auto;margin:40px auto 0;max-width:1000px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,2.6vw,32px);box-shadow:var(--shadow)}
+.walk-title{font-size:20px;font-weight:700;color:var(--ink);margin:0 0 16px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.walk-title span{font-size:14px;font-weight:400;color:var(--muted)}
+.walk-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.walk-tabs button{font:inherit;font-size:14px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 8px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);cursor:pointer}
+.walk-tabs i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--surface2);font-size:13px;font-weight:700}
+.walk-tabs button[aria-selected=true]{background:var(--blue-soft);border-color:var(--blue);color:var(--blue-ink);font-weight:600}
+.walk-tabs button[aria-selected=true] i{background:var(--blue);color:#fff}
+.walk-p{display:flex;flex-direction:column;gap:12px}
+.walk-p+.walk-p{margin-top:28px}
+.walk.js .walk-p+.walk-p{margin-top:0}
+.walk.js .walk-p[hidden]{display:none}
+.walk-k{font-size:13px;font-weight:600;color:var(--blue-ink);margin:0}
+.walk-h{font-size:clamp(18px,2vw,22px);font-weight:600;color:var(--ink);margin:0;line-height:1.3}
+.walk-card{background:var(--surface);border-radius:12px;padding:16px 18px;font-size:16px;line-height:1.6}
+.walk-card p{margin:0}.walk-card p+p{margin-top:8px}
+.walk-said p{font-style:italic}
+.walk-flag{display:inline-block;padding:1px 8px;border-radius:6px;background:color-mix(in srgb,var(--stop) 14%,transparent);color:var(--stop);font-weight:600}
+.walk-why{font-size:15px;color:var(--muted);margin:0}
+.walk-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.walk-list li{background:var(--surface);border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.5;color:var(--muted)}
+.walk-list b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
+.walk-nav{display:none}
+.walk.js .walk-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 0;font-size:14px;color:var(--muted)}
+.walk-btn{font:inherit;font-size:15px;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);color:var(--blue);cursor:pointer}
+.walk-btn.walk-next{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.walk-btn:disabled{opacity:.4;cursor:default}
+.r100-seg{margin-bottom:16px}
+.r100-bar{display:flex;height:40px;border-radius:8px;overflow:hidden;margin-bottom:16px;font-size:14px;font-weight:600}
+.r100-bar i{font-style:normal;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;transition:width .3s}
+.r100-bar i+i{box-shadow:inset 2px 0 0 var(--bg)}
+.rb-mk{background:#5f6368;color:#fff}.rb-mid{background:#E37400;color:#fff}.rb-mid.ours{background:var(--blue)}.rb-cl{background:#1e8e3e;color:#fff}
+.calc-t.r100-t td{white-space:normal;text-align:left;font-weight:600}.calc-t.r100-t thead th{text-align:left}
+html body .walk,html body .r100{text-align:left}
+.r100-t td.on{background:var(--blue-soft)}
+.r100-say{font-size:16px;margin:12px 0 0;color:var(--ink)}
+.r100-more p{font-size:15px;line-height:1.6;color:var(--muted)}
+.calc-pre{display:flex;flex-direction:column;gap:8px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.calc-pre-k{font-size:16px;font-weight:600;margin:0}
+.calc-num{width:84px;font:inherit;font-size:16px;font-weight:700;color:var(--blue-ink);text-align:right;padding:4px 8px;border:1px solid var(--line2);border-radius:8px;background:var(--bg)}
+.calc-row:has(.calc-unit){grid-template-columns:minmax(0,1fr) auto auto}
+.calc-row:has(.calc-unit) input[type=range]{grid-column:1/-1}
+.calc-unit{font-size:15px;color:var(--muted)}
+.calc-stock,.calc-scale{margin-top:8px!important;font-size:14px;color:var(--muted)}
+.calc-scale:empty{display:none}
+@media (max-width:620px){.walk-list{grid-template-columns:minmax(0,1fr)}.walk-tabs button{font-size:13px;padding:4px 10px 4px 6px}.r100-bar{font-size:12px}}
+@media (prefers-reduced-motion:reduce){.r100-bar i{transition:none}}
+@media print{.calc-in,.calc-mini,.walk-nav,.walk-tabs,.calc-actions,.r100-seg{display:none!important}.walk-p[hidden]{display:flex!important}.calc-grid{grid-template-columns:1fr}.calc-out{position:static;box-shadow:none}details.calc-steps>*{display:block}}
+
 /* clinic calculator */
 .calc{margin-top:56px;padding:clamp(20px,3vw,36px);border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
 .calc-title{font-size:clamp(24px,2.8vw,32px);text-align:center;line-height:1.15}
@@ -878,13 +928,60 @@ html body .mkt-list span.gl,html body .mkt-list .gl{display:inline;font-size:inh
   <div class="jband" aria-hidden="true"><span></span><span class="on">Prototype today: the Doctor app</span><span></span></div>
   <figcaption id="visit-cap" class="jlegend"><span><i class="k b"></i>Prototype</span><span><i class="k d"></i>Designed</span></figcaption>
 </figure>
-    <figure class="fig" id="checks" style="margin-top:40px">
-      <div class="rx">
-        <div class="rxl"><div><div class="nm">Paracetamol 650 mg, three times a day, 3 days</div><div class="said">Speech check: the line matches what was said (illustrative)</div></div><span class="state ok">Matches what was said</span></div>
-        <div class="rxl"><div><div class="nm">A medicine name the system cannot match</div><div class="why">Medicine identity check: it asks instead of guessing, offering the closest matches from the catalogue</div></div><span class="state ask">Doctor chooses</span></div>
-        <div class="rxl block"><div><div class="nm">Amoxycillin 500 mg</div><div class="why">Recorded allergy: penicillin. Amoxycillin is a penicillin.</div><div class="said">Said: "Mox five hundred, three times a day"</div><div class="why">Safety rule: the doctor must change the line before signing</div></div><span class="state block">Cannot sign</span></div>
+    <figure class="walk" id="walk" aria-labelledby="walk-cap">
+      <p class="walk-title" id="walk-cap">One visit, step by step <span>Fictional patient · desk, pharmacy and patient screens are designed, not yet built</span></p>
+      <div class="walk-tabs" role="tablist" aria-label="Steps of one visit">
+        <button type="button" role="tab" id="wt1" aria-controls="wp1" aria-selected="true"><i>1</i>Desk</button>
+        <button type="button" role="tab" id="wt2" aria-controls="wp2" aria-selected="false"><i>2</i>Doctor speaks</button>
+        <button type="button" role="tab" id="wt3" aria-controls="wp3" aria-selected="false"><i>3</i>Draft and check</button>
+        <button type="button" role="tab" id="wt4" aria-controls="wp4" aria-selected="false"><i>4</i>Decide and sign</button>
+        <button type="button" role="tab" id="wt5" aria-controls="wp5" aria-selected="false"><i>5</i>Everyone gets their part</button>
       </div>
-      <figcaption>How a draft is checked, using the prototype's own allergy example.</figcaption>
+
+      <div class="walk-p" role="tabpanel" id="wp1" aria-labelledby="wt1">
+        <p class="walk-k">Step 1 · Front desk · Designed</p>
+        <p class="walk-h">Lakshmi, 34, is found by her phone number</p>
+        <div class="walk-card"><p><b>Record:</b> two earlier visits. <span class="walk-flag">Allergy: penicillin</span>, saved at a past visit.</p><p><b>Consent</b> to record the consultation: yes. Vitals entered; she joins the doctor's queue.</p></div>
+        <p class="walk-why">Nothing is written down twice: the desk, the doctor and the counter all work on this one record.</p>
+      </div>
+
+      <div class="walk-p" role="tabpanel" id="wp2" aria-labelledby="wt2">
+        <p class="walk-k">Step 2 · Doctor · Prototype</p>
+        <p class="walk-h">The doctor swipes to start and talks as usual</p>
+        <div class="walk-card walk-said"><p>“Fever for three days, throat pain.”</p><p>“Paracetamol 650, three times a day, three days.”</p><p>“Mox five hundred, three times a day.”</p></div>
+        <p class="walk-why">Spoken in Telugu and English mixed, shown here in English. No typing, no forms.</p>
+      </div>
+
+      <div class="walk-p" role="tabpanel" id="wp3" aria-labelledby="wt3">
+        <p class="walk-k">Step 3 · 1Heath · Prototype</p>
+        <p class="walk-h">AI drafts the note and prescription; rules check every line</p>
+        <div class="rx" id="checks">
+          <div class="rxl"><div><div class="nm">Paracetamol 650 mg, three times a day, 3 days</div><div class="said">Speech check: the line matches what was said</div></div><span class="state ok">Matches what was said</span></div>
+          <div class="rxl"><div><div class="nm">A medicine name the system cannot match</div><div class="why">Medicine identity check: it asks instead of guessing, offering the closest matches from the catalogue</div></div><span class="state ask">Doctor chooses</span></div>
+          <div class="rxl block"><div><div class="nm">Amoxycillin 500 mg</div><div class="why">Recorded allergy: penicillin. Amoxycillin is a penicillin.</div><div class="said">Said: “Mox five hundred, three times a day”</div><div class="why">Safety rule: the doctor must change the line before signing</div></div><span class="state block">Cannot sign</span></div>
+        </div>
+        <p class="walk-why">The AI phrases; the rules decide. The checks catch the conflicts they are built for, not every possible error.</p>
+      </div>
+
+      <div class="walk-p" role="tabpanel" id="wp4" aria-labelledby="wt4">
+        <p class="walk-k">Step 4 · Doctor · Prototype</p>
+        <p class="walk-h">The doctor changes the medicine, then slides to sign</p>
+        <div class="walk-card"><p><s>Amoxycillin 500 mg</s> → the doctor chooses another medicine. The block clears.</p><p><b>Signed.</b> A signed PDF of the note and prescription is made. In the prototype the signature is a slide; at release, an e-signature recognised in law.</p></div>
+        <p class="walk-why">1Heath never chooses a medicine. Prices, brands and margins are never shown on this screen.</p>
+      </div>
+
+      <div class="walk-p" role="tabpanel" id="wp5" aria-labelledby="wt5">
+        <p class="walk-k">Step 5 · Pharmacy, stock and patient · Designed</p>
+        <p class="walk-h">The one signed record reaches everyone who needs it</p>
+        <ul class="walk-list">
+          <li><b>Pharmacy counter</b> The signed lines become the bill, with GST and batches; nothing is typed again.</li>
+          <li><b>Stock</b> Stock falls as medicines are given; low stock becomes an order through 1Heath.</li>
+          <li><b>Patient</b> The prescription arrives on WhatsApp, free.</li>
+          <li><b>Next visit</b> The allergy and this visit are in her record; with her consent, they can go to the next clinic through ABHA.</li>
+        </ul>
+      </div>
+
+      <p class="walk-nav"><button type="button" class="walk-btn" id="walk-prev">Previous</button><span id="walk-pos" aria-live="polite">Step 1 of 5</span><button type="button" class="walk-btn walk-next" id="walk-next">Next step</button></p>
     </figure>
   </div>
 </section>
@@ -907,6 +1004,29 @@ html body .mkt-list span.gl,html body .mkt-list .gl{display:inline;font-size:inh
   <div class="mwall"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg><span><b>The wall:</b> no prices, promotions or margins on the prescribing screen, and the membership never depends on what is prescribed.</span></div>
   
 </figure>
+    <figure class="r100" id="r100" aria-labelledby="r100-cap">
+      <p class="walk-title" id="r100-cap">Where ₹100 of medicines goes <span>A small or mid-size maker's medicine, at its printed price (MRP)</span></p>
+      <div class="calc-seg r100-seg" role="radiogroup" aria-label="Which route">
+        <label><input type="radio" name="rr" value="0" checked> Today, through an agency</label>
+        <label><input type="radio" name="rr" value="1"> Through 1Heath, member clinic</label>
+        <label><input type="radio" name="rr" value="2"> Through 1Heath, other clinic</label>
+      </div>
+      <div class="r100-bar" aria-hidden="true"><i class="rb-mk" id="rb-mk" style="width:60%">Maker ₹60</i><i class="rb-mid" id="rb-mid" style="width:10%">₹10</i><i class="rb-cl" id="rb-cl" style="width:30%">Clinic ₹30</i></div>
+      <div class="table-wrap"><table class="calc-t r100-t">
+        <thead><tr><th scope="col">Of ₹100 the patient pays</th><th scope="col">Today</th><th scope="col">Member clinic</th><th scope="col">Other clinic</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">The maker gets</th><td data-l="Today">₹60</td><td data-l="Member clinic">₹60</td><td data-l="Other clinic">₹60</td></tr>
+          <tr><th scope="row">The chain in between keeps</th><td data-l="Today">₹10, agency, sales team and medical representatives</td><td data-l="Member clinic">₹5, 1Heath</td><td data-l="Other clinic">₹10, 1Heath</td></tr>
+          <tr><th scope="row">The clinic pharmacy keeps</th><td data-l="Today">₹30</td><td data-l="Member clinic">₹35</td><td data-l="Other clinic">₹30</td></tr>
+          <tr><th scope="row">The patient pays</th><td data-l="Today">₹100</td><td data-l="Member clinic">₹100</td><td data-l="Other clinic">₹100</td></tr>
+        </tbody>
+      </table></div>
+      <p class="r100-say" id="r100-say" aria-live="polite">Today the maker gives the agency about 40% off the printed price and the clinic gets about 30%, so about ₹10 of every ₹100 pays for the sales chain.</p>
+      <details class="calc-steps r100-more"><summary>What 1Heath must take over from the chain</summary>
+        <p>The agency's ₹10 pays for real work. To keep it, 1Heath must do that work: a licensed warehouse in each state with a qualified person in charge, delivery to the clinic, stock and expiry control, batch records and recalls passed down to clinics, returns to the maker, and software in place of sales visits. The cost of that work is in the calculator below as distribution cost (about ₹720 to ₹1,280 a member clinic a month in the worked example).</p>
+        <p>Typical terms for small and mid-size makers' medicines; they vary by maker and medicine. Large companies' brands are sold through their own stockist networks and are not part of this model. The patient's price does not change: it is the printed price either way. Nothing here is shown on the doctor's prescribing screen.</p>
+      </details>
+    </figure>
     <div class="model-note">
       <h3 class="subh">Not a SaaS Company</h3>
       <p>Most clinic software companies are SaaS companies: they sell software seat by seat and earn from the subscription alone. 1Heath works like Amazon: the apps are the service and the shop window, and most of the money comes from the medicine orders that flow through them. Investors call this <span class="gl-term">vertical software with embedded commerce</span>. 1Heath runs the supply as a licensed distributor, like the warehouse model of India’s large online pharmacies, but selling only to licensed clinic pharmacies. Henry Schein, which supplies clinics and sells them practice software, is the closest example. It only works at scale, so everything is built to scale: free basic apps, no medical representatives, and a price every clinic can pay.</p>
@@ -947,6 +1067,9 @@ html body .mkt-list span.gl,html body .mkt-list .gl{display:inline;font-size:inh
       <div class="calc-grid">
         <form class="calc-in" id="calc-form" onsubmit="return false" aria-label="Choose the clinics">
 
+          <div class="calc-pre"><p class="calc-pre-k" id="pre-k">Start from a case, then change anything</p>
+            <p class="calc-chips calc-presets" role="group" aria-labelledby="pre-k"><button type="button" data-pre="base">Worked example</button><button type="button" data-pre="half">Half the share</button><button type="button" data-pre="nomem">No one takes the membership</button><button type="button" data-pre="low">Everything goes wrong</button><button type="button" data-pre="asr">Our own ASR model</button></p>
+            <p class="calc-hint" id="pre-say">The worked example: 20 patients a day, ₹300 of medicines each, 30% bought through 1Heath, every clinic a member, today's speech service.</p></div>
           <fieldset class="calc-step">
             <legend><span class="calc-n" aria-hidden="true">1</span> How many clinics?</legend>
             <div class="calc-seg calc-seg-n" role="radiogroup" aria-label="Number of clinics">
@@ -1019,7 +1142,7 @@ html body .mkt-list span.gl,html body .mkt-list .gl{display:inline;font-size:inh
           </table></div>
           <p class="calc-sub">Membership kept is after GST and Razorpay. Software is speech, notes, WhatsApp and servers. Distribution is delivery, money in stock, expiry and the warehouse.</p>
 
-          <div class="calc-team" id="r-team"><p><b>The team and company</b> cost about ₹5.03 crore a year at about 1,000 doctors (cost sheet on Running Costs). Clinics like these needed to pay for it: <b id="r-be">about 2,900 to 8,500</b>.</p></div>
+          <div class="calc-team" id="r-team"><p><b>The team and company</b> cost about ₹5.03 crore a year at about 1,000 doctors (cost sheet on Running Costs). Clinics like these needed to pay for it: <b id="r-be">about 2,900 to 8,500</b>.</p><p class="calc-stock">Money held in stock at any time: <b id="r-stock">about ₹2.8 crore</b> (30 days of medicines at the makers' price; its 12% yearly cost is counted in distribution).</p><p class="calc-scale" id="r-scale"></p></div>
 
           <div class="calc-clinic"><p class="calc-k">For one member clinic, a month</p><p id="r-clinic">It saves about ₹2,340 more than its usual 30% off, against the ₹499 membership: about ₹1,840 better off, plus the advanced&nbsp;AI.</p></div>
           <p class="calc-note" id="r-note"></p>
@@ -1395,7 +1518,7 @@ s.was{color:var(--muted);font-weight:500;text-decoration-thickness:2px;margin-ri
       const noMem = M === 0;
       root.querySelectorAll('#c-feeset input,#c-stset input').forEach(i => { i.disabled = noMem; });
       $('c-feeset').classList.toggle('off', noMem); $('c-stset').classList.toggle('off', noMem);
-      root.querySelectorAll('.calc-chips button').forEach(b => b.setAttribute('aria-pressed', String(+$(b.dataset.k).value === +b.dataset.v)));
+      root.querySelectorAll('.calc-chips button[data-k]').forEach(b => b.setAttribute('aria-pressed', String(+$(b.dataset.k).value === +b.dataset.v)));
 
       const visits = P * D, via = visits * U * S * H;
       const memKept = fee / 1.18 - fee * 0.02 * 1.18;
@@ -1456,6 +1579,8 @@ s.was{color:var(--muted);font-weight:500;text-decoration-thickness:2px;margin-ri
       if (tRev === 0) notes.push('Move the share bought through 1Heath, or the clinics that take the membership, above zero.');
       $('r-note').textContent = notes.join(' ');
 
+      $('r-stock').textContent = tVia > 0 ? 'about ' + amt(tVia * 0.6) : '₹0, nothing is ordered';
+      $('r-scale').textContent = N >= 10000 ? 'The team and company cost sheet is for about 1,000 doctors. At this size more field, support, warehouse and compliance staff are needed; they are not costed here.' : '';
       $('m-n').textContent = name; $('m-rev').textContent = amt(tRev * 12); $('m-left').textContent = rng(tLeft[0] * 12, tLeft[1] * 12);
 
       const steps = [
@@ -1488,11 +1613,38 @@ s.was{color:var(--muted);font-weight:500;text-decoration-thickness:2px;margin-ri
       const q = new URLSearchParams({ n: radio('cn'), p: $('c-pat').value, d: $('c-days').value, b: $('c-buy').value, s: $('c-spend').value, h: $('c-share').value, m: $('c-mem').value, f: radio('cf'), st: radio('cs') });
       return location.origin + location.pathname + '?' + q.toString() + '#calc';
     }
-    root.addEventListener('input', calc); root.addEventListener('change', calc);
-    root.querySelectorAll('.calc-chips button').forEach(b => b.addEventListener('click', () => { $(b.dataset.k).value = b.dataset.v; calc(); }));
+    const PRE = {
+      base: [{}, 'The worked example: 20 patients a day, ₹300 of medicines each, 30% bought through 1Heath, every clinic a member, today\u2019s speech service.'],
+      half: [{ 'c-share': 15 }, 'Clinics buy only 15% of their medicines through 1Heath, half the worked example.'],
+      nomem: [{ 'c-mem': 0 }, 'No clinic pays for the membership; 1Heath earns only on medicine orders, at 10%.'],
+      low: [{ 'c-share': 15, 'c-mem': 25, 'c-buy': 70, 'c-spend': 250 }, 'Several things go wrong at once: 15% share, a quarter of clinics are members, 70% of patients buy, ₹250 each, today\u2019s speech costs.'],
+      asr: [{ s: 1 }, 'The worked example on our own ASR model, which brings the speech cost down.']
+    };
+    root.querySelectorAll('[data-pre]').forEach(b => b.addEventListener('click', () => {
+      for (const k in DEF) if (k.startsWith('c-')) $(k).value = DEF[k];
+      setRadio('cf', DEF.f); setRadio('cs', DEF.s);
+      const [v, say] = PRE[b.dataset.pre];
+      for (const k in v) { if (k === 's') setRadio('cs', v[k]); else $(k).value = v[k]; }
+      root.querySelectorAll('[data-pre]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      $('pre-say').textContent = say; calc();
+    }));
+    root.querySelectorAll('.calc-row input[type=range]').forEach(r => {
+      const o = r.parentNode.querySelector('output'), n = document.createElement('input');
+      n.type = 'number'; n.className = 'calc-num'; n.min = r.min; n.max = r.max; n.step = r.step; n.value = r.value; n.id = 'n' + r.id.slice(1);
+      n.setAttribute('aria-label', r.parentNode.querySelector('label').textContent);
+      o.hidden = true; o.after(n);
+      const u = document.createElement('span'); u.className = 'calc-unit'; u.textContent = r.id === 'c-spend' ? '₹' : (/buy|share|mem/.test(r.id) ? '%' : '');
+      if (u.textContent === '₹') n.before(u); else if (u.textContent) n.after(u);
+      n.addEventListener('change', () => { let v = +n.value; if (!isFinite(v)) v = +r.value; v = Math.min(+r.max, Math.max(+r.min, v)); r.value = v; n.value = r.value; calc(); });
+      r.addEventListener('input', () => { n.value = r.value; });
+      new MutationObserver(() => { n.value = r.value; }).observe(o, { childList: true, characterData: true, subtree: true });
+    });
+    root.addEventListener('input', e => { if (e.target.type === 'range') { root.querySelectorAll('[data-pre]').forEach(x => x.setAttribute('aria-pressed', 'false')); } calc(); });
+    root.addEventListener('change', calc);
+    root.querySelectorAll('.calc-chips button[data-k]').forEach(b => b.addEventListener('click', () => { $(b.dataset.k).value = b.dataset.v; calc(); }));
     $('c-reset').addEventListener('click', () => {
       for (const k in DEF) if (k.startsWith('c-')) $(k).value = DEF[k];
-      setRadio('cn', DEF.n); setRadio('cf', DEF.f); setRadio('cs', DEF.s); calc();
+      setRadio('cn', DEF.n); setRadio('cf', DEF.f); setRadio('cs', DEF.s); root.querySelectorAll('[data-pre]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.pre === 'base'))); $('pre-say').textContent = PRE.base[1]; calc();
     });
     $('c-copy').addEventListener('click', () => {
       const u = link(), done = t => { $('c-copied').textContent = t; setTimeout(() => { $('c-copied').textContent = ''; }, 4000); };
@@ -1500,6 +1652,46 @@ s.was{color:var(--muted);font-weight:500;text-decoration-thickness:2px;margin-ri
       else done(u);
     });
     load(); calc();
+  }
+}
+</script>
+<script>
+{
+  const w = document.getElementById('walk');
+  if (w) {
+    w.classList.add('js');
+    const tabs = [...w.querySelectorAll('[role=tab]')], panes = [...w.querySelectorAll('[role=tabpanel]')];
+    let at = 0;
+    const go = i => {
+      at = Math.max(0, Math.min(tabs.length - 1, i));
+      tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === at)); t.tabIndex = k === at ? 0 : -1; });
+      panes.forEach((p, k) => { p.hidden = k !== at; });
+      document.getElementById('walk-pos').textContent = 'Step ' + (at + 1) + ' of ' + tabs.length;
+      document.getElementById('walk-prev').disabled = at === 0;
+      const n = document.getElementById('walk-next'); n.textContent = at === tabs.length - 1 ? 'Start again' : 'Next step';
+    };
+    tabs.forEach((t, k) => {
+      t.addEventListener('click', () => go(k));
+      t.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { go(at + 1); tabs[at].focus(); } if (e.key === 'ArrowLeft') { go(at - 1); tabs[at].focus(); } });
+    });
+    document.getElementById('walk-prev').addEventListener('click', () => go(at - 1));
+    document.getElementById('walk-next').addEventListener('click', () => go(at === tabs.length - 1 ? 0 : at + 1));
+    go(0);
+  }
+  const r = document.getElementById('r100');
+  if (r) {
+    const D = [[60, 10, 30, '₹10', 'Today the maker gives the agency about 40% off the printed price and the clinic gets about 30%, so about ₹10 of every ₹100 pays for the sales chain.'],
+               [60, 5, 35, '₹5', 'A member clinic gets 35% off. 1Heath keeps about ₹5 of every ₹100; the clinic keeps ₹5 more than today. The patient still pays the printed price.'],
+               [60, 10, 30, '₹10', 'A clinic that is not a member gets the usual 30% off. 1Heath keeps about ₹10 of every ₹100, the share the agency chain keeps today.']];
+    const set = () => {
+      const v = +r.querySelector('input[name=rr]:checked').value, d = D[v];
+      const mk = document.getElementById('rb-mk'), mid = document.getElementById('rb-mid'), cl = document.getElementById('rb-cl');
+      mk.style.width = d[0] + '%'; mid.style.width = d[1] + '%'; cl.style.width = d[2] + '%';
+      mid.textContent = d[3]; mid.classList.toggle('ours', v > 0); cl.textContent = 'Clinic ₹' + d[2];
+      r.querySelectorAll('tbody tr').forEach(tr => tr.querySelectorAll('td').forEach((td, k) => td.classList.toggle('on', k === v)));
+      document.getElementById('r100-say').textContent = d[4];
+    };
+    r.addEventListener('change', set); set();
   }
 }
 </script>
