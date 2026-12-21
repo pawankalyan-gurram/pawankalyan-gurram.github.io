@@ -492,6 +492,54 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
 .mearn-h{grid-column:1/-1;text-align:center;font-weight:600;color:var(--blue-ink);font-size:15px;margin:36px 0 -16px}
 .nav .sm{display:none}@media (max-width:900px){.nav .lg{display:none}.nav .sm{display:inline}.nav{margin:0 -10px;justify-content:space-between}}
 @media (max-width:860px){.gbar.r{padding:0}}@media (max-width:520px){.pipe{grid-template-columns:1fr!important}}
+
+/* clinic calculator */
+.calc{margin-top:56px;padding:32px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.calc-title{font-size:clamp(24px,2.6vw,30px);text-align:center}
+.calc .sublede{max-width:760px;margin:10px auto 28px;text-align:center}
+.calc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.calc-in{display:flex;flex-direction:column;gap:18px}
+.calc-row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline}
+.calc-row label{font-size:16px;font-weight:500;color:var(--ink)}
+.calc-row output{font-size:17px;font-weight:600;color:var(--blue-ink);font-variant-numeric:tabular-nums}
+.calc-row input[type=range]{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:var(--blue);cursor:pointer}
+.calc-chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.calc-chips button,.calc-reset{font:inherit;font-size:14px;padding:6px 14px;min-height:36px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);cursor:pointer}
+.calc-chips button[aria-pressed=true]{background:var(--blue-soft);border-color:var(--blue);color:var(--blue-ink)}
+.calc-reset{color:var(--blue)}
+.calc-seg{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.calc-seg legend{font-size:16px;font-weight:500;margin-bottom:8px;padding:0}
+.calc-seg label{display:inline-flex;align-items:center;gap:8px;font-size:15px;padding:7px 14px;min-height:40px;border:1px solid var(--line2);border-radius:999px;background:var(--bg);cursor:pointer}
+.calc-seg label:has(input:checked){background:var(--blue-soft);border-color:var(--blue);color:var(--blue-ink);font-weight:600}
+.calc-seg input{accent-color:var(--blue);margin:0}
+.calc-seg[aria-disabled=true]{opacity:.5}
+.calc-out{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:24px;position:sticky;top:130px;box-shadow:var(--shadow)}
+.calc-k{font-size:14px;font-weight:600;color:var(--blue-ink);margin-bottom:6px}
+.calc-k2{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.calc-dl{margin:0}
+.calc-dl>div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}
+.calc-dl dt{font-size:15px;color:var(--muted)}
+.calc-dl dd{margin:0;font-size:16px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.calc-dl .calc-tot dt{color:var(--ink);font-weight:600}
+.calc-dl .calc-tot dd{font-size:18px}
+.calc-dl .calc-bar{display:flex;gap:2px;height:10px;padding:0;margin:10px 0;border:0;border-radius:6px;overflow:hidden;background:var(--surface2)}
+.calc-bar span{display:block;height:100%;transition:width .2s}
+#b-ord{background:var(--blue)}#b-mem{background:#E37400}
+.calc-res-k{margin-top:16px;font-size:15px;color:var(--muted)}
+.calc-res{font-size:clamp(26px,3vw,34px);font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.calc-res.neg{color:var(--stop)}.calc-res.pos{color:var(--ok)}
+.calc-clinic{font-size:16px;line-height:1.55}
+.calc-note{font-size:14px;line-height:1.5;color:var(--amber);margin-top:10px}
+.calc-note:empty{display:none}
+.calc-scale{font-size:14px;color:var(--faint);margin-top:12px}
+.calc-steps{margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
+.calc-steps summary{cursor:pointer;font-weight:600;color:var(--blue);min-height:40px;display:flex;align-items:center}
+.calc-steps ol{font-size:15px;line-height:1.6;color:var(--muted);padding-left:22px;margin:12px 0}
+.calc-steps li{margin:4px 0}
+.calc-steps .tiny{margin-top:8px}
+.calc-mini{display:none}
+@media (max-width:900px){.calc{padding:20px}.calc-grid{grid-template-columns:1fr}.calc-out{position:static}.calc-mini{display:block;position:sticky;bottom:0;z-index:5;margin:0 -20px;padding:12px 20px;background:var(--ink);color:var(--bg);font-size:15px;border-radius:12px 12px 0 0;font-variant-numeric:tabular-nums}.calc-mini b{color:var(--bg)}}
+@media (prefers-reduced-motion:reduce){.calc-bar span{transition:none}}
 </style>
 <style id="home-hdr-width">header .wrap.hdr,.preview .wrap{max-width:calc(82rem + 48px)}</style>
 <style id="home-theme-icon">.theme .sun{display:none}.theme .moon{display:block}
@@ -866,10 +914,66 @@ html body .mkt-list span.gl,html body .mkt-list .gl{display:inline;font-size:inh
     <p class="sublede">What one member doctor seeing 20 patients a day costs 1Heath to run each month. Almost all of it is ASR, the speech-to-text AI, and it falls in three steps. Free users do not use the scribe, so they cost little.</p>
     <p class="go" style="margin-bottom:28px"><a href="/1heath-ai-costs.html">AI and running costs at every size</a><a href="/1heath-pricing.html#company-h">Salaries and company costs</a></p>
     <ol class="worked3 pricing">
-      <li><span class="pk">Today, estimated</span><b><span class="gl" tabindex="0" aria-describedby="gl-tip" data-tip="520 visits a month (20 a day, 26 days) × ₹1.07 to ₹1.83 a visit: speech ₹0.82 to ₹1.58, the note ₹0.15, WhatsApp ₹0.10; plus about ₹30 of servers and storage. Before GST.">₹590 to ₹980</span></b><span>ASR from a paid service, Sarvam. At scale. With delivery, money in stock, expiry and the warehouse (about ₹720 to ₹1,280), a member clinic in the worked example still leaves about ₹500 to ₹1,440 a month</span></li>
+      <li><span class="pk">Today, estimated</span><b><span class="gl" tabindex="0" aria-describedby="gl-tip" data-tip="520 visits a month (20 a day, 26 days) × ₹1.07 to ₹1.83 a visit: speech ₹0.82 to ₹1.58, the note ₹0.15, WhatsApp ₹0.10; plus about ₹30 of servers and storage. Before GST.">₹590 to ₹980</span></b><span>ASR from a paid service, Sarvam. At scale. With delivery, money in stock, expiry and the warehouse (about ₹720 to ₹1,280), a member clinic in the worked example still leaves about ₹490 to ₹1,440 a month</span></li>
       <li><span class="pk">Next: our own ASR model</span><b>₹110 to ₹260</b><span>Trained on consented Indian clinic audio, with the note drafted on the doctor's phone</span></li>
       <li><span class="pk">Later: on the doctor's phone</span><b>About ₹80</b><span>Speech runs on the phone too; WhatsApp messages and servers remain</span></li>
     </ol>
+
+    <div class="calc" id="calc" aria-labelledby="calc-h">
+      <h3 id="calc-h" class="calc-title">Try the Numbers for One Clinic</h3>
+      <p class="sublede">Move the sliders to your own clinic. It starts on the worked example above. Every figure is a monthly estimate before income tax and before the team's salaries, and every step is shown below.</p>
+      <div class="calc-grid">
+        <form class="calc-in" onsubmit="return false" aria-label="Your clinic">
+          <fieldset class="calc-seg"><legend>The clinic is</legend>
+            <label><input type="radio" name="cm" value="1" checked> A member</label>
+            <label><input type="radio" name="cm" value="0"> Not a member</label>
+          </fieldset>
+          <div class="calc-row"><label for="c-pat">Patients a day</label><output id="o-pat" for="c-pat">20</output>
+            <input id="c-pat" type="range" min="5" max="80" step="1" value="20"></div>
+          <div class="calc-row"><label for="c-days">Working days a month</label><output id="o-days" for="c-days">26</output>
+            <input id="c-days" type="range" min="15" max="30" step="1" value="26"></div>
+          <div class="calc-row"><label for="c-buy">Patients who buy medicines at the clinic</label><output id="o-buy" for="c-buy">100%</output>
+            <input id="c-buy" type="range" min="0" max="100" step="5" value="100"></div>
+          <div class="calc-row"><label for="c-spend">Medicines per buying patient, at the printed price</label><output id="o-spend" for="c-spend">₹300</output>
+            <input id="c-spend" type="range" min="50" max="1000" step="10" value="300"></div>
+          <div class="calc-row"><label for="c-share">Share of that bought through 1Heath</label><output id="o-share" for="c-share">30%</output>
+            <input id="c-share" type="range" min="0" max="100" step="5" value="30">
+            <p class="calc-chips" aria-label="Quick choices for the share"><button type="button" data-k="c-share" data-v="0">No orders</button><button type="button" data-k="c-share" data-v="15">15%</button><button type="button" data-k="c-share" data-v="30">30%</button><button type="button" data-k="c-share" data-v="50">50%</button></p></div>
+          <fieldset class="calc-seg" id="c-feeset"><legend>Membership price</legend>
+            <label><input type="radio" name="cf" value="499" checked> ₹499 launch</label>
+            <label><input type="radio" name="cf" value="999"> ₹999 standard</label>
+          </fieldset>
+          <fieldset class="calc-seg"><legend>Speech-to-text (ASR)</legend>
+            <label><input type="radio" name="cs" value="0" checked> Today's paid service</label>
+            <label><input type="radio" name="cs" value="1"> Our own ASR model</label>
+            <label><input type="radio" name="cs" value="2"> On the phone</label>
+          </fieldset>
+          <p><button type="button" class="calc-reset" id="c-reset">Back to the worked example</button></p>
+          <p class="calc-mini" aria-hidden="true">Revenue <b id="m-rev">₹2,751</b> · Left <b id="m-left">₹490 to ₹1,440</b></p>
+        </form>
+        <div class="calc-out" aria-live="polite">
+          <p class="calc-k">For 1Heath, a month</p>
+          <dl class="calc-dl">
+            <div><dt>Medicines through 1Heath, at the printed price</dt><dd id="r-via">₹46,800</dd></div>
+            <div><dt id="r-mlab">1Heath keeps on orders (5%)</dt><dd id="r-marg">₹2,340</dd></div>
+            <div><dt>Membership kept, after GST and the payment fee</dt><dd id="r-mem">₹411</dd></div>
+            <div class="calc-tot"><dt>Revenue</dt><dd id="r-rev">₹2,751</dd></div>
+            <div class="calc-bar" aria-hidden="true"><span id="b-ord" style="width:85%"></span><span id="b-mem" style="width:15%"></span></div>
+            <div><dt>Software: speech, note, WhatsApp, servers</dt><dd id="r-soft">−₹590 to −₹980</dd></div>
+            <div><dt>Distribution: delivery, money in stock, expiry, warehouse</dt><dd id="r-dist">−₹720 to −₹1,280</dd></div>
+          </dl>
+          <p class="calc-res-k">Left from this clinic, before the team</p>
+          <p class="calc-res" id="r-left">₹490 to ₹1,440</p>
+          <p class="calc-k calc-k2">For the clinic, a month</p>
+          <p class="calc-clinic" id="r-clinic">The clinic saves about ₹2,340 more than its usual 30% off, against the ₹499 membership: about ₹1,840 better off, plus the advanced AI.</p>
+          <p class="calc-note" id="r-note"></p>
+          <p class="calc-scale" id="r-scale">At 10,000 clinics like this: revenue about ₹33 crore a year.</p>
+        </div>
+      </div>
+      <details class="calc-steps"><summary>See every step of the calculation</summary><ol id="r-steps"><li>Turn on JavaScript to see the steps; the figures shown are the worked example.</li></ol>
+        <p class="tiny">Assumptions: makers supply 1Heath at about 40% off the printed price (MRP); every clinic gets at least the usual 30% off; members get 5% more (35%). GST 18% on the membership; Razorpay about 2% plus GST on its fee. Software cost per visit before GST: today ₹1.07 to ₹1.83 (speech ₹0.82 to ₹1.58, note ₹0.15, WhatsApp ₹0.10); our own ASR model ₹0.16 to ₹0.45; on the phone ₹0.10; plus about ₹30 of servers and storage a doctor. Clinics that are not members do not use the scribe. Distribution: 4 to 6 deliveries a month at ₹60 to ₹90 each; 30 days of stock financed at 12% a year; 0.5% to 1% of sales lost to expiry, damage and returns; ₹50 to ₹150 of warehouse cost. Medicines carry their own GST, which passes through. Not counted: income tax, bad debt, the team's salaries and company costs (<a href="/1heath-running-costs.html">Running Costs at Each Size</a>). These are estimates for the pilot to test, not results.</p>
+      </details>
+    </div>
   </div>
 </section>
 
@@ -930,7 +1034,7 @@ html body .mkt-list span.gl,html body .mkt-list .gl{display:inline;font-size:inh
     <div class="head"><p class="kicker">9 · Why now</p><h2 id="now-h">Why Now</h2><p class="lede">Four things came together in the last two years that make a shared record, written at every visit, possible in India today.</p></div>
     <ol class="nowgrid">
       <li><b><a href="/1heath-abdm.html">The rails exist, and the government pays</a></b> <span>ABHA is in place, and the Digital Health Incentive Scheme pays clinics for ABHA-linked records.</span></li>
-      <li><b><a href="/1heath-ai-costs.html">AI speaks Indian languages</a></b> <span>Indian-language speech and drafting now cost about ₹1.07 to ₹1.83 a visit with GST, and AI prices keep falling.</span></li>
+      <li><b><a href="/1heath-ai-costs.html">AI speaks Indian languages</a></b> <span>Indian-language speech and drafting now cost about ₹1.07 to ₹1.83 a visit before GST, WhatsApp included, and AI prices keep falling.</span></li>
       <li><b><a href="/1heath-devices.html">The device is already in the room</a></b> <span>The flagship phone in the doctor's pocket has the microphones 1Heath needs today, and the AI chip that drafts the note on the phone in production. No new hardware.</span></li>
       <li><b><a href="/1heath-legal.html">The rules are clear</a></b> <span>India's medical device software guidance (July 2026), the National Medical Commission's (NMC) e-signature advisory (October 2026) and the data protection rules set the path.</span></li>
     </ol>
@@ -1172,10 +1276,10 @@ s.was{color:var(--muted);font-weight:500;text-decoration-thickness:2px;margin-ri
   /* questions by team: from the investor questions page */
   var F='/1heath-investor-faq.html';
   var T={
-    'Technical':{a:'#technical-h',q:[['What exists today?','A prototype of the Doctor app on Android that anyone can install as a demo with made-up patients: speak, check, sign and a PDF prescription. It is not production-ready. The Desk, Pharmacy and Health apps and the booking page are designed, 112 screens you can click through, but not built.'],['How do you stop the AI from inventing things?','Every line of the draft is checked against what was actually said, the medicine catalogue and the patient\u2019s record. A prescription line comes only from the doctor\u2019s own words, and anything uncertain comes to the doctor as a choice.'],['What does the AI cost per visit?','About ₹1.07 to ₹1.83 with GST for a typical 2-minute visit today, falling to about ₹0.21 to ₹0.50 as speech moves to our own ASR model and the note is written on the doctor\u2019s phone.']]},
+    'Technical':{a:'#technical-h',q:[['What exists today?','A prototype of the Doctor app on Android that anyone can install as a demo with made-up patients: speak, check, sign and a PDF prescription. It is not production-ready. The Desk, Pharmacy and Health apps and the booking page are designed, 112 screens you can click through, but not built.'],['How do you stop the AI from inventing things?','Every line of the draft is checked against what was actually said, the medicine catalogue and the patient\u2019s record. A prescription line comes only from the doctor\u2019s own words, and anything uncertain comes to the doctor as a choice.'],['What does the AI cost per visit?','About ₹1.07 to ₹1.83 before GST for a typical 2-minute visit today, WhatsApp included, falling to about ₹0.16 to ₹0.45 as speech moves to our own ASR model and the note is written on the doctor\u2019s phone.']]},
     'Clinical':{a:'#clinical-h',q:[['How is it made safe for patients?','Before release: ethics committee approval, registration on the Clinical Trials Registry of India, the CDSCO route for medical device software, and real consultations with consenting patients, each note checked by an independent doctor.'],['What does the doctor still decide?','Everything clinical. 1Heath writes and checks what was said and flags clashes with the record; the doctor diagnoses, prescribes and signs.'],['Which languages work?','The doctor can speak English, Hindi, Telugu or a mix in one sentence; the speech service behind 1Heath covers English and 22 Indian languages, and each new language is tested before it goes to clinics.']]},
     'Business':{a:'#commercial-h',q:[['Who pays, and for what?','The basic apps are free. Doctors pay a membership, ₹499 a month at launch (standard ₹999), for the advanced AI and 5% more off medicines. Small and mid-size makers supply 1Heath at the discount they now give agencies, about 40% off the printed price; clinics get about 30%, members 35%, and 1Heath keeps the difference.'],['Will doctors pay?','We expect so when their clinic benefits, and the pilot tests it. Doctors I asked said they would pay a membership that gets their clinic pharmacy lower buying prices. In the worked example, a member clinic saves about ₹2,340 a month against a ₹499 membership.'],['How is prescribing kept separate from selling?','By design. The Doctor app never shows prices, brands or margins, stock never shapes a prescription, and no doctor is ever paid for sales.']]},
-    'Finance':{a:'#finance-h',q:[['Is it profitable, and when?','We show it by size, so it can be read at any growth pace. In the worked example one member clinic brings about ₹2,750 a month and costs about ₹590 to ₹980 of software today plus about ₹720 to ₹1,280 for delivery, stock and the warehouse, so each member leaves about ₹500 to ₹1,440 a month, and ₹1,210 to ₹1,920 on our own ASR model; salaries and the company come on top. The share of a clinic\u2019s buying that comes through 1Heath decides the rest, and the pilot measures it.'],['Which numbers move the result most?','The share of each clinic\u2019s medicine buying that comes through 1Heath, the makers\u2019 discount, and the AI cost per visit. The membership price moves it little.'],['Can we check the model ourselves?','Yes. The full model is a short Python file you can run.']]},
+    'Finance':{a:'#finance-h',q:[['Is it profitable, and when?','We show it by size, so it can be read at any growth pace. In the worked example one member clinic brings about ₹2,750 a month and costs about ₹590 to ₹980 of software today plus about ₹720 to ₹1,280 for delivery, stock and the warehouse, so each member leaves about ₹490 to ₹1,440 a month, and ₹1,210 to ₹1,920 on our own ASR model; salaries and the company come on top. The share of a clinic\u2019s buying that comes through 1Heath decides the rest, and the pilot measures it.'],['Which numbers move the result most?','The share of each clinic\u2019s medicine buying that comes through 1Heath, the makers\u2019 discount, and the AI cost per visit. The membership price moves it little.'],['Can we check the model ourselves?','Yes. The full model is a short Python file you can run.']]},
     'Legal':{a:'#legal-h',q:[['Is it a medical device?','The safety checks and AI are medical device software, so 1Heath follows the CDSCO route: classification confirmed, then registration or licence before release.'],['How do you meet the DPDP Act?','Consent for each purpose in the patient\u2019s language, withdrawal at any time, data kept in India, a grievance officer, and a data processing agreement with every clinic, ready before the Act\u2019s full rules apply in May 2027.'],['Which licences do you need?','Every one, each before the step that needs it: CDSCO, ABDM, the doctor\u2019s e-signature, drug licences for clinic pharmacies, payments and more. The full list, in order, is on The Four Apps page.']]},
     'Market':{a:'#market-h',q:[['How big is the market?','About 12.3 lakh practising Allopathic doctors in India and about 6 lakh AYUSH practitioners, and a ₹2.69 lakh crore chemist market. In the worked example one member clinic brings about ₹33,000 a year, so 1 lakh members would bring about \u20b9330 crore; 1Heath sets no target by a date.'],['Why won\u2019t existing clinic software win?','It solves a different problem: a better clinic record, paid by the doctor or by pharma promotion. 1Heath builds the patient\u2019s history across every doctor, pharmacy and system of medicine, linked to ABHA, and the clinic\u2019s medicine savings pay for it.'],['What is the moat?','Four things that compound with every visit: accuracy on Indian clinic speech, our own ASR model, records that follow patients to new doctors, and a supply route that funds the membership.']]}
   };
@@ -1196,5 +1300,79 @@ s.was{color:var(--muted);font-weight:500;text-decoration-thickness:2px;margin-ri
 </script>
 <script src="/assets/search.js?v=1215h3" defer></script>
 <script src="/assets/read.js?v=1220b" defer></script>
+<script>
+(function(){
+  var root=document.getElementById('calc'); if(!root) return;
+  var $=function(id){return document.getElementById(id)};
+  var DEF={'c-pat':20,'c-days':26,'c-buy':100,'c-spend':300,'c-share':30};
+  var VISIT=[[1.07,1.83],[0.16,0.45],[0.10,0.10]], FIXED=30;
+  function inr(x){return '₹'+Math.round(x).toLocaleString('en-IN')}
+  function r10(x){return Math.round(x/10)*10}
+  function money(x){var v=r10(x);return (v<0?'−':'')+'₹'+Math.abs(v).toLocaleString('en-IN')}
+  function range(a,b){var A=r10(a),B=r10(b);return A===B?money(a):money(a)+' to '+money(b)}
+  function neg(a,b){return r10(a)===r10(b)?'−'+inr(r10(a)):'−'+inr(r10(a))+' to −'+inr(r10(b))}
+  function radio(n){var e=root.querySelector('input[name='+n+']:checked');return e?+e.value:0}
+  function crore(x){return x>=1e7?'₹'+(x>=1e9?Math.round(x/1e7).toLocaleString('en-IN'):(x/1e7).toFixed(1).replace(/\.0$/,''))+' crore':'₹'+(x/1e5).toFixed(1).replace(/\.0$/,'')+' lakh'}
+  function calc(){
+    var P=+$('c-pat').value,D=+$('c-days').value,U=+$('c-buy').value/100,S=+$('c-spend').value,H=+$('c-share').value/100;
+    var member=radio('cm')===1, fee=member?radio('cf'):0, stage=radio('cs');
+    $('o-pat').value=P;$('o-days').value=D;$('o-buy').value=Math.round(U*100)+'%';$('o-spend').value=inr(S);$('o-share').value=Math.round(H*100)+'%';
+    $('c-feeset').setAttribute('aria-disabled',member?'false':'true');
+    root.querySelectorAll('#c-feeset input').forEach(function(i){i.disabled=!member});
+    root.querySelectorAll('.calc-chips button').forEach(function(b){b.setAttribute('aria-pressed',String(+$(b.dataset.k).value===+b.dataset.v))});
+    var visits=P*D, mrp=visits*U*S, via=mrp*H;
+    var keepRate=member?0.05:0.10, clinicRate=member?0.65:0.70;
+    var marg=via*keepRate, clinicPays=via*clinicRate, makerCost=via*0.60;
+    var memKept=fee?fee/1.18-fee*0.02*1.18:0;
+    var rev=marg+memKept;
+    var pv=member?VISIT[stage]:VISIT[2];
+    var soft=[visits*pv[0]+FIXED,visits*pv[1]+FIXED];
+    var dist=[0,0],dl=[0,0],cap=0,exp=[0,0],wh=[0,0];
+    if(via>0){dl=[4*60,6*90];cap=makerCost*0.12/12;exp=[clinicPays*0.005,clinicPays*0.01];wh=[50,150];
+      dist=[dl[0]+cap+exp[0]+wh[0],dl[1]+cap+exp[1]+wh[1]];}
+    var left=[rev-soft[1]-dist[1],rev-soft[0]-dist[0]];
+    $('r-via').textContent=inr(via);
+    $('r-mlab').textContent='1Heath keeps on orders ('+(member?'5%':'10%')+')';
+    $('r-marg').textContent=inr(marg);
+    $('r-mem').textContent=member?inr(memKept):'₹0, not a member';
+    $('r-rev').textContent=inr(rev);
+    var po=rev>0?marg/rev*100:0; $('b-ord').style.width=po+'%'; $('b-mem').style.width=(rev>0?100-po:0)+'%';
+    $('r-soft').textContent=neg(soft[0],soft[1]);
+    $('r-dist').textContent=via>0?neg(dist[0],dist[1]):'₹0, no orders';
+    var L=$('r-left'); L.textContent=range(left[0],left[1]); $('m-rev').textContent=inr(rev); $('m-left').textContent=range(left[0],left[1]);
+    L.className='calc-res'+(left[1]<0?' neg':left[0]>=0?' pos':'');
+    var save=member?via*0.05:0, net=save-fee, c;
+    if(!member){c='The clinic gets the usual 30% off on what it buys through 1Heath, with the free apps and every safety check, and pays nothing to 1Heath.';}
+    else if(via===0){c='With no orders through 1Heath, the clinic pays '+inr(fee)+' for the advanced AI alone.';}
+    else{c='The clinic saves about '+inr(save)+' more than its usual 30% off, against the '+inr(fee)+' membership: '+(net>=0?'about '+inr(r10(net))+' better off, plus the advanced AI.':'the discount covers all but about '+inr(r10(-net))+'; the advanced AI is what that part pays for.');}
+    $('r-clinic').textContent=c;
+    var notes=[];
+    if(via>0){var ord=[clinicPays/6,clinicPays/4];
+      if(ord[1]<2000)notes.push('Each order would be about '+range(ord[0],ord[1])+', under the ₹2,000 free-delivery minimum, so this clinic pays a small delivery fee; the cost above still counts every delivery.');}
+    if(left[1]<0)notes.push('This clinic does not cover its own costs at these settings. More of its buying through 1Heath, or our own ASR model, changes that.');
+    $('r-note').textContent=notes.join(' ');
+    $('r-scale').textContent='At 10,000 clinics like this: revenue about '+crore(rev*12*1e4)+' a year.';
+    var st=[
+      'Visits: '+P+' patients a day × '+D+' days = '+visits.toLocaleString('en-IN')+' a month.',
+      'Medicines sold at the clinic, at the printed price: '+visits.toLocaleString('en-IN')+' × '+Math.round(U*100)+'% who buy × '+inr(S)+' = '+inr(mrp)+'.',
+      'Bought through 1Heath: '+Math.round(H*100)+'% of that = '+inr(via)+' at the printed price.',
+      '1Heath pays makers 60% of the printed price = '+inr(makerCost)+'; the clinic pays '+Math.round(clinicRate*100)+'% = '+inr(clinicPays)+' ('+(member?'35% off as a member':'the usual 30% off')+').',
+      '1Heath keeps the difference: '+Math.round(keepRate*100)+'% of '+inr(via)+' = '+inr(marg)+'.',
+      member?'Membership: '+inr(fee)+' ÷ 1.18 for GST = '+inr(fee/1.18)+', less Razorpay about '+inr(fee*0.02*1.18)+' = '+inr(memKept)+' kept.':'Membership: none.',
+      'Revenue: '+inr(marg)+' + '+inr(memKept)+' = '+inr(rev)+'.',
+      'Software: '+visits.toLocaleString('en-IN')+' visits × ₹'+pv[0].toFixed(2)+' to ₹'+pv[1].toFixed(2)+(member?'':' (no scribe for clinics that are not members)')+' + ₹30 of servers = '+inr(soft[0])+' to '+inr(soft[1])+'.',
+      via>0?'Distribution: deliveries ₹240 to ₹540 (4 to 6 × ₹60 to ₹90) + money in stock '+inr(cap)+' (30 days of '+inr(makerCost)+' at 12% a year) + expiry and returns '+inr(exp[0])+' to '+inr(exp[1])+' (0.5% to 1% of '+inr(clinicPays)+') + warehouse ₹50 to ₹150 = '+inr(dist[0])+' to '+inr(dist[1])+'.':'Distribution: none, because nothing is ordered.',
+      member&&via>0?'For comparison, the same orders from a clinic that is not a member: 1Heath keeps 10%, about '+inr(via*0.10)+', with no membership and no scribe cost.':'For comparison, the same orders from a member clinic: 1Heath keeps 5%, about '+inr(via*0.05)+', plus the membership.',
+      'Left: '+inr(rev)+' − software − distribution = '+range(left[0],left[1])+', before the team\u2019s salaries and company costs.'
+    ];
+    $('r-steps').innerHTML=''; st.forEach(function(t){var li=document.createElement('li');li.textContent=t;$('r-steps').appendChild(li)});
+  }
+  root.addEventListener('input',calc); root.addEventListener('change',calc);
+  root.querySelectorAll('.calc-chips button').forEach(function(b){b.addEventListener('click',function(){$(b.dataset.k).value=b.dataset.v;calc()})});
+  $('c-reset').addEventListener('click',function(){for(var k in DEF)$(k).value=DEF[k];
+    ['cm','cf','cs'].forEach(function(n){var f=root.querySelector('input[name='+n+']');if(f)f.checked=true});calc()});
+  calc();
+})();
+</script>
 </body>
 </html>
