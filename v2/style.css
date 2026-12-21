@@ -644,3 +644,101 @@ summary:focus-visible{outline:none;box-shadow:inset 3px 0 var(--blue);padding-in
 }
 @media(max-width:560px){.copy .flowchart li:not(:has(>.k))>b{grid-row:1}}
 .reader .copy .architecture>small{display:block}
+
+.reader .copy .intro small{line-height:1.48;text-wrap:pretty}
+.reader .copy .intro .guide-note{border:0;background:var(--wash);border-radius:10px;padding:12px 16px;font-size:17px;line-height:1.5}
+.reader .copy .intro .guide-note strong{color:var(--ink)}
+.copy .examined h2:not(:first-of-type){margin-top:20px}
+.copy .examined .limits{display:inline-block;margin-top:6px}
+.copy .bar .name{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:baseline;line-height:1.45}
+.copy .bar .name .barlabel{min-width:0;color:var(--ink)}
+.copy .bar .name small{max-width:39ch;text-align:right;font-variant-numeric:tabular-nums}
+.copy .bar .name .barlabel span{background:transparent}
+.copy .bar .track{position:relative}
+.copy .bar .fill{position:absolute;inset-block:0;inset-inline-start:0}
+.copy .bar .range{background:repeating-linear-gradient(125deg,var(--blue) 0 2px,var(--soft) 2px 5px)}
+.copy .bar .range.warn{background:repeating-linear-gradient(125deg,var(--amber) 0 2px,var(--gold) 2px 5px)}
+.copy .bar .range+.fill{border-radius:8px 0 0 8px}
+.copy .bounds{font-size:15px;line-height:1.4;color:var(--muted)}
+.copy .pairTitle{font-weight:630;line-height:1.3;margin:4px 0 16px}
+.copy .pair{padding:14px 0;border-top:1px solid var(--line);font-size:17px;break-inside:avoid}
+.copy .pairRow{display:grid;grid-template-columns:130px 1fr 68px;align-items:center;gap:14px;font-size:16px;line-height:1.4;margin-top:8px}
+.pairRow .track{background:var(--line);border-radius:6px;height:10px}
+.pairRow:last-child .fill{background:var(--green)}
+.pairRow strong{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.copy figure.scan{display:flex;align-items:center;gap:24px}
+.copy .scan .qr{flex:none;width:144px;background:white;border-radius:6px;padding:7px}
+.copy .scan figcaption{padding:0;line-height:1.55;font-size:17px}
+.copy .scan figcaption b{display:block;margin-bottom:6px}
+.copy details[id^=screens-] ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0 18px;list-style:none;padding:0;counter-reset:item}
+.copy details[id^=screens-] li{display:flex;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.4;margin:0;counter-increment:item}
+.copy details[id^=screens-] li:before{content:counter(item,decimal-leading-zero);font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.copy .cards:has(>a.card){grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+.copy .cards a.card{text-decoration:none;display:block}
+.copy .cards a.card:hover{background:var(--soft)}
+.copy .cards a.card h3{color:var(--blue);margin:0 0 8px;line-height:1.24}
+.copy .cards a.card h3:after{content:' ↗'}
+.copy .cards a.card p{margin:0;font-size:17px;line-height:1.48}
+.copy .feat-meta,.copy .helps{gap:8px 13px}
+.copy .feat .tag,.copy .feat .who{font-size:15px}
+.copy .feat h3{line-height:1.35}
+.copy .calc li{align-items:baseline;max-width:none}
+.copy .calc .res{font-variant-numeric:tabular-nums}
+.copy .flowchart li:before{font-variant-numeric:tabular-nums}
+.reader .copy .flowchart li>span.k{font-size:14px;line-height:1.25}
+.reader .copy .flowchart li b{font-size:17px;line-height:1.35}
+.reader .copy figure figcaption{line-height:1.52;font-size:16px;font-weight:430}
+.reader .copy .permalink{font-size:16px;vertical-align:middle;margin-inline-start:5px}
+@media(max-width:760px){
+.reader .copy .bar .name{display:flex;flex-direction:column;align-items:start;gap:2px;line-height:1.35}
+.reader .copy .bar .name small{display:block;max-width:none;text-align:left;font-size:16px}
+.reader .copy .bar .track{margin-top:8px;height:10px}
+.copy .pairRow{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}
+.pairRow .track{grid-row:2;grid-column:1/-1}
+.copy .pairRow+.pairRow{margin-top:12px}
+.reader .copy .table-wrap.compactable td:before{font-size:14px;line-height:1.35}
+.reader .copy .table-wrap.compactable td:first-child:before{margin-bottom:5px}
+.reader .copy .table-wrap.compactable tr.longrow td{display:block}
+.reader .copy .table-wrap.compactable tr.longrow td:before{display:block;margin-bottom:5px;font-weight:600}
+.reader .copy .table-wrap.compactable tr.longrow td .cellvalue{line-height:1.52}
+.reader .copy .table-wrap.compactable tr td.num{text-align:left}
+.reader .copy .calc li{display:block}
+.reader .copy .calc .res{display:block;text-align:left;margin-top:4px}
+.reader .copy .calc{padding:17px}
+.reader .copy .flowchart li{gap:7px 10px;padding:16px 0;grid-template-columns:22px minmax(0,1fr)}
+.reader .copy .flowchart li>span:not(.k){grid-column:2;grid-row:auto}
+.reader .copy .flowchart li>span.k{font-size:14px}
+.reader .copy .flowchart li>b{grid-row:auto}
+.reader .copy .flowchart li:before{grid-row:1/4}
+.reader .copy .intro .guide-note{font-size:16px}
+.reader .copy figure figcaption{font-size:15px}
+.reader .copy .scan{flex-direction:column;gap:13px}
+.reader .copy .scan figcaption{text-align:center}
+.reader .copy .intro small{font-size:15px}
+}
+.copy .intro .genre:after{content:' · '}
+.reader .copy .table-wrap table tbody td small{display:block;font-size:15px;line-height:1.45;color:var(--muted);font-weight:440;margin-top:4px}
+.copy .cards .card:not(a) h3{margin-top:0}
+.copy .cards .card:not(a) p{margin:0;font-size:17px;line-height:1.48}
+.copy .cards .card:not(a){background:var(--soft)}
+.reader .copy .table-wrap.comparewide:before{display:none!important}
+@media(min-width:791px){
+.reader .copy .comparewide table{width:100%;table-layout:fixed;min-width:0}
+.reader .copy .comparewide table :is(th,td){min-width:0!important;font-size:16px;line-height:1.4;padding:12px 8px;overflow-wrap:anywhere;hyphens:auto}
+.reader .copy .comparewide table :is(th,td) .term{white-space:normal}
+}
+@media(max-width:790px){
+.copy .intro .genre{display:block;font-size:15px}
+.copy .intro .genre:after{content:none}
+.reader .copy .table-wrap.compactable.longtable tr td{display:block}
+.reader .copy .table-wrap.compactable.longtable tr td:before{display:block;margin:0 0 5px;font-weight:600}
+.reader .copy .table-wrap.compactable .cellvalue{line-height:1.48}
+.reader .copy .table-wrap.compactable tr td{background:var(--paper)}
+.reader .copy .table-wrap.compactable tr td:first-child{background:var(--soft)}
+.reader .copy .table-wrap.compactable:before{display:none!important}
+.reader .copy .flowchart li:before{align-self:start}
+}
+@media(max-width:790px){
+.reader .copy .table-wrap.compactable .gate td:first-child{background:var(--ink);color:var(--paper);padding:14px}
+.reader .copy .table-wrap.compactable .gate td:first-child:before{display:none}
+}

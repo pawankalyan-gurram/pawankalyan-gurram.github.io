@@ -61,7 +61,7 @@ function loadIndex(){
   if(loading||catalog.length)return;
   failed=false;loading=true;
   const s=document.createElement('script');
-  s.src='./search-data.js?v=8';
+  s.src='./search-data.js?v=9';
   s.onload=()=>{
     catalog=window.catalog.map(([url,label,title,body])=>({url,label,title,body,key:clean(label+' '+title),text:clean(body)}));
     loading=false;if(dialog.open)render();
@@ -427,7 +427,7 @@ if($('readMode')){
 }
 for(const title of all('.copy section h2[id]')){
  const a=document.createElement('a');a.className='permalink';a.href='#'+title.id;
- a.setAttribute('aria-label','Link to '+title.textContent);a.textContent='#';title.append(a)
+ a.setAttribute('aria-label','Link to '+title.textContent);a.textContent='§';title.append(a)
 }
 for(const [i,b] of steps.entries())b.addEventListener('keydown',e=>{
  const j=({ArrowRight:i+1,ArrowDown:i+1,ArrowLeft:i-1,ArrowUp:i-1,Home:0,End:steps.length-1})[e.key];
