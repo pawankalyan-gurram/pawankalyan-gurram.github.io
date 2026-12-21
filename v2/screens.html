@@ -90,8 +90,32 @@ main ol.flowchart>li.key::before{background:var(--ok)!important;box-shadow:0 0 0
 <style id="hl">/* key-phrase highlight: bold + soft full-height tint (not an underline, so it never looks like a link); under 10% of text */
 strong.hl{font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--rx,var(--blue)) 13%,transparent);padding:.04em .22em;margin:0 -.04em;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 @media (forced-colors:active){strong.hl{background:none}}@media print{strong.hl{background:none}}</style>
-</head>
-<body>
+<script>
+function fitPreview(){
+ const root=document.documentElement;
+ for(const w of [415,452,434,862])root.style.setProperty('--fit'+w,Math.min(1,(root.clientWidth-16)/w));
+}
+fitPreview();
+window.addEventListener('resize',fitPreview);
+window.addEventListener('DOMContentLoaded',()=>{
+ const loader=document.getElementById('loading-preview');
+ const observer=new MutationObserver(start);
+ function start(){
+  const layout=document.querySelector('.sim-layout');
+  const fallback=document.getElementById('proto-fallback');
+  if(!layout){
+   if(fallback&&!fallback.hidden)loader?.remove();
+   return;
+  }
+  observer.disconnect();
+  if(fallback)fallback.hidden=true;
+  loader?.remove();
+ }
+ observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
+ start();
+});
+</script></head>
+<body><div id="loading-preview" style="padding:24px;font:16px/1.5 system-ui;color:#334155;text-align:center" role="status">Loading the interactive clinic…</div>
 <div id="proto-fallback" hidden style="font:16px/1.5 system-ui,sans-serif;max-width:32rem;margin:15vh auto;padding:0 16px;color:#0C1524"><p><b>The prototype did not load.</b> It needs JavaScript and a connection to a public code library. Check your connection and reload, or read about the design instead.</p><p><a href="./1heath-design.html">How 1Heath is designed</a> · <a href="./1heath.html">Back to 1Heath</a></p></div><noscript><div style="font:16px/1.5 system-ui,sans-serif;max-width:32rem;margin:15vh auto;padding:0 16px">The prototype needs JavaScript. <a href="./1heath-design.html">Read how 1Heath is designed</a>.</div></noscript><script>setTimeout(function(){var f=document.getElementById("proto-fallback");if(!f)return;var t=(document.body.innerText||"").replace(f.innerText,"").trim();if(t.length<40){f.hidden=false;}},8000);</script>
 <x-dc>
 <template id="__bundler_thumbnail"><svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="200" fill="#0C1524"/><rect x="96" y="60" width="128" height="80" rx="14" fill="#EAF1FD"/><path d="M148 84h28v14h14v20h-14v14h-28v-14h-14V98h14z" fill="#0B63CE"/></svg></template>
@@ -121,10 +145,39 @@ button:active,[role=button]:active{transform:none}
 @keyframes strikeOut{0%{opacity:1;max-height:22px}95%{opacity:1;max-height:22px}100%{opacity:0;max-height:0}}
 @keyframes promoteMove{0%{transform:translateY(-8px);background:#EAF1FD}100%{transform:translateY(0);background:transparent}}
 @keyframes rec{0%,100%{opacity:1}50%{opacity:.25}}
+.sim-layout{min-height:0!important;gap:24px!important;padding:22px 8px!important}
+.sim-menu button{min-height:32px}
+.sim-list{scrollbar-width:thin}
+.sim-list::-webkit-scrollbar{width:6px}
+.sim-list::-webkit-scrollbar-thumb{background:#aeb7c6;border-radius:6px}
+.sim-device{zoom:var(--fit415,1)}
+.sim-device[style*="width: 452px"]{zoom:var(--fit452,1)}
+.sim-device[style*="width: 434px"]{zoom:var(--fit434,1)}
+.sim-device[style*="width: 862px"]{zoom:var(--fit862,1)}
+@media(max-width:1210px){
+ .sim-layout:has(.sim-device[style*="width: 862px"]){flex-direction:column;align-items:center!important}
+ .sim-layout:has(.sim-device[style*="width: 862px"]) .sim-menu{width:min(100%,640px)!important;position:static!important;gap:8px!important}
+ .sim-layout:has(.sim-device[style*="width: 862px"]) .sim-list{max-height:118px!important}
+}
+@media(max-width:790px){
+ .sim-layout{flex-direction:column;align-items:center!important;padding:12px 8px 24px!important;gap:18px!important}
+ .sim-menu{width:min(100%,520px)!important;position:static!important;gap:8px!important}
+ .sim-menu>div:first-child{display:none}
+ .sim-menu>div{flex-wrap:wrap}
+ .sim-list{max-height:134px!important;flex-wrap:nowrap!important}
+ .sim-list button{flex-shrink:0!important}
+}
+.sim-menu>div:nth-child(2)>button{flex:1 1 28%!important;min-width:0!important;padding-inline:3px!important}
+.sim-menu>div:nth-child(3)>button{font-size:13px!important}
+.sim-menu .sim-list{scrollbar-gutter:stable}
+@media(max-width:790px){
+ .sim-layout .sim-menu .sim-list.scr{max-height:118px!important}
+ .sim-menu button{min-height:34px}
+}
 </style></helmet>
-<div style="min-height:100vh;display:flex;align-items:flex-start;justify-content:center;gap:44px;padding:40px 28px 80px">
+<div class="sim-layout" style="min-height:100vh;display:flex;align-items:flex-start;justify-content:center;gap:44px;padding:40px 28px 80px">
 
-<div style="width:256px;flex:none;position:sticky;top:40px;display:flex;flex-direction:column;gap:14px">
+<div class="sim-menu" style="width:256px;flex:none;position:sticky;top:40px;display:flex;flex-direction:column;gap:14px">
 <div>
 <div style="font:700 17px/24px Inter;color:#0C1524;letter-spacing:-.02em">1Heath</div>
 <div style="font:500 11px/14px Inter;color:#5A6372;margin-top:5px">One design, four apps and a public booking page. 393 and 430 pt iPhone, 412 dp Android, 834 pt iPad.</div>
@@ -153,14 +206,14 @@ button:active,[role=button]:active{transform:none}
 </div>
 </sc-if>
 
-<div style="background:#fff;border:1px solid #E3E7ED;border-radius:16px;padding:8px;display:flex;flex-direction:column;gap:2px;max-height:520px;overflow-y:auto" class="scr">
+<div style="background:#fff;border:1px solid #E3E7ED;border-radius:16px;padding:8px;display:flex;flex-direction:column;gap:2px;max-height:520px;overflow-y:auto" class="scr sim-list">
 <sc-for list="{{ nav }}" as="n" hint-placeholder-count="12">
 <button onClick="{{ n.onClick }}" style="{{ n.style }}">{{ n.label }}</button>
 </sc-for>
 </div>
 </div>
 
-<div style="{{ shellStyle }}">
+<div class="sim-device" style="{{ shellStyle }}">
 <div style="{{ screenStyle }}">
 
 <div style="{{ statusStyle }}">

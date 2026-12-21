@@ -61,7 +61,7 @@ function loadIndex(){
   if(loading||catalog.length)return;
   failed=false;loading=true;
   const s=document.createElement('script');
-  s.src='./search-data.js?v=9';
+  s.src='./search-data.js?v=10';
   s.onload=()=>{
     catalog=window.catalog.map(([url,label,title,body])=>({url,label,title,body,key:clean(label+' '+title),text:clean(body)}));
     loading=false;if(dialog.open)render();
@@ -427,7 +427,7 @@ if($('readMode')){
 }
 for(const title of all('.copy section h2[id]')){
  const a=document.createElement('a');a.className='permalink';a.href='#'+title.id;
- a.setAttribute('aria-label','Link to '+title.textContent);a.textContent='§';title.append(a)
+ a.setAttribute('aria-label','Link to '+title.textContent);a.textContent='§';title.append('\u2060',a)
 }
 for(const [i,b] of steps.entries())b.addEventListener('keydown',e=>{
  const j=({ArrowRight:i+1,ArrowDown:i+1,ArrowLeft:i-1,ArrowUp:i-1,Home:0,End:steps.length-1})[e.key];
@@ -435,3 +435,20 @@ for(const [i,b] of steps.entries())b.addEventListener('keydown',e=>{
 });
 
 {const key=document.querySelector('#lookup kbd');if(key){key.dataset.keys=key.textContent;key.textContent=''}}
+
+const simulator=document.querySelector('iframe[src*="screens.html"]');
+if(simulator){
+ let observer;
+ function watchPreview(){
+  observer?.disconnect();
+  const body=simulator.contentDocument?.body;
+  if(!body)return;
+  observer=new ResizeObserver(()=>{
+   const layout=body.querySelector('.sim-layout');
+   if(layout)simulator.style.height=Math.ceil(layout.getBoundingClientRect().height+2)+'px';
+  });
+  observer.observe(body);
+ }
+ simulator.addEventListener('load',watchPreview);
+ watchPreview();
+}
