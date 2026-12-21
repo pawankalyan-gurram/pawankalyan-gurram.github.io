@@ -608,7 +608,7 @@ html body .walk,html body .r100{text-align:left}
 .calc-steps li{margin:6px 0}
 .calc-mini{display:none}
 @media (max-width:960px){.calc-grid{grid-template-columns:minmax(0,1fr)}.calc-out{position:static}
- .calc-mini{display:block;position:sticky;bottom:0;z-index:5;margin:0 -20px;padding:12px 20px;background:var(--ink);color:var(--bg);font-size:15px;line-height:1.4;border-radius:12px 12px 0 0;font-variant-numeric:tabular-nums}.calc-mini b{color:var(--bg)}}
+ .calc-mini{display:block;position:sticky;bottom:0;z-index:5;margin:0 -20px;padding:12px 20px;background:#202124;color:#fff;font-size:15px;line-height:1.4;border-radius:12px 12px 0 0;font-variant-numeric:tabular-nums;box-shadow:0 -1px 0 rgba(255,255,255,.12)}.calc-mini b{color:#fff}}
 @media (max-width:520px){.calc-seg-n{grid-template-columns:repeat(3,minmax(0,1fr))}.calc-t thead{display:none}.calc-t tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}.calc-t th[scope=row]{grid-column:1/-1;border:0;padding:0;font-size:15px}.calc-t td{border:0;padding:0;text-align:left;white-space:normal;font-size:15px}.calc-t td::before{content:attr(data-l);display:block;font-size:12px;font-weight:400;color:var(--muted)}}
 @media (prefers-reduced-motion:reduce){.calc-bar i{transition:none}}
 </style>
@@ -772,9 +772,9 @@ html body .mkt-list span.gl,html body .mkt-list .gl{display:inline;font-size:inh
   <div class="wrap">
     <p class="who"><b>Pawan Kalyan</b> · ML/AI Engineer · Founder, 1Heath</p>
     <h1 id="h1">Everything in an Indian Clinic, Connected in One Record</h1>
-    <p class="sysline">One AI health platform for every system of medicine</p>
+    <p class="sysline">One AI health platform for Allopathy, Ayurveda and Homeopathy</p>
     <ul class="systems" aria-label="Systems of medicine 1Heath is built for"><li>Allopathy</li><li>Ayurveda</li><li>Homeopathy</li></ul>
-    <p class="lede">Indian clinics run on paper, WhatsApp and separate software, so the patient's history is lost and every job is done twice. <strong class="hl">1Heath is building one signed record for the whole clinic</strong>: the doctor talks, AI drafts the note and prescription, rules check it, and the doctor signs. The desk, pharmacy and medicine orders run from that record.</p>
+    <p class="lede">Indian clinics run on paper, WhatsApp and separate software, so the patient's history is lost and much of the work is done twice. <strong class="hl">1Heath is building one signed record for the whole clinic</strong>: the doctor talks, AI drafts the note and prescription, rules check it, and the doctor signs. The desk, pharmacy and medicine orders run from that record.</p>
     <p class="stand"><b>Where it stands:</b> a prototype of the Doctor app runs on Android with fictional patients, and the Desk, Pharmacy and Health apps are designed. We are raising a first round to build all four apps and run a clinic pilot.</p>
     <div class="btns">
       <a class="btn primary" href="#problem">Start with the problem</a>
@@ -855,7 +855,7 @@ html body .mkt-list span.gl,html body .mkt-list .gl{display:inline;font-size:inh
   <div class="crow">
     <span class="clab b">With 1Heath</span>
     <ol class="cvisits good">
-      <li><span class="cdot"></span><b>Visit 1</b> <span>The reaction is saved to her record as it is said</span></li>
+      <li><span class="cdot"></span><b>Visit 1</b> <span>The doctor records the reaction in her record</span></li>
       <li class="clink"><span class="cx">Shared, with consent</span></li>
       <li><span class="cdot"></span><b>Visit 2</b> <span>The draft flags amoxycillin before the doctor signs</span></li>
       <li class="cok"><span class="cdot"></span><b>Caught in time</b> <span>The doctor changes the medicine</span></li>
@@ -1023,13 +1023,13 @@ html body .mkt-list span.gl,html body .mkt-list .gl{display:inline;font-size:inh
       </table></div>
       <p class="r100-say" id="r100-say" aria-live="polite">Today the maker gives the agency about 40% off the printed price and the clinic gets about 30%, so about ₹10 of every ₹100 pays for the sales chain.</p>
       <details class="calc-steps r100-more"><summary>What 1Heath must take over from the chain</summary>
-        <p>The agency's ₹10 pays for real work. To keep it, 1Heath must do that work: a licensed warehouse in each state with a qualified person in charge, delivery to the clinic, stock and expiry control, batch records and recalls passed down to clinics, returns to the maker, and software in place of sales visits. The cost of that work is in the calculator below as distribution cost (about ₹720 to ₹1,280 a member clinic a month in the worked example).</p>
+        <p>The agency's ₹10 pays for real work. To keep it, 1Heath must do that work: a licensed warehouse in each state with a qualified person in charge, delivery to the clinic, stock and expiry control, batch records and recalls passed down to clinics, returns to the maker, and software in place of sales visits. The cost of that work is in the calculator below as distribution cost (about ₹700 to ₹1,250 a member clinic a month in the worked example).</p>
         <p>Typical terms for small and mid-size makers' medicines; they vary by maker and medicine. Large companies' brands are sold through their own stockist networks and are not part of this model. The patient's price does not change: it is the printed price either way. Nothing here is shown on the doctor's prescribing screen.</p>
       </details>
     </figure>
     <div class="model-note">
       <h3 class="subh">Not a SaaS Company</h3>
-      <p>Most clinic software companies are SaaS companies: they sell software seat by seat and earn from the subscription alone. 1Heath works like Amazon: the apps are the service and the shop window, and most of the money comes from the medicine orders that flow through them. Investors call this <span class="gl-term">vertical software with embedded commerce</span>. 1Heath runs the supply as a licensed distributor, like the warehouse model of India’s large online pharmacies, but selling only to licensed clinic pharmacies. Henry Schein, which supplies clinics and sells them practice software, is the closest example. It only works at scale, so everything is built to scale: free basic apps, no medical representatives, and a price every clinic can pay.</p>
+      <p>Most clinic software companies are SaaS companies: they sell software seat by seat and earn from the subscription alone. 1Heath works like Amazon: the apps are the service and the shop window, and most of the money comes from the medicine orders that flow through them. Investors call this <span class="gl-term">vertical software with embedded commerce</span>. 1Heath plans to run the supply as a licensed distributor, like the warehouse model of India’s large online pharmacies, but selling only to licensed clinic pharmacies. Henry Schein, which supplies clinics and sells them practice software, is the closest example. It only works at scale, so everything is built to scale: free basic apps, no medical representatives, and a price every clinic can pay.</p>
       <p class="go"><a href="/1heath-difference.html">How 1Heath is different, and how it scales</a><a href="/1heath-running-costs.html">Running costs at each size</a></p>
     </div>
     <figure class="msplit" aria-labelledby="split-cap">
@@ -1037,7 +1037,7 @@ html body .mkt-list span.gl,html body .mkt-list .gl{display:inline;font-size:inh
       <div class="sbar" role="img" aria-label="Revenue from one member clinic: medicine orders 85%, membership 15%">
         <span style="--w:85%" class="s1"><b>Medicine orders</b> 85%</span><span style="--w:15%" class="s4"><b>Membership</b> 15%</span>
       </div>
-      <p class="gain"><b>One member clinic, about <span class="gl" tabindex="0" aria-describedby="gl-tip" data-tip="Worked example for one member clinic: 20 patients a day × about ₹300 of medicines each × 26 working days = ₹1,56,000 of medicines a month at the printed price (MRP). If 30% of that is small and mid-size makers’ products bought through 1Heath (₹46,800; the pilot measures the real share), 1Heath keeps about 5% of it, ₹2,340, and the membership brings ₹411 after GST and the payment fee. Total about ₹2,750 a month, about ₹33,000 a year. These are illustrations, not results.">₹2,750 a month</span>.</b> The clinic saves about ₹2,340 a month with the members’ extra 5%, against a ₹499 membership. The share of a clinic’s buying that comes through 1Heath is the number the pilot must prove; at half the example’s share, revenue is about ₹1,580 a month.</p>
+      <p class="gain"><b>One member clinic, about <span class="gl" tabindex="0" aria-describedby="gl-tip" data-tip="Worked example for one member clinic: 20 patients a day × about ₹300 of medicines each × 26 working days = ₹1,56,000 of medicines a month at the printed price (MRP). If 30% of that is small and mid-size makers’ products bought through 1Heath (₹46,800; the pilot measures the real share), 1Heath keeps about 5% of it, ₹2,340, about ₹2,230 after the 5% GST on medicines, and the membership brings ₹411 after GST and the payment fee. Total about ₹2,640 a month, about ₹31,700 a year. These are illustrations, not results.">₹2,640 a month</span>.</b> The clinic saves about ₹2,340 a month with the members’ extra 5%, against a ₹499 membership. The share of a clinic’s buying that comes through 1Heath is the number the pilot must prove; at half the example’s share, revenue is about ₹1,530 a month.</p>
       <figcaption id="split-cap" class="tiny">Worked example: 20 patients a day for 26 days, about ₹300 of medicines each, 30% of that bought through 1Heath. Hover or tap the figure for each step, or <a href="#calc">try your own numbers</a>. <a href="/1heath-business.html">The business model, step by step</a></figcaption>
     </figure>
   </div>
@@ -1055,7 +1055,7 @@ html body .mkt-list span.gl,html body .mkt-list .gl{display:inline;font-size:inh
     <p class="sublede">What one member doctor seeing 20 patients a day costs 1Heath to run each month. Almost all of it is ASR, the speech-to-text AI, and it falls in three steps. Free users do not use the scribe, so they cost little.</p>
     <p class="go" style="margin-bottom:28px"><a href="/1heath-ai-costs.html">AI and running costs at every size</a><a href="/1heath-pricing.html#company-h">Salaries and company costs</a></p>
     <ol class="worked3 pricing">
-      <li><span class="pk">Today, estimated</span><b><span class="gl" tabindex="0" aria-describedby="gl-tip" data-tip="520 visits a month (20 a day, 26 days) × ₹1.07 to ₹1.83 a visit: speech ₹0.82 to ₹1.58, the note ₹0.15, WhatsApp ₹0.10; plus about ₹30 of servers and storage. Before GST.">₹590 to ₹980</span></b><span>ASR from a paid service, Sarvam. At scale. With delivery, money in stock, expiry and the warehouse (about ₹720 to ₹1,280), a member clinic in the worked example still leaves about ₹490 to ₹1,440 a month</span></li>
+      <li><span class="pk">Today, estimated</span><b><span class="gl" tabindex="0" aria-describedby="gl-tip" data-tip="520 visits a month (20 a day, 26 days) × ₹1.07 to ₹1.83 a visit: speech ₹0.82 to ₹1.58, the note ₹0.15, WhatsApp ₹0.10; plus about ₹30 of servers and storage. Before GST.">₹590 to ₹980</span></b><span>ASR from a paid service, Sarvam. At scale. With delivery, money in stock, expiry and the warehouse (about ₹700 to ₹1,250), a member clinic in the worked example still leaves about ₹410 to ₹1,350 a month</span></li>
       <li><span class="pk">Next: our own ASR model</span><b>₹110 to ₹260</b><span>Trained on consented Indian clinic audio, with the note drafted on the doctor's phone</span></li>
       <li><span class="pk">Later: on the doctor's phone</span><b>About ₹80</b><span>Speech runs on the phone too; WhatsApp messages and servers remain</span></li>
     </ol>
@@ -1068,7 +1068,7 @@ html body .mkt-list span.gl,html body .mkt-list .gl{display:inline;font-size:inh
         <form class="calc-in" id="calc-form" onsubmit="return false" aria-label="Choose the clinics">
 
           <div class="calc-pre"><p class="calc-pre-k" id="pre-k">Start from a case, then change anything</p>
-            <p class="calc-chips calc-presets" role="group" aria-labelledby="pre-k"><button type="button" data-pre="base">Worked example</button><button type="button" data-pre="half">Half the share</button><button type="button" data-pre="nomem">No one takes the membership</button><button type="button" data-pre="low">Everything goes wrong</button><button type="button" data-pre="asr">Our own ASR model</button></p>
+            <p class="calc-chips calc-presets" role="group" aria-labelledby="pre-k"><button type="button" data-pre="base">Worked example</button><button type="button" data-pre="half">Half the share</button><button type="button" data-pre="nomem">No one takes the membership</button><button type="button" data-pre="low">Lower adoption and higher costs</button><button type="button" data-pre="asr">Our own ASR model</button></p>
             <p class="calc-hint" id="pre-say">The worked example: 20 patients a day, ₹300 of medicines each, 30% bought through 1Heath, every clinic a member, today's speech service.</p></div>
           <fieldset class="calc-step">
             <legend><span class="calc-n" aria-hidden="true">1</span> How many clinics?</legend>
@@ -1115,12 +1115,12 @@ html body .mkt-list span.gl,html body .mkt-list .gl{display:inline;font-size:inh
           </fieldset>
 
           <p class="calc-actions"><button type="button" class="calc-btn" id="c-reset">Back to the worked example</button><button type="button" class="calc-btn" id="c-copy">Copy a link to these numbers</button><span class="calc-copied" id="c-copied" role="status"></span></p>
-          <p class="calc-mini" aria-hidden="true"><span id="m-n">1,000 clinics</span>: in <b id="m-rev">₹3.3 crore</b> a year · left <b id="m-left">₹2.5 lakh to ₹1.4&nbsp;crore</b></p>
+          <p class="calc-mini" aria-hidden="true"><span id="m-n">1,000 clinics</span>: income <b id="m-rev">₹3.2 crore</b> a year · before team costs <b id="m-left">−₹0.1 crore to ₹1.3&nbsp;crore</b></p>
         </form>
 
         <div class="calc-out" aria-live="polite" aria-atomic="false">
-          <p class="calc-head" id="r-head"><b>1,000 clinics</b> bring 1Heath about <b>₹3.3 crore a year</b>.</p>
-          <p class="calc-sub" id="r-per">₹2,751 a clinic a month: ₹2,340 from medicine orders and ₹411 from the&nbsp;membership.</p>
+          <p class="calc-head" id="r-head"><b>1,000 clinics</b> bring 1Heath about <b>₹3.2 crore a year</b>.</p>
+          <p class="calc-sub" id="r-per">₹2,640 a clinic a month: ₹2,229 from medicine orders and ₹411 from the&nbsp;membership.</p>
 
           <div class="calc-bars" aria-hidden="true">
             <div class="calc-bar-row"><span class="calc-bar-l">Comes in</span><div class="calc-bar"><i class="c-ord" id="b-ord"></i><i class="c-mem" id="b-mem"></i></div></div>
@@ -1132,19 +1132,19 @@ html body .mkt-list span.gl,html body .mkt-list .gl{display:inline;font-size:inh
             <thead><tr><th scope="col">All clinics</th><th scope="col">A month</th><th scope="col">A year</th></tr></thead>
             <tbody>
               <tr><th scope="row">Medicines through 1Heath (MRP)</th><td data-l="A month" id="t-via-m">₹4.7&nbsp;crore</td><td data-l="A year" id="t-via-y">₹56&nbsp;crore</td></tr>
-              <tr><th scope="row">Kept on orders</th><td data-l="A month" id="t-marg-m">₹23&nbsp;lakh</td><td data-l="A year" id="t-marg-y">₹2.8&nbsp;crore</td></tr>
+              <tr><th scope="row">Kept on orders</th><td data-l="A month" id="t-marg-m">₹22&nbsp;lakh</td><td data-l="A year" id="t-marg-y">₹2.7&nbsp;crore</td></tr>
               <tr><th scope="row">Membership kept</th><td data-l="A month" id="t-mem-m">₹4.1&nbsp;lakh</td><td data-l="A year" id="t-mem-y">₹49&nbsp;lakh</td></tr>
-              <tr class="calc-strong"><th scope="row">Revenue</th><td data-l="A month" id="t-rev-m">₹28&nbsp;lakh</td><td data-l="A year" id="t-rev-y">₹3.3&nbsp;crore</td></tr>
+              <tr class="calc-strong"><th scope="row">Revenue</th><td data-l="A month" id="t-rev-m">₹26&nbsp;lakh</td><td data-l="A year" id="t-rev-y">₹3.2&nbsp;crore</td></tr>
               <tr><th scope="row">Software</th><td data-l="A month" id="t-soft-m">−₹8.6 lakh to −₹15&nbsp;lakh</td><td data-l="A year" id="t-soft-y">−₹1 crore to −₹1.7&nbsp;crore</td></tr>
-              <tr><th scope="row">Distribution</th><td data-l="A month" id="t-dist-m">−₹7.2 lakh to −₹13&nbsp;lakh</td><td data-l="A year" id="t-dist-y">−₹0.9 crore to −₹1.5&nbsp;crore</td></tr>
-              <tr class="calc-strong"><th scope="row">Left before the team</th><td data-l="A month" id="t-left-m">₹0.2 lakh to ₹12&nbsp;lakh</td><td data-l="A year" id="t-left-y">₹2.5 lakh to ₹1.4&nbsp;crore</td></tr>
+              <tr><th scope="row">Distribution</th><td data-l="A month" id="t-dist-m">−₹7 lakh to −₹12&nbsp;lakh</td><td data-l="A year" id="t-dist-y">−₹0.8 crore to −₹1.5&nbsp;crore</td></tr>
+              <tr class="calc-strong"><th scope="row">Left before the team</th><td data-l="A month" id="t-left-m">−₹0.6 lakh to ₹11&nbsp;lakh</td><td data-l="A year" id="t-left-y">−₹0.1 crore to ₹1.3&nbsp;crore</td></tr>
             </tbody>
           </table></div>
           <p class="calc-sub">Membership kept is after GST and Razorpay. Software is speech, notes, WhatsApp and servers. Distribution is delivery, money in stock, expiry and the warehouse.</p>
 
-          <div class="calc-team" id="r-team"><p><b>The team and company</b> cost about ₹5.03 crore a year at about 1,000 doctors (cost sheet on Running Costs). Clinics like these needed to pay for it: <b id="r-be">about 2,900 to 8,500</b>.</p><p class="calc-stock">Money held in stock at any time: <b id="r-stock">about ₹2.8 crore</b> (30 days of medicines at the makers' price; its 12% yearly cost is counted in distribution).</p><p class="calc-scale" id="r-scale"></p></div>
+          <div class="calc-team" id="r-team"><p><b>The team and company</b> cost about ₹5.03 crore a year at about 1,000 doctors (<a href="/1heath-running-costs.html#company-h">cost sheet on Running Costs</a>). Clinics like these needed to pay for it: <b id="r-be">about 3,100 to 10,200</b>.</p><p class="calc-stock">Money held in stock at any time: <b id="r-stock">about ₹2.7 crore</b> (30 days of medicines at the makers' price before GST; its 12% yearly cost is counted in distribution).</p><p class="calc-scale" id="r-scale"></p></div>
 
-          <div class="calc-clinic"><p class="calc-k">For one member clinic, a month</p><p id="r-clinic">It saves about ₹2,340 more than its usual 30% off, against the ₹499 membership: about ₹1,840 better off, plus the advanced&nbsp;AI.</p></div>
+          <div class="calc-clinic"><p class="calc-k" id="r-clinic-k">For one member clinic, a month</p><p id="r-clinic">It saves about ₹2,340 more than its usual 30% off, against the ₹499 membership: about ₹1,840 better off, plus the advanced&nbsp;AI.</p></div>
           <p class="calc-note" id="r-note"></p>
         </div>
       </div>
@@ -1158,7 +1158,7 @@ html body .mkt-list span.gl,html body .mkt-list .gl{display:inline;font-size:inh
 
 <section id="market" class="alt" aria-labelledby="market-h">
   <div class="wrap">
-    <div class="head"><p class="kicker">7 · The market</p><h2 id="market-h">How Big 1Heath Can Be</h2><p class="lede">1Heath launches across India, for clinics that run their own pharmacy, in every language its speech service supports. In the worked example <strong class="hl">one member clinic brings about <span class="gl" tabindex="0" aria-describedby="gl-tip" data-tip="Worked example for one member clinic: 20 patients a day × about ₹300 of medicines each × 26 working days = ₹1,56,000 of medicines a month at the printed price (MRP). If 30% of that is small and mid-size makers’ products bought through 1Heath (₹46,800; the pilot measures the real share), 1Heath keeps about 5% of it, ₹2,340, and the membership brings ₹411 after GST and the payment fee. Total about ₹2,750 a month, about ₹33,000 a year. These are illustrations, not results.">₹33,000 a year</span></strong>. </p><p class="go"><a href="/1heath-clinic-economics.html">Clinic types and market size</a><a href="/1heath-small-pharma.html">How big Indian pharma is</a></p></div>
+    <div class="head"><p class="kicker">7 · The market</p><h2 id="market-h">How Big 1Heath Can Be</h2><p class="lede">1Heath launches across India, for clinics that run their own pharmacy, in every language its speech service supports. In the worked example <strong class="hl">one member clinic brings about <span class="gl" tabindex="0" aria-describedby="gl-tip" data-tip="Worked example for one member clinic: 20 patients a day × about ₹300 of medicines each × 26 working days = ₹1,56,000 of medicines a month at the printed price (MRP). If 30% of that is small and mid-size makers’ products bought through 1Heath (₹46,800; the pilot measures the real share), 1Heath keeps about 5% of it, ₹2,340, about ₹2,230 after the 5% GST on medicines, and the membership brings ₹411 after GST and the payment fee. Total about ₹2,640 a month, about ₹31,700 a year. These are illustrations, not results.">₹31,700 a year</span></strong>. </p><p class="go"><a href="/1heath-clinic-economics.html">Clinic types and market size</a><a href="/1heath-small-pharma.html">How big Indian pharma is</a></p></div>
 <figure class="mkt" aria-labelledby="mkt-cap">
   <ol class="mkt-list">
     <li><i class="n">1</i><div><span class="mlab">Doctors in practice</span><b>~12.3 lakh</b> Allopathic doctors, and <b>~6 lakh</b> AYUSH practitioners<span>8 in 10 of the 15.35 lakh Allopathic doctors and 7.52 lakh AYUSH practitioners registered, the government’s own convention (Lok Sabha, July 2026)</span><a href="/india-health-workforce.html">How many doctors India has</a> <a href="/1heath-three-practices.html">Ayurveda and Homeopathy practice</a></div></li>
@@ -1168,12 +1168,12 @@ html body .mkt-list span.gl,html body .mkt-list .gl{display:inline;font-size:inh
 </figure>
 <figure class="sizes" aria-labelledby="sizes-cap">
   <ol class="szrow">
-    <li><b>500</b><span>members</span><em>₹1.7&nbsp;cr</em> <small>at half the share: ₹0.9&nbsp;cr</small></li>
-    <li><b>1,000</b><span>members</span><em>₹3.3&nbsp;cr</em> <small>at half the share: ₹1.9&nbsp;cr</small></li>
-    <li><b>10,000</b><span>members</span><em>₹33&nbsp;cr</em> <small>at half the share: ₹19&nbsp;cr</small></li>
-    <li><b>1 lakh</b><span>members</span><em>₹330&nbsp;cr</em> <small>at half the share: ₹190&nbsp;cr</small></li>
+    <li><b>500</b><span>members</span><em>₹1.6&nbsp;cr</em> <small>at half the share: ₹0.9&nbsp;cr</small></li>
+    <li><b>1,000</b><span>members</span><em>₹3.2&nbsp;cr</em> <small>at half the share: ₹1.8&nbsp;cr</small></li>
+    <li><b>10,000</b><span>members</span><em>₹32&nbsp;cr</em> <small>at half the share: ₹18&nbsp;cr</small></li>
+    <li><b>1 lakh</b><span>members</span><em>₹317&nbsp;cr</em> <small>at half the share: ₹183&nbsp;cr</small></li>
   </ol>
-  <figcaption id="sizes-cap" class="tiny" style="text-align:center;margin-top:12px">Revenue a year at each number of member clinics, from the worked example (about ₹33,000 each), and at half its share of medicine buying below it. Before running costs, delivery and salaries; orders from clinics that are not members are not counted. Sizes, not targets: our model, not a forecast. <a href="/1heath-running-costs.html">Running costs at each size</a></figcaption>
+  <figcaption id="sizes-cap" class="tiny" style="text-align:center;margin-top:12px">Revenue a year at each number of member clinics, from the worked example (about ₹31,700 each), and at half its share of medicine buying below it. Before running costs, delivery and salaries; orders from clinics that are not members are not counted. Sizes, not targets: our model, not a forecast. <a href="/1heath-running-costs.html">Running costs at each size</a></figcaption>
 </figure>
   </div>
 </section>
@@ -1183,7 +1183,7 @@ html body .mkt-list span.gl,html body .mkt-list .gl{display:inline;font-size:inh
     <div class="head"><p class="kicker">8 · Where it stands</p><h2 id="evidence-h">Where 1Heath Stands Today</h2><p class="lede">A <strong class="hl">working prototype of the Doctor app</strong>. Here is exactly what exists, and what the round builds.</p><p class="go"><a href="/1heath-app.html">Try the prototype on Android</a><a href="/1heath-models-data.html">The test results</a></p></div>
     <div class="tests" aria-label="Doctor app results">
       <div><b>Prototype</b> <span>Doctor app on Android with fictional patients: speak, check, sign, PDF</span></div>
-      <div><b>0</b><span>tested high-risk errors escaped the checks in 14 simulated cases (allergy clashes, refused medicines, wrong doses), while about 65% of clinical facts were captured. An engineering test, not clinical validation; real clinics come next</span></div>
+      <div><b>14</b><span>simulated cases: no tested high-risk error escaped the checks (allergy clashes, refused medicines, wrong doses), and about 65% of clinical facts were captured. An engineering test, not clinical validation; real clinics come next</span></div>
       <div><b>23</b><span>languages the speech service accepts: English and 22 Indian languages; tested so far in Hindi and Telugu, with English mixed in</span></div>
       <div><b>112</b><span>screens designed across four apps and a booking page, with doctors and pharmacists</span></div>
     </div>
@@ -1213,8 +1213,8 @@ html body .mkt-list span.gl,html body .mkt-list .gl{display:inline;font-size:inh
     <div class="head"><p class="kicker">9 · Why now</p><h2 id="now-h">Why Now</h2><p class="lede">Four things came together in the last two years that make a shared record, written at every visit, possible in India today.</p></div>
     <ol class="nowgrid">
       <li><b><a href="/1heath-abdm.html">The rails exist, and the government pays</a></b> <span>ABHA is in place, and the Digital Health Incentive Scheme pays clinics for ABHA-linked records.</span></li>
-      <li><b><a href="/1heath-ai-costs.html">AI speaks Indian languages</a></b> <span>Indian-language speech and drafting now cost about ₹1.07 to ₹1.83 a visit before GST, WhatsApp included, and AI prices keep falling.</span></li>
-      <li><b><a href="/1heath-devices.html">The device is already in the room</a></b> <span>The flagship phone in the doctor's pocket has the microphones 1Heath needs today, and the AI chip that drafts the note on the phone in production. No new hardware.</span></li>
+      <li><b><a href="/1heath-ai-costs.html">AI speaks Indian languages</a></b> <span>Indian-language speech and drafting now cost about ₹1.07 to ₹1.83 a visit before GST, WhatsApp included, and AI prices have been falling.</span></li>
+      <li><b><a href="/1heath-devices.html">The device is already in the room</a></b> <span>The flagship phone in the doctor's pocket has the microphones 1Heath needs today, and the AI chip that drafts the note on the phone in production. No extra device to buy.</span></li>
       <li><b><a href="/1heath-legal.html">The rules are clear</a></b> <span>India's medical device software guidance (July 2026), the National Medical Commission's (NMC) e-signature advisory (October 2026) and the data protection rules set the path.</span></li>
     </ol>
   </div>
@@ -1222,7 +1222,7 @@ html body .mkt-list span.gl,html body .mkt-list .gl{display:inline;font-size:inh
 
 <section id="win" class="alt" aria-labelledby="win-h">
   <div class="wrap">
-    <div class="head"><p class="kicker">10 · Competition</p><h2 id="win-h">Why 1Heath Can Win</h2><p class="lede">Others serve parts of the clinic; <strong class="hl">1Heath connects all of it</strong>, built to the standard of the best product companies in the world.</p><p class="go"><a href="/1heath-compare.html">How 1Heath compares</a><a href="/1heath-competition.html">Competitors, and what failed startups teach</a></p></div>
+    <div class="head"><p class="kicker">10 · Competition</p><h2 id="win-h">Why 1Heath Can Win</h2><p class="lede">Others serve parts of the clinic; <strong class="hl">1Heath connects all of it</strong>.</p><p class="go"><a href="/1heath-compare.html">How 1Heath compares</a><a href="/1heath-competition.html">Competitors, and what failed startups teach</a></p></div>
     <ol class="wins">
       <li><b><a href="/1heath-business.html">World-class and affordable at once</a></b> <span>Medicine supply, not the doctor's pocket, pays for most of it, and savings on the clinic's own buying are designed to cover the membership.</span></li>
       <li><b><a href="/1heath-apps.html">Everything connected</a></b> <span>Desk, doctor, pharmacy, stock, orders, payments, labs and patient on one signed record, so no one types twice and nothing is an add-on.</span></li>
@@ -1458,9 +1458,9 @@ s.was{color:var(--muted);font-weight:500;text-decoration-thickness:2px;margin-ri
     'Technical':{a:'#technical-h',q:[['What exists today?','A prototype of the Doctor app on Android that anyone can install as a demo with made-up patients: speak, check, sign and a PDF prescription. It is not production-ready. The Desk, Pharmacy and Health apps and the booking page are designed, 112 screens you can click through, but not built.'],['How do you stop the AI from inventing things?','Every line of the draft is checked against what was actually said, the medicine catalogue and the patient\u2019s record. A prescription line comes only from the doctor\u2019s own words, and anything uncertain comes to the doctor as a choice.'],['What does the AI cost per visit?','About ₹1.07 to ₹1.83 before GST for a typical 2-minute visit today, WhatsApp included, falling to about ₹0.16 to ₹0.45 as speech moves to our own ASR model and the note is written on the doctor\u2019s phone.']]},
     'Clinical':{a:'#clinical-h',q:[['How is it made safe for patients?','Before release: ethics committee approval, registration on the Clinical Trials Registry of India, the CDSCO route for medical device software, and real consultations with consenting patients, each note checked by an independent doctor.'],['What does the doctor still decide?','Everything clinical. 1Heath writes and checks what was said and flags clashes with the record; the doctor diagnoses, prescribes and signs.'],['Which languages work?','The doctor can speak English, Hindi, Telugu or a mix in one sentence; the speech service behind 1Heath covers English and 22 Indian languages, and each new language is tested before it goes to clinics.']]},
     'Business':{a:'#commercial-h',q:[['Who pays, and for what?','The basic apps are free. Doctors pay a membership, ₹499 a month at launch (standard ₹999), for the advanced AI and 5% more off medicines. Small and mid-size makers supply 1Heath at the discount they now give agencies, about 40% off the printed price; clinics get about 30%, members 35%, and 1Heath keeps the difference.'],['Will doctors pay?','We expect so when their clinic benefits, and the pilot tests it. Doctors I asked said they would pay a membership that gets their clinic pharmacy lower buying prices. In the worked example, a member clinic saves about ₹2,340 a month against a ₹499 membership.'],['How is prescribing kept separate from selling?','By design. The Doctor app never shows prices, brands or margins, stock never shapes a prescription, and no doctor is ever paid for sales.']]},
-    'Finance':{a:'#finance-h',q:[['Is it profitable, and when?','We show it by size, so it can be read at any growth pace. In the worked example one member clinic brings about ₹2,750 a month and costs about ₹590 to ₹980 of software today plus about ₹720 to ₹1,280 for delivery, stock and the warehouse, so each member leaves about ₹490 to ₹1,440 a month, and ₹1,210 to ₹1,920 on our own ASR model; salaries and the company come on top. The share of a clinic\u2019s buying that comes through 1Heath decides the rest, and the pilot measures it.'],['Which numbers move the result most?','The share of each clinic\u2019s medicine buying that comes through 1Heath, the makers\u2019 discount, and the AI cost per visit. The membership price moves it little.'],['Can we check the model ourselves?','Yes. The full model is a short Python file you can run.']]},
+    'Finance':{a:'#finance-h',q:[['Is it profitable, and when?','We show it by size, so it can be read at any growth pace. In the worked example one member clinic brings about ₹2,640 a month and costs about ₹590 to ₹980 of software today plus about ₹700 to ₹1,250 for delivery, stock and the warehouse, so each member leaves about ₹410 to ₹1,350 a month, and ₹1,130 to ₹1,830 on our own ASR model; salaries and the company come on top. The share of a clinic\u2019s buying that comes through 1Heath decides the rest, and the pilot measures it.'],['Which numbers move the result most?','The share of each clinic\u2019s medicine buying that comes through 1Heath, the makers\u2019 discount, and the AI cost per visit. The membership price moves it little.'],['Can we check the model ourselves?','Yes. The full model is a short Python file you can run.']]},
     'Legal':{a:'#legal-h',q:[['Is it a medical device?','The safety checks and AI are medical device software, so 1Heath follows the CDSCO route: classification confirmed, then registration or licence before release.'],['How do you meet the DPDP Act?','Consent for each purpose in the patient\u2019s language, withdrawal at any time, data kept in India, a grievance officer, and a data processing agreement with every clinic, ready before the Act\u2019s full rules apply in May 2027.'],['Which licences do you need?','Every one, each before the step that needs it: CDSCO, ABDM, the doctor\u2019s e-signature, drug licences for clinic pharmacies, payments and more. The full list, in order, is on The Four Apps page.']]},
-    'Market':{a:'#market-h',q:[['How big is the market?','About 12.3 lakh practising Allopathic doctors in India and about 6 lakh AYUSH practitioners, and a ₹2.69 lakh crore chemist market. In the worked example one member clinic brings about ₹33,000 a year, so 1 lakh members would bring about \u20b9330 crore; 1Heath sets no target by a date.'],['Why won\u2019t existing clinic software win?','It solves a different problem: a better clinic record, paid by the doctor or by pharma promotion. 1Heath builds the patient\u2019s history across every doctor, pharmacy and system of medicine, linked to ABHA, and the clinic\u2019s medicine savings pay for it.'],['What is the moat?','Four things that compound with every visit: accuracy on Indian clinic speech, our own ASR model, records that follow patients to new doctors, and a supply route that funds the membership.']]}
+    'Market':{a:'#market-h',q:[['How big is the market?','About 12.3 lakh practising Allopathic doctors in India and about 6 lakh AYUSH practitioners, and a ₹2.69 lakh crore chemist market. In the worked example one member clinic brings about ₹31,700 a year, so 1 lakh members would bring about \u20b9317 crore; 1Heath sets no target by a date.'],['Why won\u2019t existing clinic software win?','It solves a different problem: a better clinic record, paid by the doctor or by pharma promotion. 1Heath builds the patient\u2019s history across every doctor, pharmacy and system of medicine, linked to ABHA, and the clinic\u2019s medicine savings pay for it.'],['What is the moat?','Four things that compound with every visit: accuracy on Indian clinic speech, our own ASR model, records that follow patients to new doctors, and a supply route that funds the membership.']]}
   };
   var tw=document.getElementById('teams'),qa=document.getElementById('qa'),cur='Business';
   function draw(){
@@ -1525,9 +1525,10 @@ s.was{color:var(--muted);font-weight:500;text-decoration-thickness:2px;margin-ri
       const pv = VISIT[st];
       const softM = [visits * pv[0] + SERVERS, visits * pv[1] + SERVERS];
       const softN = [visits * 0.10 + SERVERS, visits * 0.10 + SERVERS];
-      const distOne = paid => via > 0 ? [240 + via * 0.006 + paid * 0.005 + 50, 540 + via * 0.006 + paid * 0.01 + 150] : [0, 0];
-      const distM = distOne(via * 0.65), distN = distOne(via * 0.70);
-      const margM = via * 0.05, margN = via * 0.10;
+      const G = 1.05, stockV = via * 0.6 / G;
+      const distOne = paid => via > 0 ? [240 + stockV * 0.01 + paid * 0.005 + 50, 540 + stockV * 0.01 + paid * 0.01 + 150] : [0, 0];
+      const distM = distOne(via * 0.65 / G), distN = distOne(via * 0.70 / G);
+      const margM = via * 0.05 / G, margN = via * 0.10 / G;
 
       const nm = N * M, nn = N * (1 - M);
       const floor = FLOOR[noMem ? 0 : st];
@@ -1567,11 +1568,11 @@ s.was{color:var(--muted);font-weight:500;text-decoration-thickness:2px;margin-ri
 
       const save = via * 0.05, net = save - fee;
       let c;
-      if (noMem) c = 'No clinic takes the membership here. Each gets the usual 30% off what it buys through 1Heath, with the free apps and every safety check, and pays 1Heath nothing.';
+      if (noMem) c = 'No clinic takes the membership here. Each gets the usual 30% off what it buys through 1Heath, with the free apps and every safety check. It pays no membership fee; it pays only for the medicines it orders.';
       else if (via === 0) c = 'With no orders through 1Heath, a member pays ' + inr(fee) + ' for the advanced AI alone.';
       else if (net >= 0) c = 'It saves about ' + inr(save) + ' more than its usual 30% off, against the ' + inr(fee) + ' membership: about ' + inr(r10(net)) + ' better off, plus the advanced AI.';
       else c = 'It saves about ' + inr(save) + ' more than its usual 30% off. The ' + inr(fee) + ' membership costs about ' + inr(r10(-net)) + ' more than that, which is what it pays for the advanced AI.';
-      $('r-clinic').textContent = c;
+      $('r-clinic').textContent = c; $('r-clinic-k').textContent = noMem ? 'For one clinic that is not a member, a month' : 'For one member clinic, a month';
 
       const notes = [];
       if (tLeft[1] < 0 && contrib[0] > 0) notes.push('At ' + name + ', the fixed floor of servers and security outweighs what the clinics bring. The first round pays for it while clinics grow.');
@@ -1579,19 +1580,19 @@ s.was{color:var(--muted);font-weight:500;text-decoration-thickness:2px;margin-ri
       if (tRev === 0) notes.push('Move the share bought through 1Heath, or the clinics that take the membership, above zero.');
       $('r-note').textContent = notes.join(' ');
 
-      $('r-stock').textContent = tVia > 0 ? 'about ' + amt(tVia * 0.6) : '₹0, nothing is ordered';
+      $('r-stock').textContent = tVia > 0 ? 'about ' + amt(tVia * 0.6 / 1.05) : '₹0, nothing is ordered';
       $('r-scale').textContent = N >= 10000 ? 'The team and company cost sheet is for about 1,000 doctors. At this size more field, support, warehouse and compliance staff are needed; they are not costed here.' : '';
       $('m-n').textContent = name; $('m-rev').textContent = amt(tRev * 12); $('m-left').textContent = rng(tLeft[0] * 12, tLeft[1] * 12);
 
       const steps = [
         'Visits in one clinic: ' + P + ' patients a day × ' + D + ' days = ' + num(visits) + ' a month.',
         'Medicines through 1Heath from one clinic: ' + num(visits) + ' visits × ' + Math.round(U * 100) + '% who buy × ' + inr(S) + ' × ' + Math.round(H * 100) + '% through 1Heath = ' + inr(via) + ' at MRP.',
-        '1Heath pays makers 60% of MRP. A member clinic pays 65% (35% off), so 1Heath keeps 5% = ' + inr(margM) + '. A clinic that is not a member pays 70% (30% off), so 1Heath keeps 10% = ' + inr(margN) + '.',
+        '1Heath pays makers 60% of MRP. A member clinic pays 65% (35% off), so 1Heath keeps the 5% difference, ' + inr(via * 0.05) + ', which is ' + inr(margM) + ' after the 5% GST on medicines (÷ 1.05). A clinic that is not a member pays 70% (30% off), so 1Heath keeps 10%, ' + inr(margN) + ' after GST.',
         'Membership: ' + inr(fee) + ' ÷ 1.18 for GST = ' + inr(fee / 1.18) + ', less Razorpay about ' + inr(fee * 0.02 * 1.18) + ' = ' + inr(memKept) + ' kept.',
         'Clinics: ' + num(N) + ' × ' + Math.round(M * 100) + '% = ' + num(nm) + ' members and ' + num(nn) + ' others.',
         'Revenue a month: orders ' + amt(tMarg) + ' + membership ' + amt(tMem) + ' = ' + amt(tRev) + '; a year ' + amt(tRev * 12) + '.',
         'Software for one member clinic: ' + num(visits) + ' visits × ₹' + pv[0].toFixed(2) + ' to ₹' + pv[1].toFixed(2) + ' + ₹30 = ' + inr(softM[0]) + ' to ' + inr(softM[1]) + '. For one other clinic, WhatsApp only: ' + inr(softN[0]) + '. Plus the fixed floor, ' + rng(floor[0], floor[1]) + ' a month shared by all.',
-        via > 0 ? 'Distribution for one member clinic: deliveries ₹240 to ₹540 + stock ' + inr(via * 0.006) + ' (30 days of ' + inr(via * 0.6) + ' at 12% a year) + expiry and returns ' + inr(via * 0.65 * 0.005) + ' to ' + inr(via * 0.65 * 0.01) + ' + warehouse ₹50 to ₹150 = ' + inr(distM[0]) + ' to ' + inr(distM[1]) + '.' : 'Distribution: none, because nothing is ordered.',
+        via > 0 ? 'Distribution for one member clinic: deliveries ₹240 to ₹540 + stock ' + inr(stockV * 0.01) + ' (30 days of ' + inr(stockV) + ' at the makers\' price before GST, at 12% a year) + expiry and returns ' + inr(via * 0.65 / G * 0.005) + ' to ' + inr(via * 0.65 / G * 0.01) + ' + warehouse ₹50 to ₹150 = ' + inr(distM[0]) + ' to ' + inr(distM[1]) + '.' : 'Distribution: none, because nothing is ordered.',
         'Left before the team, all clinics: revenue − software − distribution = ' + rng(tLeft[0], tLeft[1]) + ' a month.',
         'Team and company: ₹5.03 crore a year (' + amt(TEAM_M) + ' a month) ÷ what one clinic leaves after its own software and distribution (' + rng(contrib[0], contrib[1]) + ') = clinics needed, to the nearest hundred.'
       ];
@@ -1617,7 +1618,7 @@ s.was{color:var(--muted);font-weight:500;text-decoration-thickness:2px;margin-ri
       base: [{}, 'The worked example: 20 patients a day, ₹300 of medicines each, 30% bought through 1Heath, every clinic a member, today\u2019s speech service.'],
       half: [{ 'c-share': 15 }, 'Clinics buy only 15% of their medicines through 1Heath, half the worked example.'],
       nomem: [{ 'c-mem': 0 }, 'No clinic pays for the membership; 1Heath earns only on medicine orders, at 10%.'],
-      low: [{ 'c-share': 15, 'c-mem': 25, 'c-buy': 70, 'c-spend': 250 }, 'Several things go wrong at once: 15% share, a quarter of clinics are members, 70% of patients buy, ₹250 each, today\u2019s speech costs.'],
+      low: [{ 'c-share': 15, 'c-mem': 25, 'c-buy': 70, 'c-spend': 250 }, 'Lower adoption and higher costs together: 15% share, a quarter of clinics are members, 70% of patients buy, ₹250 each, today\u2019s speech costs.'],
       asr: [{ s: 1 }, 'The worked example on our own ASR model, which brings the speech cost down.']
     };
     root.querySelectorAll('[data-pre]').forEach(b => b.addEventListener('click', () => {
