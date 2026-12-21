@@ -44,15 +44,15 @@
 <section aria-labelledby="flows-h" id="flows">
 <h2 id="flows-h">What Crosses Between Apps, and What Never Does</h2>
 <p>The design starts from a privacy rule: each app sees only what its user needs.</p>
-<div aria-label="Table · From → to" class="table-wrap" role="region" tabindex="0"><table class="stack">
+<div aria-label="Table · From → to" class="table-wrap compactable longtable" role="region" tabindex="0"><table class="stack">
 <thead><tr><th scope="col">From → to</th><th scope="col">What crosses</th></tr></thead>
 <tbody>
-<tr><td>Desk → Doctor</td><td data-label="Crosses">Token, arrival time, vitals, consent. Never a note.</td></tr>
-<tr><td>Doctor → Desk</td><td data-label="Crosses">Queue position and session state only</td></tr>
-<tr><td>Doctor → Pharmacy</td><td data-label="Crosses">The signed prescription: the patient's name and age, drug, dose, duration, prescriber, and any allergy flag on a line</td></tr>
-<tr><td>Pharmacy → Doctor</td><td data-label="Crosses">A request to amend a prescription, answered by the doctor with a new signed one; what was dispensed. Stock is never shown while the doctor decides</td></tr>
-<tr><td>Doctor ↔ Patient</td><td data-label="Crosses">The consented record, signed notes and the patient's copy</td></tr>
-<tr><td>Booking → Desk</td><td data-label="Crosses">The booked token, which joins the same queue</td></tr>
+<tr><td data-label="From → to">Desk → Doctor</td><td data-label="What crosses">Token, arrival time, vitals, consent. Never a note.</td></tr>
+<tr><td data-label="From → to">Doctor → Desk</td><td data-label="What crosses">Queue position and session state only</td></tr>
+<tr><td data-label="From → to">Doctor → Pharmacy</td><td data-label="What crosses">The signed prescription: the patient's name and age, drug, dose, duration, prescriber, and any allergy flag on a line</td></tr>
+<tr><td data-label="From → to">Pharmacy → Doctor</td><td data-label="What crosses">A request to amend a prescription, answered by the doctor with a new signed one; what was dispensed. Stock is never shown while the doctor decides</td></tr>
+<tr><td data-label="From → to">Doctor ↔ Patient</td><td data-label="What crosses">The consented record, signed notes and the patient's copy</td></tr>
+<tr><td data-label="From → to">Booking → Desk</td><td data-label="What crosses">The booked token, which joins the same queue</td></tr>
 </tbody>
 </table></div>
 <ul class="principles">

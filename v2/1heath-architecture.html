@@ -43,14 +43,14 @@
 </section>
 <section aria-labelledby="cost-h" id="cost">
 <h2 id="cost-h">Cost and Connectivity</h2>
-<div aria-label="Table · Question" class="table-wrap" role="region" tabindex="0"><table class="stack">
+<div aria-label="Table · Question" class="table-wrap compactable longtable" role="region" tabindex="0"><table class="stack">
 <thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead>
 <tbody>
-<tr><td>Speech cost per consultation</td><td data-label="Answer"><div class="cellvalue">Sarvam charges ₹0.49 a minute before GST<a aria-label="Source 1" class="cite" href="#ref-1">[1]</a>. That is ₹0.49 a minute for translation alone, and about ₹0.79 a minute with the second original-language pass, which ran on about 62% of our synthetic audio<a aria-label="Source 2" class="cite" href="#ref-2">[2]</a>. A two- to five-minute consultation costs roughly ₹1 to ₹4 in speech fees.</div></td></tr>
-<tr><td>Drafting cost per consultation</td><td data-label="Answer"><div class="cellvalue">In the proposed production design, none: the note is drafted on the doctor's phone. In the prototype, which drafts on a server, it is to be measured on cached transcripts. Modelled: if a note reads about 10,000 tokens (pieces of words) and writes about 2,000, it costs about ₹0.10 plus ₹0.05, so about 15 paise, at Sarvam's introductory price, which runs to the end of 2026, of ₹10 (input not cached) and ₹25 per 10 lakh tokens before GST<a aria-label="Source 1" class="cite" href="#ref-1">[1]</a>.</div></td></tr>
-<tr><td>What if the internet is slow or down?</td><td data-label="Answer">The demo needs internet to transcribe. If the drafting model fails or takes longer than 10 seconds, the doctor gets a rules-only note in which every medicine must be confirmed. 1Heath works online only, by design: recognising Indian languages, accents and mixed speech accurately needs the cloud today, and the doctor's flagship phone carries 4G or 5G.</td></tr>
-<tr><td>How many doctors at once?</td><td data-label="Answer"><div class="cellvalue">Sarvam's pay-as-you-go plan allows 150 speech requests a minute (checked 9 December 2026)<a aria-label="Source 1" class="cite" href="#ref-1">[1]</a>. With chunks of about 10 seconds and a second pass on about 62% of them, one doctor sends about 10 requests a minute (our estimate), so about 15 doctors can speak at the same moment before a higher plan is needed. The full path is load-tested before release.</div></td></tr>
-<tr><td>Where does the note model run?</td><td data-label="Answer"><div class="cellvalue">In the proposed production design, on the doctor's phone, so the transcript stays on the device for drafting and there is no fee per visit. The prototype's drafting model, Sarvam-105B, has open weights under Apache 2.0<a aria-label="Source 3" class="cite" href="#ref-3">[3]</a><a aria-label="Source 4" class="cite" href="#ref-4">[4]</a> and could be hosted in India if a hospital or the law required it, though a model that size needs data-centre graphics processors.</div></td></tr>
+<tr><td data-label="Question">Speech cost per consultation</td><td data-label="Answer"><div class="cellvalue">Sarvam charges ₹0.49 a minute before GST<a aria-label="Source 1" class="cite" href="#ref-1">[1]</a>. That is ₹0.49 a minute for translation alone, and about ₹0.79 a minute with the second original-language pass, which ran on about 62% of our synthetic audio<a aria-label="Source 2" class="cite" href="#ref-2">[2]</a>. A two- to five-minute consultation costs roughly ₹1 to ₹4 in speech fees.</div></td></tr>
+<tr><td data-label="Question">Drafting cost per consultation</td><td data-label="Answer"><div class="cellvalue">In the proposed production design, none: the note is drafted on the doctor's phone. In the prototype, which drafts on a server, it is to be measured on cached transcripts. Modelled: if a note reads about 10,000 tokens (pieces of words) and writes about 2,000, it costs about ₹0.10 plus ₹0.05, so about 15 paise, at Sarvam's introductory price, which runs to the end of 2026, of ₹10 (input not cached) and ₹25 per 10 lakh tokens before GST<a aria-label="Source 1" class="cite" href="#ref-1">[1]</a>.</div></td></tr>
+<tr><td data-label="Question">What if the internet is slow or down?</td><td data-label="Answer">The demo needs internet to transcribe. If the drafting model fails or takes longer than 10 seconds, the doctor gets a rules-only note in which every medicine must be confirmed. 1Heath works online only, by design: recognising Indian languages, accents and mixed speech accurately needs the cloud today, and the doctor's flagship phone carries 4G or 5G.</td></tr>
+<tr><td data-label="Question">How many doctors at once?</td><td data-label="Answer"><div class="cellvalue">Sarvam's pay-as-you-go plan allows 150 speech requests a minute (checked 9 December 2026)<a aria-label="Source 1" class="cite" href="#ref-1">[1]</a>. With chunks of about 10 seconds and a second pass on about 62% of them, one doctor sends about 10 requests a minute (our estimate), so about 15 doctors can speak at the same moment before a higher plan is needed. The full path is load-tested before release.</div></td></tr>
+<tr><td data-label="Question">Where does the note model run?</td><td data-label="Answer"><div class="cellvalue">In the proposed production design, on the doctor's phone, so the transcript stays on the device for drafting and there is no fee per visit. The prototype's drafting model, Sarvam-105B, has open weights under Apache 2.0<a aria-label="Source 3" class="cite" href="#ref-3">[3]</a><a aria-label="Source 4" class="cite" href="#ref-4">[4]</a> and could be hosted in India if a hospital or the law required it, though a model that size needs data-centre graphics processors.</div></td></tr>
 </tbody>
 </table></div>
 </section>
@@ -73,17 +73,17 @@
 </section>
 <section aria-labelledby="stack-h" id="stack">
 <h2 id="stack-h">Technology Stack</h2>
-<div aria-label="Table · Layer" class="table-wrap" role="region" tabindex="0"><table class="stack">
+<div aria-label="Table · Layer" class="table-wrap compactable longtable" role="region" tabindex="0"><table class="stack">
 <thead><tr><th scope="col">Layer</th><th scope="col">Technology</th></tr></thead>
 <tbody>
-<tr><td>Apps</td><td data-label="Technology">Flutter (Dart) with Kotlin for Android platform code; Material 3 design</td></tr>
-<tr><td>On-phone engine</td><td data-label="Technology">Python rules engine embedded in the app; Dart audio pipeline</td></tr>
-<tr><td>On-phone storage</td><td data-label="Technology">SQLCipher encrypted database</td></tr>
-<tr><td>Gateway</td><td data-label="Technology">Cloudflare Workers, with key-value storage for key state and a SQL database for usage metering</td></tr>
-<tr><td>AI services</td><td data-label="Technology">Sarvam speech recognition; Sarvam-105B drafts in the prototype, and 1Heath's own fine-tuned open-source model on the phone drafts in production</td></tr>
-<tr><td>Server (designed)</td><td data-label="Technology">Python and PostgreSQL in an India region; FHIR R4 for ABDM</td></tr>
-<tr><td>Standards</td><td data-label="Technology">ABHA, ABDM registries and consent, SNOMED CT India extensions, NAMASTE, ICD-11</td></tr>
-<tr><td>Wearables (planned)</td><td data-label="Technology">Android Health Connect and Apple HealthKit</td></tr>
+<tr><td data-label="Layer">Apps</td><td data-label="Technology">Flutter (Dart) with Kotlin for Android platform code; Material 3 design</td></tr>
+<tr><td data-label="Layer">On-phone engine</td><td data-label="Technology">Python rules engine embedded in the app; Dart audio pipeline</td></tr>
+<tr><td data-label="Layer">On-phone storage</td><td data-label="Technology">SQLCipher encrypted database</td></tr>
+<tr><td data-label="Layer">Gateway</td><td data-label="Technology">Cloudflare Workers, with key-value storage for key state and a SQL database for usage metering</td></tr>
+<tr><td data-label="Layer">AI services</td><td data-label="Technology">Sarvam speech recognition; Sarvam-105B drafts in the prototype, and 1Heath's own fine-tuned open-source model on the phone drafts in production</td></tr>
+<tr><td data-label="Layer">Server (designed)</td><td data-label="Technology">Python and PostgreSQL in an India region; FHIR R4 for ABDM</td></tr>
+<tr><td data-label="Layer">Standards</td><td data-label="Technology">ABHA, ABDM registries and consent, SNOMED CT India extensions, NAMASTE, ICD-11</td></tr>
+<tr><td data-label="Layer">Wearables (planned)</td><td data-label="Technology">Android Health Connect and Apple HealthKit</td></tr>
 </tbody>
 </table></div>
 </section>
