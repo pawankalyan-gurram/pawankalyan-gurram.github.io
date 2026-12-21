@@ -742,3 +742,20 @@ summary:focus-visible{outline:none;box-shadow:inset 3px 0 var(--blue);padding-in
 .reader .copy .table-wrap.compactable .gate td:first-child{background:var(--ink);color:var(--paper);padding:14px}
 .reader .copy .table-wrap.compactable .gate td:first-child:before{display:none}
 }
+
+/* Reading long chapters */
+.reader .copy .examined small{font-size:14px;line-height:1.45;letter-spacing:.01em;text-transform:none;border-radius:8px}
+.reader .copy :is(p,li,figcaption,.cellvalue){text-wrap:pretty}
+.reader .copy :is(h1,h2,h3){text-wrap:balance}
+.reader .copy .callout.warn{color:var(--ink);font-weight:400}
+.reader .copy .callout.warn>b:first-child{color:var(--amber);font-weight:650}
+.reader .copy .flow .plain li{border:0;padding:0;color:inherit;font-size:inherit;line-height:inherit}
+.reader .copy .flow .plain li:after{content:none}
+.reader .copy iframe{display:block}
+.reader .copy .tag{font-size:14px;line-height:1.4}
+@media(max-width:790px){
+ .reader .copy .table-wrap.compactable.unit-costs tr td.num{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between;font-variant-numeric:tabular-nums;padding-block:9px}
+ .reader .copy .table-wrap.compactable.unit-costs tr td.num:before{margin:0}
+ .reader .copy .table-wrap.compactable.unit-costs td:first-child:before{content:"Monthly cost in ₹ lakh"}
+ .reader .copy .refs li{line-height:1.55;font-size:16px}
+}
