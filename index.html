@@ -1021,7 +1021,7 @@ html body .mkt-list span.gl,html body .mkt-list .gl{display:inline;font-size:inh
           <tr><th scope="row">The patient pays</th><td data-l="Today">₹100</td><td data-l="Member clinic">₹100</td><td data-l="Other clinic">₹100</td></tr>
         </tbody>
       </table></div>
-      <p class="r100-say" id="r100-say" aria-live="polite">Today the maker gives the agency about 40% off the printed price and the clinic gets about 30%, so about ₹10 of every ₹100 pays for the sales chain.</p>
+      <p class="r100-say" id="r100-say" aria-live="polite">Today the maker typically gives the agency about 40% off the printed price and the clinic gets about 30%, so about ₹10 of every ₹100 pays for the sales chain.</p>
       <details class="calc-steps r100-more"><summary>What 1Heath must take over from the chain</summary>
         <p>The agency's ₹10 pays for real work. To keep it, 1Heath must do that work: a licensed warehouse in each state with a qualified person in charge, delivery to the clinic, stock and expiry control, batch records and recalls passed down to clinics, returns to the maker, and software in place of sales visits. The cost of that work is in the calculator below as distribution cost (about ₹700 to ₹1,250 a member clinic a month in the worked example).</p>
         <p>Typical terms for small and mid-size makers' medicines; they vary by maker and medicine. Large companies' brands are sold through their own stockist networks and are not part of this model. The patient's price does not change: it is the printed price either way. Nothing here is shown on the doctor's prescribing screen.</p>
@@ -1119,7 +1119,7 @@ html body .mkt-list span.gl,html body .mkt-list .gl{display:inline;font-size:inh
         </form>
 
         <div class="calc-out" aria-live="polite" aria-atomic="false">
-          <p class="calc-head" id="r-head"><b>1,000 clinics</b> bring 1Heath about <b>₹3.2 crore a year</b>.</p>
+          <p class="calc-head" id="r-head"><b>1,000 clinics</b> bring 1Heath about <b>₹3.2 crore a year</b> at these settings.</p>
           <p class="calc-sub" id="r-per">₹2,640 a clinic a month: ₹2,229 from medicine orders and ₹411 from the&nbsp;membership.</p>
 
           <div class="calc-bars" aria-hidden="true">
@@ -1540,7 +1540,7 @@ s.was{color:var(--muted);font-weight:500;text-decoration-thickness:2px;margin-ri
 
       const name = NAMES[N];
       $('h-n').textContent = 'At this size the fixed floor of servers and security comes to ' + rng(floor[0] / N, floor[1] / N) + ' a clinic a month.';
-      $('r-head').innerHTML = '<b>' + name + '</b> ' + (N === 1 ? 'brings' : 'bring') + ' 1Heath about <b>' + amt(tRev * 12) + ' a year</b>.';
+      $('r-head').innerHTML = '<b>' + name + '</b> ' + (N === 1 ? 'brings' : 'bring') + ' 1Heath about <b>' + amt(tRev * 12) + ' a year</b> at these settings.';
       $('r-per').textContent = tRev > 0
         ? inr(perRev) + ' a clinic a month: ' + inr(tMarg / N) + ' from medicine orders' + (noMem ? '' : ' and ' + inr(tMem / N) + ' from the membership') + '.'
         : 'Nothing comes in at these settings: no orders and no members.';
@@ -1681,7 +1681,7 @@ s.was{color:var(--muted);font-weight:500;text-decoration-thickness:2px;margin-ri
   }
   const r = document.getElementById('r100');
   if (r) {
-    const D = [[60, 10, 30, '₹10', 'Today the maker gives the agency about 40% off the printed price and the clinic gets about 30%, so about ₹10 of every ₹100 pays for the sales chain.'],
+    const D = [[60, 10, 30, '₹10', 'Today the maker typically gives the agency about 40% off the printed price and the clinic gets about 30%, so about ₹10 of every ₹100 pays for the sales chain.'],
                [60, 5, 35, '₹5', 'A member clinic gets 35% off. 1Heath keeps about ₹5 of every ₹100; the clinic keeps ₹5 more than today. The patient still pays the printed price.'],
                [60, 10, 30, '₹10', 'A clinic that is not a member gets the usual 30% off. 1Heath keeps about ₹10 of every ₹100, the share the agency chain keeps today.']];
     const set = () => {
