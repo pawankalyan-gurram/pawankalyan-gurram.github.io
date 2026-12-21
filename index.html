@@ -494,52 +494,72 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
 @media (max-width:860px){.gbar.r{padding:0}}@media (max-width:520px){.pipe{grid-template-columns:1fr!important}}
 
 /* clinic calculator */
-.calc{margin-top:56px;padding:32px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
-.calc-title{font-size:clamp(24px,2.6vw,30px);text-align:center}
-.calc .sublede{max-width:760px;margin:10px auto 28px;text-align:center}
-.calc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
-.calc-in{display:flex;flex-direction:column;gap:18px}
-.calc-row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline}
-.calc-row label{font-size:16px;font-weight:500;color:var(--ink)}
-.calc-row output{font-size:17px;font-weight:600;color:var(--blue-ink);font-variant-numeric:tabular-nums}
-.calc-row input[type=range]{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:var(--blue);cursor:pointer}
+.calc{margin-top:56px;padding:clamp(20px,3vw,36px);border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.calc-title{font-size:clamp(24px,2.8vw,32px);text-align:center;line-height:1.15}
+.calc .sublede{max-width:720px;margin:10px auto 28px;text-align:center}
+.calc-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,3vw,40px);align-items:start}
+.calc-in{display:flex;flex-direction:column;gap:22px}
+.calc-step{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+.calc-step legend{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:600;color:var(--ink);padding:0;margin-bottom:12px}
+.calc-n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-size:14px;font-weight:700;flex:none}
+.calc-hint{font-size:14px;color:var(--muted);margin:2px 0 0}
+.calc-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline}
+.calc-row label{font-size:16px;color:var(--ink)}
+.calc-row output{font-size:17px;font-weight:700;color:var(--blue-ink);font-variant-numeric:tabular-nums}
+.calc-row input[type=range]{grid-column:1/-1;width:100%;height:36px;margin:0;accent-color:var(--blue);cursor:pointer}
 .calc-chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin:0}
-.calc-chips button,.calc-reset{font:inherit;font-size:14px;padding:6px 14px;min-height:36px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);cursor:pointer}
-.calc-chips button[aria-pressed=true]{background:var(--blue-soft);border-color:var(--blue);color:var(--blue-ink)}
-.calc-reset{color:var(--blue)}
-.calc-seg{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.calc-seg legend{font-size:16px;font-weight:500;margin-bottom:8px;padding:0}
-.calc-seg label{display:inline-flex;align-items:center;gap:8px;font-size:15px;padding:7px 14px;min-height:40px;border:1px solid var(--line2);border-radius:999px;background:var(--bg);cursor:pointer}
+.calc-chips button,.calc-btn{font:inherit;font-size:14px;padding:6px 14px;min-height:40px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);cursor:pointer}
+.calc-chips button[aria-pressed=true]{background:var(--blue-soft);border-color:var(--blue);color:var(--blue-ink);font-weight:600}
+.calc-seg{display:flex;flex-wrap:wrap;gap:8px}
+.calc-seg label{display:inline-flex;align-items:center;gap:8px;font-size:15px;padding:8px 16px;min-height:44px;border:1px solid var(--line2);border-radius:999px;background:var(--bg);cursor:pointer;font-variant-numeric:tabular-nums}
 .calc-seg label:has(input:checked){background:var(--blue-soft);border-color:var(--blue);color:var(--blue-ink);font-weight:600}
-.calc-seg input{accent-color:var(--blue);margin:0}
-.calc-seg[aria-disabled=true]{opacity:.5}
-.calc-out{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:24px;position:sticky;top:130px;box-shadow:var(--shadow)}
-.calc-k{font-size:14px;font-weight:600;color:var(--blue-ink);margin-bottom:6px}
-.calc-k2{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
-.calc-dl{margin:0}
-.calc-dl>div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}
-.calc-dl dt{font-size:15px;color:var(--muted)}
-.calc-dl dd{margin:0;font-size:16px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
-.calc-dl .calc-tot dt{color:var(--ink);font-weight:600}
-.calc-dl .calc-tot dd{font-size:18px}
-.calc-dl .calc-bar{display:flex;gap:2px;height:10px;padding:0;margin:10px 0;border:0;border-radius:6px;overflow:hidden;background:var(--surface2)}
-.calc-bar span{display:block;height:100%;transition:width .2s}
-#b-ord{background:var(--blue)}#b-mem{background:#E37400}
-.calc-res-k{margin-top:16px;font-size:15px;color:var(--muted)}
-.calc-res{font-size:clamp(26px,3vw,34px);font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-.calc-res.neg{color:var(--stop)}.calc-res.pos{color:var(--ok)}
-.calc-clinic{font-size:16px;line-height:1.55}
-.calc-note{font-size:14px;line-height:1.5;color:var(--amber);margin-top:10px}
+.calc-seg label:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:2px}
+.calc-seg label{position:relative}
+.calc-seg input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.calc-seg-n{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.calc-seg-n label{justify-content:center;padding:8px 4px;font-size:15px;border-radius:12px}
+.calc-seg.off{opacity:.45}.calc-seg.off label{cursor:not-allowed}
+.calc-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0}
+.calc-btn{color:var(--blue)}
+.calc-copied{font-size:14px;color:var(--ok);overflow-wrap:anywhere}
+.calc-out{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.4vw,28px);position:sticky;top:120px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:16px}
+.calc-head{font-size:clamp(20px,2.2vw,26px);line-height:1.3;margin:0;color:var(--ink)}
+.calc-head b{font-weight:700}
+.calc-sub{font-size:15px;color:var(--muted);margin:-8px 0 0}
+.calc-bars{display:flex;flex-direction:column;gap:8px}
+.calc-bar-row{display:grid;grid-template-columns:80px minmax(0,1fr);gap:10px;align-items:center}
+.calc-bar-l{font-size:14px;color:var(--muted)}
+.calc-bar{display:flex;height:18px;border-radius:5px;overflow:hidden;background:var(--surface2)}
+.calc-bar i{display:block;height:100%;transition:width .25s}
+.calc-bar i+i{box-shadow:inset 2px 0 0 var(--bg)}
+.c-ord{background:var(--blue)}.c-mem{background:#E37400}.c-soft{background:#5f6368}.c-dist{background:#9aa0a6}
+.c-rng{background:repeating-linear-gradient(135deg,#9aa0a6 0 3px,transparent 3px 7px)}
+.calc-key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin:2px 0 0}
+.calc-key span{display:inline-flex;align-items:center;gap:6px}
+.calc-key i{display:inline-block;width:12px;height:12px;border-radius:3px}
+.calc-t{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.calc-t th,.calc-t td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;font-size:15px;vertical-align:top}
+.calc-t th[scope=row],.calc-t thead th:first-child{text-align:left;font-weight:400;color:var(--muted)}
+.calc-t thead th{font-size:13px;font-weight:600;color:var(--muted)}
+.calc-t td{white-space:nowrap;font-weight:600}
+.calc-strong th[scope=row]{color:var(--ink)!important;font-weight:600!important}
+.calc-strong td{font-size:16px}
+.calc-t tr.neg td{color:var(--stop)}.calc-t tr.pos td{color:var(--ok)}
+.calc-team,.calc-clinic{border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.55}
+.calc-team{background:var(--surface)}.calc-team p,.calc-clinic p{margin:0}
+.calc-clinic{background:var(--blue-soft)}
+.calc-k{font-size:14px;font-weight:600;color:var(--blue-ink);margin-bottom:4px!important}
+.calc-note{font-size:14px;line-height:1.5;color:var(--amber);margin:0}
 .calc-note:empty{display:none}
-.calc-scale{font-size:14px;color:var(--faint);margin-top:12px}
-.calc-steps{margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
-.calc-steps summary{cursor:pointer;font-weight:600;color:var(--blue);min-height:40px;display:flex;align-items:center}
+.calc-steps{margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+.calc-steps summary{cursor:pointer;font-weight:600;color:var(--blue);min-height:44px;display:flex;align-items:center}
 .calc-steps ol{font-size:15px;line-height:1.6;color:var(--muted);padding-left:22px;margin:12px 0}
-.calc-steps li{margin:4px 0}
-.calc-steps .tiny{margin-top:8px}
+.calc-steps li{margin:6px 0}
 .calc-mini{display:none}
-@media (max-width:900px){.calc{padding:20px}.calc-grid{grid-template-columns:1fr}.calc-out{position:static}.calc-mini{display:block;position:sticky;bottom:0;z-index:5;margin:0 -20px;padding:12px 20px;background:var(--ink);color:var(--bg);font-size:15px;border-radius:12px 12px 0 0;font-variant-numeric:tabular-nums}.calc-mini b{color:var(--bg)}}
-@media (prefers-reduced-motion:reduce){.calc-bar span{transition:none}}
+@media (max-width:960px){.calc-grid{grid-template-columns:minmax(0,1fr)}.calc-out{position:static}
+ .calc-mini{display:block;position:sticky;bottom:0;z-index:5;margin:0 -20px;padding:12px 20px;background:var(--ink);color:var(--bg);font-size:15px;line-height:1.4;border-radius:12px 12px 0 0;font-variant-numeric:tabular-nums}.calc-mini b{color:var(--bg)}}
+@media (max-width:520px){.calc-seg-n{grid-template-columns:repeat(3,minmax(0,1fr))}.calc-t thead{display:none}.calc-t tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}.calc-t th[scope=row]{grid-column:1/-1;border:0;padding:0;font-size:15px}.calc-t td{border:0;padding:0;text-align:left;white-space:normal;font-size:15px}.calc-t td::before{content:attr(data-l);display:block;font-size:12px;font-weight:400;color:var(--muted)}}
+@media (prefers-reduced-motion:reduce){.calc-bar i{transition:none}}
 </style>
 <style id="home-hdr-width">header .wrap.hdr,.preview .wrap{max-width:calc(82rem + 48px)}</style>
 <style id="home-theme-icon">.theme .sun{display:none}.theme .moon{display:block}
@@ -920,58 +940,93 @@ html body .mkt-list span.gl,html body .mkt-list .gl{display:inline;font-size:inh
     </ol>
 
     <div class="calc" id="calc" aria-labelledby="calc-h">
-      <h3 id="calc-h" class="calc-title">Try the Numbers for One Clinic</h3>
-      <p class="sublede">Move the sliders to your own clinic. It starts on the worked example above. Every figure is a monthly estimate before income tax and before the team's salaries, and every step is shown below.</p>
+      <h3 id="calc-h" class="calc-title">Try the Numbers: From One Clinic to One Lakh</h3>
+      <p class="sublede">Pick how many clinics, then describe a typical one. It opens on the worked example at 1,000 clinics. Each clinic is one doctor. Every figure is our estimate, before income tax, and every step is shown at the end.</p>
+
       <div class="calc-grid">
-        <form class="calc-in" onsubmit="return false" aria-label="Your clinic">
-          <fieldset class="calc-seg"><legend>The clinic is</legend>
-            <label><input type="radio" name="cm" value="1" checked> A member</label>
-            <label><input type="radio" name="cm" value="0"> Not a member</label>
+        <form class="calc-in" id="calc-form" onsubmit="return false" aria-label="Choose the clinics">
+
+          <fieldset class="calc-step">
+            <legend><span class="calc-n" aria-hidden="true">1</span> How many clinics?</legend>
+            <div class="calc-seg calc-seg-n" role="radiogroup" aria-label="Number of clinics">
+              <label><input type="radio" name="cn" value="1"> 1</label>
+              <label><input type="radio" name="cn" value="10"> 10</label>
+              <label><input type="radio" name="cn" value="100"> 100</label>
+              <label><input type="radio" name="cn" value="1000" checked> 1,000</label>
+              <label><input type="radio" name="cn" value="10000"> 10,000</label>
+              <label><input type="radio" name="cn" value="100000"> 1 lakh</label>
+            </div>
+            <p class="calc-hint" id="h-n">At this size the fixed floor of servers and security comes to ₹270 to ₹474 a clinic a&nbsp;month.</p>
           </fieldset>
-          <div class="calc-row"><label for="c-pat">Patients a day</label><output id="o-pat" for="c-pat">20</output>
-            <input id="c-pat" type="range" min="5" max="80" step="1" value="20"></div>
-          <div class="calc-row"><label for="c-days">Working days a month</label><output id="o-days" for="c-days">26</output>
-            <input id="c-days" type="range" min="15" max="30" step="1" value="26"></div>
-          <div class="calc-row"><label for="c-buy">Patients who buy medicines at the clinic</label><output id="o-buy" for="c-buy">100%</output>
-            <input id="c-buy" type="range" min="0" max="100" step="5" value="100"></div>
-          <div class="calc-row"><label for="c-spend">Medicines per buying patient, at the printed price</label><output id="o-spend" for="c-spend">₹300</output>
-            <input id="c-spend" type="range" min="50" max="1000" step="10" value="300"></div>
-          <div class="calc-row"><label for="c-share">Share of that bought through 1Heath</label><output id="o-share" for="c-share">30%</output>
-            <input id="c-share" type="range" min="0" max="100" step="5" value="30">
-            <p class="calc-chips" aria-label="Quick choices for the share"><button type="button" data-k="c-share" data-v="0">No orders</button><button type="button" data-k="c-share" data-v="15">15%</button><button type="button" data-k="c-share" data-v="30">30%</button><button type="button" data-k="c-share" data-v="50">50%</button></p></div>
-          <fieldset class="calc-seg" id="c-feeset"><legend>Membership price</legend>
-            <label><input type="radio" name="cf" value="499" checked> ₹499 launch</label>
-            <label><input type="radio" name="cf" value="999"> ₹999 standard</label>
+
+          <fieldset class="calc-step">
+            <legend><span class="calc-n" aria-hidden="true">2</span> A typical clinic</legend>
+            <div class="calc-row"><label for="c-pat">Patients a day</label><output id="o-pat" for="c-pat">20</output>
+              <input id="c-pat" type="range" min="5" max="80" step="1" value="20"></div>
+            <div class="calc-row"><label for="c-days">Working days a month</label><output id="o-days" for="c-days">26</output>
+              <input id="c-days" type="range" min="15" max="30" step="1" value="26"></div>
+            <div class="calc-row"><label for="c-buy">Patients who buy medicines at the clinic</label><output id="o-buy" for="c-buy">100%</output>
+              <input id="c-buy" type="range" min="0" max="100" step="5" value="100"></div>
+            <div class="calc-row"><label for="c-spend">Medicines per buying patient, at the printed price (MRP)</label><output id="o-spend" for="c-spend">₹300</output>
+              <input id="c-spend" type="range" min="50" max="1000" step="10" value="300"></div>
+            <div class="calc-row"><label for="c-share">Share of that bought through 1Heath</label><output id="o-share" for="c-share">30%</output>
+              <input id="c-share" type="range" min="0" max="100" step="5" value="30">
+              <p class="calc-chips"><button type="button" data-k="c-share" data-v="0">None</button><button type="button" data-k="c-share" data-v="15">15%</button><button type="button" data-k="c-share" data-v="30">30%</button><button type="button" data-k="c-share" data-v="50">50%</button></p></div>
           </fieldset>
-          <fieldset class="calc-seg"><legend>Speech-to-text (ASR)</legend>
-            <label><input type="radio" name="cs" value="0" checked> Today's paid service</label>
-            <label><input type="radio" name="cs" value="1"> Our own ASR model</label>
-            <label><input type="radio" name="cs" value="2"> On the phone</label>
+
+          <fieldset class="calc-step">
+            <legend><span class="calc-n" aria-hidden="true">3</span> Membership and speech</legend>
+            <div class="calc-row"><label for="c-mem">Clinics that take the membership</label><output id="o-mem" for="c-mem">100%</output>
+              <input id="c-mem" type="range" min="0" max="100" step="5" value="100">
+              <p class="calc-chips"><button type="button" data-k="c-mem" data-v="0">None</button><button type="button" data-k="c-mem" data-v="25">25%</button><button type="button" data-k="c-mem" data-v="50">50%</button><button type="button" data-k="c-mem" data-v="100">All</button></p></div>
+            <div class="calc-seg" id="c-feeset" role="radiogroup" aria-label="Membership price">
+              <label><input type="radio" name="cf" value="499" checked> ₹499 launch</label>
+              <label><input type="radio" name="cf" value="999"> ₹999 standard</label>
+            </div>
+            <div class="calc-seg" id="c-stset" role="radiogroup" aria-label="Speech-to-text">
+              <label><input type="radio" name="cs" value="0" checked> Today's speech service</label>
+              <label><input type="radio" name="cs" value="1"> Our own ASR model</label>
+              <label><input type="radio" name="cs" value="2"> On the phone</label>
+            </div>
           </fieldset>
-          <p><button type="button" class="calc-reset" id="c-reset">Back to the worked example</button></p>
-          <p class="calc-mini" aria-hidden="true">Revenue <b id="m-rev">₹2,751</b> · Left <b id="m-left">₹490 to ₹1,440</b></p>
+
+          <p class="calc-actions"><button type="button" class="calc-btn" id="c-reset">Back to the worked example</button><button type="button" class="calc-btn" id="c-copy">Copy a link to these numbers</button><span class="calc-copied" id="c-copied" role="status"></span></p>
+          <p class="calc-mini" aria-hidden="true"><span id="m-n">1,000 clinics</span>: in <b id="m-rev">₹3.3 crore</b> a year · left <b id="m-left">₹2.5 lakh to ₹1.4&nbsp;crore</b></p>
         </form>
-        <div class="calc-out" aria-live="polite">
-          <p class="calc-k">For 1Heath, a month</p>
-          <dl class="calc-dl">
-            <div><dt>Medicines through 1Heath, at the printed price</dt><dd id="r-via">₹46,800</dd></div>
-            <div><dt id="r-mlab">1Heath keeps on orders (5%)</dt><dd id="r-marg">₹2,340</dd></div>
-            <div><dt>Membership kept, after GST and the payment fee</dt><dd id="r-mem">₹411</dd></div>
-            <div class="calc-tot"><dt>Revenue</dt><dd id="r-rev">₹2,751</dd></div>
-            <div class="calc-bar" aria-hidden="true"><span id="b-ord" style="width:85%"></span><span id="b-mem" style="width:15%"></span></div>
-            <div><dt>Software: speech, note, WhatsApp, servers</dt><dd id="r-soft">−₹590 to −₹980</dd></div>
-            <div><dt>Distribution: delivery, money in stock, expiry, warehouse</dt><dd id="r-dist">−₹720 to −₹1,280</dd></div>
-          </dl>
-          <p class="calc-res-k">Left from this clinic, before the team</p>
-          <p class="calc-res" id="r-left">₹490 to ₹1,440</p>
-          <p class="calc-k calc-k2">For the clinic, a month</p>
-          <p class="calc-clinic" id="r-clinic">The clinic saves about ₹2,340 more than its usual 30% off, against the ₹499 membership: about ₹1,840 better off, plus the advanced AI.</p>
+
+        <div class="calc-out" aria-live="polite" aria-atomic="false">
+          <p class="calc-head" id="r-head"><b>1,000 clinics</b> bring 1Heath about <b>₹3.3 crore a year</b>.</p>
+          <p class="calc-sub" id="r-per">₹2,751 a clinic a month: ₹2,340 from medicine orders and ₹411 from the&nbsp;membership.</p>
+
+          <div class="calc-bars" aria-hidden="true">
+            <div class="calc-bar-row"><span class="calc-bar-l">Comes in</span><div class="calc-bar"><i class="c-ord" id="b-ord"></i><i class="c-mem" id="b-mem"></i></div></div>
+            <div class="calc-bar-row"><span class="calc-bar-l">Goes out</span><div class="calc-bar"><i class="c-soft" id="b-soft"></i><i class="c-dist" id="b-dist"></i><i class="c-rng" id="b-rng"></i></div></div>
+            <p class="calc-key"><span><i class="c-ord"></i>Medicine orders</span><span><i class="c-mem"></i>Membership</span><span><i class="c-soft"></i>Software</span><span><i class="c-dist"></i>Distribution</span><span><i class="c-rng"></i>Higher-cost end</span></p>
+          </div>
+
+          <div class="table-wrap"><table class="calc-t">
+            <thead><tr><th scope="col">All clinics</th><th scope="col">A month</th><th scope="col">A year</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Medicines through 1Heath (MRP)</th><td data-l="A month" id="t-via-m">₹4.7&nbsp;crore</td><td data-l="A year" id="t-via-y">₹56&nbsp;crore</td></tr>
+              <tr><th scope="row">Kept on orders</th><td data-l="A month" id="t-marg-m">₹23&nbsp;lakh</td><td data-l="A year" id="t-marg-y">₹2.8&nbsp;crore</td></tr>
+              <tr><th scope="row">Membership kept</th><td data-l="A month" id="t-mem-m">₹4.1&nbsp;lakh</td><td data-l="A year" id="t-mem-y">₹49&nbsp;lakh</td></tr>
+              <tr class="calc-strong"><th scope="row">Revenue</th><td data-l="A month" id="t-rev-m">₹28&nbsp;lakh</td><td data-l="A year" id="t-rev-y">₹3.3&nbsp;crore</td></tr>
+              <tr><th scope="row">Software</th><td data-l="A month" id="t-soft-m">−₹8.6 lakh to −₹15&nbsp;lakh</td><td data-l="A year" id="t-soft-y">−₹1 crore to −₹1.7&nbsp;crore</td></tr>
+              <tr><th scope="row">Distribution</th><td data-l="A month" id="t-dist-m">−₹7.2 lakh to −₹13&nbsp;lakh</td><td data-l="A year" id="t-dist-y">−₹0.9 crore to −₹1.5&nbsp;crore</td></tr>
+              <tr class="calc-strong"><th scope="row">Left before the team</th><td data-l="A month" id="t-left-m">₹0.2 lakh to ₹12&nbsp;lakh</td><td data-l="A year" id="t-left-y">₹2.5 lakh to ₹1.4&nbsp;crore</td></tr>
+            </tbody>
+          </table></div>
+          <p class="calc-sub">Membership kept is after GST and Razorpay. Software is speech, notes, WhatsApp and servers. Distribution is delivery, money in stock, expiry and the warehouse.</p>
+
+          <div class="calc-team" id="r-team"><p><b>The team and company</b> cost about ₹5.03 crore a year at about 1,000 doctors (cost sheet on Running Costs). Clinics like these needed to pay for it: <b id="r-be">about 2,900 to 8,500</b>.</p></div>
+
+          <div class="calc-clinic"><p class="calc-k">For one member clinic, a month</p><p id="r-clinic">It saves about ₹2,340 more than its usual 30% off, against the ₹499 membership: about ₹1,840 better off, plus the advanced&nbsp;AI.</p></div>
           <p class="calc-note" id="r-note"></p>
-          <p class="calc-scale" id="r-scale">At 10,000 clinics like this: revenue about ₹33 crore a year.</p>
         </div>
       </div>
-      <details class="calc-steps"><summary>See every step of the calculation</summary><ol id="r-steps"><li>Turn on JavaScript to see the steps; the figures shown are the worked example.</li></ol>
-        <p class="tiny">Assumptions: makers supply 1Heath at about 40% off the printed price (MRP); every clinic gets at least the usual 30% off; members get 5% more (35%). GST 18% on the membership; Razorpay about 2% plus GST on its fee. Software cost per visit before GST: today ₹1.07 to ₹1.83 (speech ₹0.82 to ₹1.58, note ₹0.15, WhatsApp ₹0.10); our own ASR model ₹0.16 to ₹0.45; on the phone ₹0.10; plus about ₹30 of servers and storage a doctor. Clinics that are not members do not use the scribe. Distribution: 4 to 6 deliveries a month at ₹60 to ₹90 each; 30 days of stock financed at 12% a year; 0.5% to 1% of sales lost to expiry, damage and returns; ₹50 to ₹150 of warehouse cost. Medicines carry their own GST, which passes through. Not counted: income tax, bad debt, the team's salaries and company costs (<a href="/1heath-running-costs.html">Running Costs at Each Size</a>). These are estimates for the pilot to test, not results.</p>
+
+      <details class="calc-steps"><summary>See every step of the calculation</summary><ol id="r-steps"><li>Turn on JavaScript to see the steps; the figures shown are the worked example at 1,000 clinics.</li></ol>
+        <p class="tiny">How the model works. Makers supply 1Heath at about 40% off the printed price (MRP); every clinic gets at least the usual 30% off; members get 5% more (35%); so 1Heath keeps about 5% of MRP on members' orders and 10% on other clinics' orders. Membership: GST 18%; Razorpay about 2% plus GST on its fee. Software per visit, before GST: today ₹1.07 to ₹1.83 (speech ₹0.82 to ₹1.58, note ₹0.15, WhatsApp ₹0.10); our own ASR model ₹0.16 to ₹0.45; on the phone ₹0.10. Clinics that are not members do not use the scribe, only WhatsApp. Every clinic also uses about ₹30 a month of servers and storage. On top sits a fixed floor of servers, security and monitoring that every size needs, about ₹2.7 to ₹4.7 lakh a month today and ₹2.7 to ₹5.2 lakh on our own ASR model, shared by all clinics (<a href="/1heath-running-costs.html">Running Costs at Each Size</a>). Distribution per ordering clinic: 4 to 6 deliveries a month at ₹60 to ₹90; 30 days of stock financed at 12% a year; 0.5% to 1% of sales lost to expiry, damage and returns; ₹50 to ₹150 of warehouse. Medicines carry their own GST, which passes through. The team and company cost sheet (₹5.03 crore a year at about 1,000 doctors) already includes cloud and security, so the clinics needed to pay for it are counted without the fixed floor. Not counted: income tax, bad debt, and a larger team beyond about 1,000 doctors. These are estimates for the pilot to test, not results.</p>
       </details>
     </div>
   </div>
@@ -1301,78 +1356,151 @@ s.was{color:var(--muted);font-weight:500;text-decoration-thickness:2px;margin-ri
 <script src="/assets/search.js?v=1215h3" defer></script>
 <script src="/assets/read.js?v=1220b" defer></script>
 <script>
-(function(){
-  var root=document.getElementById('calc'); if(!root) return;
-  var $=function(id){return document.getElementById(id)};
-  var DEF={'c-pat':20,'c-days':26,'c-buy':100,'c-spend':300,'c-share':30};
-  var VISIT=[[1.07,1.83],[0.16,0.45],[0.10,0.10]], FIXED=30;
-  function inr(x){return '₹'+Math.round(x).toLocaleString('en-IN')}
-  function r10(x){return Math.round(x/10)*10}
-  function money(x){var v=r10(x);return (v<0?'−':'')+'₹'+Math.abs(v).toLocaleString('en-IN')}
-  function range(a,b){var A=r10(a),B=r10(b);return A===B?money(a):money(a)+' to '+money(b)}
-  function neg(a,b){return r10(a)===r10(b)?'−'+inr(r10(a)):'−'+inr(r10(a))+' to −'+inr(r10(b))}
-  function radio(n){var e=root.querySelector('input[name='+n+']:checked');return e?+e.value:0}
-  function crore(x){return x>=1e7?'₹'+(x>=1e9?Math.round(x/1e7).toLocaleString('en-IN'):(x/1e7).toFixed(1).replace(/\.0$/,''))+' crore':'₹'+(x/1e5).toFixed(1).replace(/\.0$/,'')+' lakh'}
-  function calc(){
-    var P=+$('c-pat').value,D=+$('c-days').value,U=+$('c-buy').value/100,S=+$('c-spend').value,H=+$('c-share').value/100;
-    var member=radio('cm')===1, fee=member?radio('cf'):0, stage=radio('cs');
-    $('o-pat').value=P;$('o-days').value=D;$('o-buy').value=Math.round(U*100)+'%';$('o-spend').value=inr(S);$('o-share').value=Math.round(H*100)+'%';
-    $('c-feeset').setAttribute('aria-disabled',member?'false':'true');
-    root.querySelectorAll('#c-feeset input').forEach(function(i){i.disabled=!member});
-    root.querySelectorAll('.calc-chips button').forEach(function(b){b.setAttribute('aria-pressed',String(+$(b.dataset.k).value===+b.dataset.v))});
-    var visits=P*D, mrp=visits*U*S, via=mrp*H;
-    var keepRate=member?0.05:0.10, clinicRate=member?0.65:0.70;
-    var marg=via*keepRate, clinicPays=via*clinicRate, makerCost=via*0.60;
-    var memKept=fee?fee/1.18-fee*0.02*1.18:0;
-    var rev=marg+memKept;
-    var pv=member?VISIT[stage]:VISIT[2];
-    var soft=[visits*pv[0]+FIXED,visits*pv[1]+FIXED];
-    var dist=[0,0],dl=[0,0],cap=0,exp=[0,0],wh=[0,0];
-    if(via>0){dl=[4*60,6*90];cap=makerCost*0.12/12;exp=[clinicPays*0.005,clinicPays*0.01];wh=[50,150];
-      dist=[dl[0]+cap+exp[0]+wh[0],dl[1]+cap+exp[1]+wh[1]];}
-    var left=[rev-soft[1]-dist[1],rev-soft[0]-dist[0]];
-    $('r-via').textContent=inr(via);
-    $('r-mlab').textContent='1Heath keeps on orders ('+(member?'5%':'10%')+')';
-    $('r-marg').textContent=inr(marg);
-    $('r-mem').textContent=member?inr(memKept):'₹0, not a member';
-    $('r-rev').textContent=inr(rev);
-    var po=rev>0?marg/rev*100:0; $('b-ord').style.width=po+'%'; $('b-mem').style.width=(rev>0?100-po:0)+'%';
-    $('r-soft').textContent=neg(soft[0],soft[1]);
-    $('r-dist').textContent=via>0?neg(dist[0],dist[1]):'₹0, no orders';
-    var L=$('r-left'); L.textContent=range(left[0],left[1]); $('m-rev').textContent=inr(rev); $('m-left').textContent=range(left[0],left[1]);
-    L.className='calc-res'+(left[1]<0?' neg':left[0]>=0?' pos':'');
-    var save=member?via*0.05:0, net=save-fee, c;
-    if(!member){c='The clinic gets the usual 30% off on what it buys through 1Heath, with the free apps and every safety check, and pays nothing to 1Heath.';}
-    else if(via===0){c='With no orders through 1Heath, the clinic pays '+inr(fee)+' for the advanced AI alone.';}
-    else{c='The clinic saves about '+inr(save)+' more than its usual 30% off, against the '+inr(fee)+' membership: '+(net>=0?'about '+inr(r10(net))+' better off, plus the advanced AI.':'the discount covers all but about '+inr(r10(-net))+'; the advanced AI is what that part pays for.');}
-    $('r-clinic').textContent=c;
-    var notes=[];
-    if(via>0){var ord=[clinicPays/6,clinicPays/4];
-      if(ord[1]<2000)notes.push('Each order would be about '+range(ord[0],ord[1])+', under the ₹2,000 free-delivery minimum, so this clinic pays a small delivery fee; the cost above still counts every delivery.');}
-    if(left[1]<0)notes.push('This clinic does not cover its own costs at these settings. More of its buying through 1Heath, or our own ASR model, changes that.');
-    $('r-note').textContent=notes.join(' ');
-    $('r-scale').textContent='At 10,000 clinics like this: revenue about '+crore(rev*12*1e4)+' a year.';
-    var st=[
-      'Visits: '+P+' patients a day × '+D+' days = '+visits.toLocaleString('en-IN')+' a month.',
-      'Medicines sold at the clinic, at the printed price: '+visits.toLocaleString('en-IN')+' × '+Math.round(U*100)+'% who buy × '+inr(S)+' = '+inr(mrp)+'.',
-      'Bought through 1Heath: '+Math.round(H*100)+'% of that = '+inr(via)+' at the printed price.',
-      '1Heath pays makers 60% of the printed price = '+inr(makerCost)+'; the clinic pays '+Math.round(clinicRate*100)+'% = '+inr(clinicPays)+' ('+(member?'35% off as a member':'the usual 30% off')+').',
-      '1Heath keeps the difference: '+Math.round(keepRate*100)+'% of '+inr(via)+' = '+inr(marg)+'.',
-      member?'Membership: '+inr(fee)+' ÷ 1.18 for GST = '+inr(fee/1.18)+', less Razorpay about '+inr(fee*0.02*1.18)+' = '+inr(memKept)+' kept.':'Membership: none.',
-      'Revenue: '+inr(marg)+' + '+inr(memKept)+' = '+inr(rev)+'.',
-      'Software: '+visits.toLocaleString('en-IN')+' visits × ₹'+pv[0].toFixed(2)+' to ₹'+pv[1].toFixed(2)+(member?'':' (no scribe for clinics that are not members)')+' + ₹30 of servers = '+inr(soft[0])+' to '+inr(soft[1])+'.',
-      via>0?'Distribution: deliveries ₹240 to ₹540 (4 to 6 × ₹60 to ₹90) + money in stock '+inr(cap)+' (30 days of '+inr(makerCost)+' at 12% a year) + expiry and returns '+inr(exp[0])+' to '+inr(exp[1])+' (0.5% to 1% of '+inr(clinicPays)+') + warehouse ₹50 to ₹150 = '+inr(dist[0])+' to '+inr(dist[1])+'.':'Distribution: none, because nothing is ordered.',
-      member&&via>0?'For comparison, the same orders from a clinic that is not a member: 1Heath keeps 10%, about '+inr(via*0.10)+', with no membership and no scribe cost.':'For comparison, the same orders from a member clinic: 1Heath keeps 5%, about '+inr(via*0.05)+', plus the membership.',
-      'Left: '+inr(rev)+' − software − distribution = '+range(left[0],left[1])+', before the team\u2019s salaries and company costs.'
-    ];
-    $('r-steps').innerHTML=''; st.forEach(function(t){var li=document.createElement('li');li.textContent=t;$('r-steps').appendChild(li)});
+{
+  const root = document.getElementById('calc');
+  if (root) {
+    const $ = id => document.getElementById(id);
+    const DEF = { n: 1000, 'c-pat': 20, 'c-days': 26, 'c-buy': 100, 'c-spend': 300, 'c-share': 30, 'c-mem': 100, f: 499, s: 0 };
+    const VISIT = [[1.07, 1.83], [0.16, 0.45], [0.10, 0.10]];
+    const FLOOR = [[270000, 474000], [270000, 524000], [270000, 524000]];
+    const SERVERS = 30, TEAM_M = 5.03e7 / 12;
+    const NAMES = { 1: '1 clinic', 10: '10 clinics', 100: '100 clinics', 1000: '1,000 clinics', 10000: '10,000 clinics', 100000: '1 lakh clinics' };
+    const r10 = x => Math.round(x / 10) * 10;
+    const inr = x => '₹' + Math.round(x).toLocaleString('en-IN');
+    const amt = x => {
+      const a = Math.abs(x), s = x < 0 ? '−' : '';
+      if (a < 1000) return s + '₹' + Math.round(a).toLocaleString('en-IN');
+      if (a < 1e5) return s + '₹' + r10(a).toLocaleString('en-IN');
+      if (a < 1e7) { const v = a / 1e5; return s + '₹' + (v < 10 ? v.toFixed(1).replace(/\.0$/, '') : Math.round(v)) + ' lakh'; }
+      const v = a / 1e7; return s + '₹' + (v < 10 ? v.toFixed(1).replace(/\.0$/, '') : Math.round(v).toLocaleString('en-IN')) + ' crore';
+    };
+    const unit = (x, m) => {
+      const a = Math.abs(x), s = x < 0 ? '−' : '';
+      if (m < 1e5) return amt(x);
+      if (m < 1e7) { const v = a / 1e5; return s + '₹' + (v < 10 ? v.toFixed(1).replace(/\.0$/, '') : Math.round(v)) + ' lakh'; }
+      const v = a / 1e7; return s + '₹' + (v < 10 ? v.toFixed(1).replace(/\.0$/, '') : Math.round(v).toLocaleString('en-IN')) + ' crore';
+    };
+    const rng = (a, b) => { const m = Math.max(Math.abs(a), Math.abs(b)), z = t => /^−?₹0 /.test(t), A0 = unit(a, m), B0 = unit(b, m), A = z(A0) ? amt(a) : A0, B = z(B0) ? amt(b) : B0; return A === B ? A : A + ' to ' + B; };
+    const cost = (a, b) => rng(-a, -b);
+    const radio = n => { const e = root.querySelector('input[name=' + n + ']:checked'); return e ? +e.value : 0; };
+    const setRadio = (n, v) => { const e = root.querySelector('input[name=' + n + '][value="' + v + '"]'); if (e) e.checked = true; };
+    const num = x => Math.round(x).toLocaleString('en-IN');
+
+    function calc() {
+      const N = radio('cn'), P = +$('c-pat').value, D = +$('c-days').value, U = +$('c-buy').value / 100,
+        S = +$('c-spend').value, H = +$('c-share').value / 100, M = +$('c-mem').value / 100, fee = radio('cf'), st = radio('cs');
+      $('o-pat').value = P; $('o-days').value = D; $('o-buy').value = Math.round(U * 100) + '%';
+      $('o-spend').value = inr(S); $('o-share').value = Math.round(H * 100) + '%'; $('o-mem').value = Math.round(M * 100) + '%';
+      const noMem = M === 0;
+      root.querySelectorAll('#c-feeset input,#c-stset input').forEach(i => { i.disabled = noMem; });
+      $('c-feeset').classList.toggle('off', noMem); $('c-stset').classList.toggle('off', noMem);
+      root.querySelectorAll('.calc-chips button').forEach(b => b.setAttribute('aria-pressed', String(+$(b.dataset.k).value === +b.dataset.v)));
+
+      const visits = P * D, via = visits * U * S * H;
+      const memKept = fee / 1.18 - fee * 0.02 * 1.18;
+      const pv = VISIT[st];
+      const softM = [visits * pv[0] + SERVERS, visits * pv[1] + SERVERS];
+      const softN = [visits * 0.10 + SERVERS, visits * 0.10 + SERVERS];
+      const distOne = paid => via > 0 ? [240 + via * 0.006 + paid * 0.005 + 50, 540 + via * 0.006 + paid * 0.01 + 150] : [0, 0];
+      const distM = distOne(via * 0.65), distN = distOne(via * 0.70);
+      const margM = via * 0.05, margN = via * 0.10;
+
+      const nm = N * M, nn = N * (1 - M);
+      const floor = FLOOR[noMem ? 0 : st];
+      const tVia = via * N, tMarg = margM * nm + margN * nn, tMem = memKept * nm, tRev = tMarg + tMem;
+      const tSoft = [softM[0] * nm + softN[0] * nn + floor[0], softM[1] * nm + softN[1] * nn + floor[1]];
+      const tDist = [distM[0] * nm + distN[0] * nn, distM[1] * nm + distN[1] * nn];
+      const tLeft = [tRev - tSoft[1] - tDist[1], tRev - tSoft[0] - tDist[0]];
+      const perRev = tRev / N;
+
+      const name = NAMES[N];
+      $('h-n').textContent = 'At this size the fixed floor of servers and security comes to ' + rng(floor[0] / N, floor[1] / N) + ' a clinic a month.';
+      $('r-head').innerHTML = '<b>' + name + '</b> ' + (N === 1 ? 'brings' : 'bring') + ' 1Heath about <b>' + amt(tRev * 12) + ' a year</b>.';
+      $('r-per').textContent = tRev > 0
+        ? inr(perRev) + ' a clinic a month: ' + inr(tMarg / N) + ' from medicine orders' + (noMem ? '' : ' and ' + inr(tMem / N) + ' from the membership') + '.'
+        : 'Nothing comes in at these settings: no orders and no members.';
+
+      [['via', tVia], ['marg', tMarg], ['mem', tMem], ['rev', tRev]].forEach(([k, v]) => { $('t-' + k + '-m').textContent = amt(v); $('t-' + k + '-y').textContent = amt(v * 12); });
+      $('t-soft-m').textContent = cost(tSoft[0], tSoft[1]); $('t-soft-y').textContent = cost(tSoft[0] * 12, tSoft[1] * 12);
+      $('t-dist-m').textContent = tVia > 0 ? cost(tDist[0], tDist[1]) : '₹0'; $('t-dist-y').textContent = tVia > 0 ? cost(tDist[0] * 12, tDist[1] * 12) : '₹0';
+      $('t-left-m').textContent = rng(tLeft[0], tLeft[1]); $('t-left-y').textContent = rng(tLeft[0] * 12, tLeft[1] * 12);
+      const lr = $('t-left-m').parentNode; lr.classList.toggle('neg', tLeft[1] < 0); lr.classList.toggle('pos', tLeft[0] >= 0);
+
+      const top = Math.max(tRev, tSoft[1] + tDist[1], 1);
+      const w = x => (100 * Math.max(x, 0) / top).toFixed(2) + '%';
+      $('b-ord').style.width = w(tMarg); $('b-mem').style.width = w(tMem);
+      $('b-soft').style.width = w(tSoft[0]); $('b-dist').style.width = w(tDist[0]);
+      $('b-rng').style.width = w(tSoft[1] - tSoft[0] + tDist[1] - tDist[0]);
+
+      const contrib = [perRev - (softM[1] * M + softN[1] * (1 - M)) - (distM[1] * M + distN[1] * (1 - M)),
+                       perRev - (softM[0] * M + softN[0] * (1 - M)) - (distM[0] * M + distN[0] * (1 - M))];
+      const up = x => Math.max(100, Math.round(x / 100) * 100);
+      let be;
+      if (contrib[1] <= 0) be = 'not reached at these settings, because each clinic costs more than it brings';
+      else if (contrib[0] <= 0) be = 'at least ' + num(up(TEAM_M / contrib[1])) + ', and not reached at the higher-cost end';
+      else { const a = up(TEAM_M / contrib[1]), b = up(TEAM_M / contrib[0]); be = 'about ' + (a === b ? num(a) : num(a) + ' to ' + num(b)); }
+      $('r-be').textContent = be;
+
+      const save = via * 0.05, net = save - fee;
+      let c;
+      if (noMem) c = 'No clinic takes the membership here. Each gets the usual 30% off what it buys through 1Heath, with the free apps and every safety check, and pays 1Heath nothing.';
+      else if (via === 0) c = 'With no orders through 1Heath, a member pays ' + inr(fee) + ' for the advanced AI alone.';
+      else if (net >= 0) c = 'It saves about ' + inr(save) + ' more than its usual 30% off, against the ' + inr(fee) + ' membership: about ' + inr(r10(net)) + ' better off, plus the advanced AI.';
+      else c = 'It saves about ' + inr(save) + ' more than its usual 30% off. The ' + inr(fee) + ' membership costs about ' + inr(r10(-net)) + ' more than that, which is what it pays for the advanced AI.';
+      $('r-clinic').textContent = c;
+
+      const notes = [];
+      if (tLeft[1] < 0 && contrib[0] > 0) notes.push('At ' + name + ', the fixed floor of servers and security outweighs what the clinics bring. The first round pays for it while clinics grow.');
+      if (via > 0 && via * 0.65 / 4 < 2000) notes.push('Each order would be under the ₹2,000 free-delivery minimum, so these clinics pay a small delivery fee; the cost above still counts every delivery.');
+      if (tRev === 0) notes.push('Move the share bought through 1Heath, or the clinics that take the membership, above zero.');
+      $('r-note').textContent = notes.join(' ');
+
+      $('m-n').textContent = name; $('m-rev').textContent = amt(tRev * 12); $('m-left').textContent = rng(tLeft[0] * 12, tLeft[1] * 12);
+
+      const steps = [
+        'Visits in one clinic: ' + P + ' patients a day × ' + D + ' days = ' + num(visits) + ' a month.',
+        'Medicines through 1Heath from one clinic: ' + num(visits) + ' visits × ' + Math.round(U * 100) + '% who buy × ' + inr(S) + ' × ' + Math.round(H * 100) + '% through 1Heath = ' + inr(via) + ' at MRP.',
+        '1Heath pays makers 60% of MRP. A member clinic pays 65% (35% off), so 1Heath keeps 5% = ' + inr(margM) + '. A clinic that is not a member pays 70% (30% off), so 1Heath keeps 10% = ' + inr(margN) + '.',
+        'Membership: ' + inr(fee) + ' ÷ 1.18 for GST = ' + inr(fee / 1.18) + ', less Razorpay about ' + inr(fee * 0.02 * 1.18) + ' = ' + inr(memKept) + ' kept.',
+        'Clinics: ' + num(N) + ' × ' + Math.round(M * 100) + '% = ' + num(nm) + ' members and ' + num(nn) + ' others.',
+        'Revenue a month: orders ' + amt(tMarg) + ' + membership ' + amt(tMem) + ' = ' + amt(tRev) + '; a year ' + amt(tRev * 12) + '.',
+        'Software for one member clinic: ' + num(visits) + ' visits × ₹' + pv[0].toFixed(2) + ' to ₹' + pv[1].toFixed(2) + ' + ₹30 = ' + inr(softM[0]) + ' to ' + inr(softM[1]) + '. For one other clinic, WhatsApp only: ' + inr(softN[0]) + '. Plus the fixed floor, ' + rng(floor[0], floor[1]) + ' a month shared by all.',
+        via > 0 ? 'Distribution for one member clinic: deliveries ₹240 to ₹540 + stock ' + inr(via * 0.006) + ' (30 days of ' + inr(via * 0.6) + ' at 12% a year) + expiry and returns ' + inr(via * 0.65 * 0.005) + ' to ' + inr(via * 0.65 * 0.01) + ' + warehouse ₹50 to ₹150 = ' + inr(distM[0]) + ' to ' + inr(distM[1]) + '.' : 'Distribution: none, because nothing is ordered.',
+        'Left before the team, all clinics: revenue − software − distribution = ' + rng(tLeft[0], tLeft[1]) + ' a month.',
+        'Team and company: ₹5.03 crore a year (' + amt(TEAM_M) + ' a month) ÷ what one clinic leaves after its own software and distribution (' + rng(contrib[0], contrib[1]) + ') = clinics needed, to the nearest hundred.'
+      ];
+      $('r-steps').innerHTML = '';
+      steps.forEach(t => { const li = document.createElement('li'); li.textContent = t; $('r-steps').appendChild(li); });
+    }
+
+    function load() {
+      const q = new URLSearchParams(location.search);
+      if (!q.has('n')) return;
+      const n = +q.get('n'); if ([1, 10, 100, 1000, 10000, 100000].includes(n)) setRadio('cn', n);
+      [['p', 'c-pat'], ['d', 'c-days'], ['b', 'c-buy'], ['s', 'c-spend'], ['h', 'c-share'], ['m', 'c-mem']].forEach(([k, id]) => {
+        if (q.has(k)) { const e = $(id); e.value = Math.min(+e.max, Math.max(+e.min, +q.get(k) || 0)); }
+      });
+      if (q.get('f') === '999') setRadio('cf', 999);
+      if (['0', '1', '2'].includes(q.get('st'))) setRadio('cs', q.get('st'));
+    }
+    function link() {
+      const q = new URLSearchParams({ n: radio('cn'), p: $('c-pat').value, d: $('c-days').value, b: $('c-buy').value, s: $('c-spend').value, h: $('c-share').value, m: $('c-mem').value, f: radio('cf'), st: radio('cs') });
+      return location.origin + location.pathname + '?' + q.toString() + '#calc';
+    }
+    root.addEventListener('input', calc); root.addEventListener('change', calc);
+    root.querySelectorAll('.calc-chips button').forEach(b => b.addEventListener('click', () => { $(b.dataset.k).value = b.dataset.v; calc(); }));
+    $('c-reset').addEventListener('click', () => {
+      for (const k in DEF) if (k.startsWith('c-')) $(k).value = DEF[k];
+      setRadio('cn', DEF.n); setRadio('cf', DEF.f); setRadio('cs', DEF.s); calc();
+    });
+    $('c-copy').addEventListener('click', () => {
+      const u = link(), done = t => { $('c-copied').textContent = t; setTimeout(() => { $('c-copied').textContent = ''; }, 4000); };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(u).then(() => done('Link copied'), () => done(u));
+      else done(u);
+    });
+    load(); calc();
   }
-  root.addEventListener('input',calc); root.addEventListener('change',calc);
-  root.querySelectorAll('.calc-chips button').forEach(function(b){b.addEventListener('click',function(){$(b.dataset.k).value=b.dataset.v;calc()})});
-  $('c-reset').addEventListener('click',function(){for(var k in DEF)$(k).value=DEF[k];
-    ['cm','cf','cs'].forEach(function(n){var f=root.querySelector('input[name='+n+']');if(f)f.checked=true});calc()});
-  calc();
-})();
+}
 </script>
 </body>
 </html>
