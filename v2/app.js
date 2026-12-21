@@ -47,8 +47,8 @@ function reveal(){
   for(let n=el;n;n=n.parentElement)if(n.matches('details'))n.open=true;
   if(el.matches('.demo article'))stage(+el.id.slice(-1));
   el.scrollIntoView();
-  const focus=el.querySelector('summary')||el;
-  if(!focus.matches('a,summary'))focus.tabIndex=-1;
+  const focus=el.matches('details')?el.querySelector('summary'):el;
+  if(!focus.matches('a,summary,button,input'))focus.tabIndex=-1;
   focus.focus({preventScroll:true});
 }
 window.addEventListener('hashchange',reveal);
@@ -61,7 +61,7 @@ function loadIndex(){
   if(loading||catalog.length)return;
   failed=false;loading=true;
   const s=document.createElement('script');
-  s.src='./search-data.js?v=7';
+  s.src='./search-data.js?v=8';
   s.onload=()=>{
     catalog=window.catalog.map(([url,label,title,body])=>({url,label,title,body,key:clean(label+' '+title),text:clean(body)}));
     loading=false;if(dialog.open)render();
@@ -69,55 +69,80 @@ function loadIndex(){
   s.onerror=()=>{failed=true;loading=false;render()};
   document.head.append(s);
 }
-function render(){
-  selected=-1;
-  const q=clean(query.value),words=q.split(' ').filter(Boolean);
-  results.replaceChildren();
-  if(!catalog.length){
-    results.textContent=failed?'Search could not load. Reopen to retry.':'Loading all chapters…';
-    if(failed){const a=document.createElement('a');a.href='./library.html';a.textContent='Browse the library';results.append(a)}
-    return;
-  }
-  const score=x=>{
-    if(!q)return ['library.html','1heath-investor-faq.html','1heath-prototype.html','1heath-pricing.html','1heath-pharmacy-money.html','india-health.html','evidence.html#models'].includes(x.url)?1:0;
-
-    let n=x.key.includes(q)?90:words.filter(w=>x.key.includes(w)).length*9;
-    if(x.text.includes(q))n+=8;
-    if(!x.url.includes('#'))n+=15;
-    if(x.url.includes('sources-h'))n-=6;
-    const focus={
-      'dpdp':'index.html#law','clinic credit':'1heath-clinic-credit.html','stockist':'1heath-supply.html','stock availability':'guide-blood-bank.html','tele manas':'india-mental-health.html','14416':'india-mental-health.html','112':'india-emergency-care.html','gst':'evidence.html#prices','ai cost':'1heath-ai-costs.html','4999':'1heath-pricing.html','499':'1heath-pricing.html','abha':'guide-abha.html','abdm':'1heath-abdm.html','investor':'1heath-investor-faq.html','unit economics':'index.html#business','medicine margin':'1heath-pharmacy-money.html'
-    };
-    if(x.url===focus[q])n+=150;else if(!words.every(w=>x.key.includes(w)||x.text.includes(w)))return 0;
-    if(clean(x.label)===q)n+=80;
-    return Math.max(1,n);
-  };
-  const hits=catalog.map(x=>({x,n:score(x)})).filter(y=>y.n>0).sort((a,b)=>b.n-a.n);
-  const frag=document.createDocumentFragment();
-  for(const {x} of hits){
-    const a=document.createElement('a'),b=document.createElement('b'),t=document.createElement('span');
-    const currentPage=location.pathname.split('/').pop()||'index.html';
-    a.href=x.url.startsWith(currentPage+'#')?x.url.slice(currentPage.length):'./'+x.url;
-    b.textContent=x.label;t.textContent=x.title;a.append(b,t);
-    if(q&&!x.key.includes(q)){
-      const i=x.body.toLowerCase().indexOf(q);
-      if(i>=0){
-        const hint=document.createElement('div');hint.textContent=(i>40?'…':'')+x.body.slice(Math.max(0,i-40),i+q.length+60)+(i+q.length+60<x.body.length?'…':'');
-        a.append(hint);
-      }
+const aliases={
+ 'ayushman bharat':'guide-ayushman-card.html','abha card':'guide-abha.html','abha':'guide-abha.html','abdm':'1heath-abdm.html',
+ 'abha id':'guide-abha.html','abha number':'guide-abha.html','ayushman card':'guide-ayushman-card.html','pmjay':'guide-ayushman-card.html',
+ 'tele manas':'india-mental-health.html','telemanas':'india-mental-health.html','14416':'india-mental-health.html',
+ 'dpdp':'index.html#law','clinic credit':'1heath-clinic-credit.html','stockist':'1heath-supply.html','stock availability':'guide-blood-bank.html',
+ 'blood bank':'guide-blood-bank.html','blood availability':'guide-blood-bank.html','112':'india-emergency-care.html',
+ 'gst':'evidence.html#prices','ai cost':'1heath-ai-costs.html','4999':'1heath-pricing.html','499':'1heath-pricing.html',
+ 'membership':'1heath-pricing.html','price':'1heath-pricing.html','pricing':'1heath-pricing.html','investor':'1heath-investor-faq.html',
+ 'unit economics':'index.html#business','calculator':'index.html#business','medicine margin':'1heath-pharmacy-money.html',
+ 'pharmacy margins':'1heath-pharmacy-money.html','demo':'1heath-prototype.html','launch':'index.html#plan','aiims':'index.html#plan',
+ 'languages':'index.html#languages','sarvam languages':'index.html#languages','specialties':'index.html#specialties',
+ 'allopathy':'1heath-specialities.html','homeopathy':'1heath-three-practices.html','sarvam':'1heath-models-data.html',
+ 'patient safety':'1heath-clinical-validation.html','world healthcare':'health-systems-compared.html','india healthcare':'india-health.html'
+};
+function render(limit=20,extend=false){
+ selected=-1;
+ const q=clean(query.value),words=q.split(' ').filter(Boolean);
+ const previous=results.scrollTop;
+ results.replaceChildren();
+ if(!catalog.length){
+  results.textContent=failed?'Search could not load. Reopen to retry. ':'Loading all chapters…';
+  if(failed){const a=document.createElement('a');a.href='./library.html';a.textContent='Browse the library';results.append(a)}
+  return;
+ }
+ const shortcuts=['library.html','1heath-investor-faq.html','1heath-prototype.html','1heath-pricing.html','1heath-pharmacy-money.html','india-health.html','evidence.html#models'];
+ function score(x){
+  if(!q)return shortcuts.includes(x.url)?20-shortcuts.indexOf(x.url):0;
+  if(x.url===aliases[q])return 500;
+  if(!words.every(w=>x.key.includes(w)||x.text.includes(w)))return 0;
+  let n=clean(x.title)===q?300:x.key.includes(q)?115:words.filter(w=>x.key.includes(w)).length*12;
+  if(x.text.includes(q))n+=25;
+  if(!x.url.includes('#'))n+=22;
+  if(clean(x.label)===q)n+=75;
+  if(x.url.includes('sources-h'))n-=15;
+  return Math.max(1,n);
+ }
+ const hits=catalog.map(x=>({x,n:score(x)})).filter(y=>y.n>0).sort((a,b)=>b.n-a.n);
+ const frag=document.createDocumentFragment();
+ function highlight(el,str){
+  const raw=query.value.trim().toLowerCase(),at=str.toLowerCase().indexOf(raw);
+  if(!raw||at<0){el.textContent=str;return}
+  const m=document.createElement('mark');m.textContent=str.slice(at,at+raw.length);el.append(str.slice(0,at),m,str.slice(at+raw.length))
+ }
+ for(const {x} of hits.slice(0,limit)){
+   const a=document.createElement('a'),b=document.createElement('b'),t=document.createElement('span');
+   const page=location.pathname.split('/').pop();
+   const currentPage=(!page||page==='v2')?'index.html':page;
+   a.href=x.url.startsWith(currentPage+'#')?x.url.slice(currentPage.length):'./'+x.url;
+   b.textContent=x.label;highlight(t,x.title);a.append(b,t);
+   if(q&&!x.key.includes(q)){
+    const raw=query.value.trim().toLowerCase(),body=x.body.toLowerCase();
+    const i=body.indexOf(raw);
+    if(i>=0){
+     const hint=document.createElement('div');highlight(hint,(i>38?'…':'')+x.body.slice(Math.max(0,i-38),i+raw.length+52)+(i+raw.length+52<x.body.length?'…':''));a.append(hint)
     }
-    a.onclick=e=>{
-      if(e.ctrlKey||e.metaKey||e.shiftKey)return;
-      dialog.close();
-      if(a.pathname===location.pathname&&a.hash&&a.hash===location.hash){e.preventDefault();reveal()}
-    };
-    frag.append(a);
-  }
-  results.append(frag);
-  if(!hits.length)results.textContent='No matches. Try “clinic credit”, “ABHA” or “pricing”.';
-  $('announcer').textContent=hits.length+' results';
-  document.querySelector('.hint').textContent=(q?hits.length+' results':'Quick links')+'　 ↑ ↓ Move　 ↵ Open　 Esc Close';
-  results.scrollTop=0;
+   }
+   a.onclick=e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    dialog.close();
+    if(a.pathname===location.pathname&&a.hash&&a.hash===location.hash){e.preventDefault();reveal()}
+   };
+   frag.append(a);
+ }
+ if(hits.length>limit){
+  const more=document.createElement('button');more.id='moreHits';more.textContent='Show '+Math.min(20,hits.length-limit)+' more results';
+  more.onclick=()=>render(limit+20,true);frag.append(more);
+ }
+ results.append(frag);
+ if(!hits.length)results.textContent='No matches. Try “clinic credit”, “ABHA” or “pricing”.';
+ const count=hits.length+(hits.length===1?' result':' results');
+ $('announcer').textContent=count;
+ document.querySelector('.hint').textContent=(q?count:'Quick links')+'　 ↑ ↓ Move　 ↵ Open　 Esc Close';
+ results.scrollTop=extend?previous:0;
+ if(extend)results.querySelectorAll('a')[limit-20]?.focus();
 }
 function openSearch(){
   if(!dialog.open){query.value='';dialog.showModal();loadIndex();render()}
@@ -129,13 +154,14 @@ dialog.onclick=e=>{
   const r=dialog.getBoundingClientRect();
   if(e.target===dialog&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))dialog.close();
 };
-query.oninput=render;
+query.oninput=()=>render();
+if(!/Mac|iPhone|iPad/.test(navigator.platform))document.querySelector('#lookup kbd').textContent='Ctrl K';
 $('lookup').onpointerenter=loadIndex;
 if(document.querySelector('aside')&&matchMedia('(max-width:850px)').matches)document.querySelector('aside details').open=false;
 $('lookup').onfocus=loadIndex;
 if(location.hash)requestAnimationFrame(reveal);
 document.addEventListener('keydown',e=>{
-  if(e.isComposing)return;
+  if(e.isComposing||document.querySelector('#story[open]'))return;
   if(((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')||(!dialog.open&&e.key==='/'&&!e.target.matches('input,textarea'))){
     e.preventDefault();openSearch();return;
   }
@@ -143,6 +169,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){e.preventDefault();dialog.close();return}
   const items=Array.from(results.querySelectorAll('a'));
   if(!items.length)return;
+  if(e.target===$('moreHits'))return;
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){
     e.preventDefault();
     const current=items.indexOf(document.activeElement);
@@ -207,7 +234,15 @@ if(tocLinks.length){addEventListener('scroll',syncContents,{passive:true});syncC
     'take rate': 'The share of the money flowing through a platform that the platform keeps as its fee.',
     'embedded commerce': 'Software that earns from the business it carries, such as payments or orders, not only from subscriptions.'
   };
-Object.assign(G,{
+Object.assign(G,{ HPR:'Healthcare Professionals Registry. A directory of healthcare professionals in ABDM.',
+ HFR:'Health Facility Registry. A directory of health facilities in ABDM.',
+ DICOM:'Digital Imaging and Communications in Medicine. A standard for medical images and related information.',
+ LOINC:'Logical Observation Identifiers Names and Codes. A common coding system for tests and observations.',
+ NRCeS:'National Resource Centre for EHR Standards. Publishes implementation guidance for electronic health records in India.',
+ 'SNOMED CT':'Systematized Nomenclature of Medicine Clinical Terms. Standard terminology for clinical information.',
+ ICD:'International Classification of Diseases. Used to group diagnoses and health conditions.',
+ HTTPS:'Hypertext Transfer Protocol Secure. Encrypts data in transit between endpoints.',
+
  GST:'Goods and Services Tax. The membership example assumes 18% included in the quoted price. Medicine taxes depend on the product.',
  ABDM:'Ayushman Bharat Digital Mission. India’s framework for exchanging health information with permission.',
  ABHA:'Ayushman Bharat Health Account. A health identifier for linking records. It does not establish insurance eligibility.',
@@ -284,7 +319,7 @@ for(const scope of scopes){
   if(node.data.length>1)parts.push(node);
  }
  for(const node of parts){
-  const area=node.parentElement.closest('details,article')||scope;
+  const area=node.parentElement.closest('figure,details,article')||scope;
   if(!usedAreas.has(area))usedAreas.set(area,new Set());
   const used=usedAreas.get(area),frag=document.createDocumentFragment();let pos=0;
   for(const m of node.data.matchAll(pattern)){
@@ -327,3 +362,76 @@ document.addEventListener('keydown',e=>{
   const m=menus.find(m=>m.open);if(m){m.open=false;m.querySelector('summary').focus()}
  }
 });
+
+const presentation=$('story');
+if(presentation){
+ let slide=0;
+ const pages=all('.slide');
+ function moveTo(n){
+  slide=Math.max(0,Math.min(n,pages.length-1));
+  pages.forEach((el,i)=>el.hidden=i!==slide);
+  $('back').disabled=slide===0;
+  $('forward').textContent=slide===pages.length-1?'Finish ✓':'Next →';
+  $('position').textContent=(slide+1)+' of '+pages.length;
+  $('storybody').scrollTop=0;
+  if(presentation.open&&slide===0&&document.activeElement===document.body)$('forward').focus();
+ }
+ $('present').onclick=()=>{moveTo(0);presentation.showModal();$('forward').focus()};
+ $('back').onclick=()=>moveTo(slide-1);
+ $('forward').onclick=()=>slide===pages.length-1?presentation.close():moveTo(slide+1);
+ $('leave').onclick=()=>presentation.close();
+ presentation.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey)return;
+  const n=({ArrowLeft:slide-1,ArrowRight:slide+1,Home:0,End:pages.length-1})[e.key];
+  if(typeof n==='number'){e.preventDefault();moveTo(n);$('storybody').focus({preventScroll:true})}
+ });
+ presentation.onclick=e=>{
+  if(e.target.closest('a'))presentation.close();
+  else if(e.target===presentation){const b=presentation.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)presentation.close()}
+ };
+}
+const topics=all('.chapter');
+if($('filterTopics')){
+ const filter=$('filterTopics');
+ function filterChapters(){
+  const words=clean(filter.value).split(' ').filter(Boolean);let total=0;
+  topics.forEach(group=>{
+   let found=0;
+   for(const a of group.querySelectorAll(':scope > a')){
+    const hay=clean(group.querySelector('h2').textContent+' '+a.innerText+' '+a.textContent+' '+a.getAttribute('href'));
+    a.hidden=!words.every(w=>hay.includes(w));if(!a.hidden)found++;
+   }
+   group.hidden=!found;total+=found;
+   const link=document.querySelector('aside a[href="#'+group.id+'"]');if(link)link.hidden=!found;
+  });
+  $('filterCount').textContent=total===0?'No chapter titles match. Try full search.':total+' of 96 chapters';
+  $('resetTopics').hidden=!filter.value;
+ }
+ filter.oninput=filterChapters;
+ $('resetTopics').onclick=()=>{filter.value='';filterChapters();filter.focus()};
+ filter.onkeydown=e=>{if(e.key==='Escape')$('resetTopics').click();else if(e.key==='Enter')document.querySelector('.chapter:not([hidden]) > a:not([hidden])')?.click()};
+ $('searchAll').onclick=()=>{openSearch();query.value=filter.value;render()};
+ window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#group')&&filter.value){filter.value='';filterChapters();reveal()}});
+ filterChapters();
+}
+if($('readMode')){
+ const mode=$('readMode');
+ function reading(on){
+  document.body.classList.toggle('quiet',on);
+  mode.setAttribute('aria-pressed',String(on));
+  mode.textContent=on?'Show navigation':'Focus reading';
+  try{sessionStorage.setItem('reading',on?'yes':'no')}catch{}
+ }
+ try{reading(sessionStorage.getItem('reading')==='yes')}catch{}
+ mode.onclick=()=>reading(!document.body.classList.contains('quiet'));
+}
+for(const title of all('.copy section h2[id]')){
+ const a=document.createElement('a');a.className='permalink';a.href='#'+title.id;
+ a.setAttribute('aria-label','Link to '+title.textContent);a.textContent='#';title.append(a)
+}
+for(const [i,b] of steps.entries())b.addEventListener('keydown',e=>{
+ const j=({ArrowRight:i+1,ArrowDown:i+1,ArrowLeft:i-1,ArrowUp:i-1,Home:0,End:steps.length-1})[e.key];
+ if(typeof j==='number'){e.preventDefault();const v=(j+steps.length)%steps.length;stage(v);steps[v].focus()}
+});
+
+{const key=document.querySelector('#lookup kbd');if(key){key.dataset.keys=key.textContent;key.textContent=''}}
