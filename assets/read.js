@@ -168,13 +168,171 @@
     parent.replaceChild(frag, node);
   });
 
+  /* ---------- 2b. where a number comes from: hover any sourced number, or its [n], to see the source and date ---------- */
+  (function () {
+    var li = {}, list = document.querySelectorAll('li[id^="ref-"]');
+    list.forEach(function (x) {
+      var b = (x.querySelector('.ref-body') || x).cloneNode(true);
+      b.querySelectorAll('a').forEach(function (k) { k.remove(); });
+      var t = b.textContent.replace(/\s+/g, ' ').trim();
+      if (!/\b(19|20)\d\d\b/.test(t)) t += ' The page shows no date; read for this site in 2026.';
+      li[x.id.slice(4)] = t;
+    });
+    var clip = function (t, n) { return t.length <= n ? t : t.slice(0, t.lastIndexOf(' ', n)) + '\u2026'; };
+    var note = function (ids, own) {
+      ids = ids.filter(function (x, i) { return li[x] && ids.indexOf(x) === i; });
+      if (!ids.length) return '';
+      var n = ids.length > 1 ? 210 : 400;
+      return (own ? 'Worked out by us from: ' : 'Source: ') + ids.slice(0, 3).map(function (x) { return clip(li[x], n); }).join(' Also: ');
+    };
+    var idOf = function (c) { return (c.getAttribute('href') || '').replace('#ref-', ''); };
+    var cites = function (el) { return Array.prototype.map.call(el.querySelectorAll('a.cite'), idOf); };
+    var OWN = 'A 1Heath price, plan or estimate, December 2026, not an outside statistic. The working is on this page.';
+    var ONE = '(?:US)?[\u20b9$\u00a3\u20ac]?\\s?\\d[\\d,]*(?:\\.\\d+)?';
+    var UNIT = '(?:\\s?%|\\s(?:lakh|crore|thousand|million|billion|trillion)(?:\\s(?:lakh|crore))?)';
+    var NUM = new RegExp('\u2212?(?:US)?[\u20b9$\u00a3\u20ac]?\\d[\\d,]*(?:\\.\\d+)?' + UNIT + '?(?:\\s?(?:to|in|of|out of|\u2013|\u2011|-)\\s?' + ONE + UNIT + '?)?\\+?', 'g');
+    var MONTH = /^\s*(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/;
+    var NOT = /(?:Sections?|Schedule|Rules?|Articles?|Forms?|Class|Figure|Table|Phase|Step|Regulation|Clause|Part|Chapter|Page|Type|Tier|tier|Level|Stage|Windows|Android|iPhone|Watch|version|v|January|February|March|April|May|June|July|August|September|October|November|December|NFHS|ISO|ICD|HL7|No\.|G\.S\.R\.)[\s\u00a0\u2011-]*\(?$/;
+    var LAW = /\b(?:sections?|clauses?|paragraphs?|paras?|rules?|articles?|forms?|regulations?|schedules?|chapters?|items?|question no\.?|page|pages|aged|ages?|Setu|version)[\s\u00a0]+(?:[\d(][\dA-Za-z().]*(?:,\s?|\s(?:and|to|or)\s|\s?\u2013\s?))*\(?$/i;
+    var good = function (m, before, after, cell) {
+      var t = m.replace(/[\s,]+$/, '');
+      if (/^\d{5,}/.test(t) || /^1800\b/.test(t) || /(?:\b1800[\d\s\u00a0-]*|phone[\s\u00a0]|[Cc]all[\s\u00a0]|[Hh]elpline[\s\u00a0]|[Dd]ial[\s\u00a0]|\d:|f\u0113nix[\s\u00a0])$/.test(before)) return false;
+      if (/^(?:108|112|102|104|155255|14555|14416|14567|14477)$/.test(t) && (/\b(?:on|or|dial|call|is|to|the|and|keep|runs|helpline,)[\s\u00a0]$|\d{3},?[\s\u00a0]$/i.test(before) || /^,?[\s\u00a0](?:or[\s\u00a0])?\d{3}\b/.test(after))) return false;
+      if (LAW.test(before.slice(-120))) return false;
+      if (/^(?:19|20)\d\d(?:\s?(?:[\u2013\u2011-]|to)\s?(?:\d\d){1,2})?$/.test(t)) return false;
+      if (MONTH.test(after) || NOT.test(before) || /[A-Za-z0-9\/.\u2011-]$/.test(before) && !/[\s(]$/.test(before)) return false;
+      if (/^[A-Za-z]/.test(after) || /^[\/:]\d/.test(after)) return false;
+      if (cell) return true;
+      if (/[\u20b9$\u00a3\u20ac%,.]|lakh|crore|illion|thousand|\d\s(?:in|of|out of)\s\d/.test(t)) return true;
+      return /^\d{2,}/.test(t) && /^[\s\u00a0][A-Za-z]/.test(after);
+    };
+    var BAD = 'button, code, pre, script, style, svg, nav, .gl, x-num, .cite, .refs, #sources, select, option, textarea, input, .calc, [data-tip]:not(x-term)';
+    var wrap = function (node, spans) {
+      var t = node.nodeValue, f = document.createDocumentFragment(), at = 0;
+      spans.forEach(function (x) {
+        if (x[0] > at) f.appendChild(document.createTextNode(t.slice(at, x[0])));
+        var e = document.createElement('x-num'); e.setAttribute('data-tip', x[2]); e.textContent = t.slice(x[0], x[1]);
+        f.appendChild(e); at = x[1];
+      });
+      if (at < t.length) f.appendChild(document.createTextNode(t.slice(at)));
+      var par = node.parentElement;
+      if (/flex|grid/.test(getComputedStyle(par).display)) { var w = document.createElement('x-text'); w.appendChild(f); f = w; }
+      par.replaceChild(f, node);
+    };
+    var texts = function (el) {
+      var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), n, out = [];
+      while ((n = w.nextNode())) out.push(n);
+      return out;
+    };
+    /* every number in an element, with one note */
+    var all = function (el, tip, cell) {
+      if (!tip) return;
+      texts(el).forEach(function (n) {
+        if (!n.parentElement || n.parentElement.closest(BAD + ', x-term')) return;
+        var t = n.nodeValue, m, sp = []; NUM.lastIndex = 0;
+        while ((m = NUM.exec(t))) if (good(m[0], t.slice(0, m.index), t.slice(m.index + m[0].length), cell)) sp.push([m.index, m.index + m[0].replace(/[\s,]+$/, '').length, tip]);
+        if (sp.length) wrap(n, sp);
+      });
+    };
+    /* 1. sentences: the numbers between the last citation or full stop and the next citation */
+    var BLOCK = 'p, li, td, th, figcaption, dd, dt, .t';
+    root.querySelectorAll(BLOCK).forEach(function (b) {
+      if (b.querySelector(BLOCK) || !b.querySelector('a.cite') || b.closest('.refs, #sources, nav')) return;
+      var w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT, null), n, parts = [], pend = [], run = null;
+      while ((n = w.nextNode())) {
+        var c = n.parentElement.closest('a.cite');
+        if (c) { if (!run) { run = { ids: [], p: pend }; parts.push(run); pend = []; } run.ids.push(idOf(c)); continue; }
+        if (!/\S/.test(n.nodeValue)) continue;
+        run = null;
+        if (n.parentElement.closest(BAD + ', x-term')) continue;
+        var t = n.nodeValue, cut = 0, re2 = /[.!?;]["\u201d)]?[\s\u00a0]+(?=[A-Z\u20b9\u201c"(\d])/g, m;
+        while ((m = re2.exec(t))) if (!/(?:Dr|Mr|Ms|Rs|vs|No|St)\.$/.test(t.slice(0, m.index + 1))) cut = m.index + m[0].length;
+        if (cut) { pend = []; }
+        pend.push([n, cut]);
+      }
+      parts.forEach(function (g) {
+        var said = g.p.map(function (x) { return x[0].nodeValue.slice(x[1]); }).join(' ');
+        var tip = note(g.ids, /our (?:own )?(?:arithmetic|estimate|calculation|assumption|working)/i.test(said));
+        if (tip) g.tip = tip;
+      });
+      var by = [];
+      parts.forEach(function (g) { if (g.tip) g.p.forEach(function (x) { by.push([x[0], x[1], g.tip]); }); });
+      by.forEach(function (x) {
+        var t = x[0].nodeValue, m, sp = []; NUM.lastIndex = x[1];
+        while ((m = NUM.exec(t))) if (good(m[0], t.slice(0, m.index), t.slice(m.index + m[0].length), false)) sp.push([m.index, m.index + m[0].replace(/[\s,]+$/, '').length, x[2]]);
+        if (sp.length && x[0].parentNode) wrap(x[0], sp);
+      });
+    });
+    /* 2. a headline number whose source sits in the line under it */
+    root.querySelectorAll('.fact .n, .stat .n, .n').forEach(function (x) {
+      if (x.querySelector('[data-tip]') || x.closest(BAD) || !x.parentElement || !/\d/.test(x.textContent)) return;
+      var c = cites(x.parentElement); if (c.length) { var tip = note(c); if (tip) { x.setAttribute('data-tip', tip); } }
+    });
+    /* 3. bars and charts written as text: the source is in the caption */
+    root.querySelectorAll('figure').forEach(function (f) {
+      var cap = f.querySelector('figcaption'); if (!cap) return;
+      var c = cites(cap); if (!c.length) return;
+      var tip = note(c, /our (?:arithmetic|estimate|calculation)/i.test(cap.textContent));
+      f.querySelectorAll('.bar small, .bar .val, .bar b').forEach(function (x) { if (!x.querySelector('a.cite')) all(x, tip, true); });
+    });
+    /* 4. tables: the row's own source, then the column's, then the table's */
+    root.querySelectorAll('table').forEach(function (t) {
+      var own = t.hasAttribute('data-own'), src = (t.getAttribute('data-src') || '').split(',').filter(Boolean);
+      var heads = Array.prototype.map.call(t.querySelectorAll('thead th'), cites);
+      t.querySelectorAll('tbody tr').forEach(function (r) {
+        var first = r.children[0] ? cites(r.children[0]) : [], row = (r.getAttribute('data-src') || '').split(',').filter(Boolean);
+        if (row.length) first = row;
+        if (!first.length) { var last = r.children[r.children.length - 1], rc = last ? cites(last) : []; if (rc.length && /source/i.test((last.getAttribute('data-label') || '') + (t.querySelector('thead th:last-child') || last).textContent)) first = rc; }
+        Array.prototype.forEach.call(r.children, function (d, i) {
+          if (!i || d.querySelector('a.cite')) return;
+          var ids = first.length ? first : heads[i] && heads[i].length ? heads[i] : src;
+          all(d, ids.length ? note(ids) : own ? OWN : '', true);
+        });
+      });
+    });
+    /* 4b. the same exact figure is sourced elsewhere on this page */
+    var seen = {}, key = function (x) { return x.replace(/[\s\u00a0]+/g, ' ').trim(); };
+    root.querySelectorAll('x-num, .n[data-tip]').forEach(function (x) {
+      var k = key(x.textContent), v = x.getAttribute('data-tip');
+      if (!/^Source: /.test(v) || !(/\d[.,]\d/.test(k) || /lakh|crore/.test(k))) return;
+      seen[k] = seen[k] === undefined || seen[k] === v ? v : '';
+    });
+    /* 4c. on the health pages, a figure in a passage or card whose source is given beside it */
+    var near = /^\/(?:india|world|health|guide|traditional)/.test(location.pathname);
+    var passage = function (e) {
+      for (var i = 0, k = e; k && k !== root && i < 5; k = k.parentElement, i++) {
+        if (k.textContent.length > 1400 || /^(?:SECTION|TABLE|TBODY|UL|OL|ARTICLE|MAIN)$/.test(k.tagName)) return '';
+        var c = cites(k); if (c.length) return note(c.slice(0, 2)).replace(/^Source: /, 'Source given with this passage: ');
+      }
+      return '';
+    };
+    texts(root).forEach(function (n) {
+      var e = n.parentElement, t = n.nodeValue, m, sp = [];
+      if (!e || !/\d/.test(t) || e.closest(BAD + ', x-term, h1, h2, h3, h4, aside, a, .axis, .ticks') || e.closest('table[data-own]')) return;
+      var b = e.closest(BLOCK), calc = b && /illustrat|for example|imagine|picture|suppose/i.test(b.textContent), pas = null; NUM.lastIndex = 0;
+      while ((m = NUM.exec(t))) {
+        if (!good(m[0], t.slice(0, m.index), t.slice(m.index + m[0].length), false)) continue;
+        var v = seen[key(m[0].replace(/[\s,]+$/, ''))];
+        if (!v && near && !calc && !/^\s*\d+%\s*$/.test(t)) { if (pas === null) pas = passage(e); v = pas; }
+        if (v) sp.push([m.index, m.index + m[0].replace(/[\s,]+$/, '').length, v]);
+      }
+      if (sp.length) wrap(n, sp);
+    });
+    /* 5. the [n] itself */
+    root.querySelectorAll('a.cite').forEach(function (c) {
+      var id = idOf(c); if (!li[id] || c.closest('.refs, #sources')) return;
+      c.setAttribute('data-tip', clip(li[id], 420)); c.setAttribute('data-term', 'Source ' + id);
+    });
+  })();
+
   if (!document.querySelector('[data-tip]')) return;
   var css = document.createElement('style');
   css.textContent =
     '[data-tip]{text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:3px;cursor:help;border-radius:2px}' +
+    'a.cite[data-tip]{text-decoration:none;cursor:pointer}' +
     '@media print{[data-tip]{text-decoration:none}}' +
     '[data-tip]:focus-visible{outline:2px solid var(--rx,var(--blue,#0a5bd3));outline-offset:2px}' +
-    '#gl-tip{position:fixed;z-index:1000;max-width:min(320px,calc(100vw - 24px));padding:10px 14px;border-radius:10px;' +
+    '#gl-tip{position:fixed;z-index:1000;max-width:min(360px,calc(100vw - 24px));overflow-wrap:anywhere;padding:10px 14px;border-radius:10px;' +
     'background:var(--ink,#0f1f29);color:var(--surface,#fff);font-size:15px;line-height:1.45;font-weight:400;' +
     'box-shadow:0 6px 24px rgba(0,0,0,.18);pointer-events:none;opacity:0;transition:opacity .12s ease}' +
     '#gl-tip.on{opacity:1}#gl-tip b{display:block;margin-bottom:2px;color:inherit;font-weight:700}' +
