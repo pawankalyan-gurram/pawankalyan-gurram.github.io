@@ -664,6 +664,7 @@ html body .walk,html body .r100{text-align:left}
 @media (max-width:640px){.ck{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ck button{padding:10px 12px}
  .calc{display:flex;flex-direction:column}.calc>.cr{order:1;border-top:1px solid var(--line);border-radius:16px;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:16px;margin-bottom:12px}.calc>.cq{order:2;border-radius:16px;padding:16px}.calc>.calc-note{order:3}.calc>.calc-steps{order:4}
  .cr-c:nth-of-type(3){grid-column:1/-1}.cr-c>b{font-size:28px}.cr-c>small{min-height:0;font-size:13px}.cq-l{grid-template-columns:minmax(0,1fr);gap:10px}.cq-r{grid-template-columns:minmax(0,1fr)}}
+.calc-sh{display:flex;gap:8px;margin-top:4px}.calc-sh button{font:inherit;font-size:14px;min-height:36px;min-width:60px;padding:4px 14px;border:1px solid var(--line2);border-radius:18px;background:var(--bg);color:var(--ink);cursor:pointer}.calc-sh button[aria-pressed=true]{border-color:var(--blue);background:var(--blue-soft);color:var(--blue-ink);font-weight:600}.calc-sh button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.calc-sh button:disabled{cursor:not-allowed}@media (max-width:640px){.calc-sh button{min-height:44px}}
 </style>
 <style id="home-hdr-width">header .wrap.hdr,.preview .wrap{max-width:calc(82rem + 48px)}</style>
 <style id="home-theme-icon">.theme .sun{display:none}.theme .moon{display:block}
@@ -673,7 +674,7 @@ html body .walk,html body .r100{text-align:left}
 @media (max-width:900px){header{position:relative!important;top:auto!important}html{scroll-padding-top:1rem!important}}
 @media (max-width:400px){.nav{gap:0!important}.nav a{padding:6px 8px!important}}
 </style>
-<meta name="build" content="2680e4a300e5"><script>(function(){var m=document.querySelector('meta[name=build]'),cur=m&&m.content;if(!cur||cur.indexOf('__')===0||!window.fetch)return;var was=null;try{var u=new URL(location.href);was=u.searchParams.get('fresh');if(was!==null){u.searchParams.delete('fresh');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}var K='pk-fresh',hid=0,busy=0;function check(){if(busy)return;busy=1;fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(!j||!j.v||j.v===cur||j.v===was)return;var t=null;try{t=JSON.parse(sessionStorage.getItem(K))}catch(e){}if(t&&t.v===j.v&&Date.now()-t.at<120000)return;try{sessionStorage.setItem(K,JSON.stringify({v:j.v,at:Date.now()}))}catch(e){}var plain=location.href.split('#')[0],next=location.pathname+(location.search?location.search+'&':'?')+'fresh='+j.v+location.hash;fetch(plain,{cache:'reload'}).catch(function(){}).then(function(){location.replace(next)})}).catch(function(){busy=0})}check();addEventListener('pageshow',function(e){if(e.persisted)check()});document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>30000)check()});addEventListener('online',check)})();</script>
+<meta name="build" content="4cac12dcae9c"><script>(function(){var m=document.querySelector('meta[name=build]'),cur=m&&m.content;if(!cur||cur.indexOf('__')===0||!window.fetch)return;var was=null;try{var u=new URL(location.href);was=u.searchParams.get('fresh');if(was!==null){u.searchParams.delete('fresh');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}var K='pk-fresh',hid=0,busy=0;function check(){if(busy)return;busy=1;fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(!j||!j.v||j.v===cur||j.v===was)return;var t=null;try{t=JSON.parse(sessionStorage.getItem(K))}catch(e){}if(t&&t.v===j.v&&Date.now()-t.at<120000)return;try{sessionStorage.setItem(K,JSON.stringify({v:j.v,at:Date.now()}))}catch(e){}var plain=location.href.split('#')[0],next=location.pathname+(location.search?location.search+'&':'?')+'fresh='+j.v+location.hash;fetch(plain,{cache:'reload'}).catch(function(){}).then(function(){location.replace(next)})}).catch(function(){busy=0})}check();addEventListener('pageshow',function(e){if(e.persisted)check()});document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>30000)check()});addEventListener('online',check)})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Pawan Kalyan", "alternateName": "Pavan Kumar Gurram", "url": "https://pawankalyan.dev/", "image": "https://pawankalyan.dev/pawan-kalyan.jpg", "jobTitle": "ML/AI Engineer \u00b7 Founder, 1Heath", "sameAs": ["https://github.com/pawankalyan-gurram", "https://www.linkedin.com/in/pavankumar-gurram/", "https://www.instagram.com/pawan_kalyan.official/"]}</script>
 <style id="brand-mark">.brand .mark{background:#1A5FD1!important;color:#fff!important}</style>
 <style id="abha-gap-css">.abha .abha-gap{background:var(--blue-soft);border-radius:14px;padding:14px 18px;margin:16px auto;max-width:760px}</style>
@@ -1117,7 +1118,7 @@ html body .mkt-list span.gl,html body .mkt-list .gl{display:inline;font-size:inh
       <div class="ck" role="group" aria-label="Kind of clinic">
         <button type="button" data-pre="base" aria-pressed="true"><b>Normal clinic</b><span>20 patients a day</span></button>
         <button type="button" data-pre="busy" aria-pressed="false"><b>Busy clinic</b><span>50 patients a day</span></button>
-        <button type="button" data-pre="skin" aria-pressed="false"><b>Skin clinic</b><span>Fewer patients, larger bills</span></button>
+        <button type="button" data-pre="skin" aria-pressed="false"><b>Premium skin clinic</b><span>Larger medicine bills</span></button>
         <button type="button" data-pre="homeo" aria-pressed="false"><b>Homeopathy clinic</b><span>Longer visits</span></button>
         <button type="button" data-pre="nophar" aria-pressed="false"><b>No pharmacy</b><span>The AI alone</span></button>
       </div>
@@ -1133,7 +1134,7 @@ html body .mkt-list span.gl,html body .mkt-list .gl{display:inline;font-size:inh
           <div class="need-ph"><div class="calc-row"><label for="c-buy">Patients who buy at the clinic</label><output id="o-buy" for="c-buy">100</output>
             <input id="c-buy" type="range" min="0" max="100" step="5" value="100"></div></div>
           <div class="need-ph wide"><div class="calc-row"><label for="c-share">Share of the clinic’s medicines bought through 1Heath</label><output id="o-share" for="c-share">30</output>
-            <input id="c-share" type="range" min="0" max="100" step="5" value="30"></div></div>
+            <input id="c-share" type="range" min="0" max="100" step="5" value="30"></div><div class="calc-sh" role="group" aria-label="Quick shares"><button type="button" data-sh="10">10%</button><button type="button" data-sh="30">30%</button><button type="button" data-sh="50">50%</button></div></div>
         </div>
         <div class="cq-r">
           <label class="sw"><span class="sw-t"><b>Pharmacy at the clinic</b><small id="d-phar"></small></span><input type="checkbox" role="switch" id="s-phar" checked><span class="sw-b" aria-hidden="true"></span></label>
@@ -1163,7 +1164,9 @@ html body .mkt-list span.gl,html body .mkt-list .gl{display:inline;font-size:inh
           <div><div class="calc-row"><label for="c-mkr">Maker’s discount to 1Heath, off MRP</label><output id="o-mkr" for="c-mkr">40</output>
             <input id="c-mkr" type="range" min="25" max="75" step="1" value="40"></div>
           <div class="calc-row"><label for="c-cli">Clinic’s discount from 1Heath, off MRP</label><output id="o-cli" for="c-cli">30</output>
-            <input id="c-cli" type="range" min="15" max="60" step="1" value="30"></div></div>
+            <input id="c-cli" type="range" min="15" max="60" step="1" value="30"></div>
+          <div class="calc-row"><label for="c-now">What the clinic gets today, off MRP</label><output id="o-now" for="c-now">30</output>
+            <input id="c-now" type="range" min="15" max="60" step="1" value="30"></div><p class="calc-hint">Count free goods: 30% off with 10+1 free is really 36% off.</p></div>
           <div><div class="calc-row"><label for="c-days">Working days a month</label><output id="o-days" for="c-days">26</output>
             <input id="c-days" type="range" min="15" max="30" step="1" value="26"></div>
             <div class="calc-seg" id="c-feeset" role="radiogroup" aria-label="Membership price">
@@ -1172,7 +1175,7 @@ html body .mkt-list span.gl,html body .mkt-list .gl{display:inline;font-size:inh
         </div></details>
 
       <details class="calc-steps"><summary>See every step of the calculation</summary><ol id="r-steps"><li>Turn on JavaScript to see the steps; the figures shown are for a normal clinic.</li></ol>
-        <p class="tiny"><b>How the model works</b></p><ul class="tiny calc-how"><li><b>The five clinics.</b> The starting numbers come from Indian studies and the founder’s own observations (<a href="/1heath-clinic-economics.html#start-h">where each one comes from</a>). They are estimates until the pilot measures real clinics.</li><li><b>Medicine discounts.</b> Everyday brands of small and mid-size makers carry about 40% off the printed price (MRP) and clinics get about 30%. Skin and hair products, and trade generics, carry more. <a href="/1heath-small-pharma.html#discounts-h">What makers give, by kind of medicine</a>.</li><li><b>Membership.</b> The first 1,500 minutes of AI listening a month are included, about 750 visits of two minutes; each further 1,500 minutes is ₹599. GST 18%; Razorpay about 2% plus GST on its fee.</li><li><b>AI and software, before GST.</b> A paid speech service costs ₹0.41 to ₹0.79 a minute and the drafted note ₹0.15 a visit. Our own speech AI is planned at ₹0.03 to ₹0.18 a minute, with the note drafted on the phone. On the phone itself, speech has no charge by the minute. WhatsApp is ₹0.10 a visit and servers about ₹30 a clinic.</li><li><b>Speech on the phone</b> needs a flagship phone with an AI chip. It comes after our own model has proved itself on a server.</li><li><b>Delivery and stock.</b> 4 to 6 deliveries a month at ₹60 to ₹90; 30 days of stock financed at 12% a year; 0.5% to 1% for expiry, damage and returns; ₹50 to ₹150 of warehouse.</li><li><b>The middle and the range.</b> Each cost has a lower and a higher end. The large figures use the middle; the steps show both ends.</li><li><b>Not counted.</b> The team and company (<a href="/1heath-running-costs.html#company-h">cost sheet</a>), income tax and bad debt. Medicines carry their own 5% GST, which passes through.</li></ul>
+        <p class="tiny"><b>How the model works</b></p><ul class="tiny calc-how"><li><b>The five clinics.</b> The starting numbers come from Indian studies and the founder’s own observations (<a href="/1heath-clinic-economics.html#start-h">where each one comes from</a>). They are estimates until the pilot measures real clinics.</li><li><b>Medicine discounts.</b> Everyday brands of small and mid-size makers carry about 40% off the printed price (MRP) and clinics get about 30%. Skin and hair products, and trade generics, carry more. <a href="/1heath-small-pharma.html#discounts-h">What makers give, by kind of medicine</a>.</li><li><b>Membership.</b> The first 1,500 minutes of AI listening a month are included, about 750 visits of two minutes; each further 1,500 minutes is ₹599. The calculator adds a pack when the minutes run over; a doctor can type instead and pay nothing more. GST 18%; Razorpay about 2% plus GST on its fee.</li><li><b>AI and software, before GST.</b> A paid speech service costs ₹0.41 to ₹0.79 a minute and the drafted note ₹0.15 a visit. Our own speech AI is planned at ₹0.03 to ₹0.18 a minute, with the note drafted on the phone. On the phone itself, speech has no charge by the minute. WhatsApp is ₹0.10 a visit and servers about ₹30 a clinic.</li><li><b>Speech on the phone</b> needs a flagship phone with an AI chip. It comes after our own model has proved itself on a server.</li><li><b>Delivery and stock.</b> 4 to 6 deliveries a month at ₹60 to ₹90; 30 days of stock financed at 12% a year; 0.5% to 1% for expiry, damage and returns; ₹50 to ₹150 of warehouse.</li><li><b>The middle and the range.</b> Each cost has a lower and a higher end. The large figures use the middle; the steps show both ends.</li><li><b>Not counted.</b> The team and company (<a href="/1heath-running-costs.html#company-h">cost sheet</a>), income tax and bad debt. Medicines carry their own 5% GST, which passes through.</li></ul>
         <p class="calc-actions"><button type="button" class="calc-btn" id="c-reset">Start again</button><button type="button" class="calc-btn" id="c-copy">Copy a link to these numbers</button><span class="calc-copied" id="c-copied" role="status"></span></p>
       </details>
     </div>
@@ -1524,7 +1527,7 @@ s.was{color:var(--muted);font-weight:500;text-decoration-thickness:2px;margin-ri
   const root = document.getElementById('calc');
   if (root) {
     const $ = id => document.getElementById(id);
-    const DEF = { pat: 20, min: 2, days: 26, buy: 100, spend: 300, mkr: 40, cli: 30, share: 30 };
+    const DEF = { pat: 20, min: 2, days: 26, buy: 100, spend: 300, mkr: 40, cli: 30, now: 30, share: 30 };
     const KIND = {
       promo: [40, 30, 'Everyday brands of small and mid-size makers, sold through representatives.'],
       mix: [50, 38, 'Creams, serums and hair products carry wider margins, as does a basket that is half trade generics.'],
@@ -1567,11 +1570,11 @@ s.was{color:var(--muted);font-weight:500;text-decoration-thickness:2px;margin-ri
       const stock = via * (1 - K) / G, paid = via * (1 - off) / G;
       const dist = via > 0 ? [240 + stock * 0.01 + paid * 0.005 + 50, 540 + stock * 0.01 + paid * 0.01 + 150] : [0, 0];
       const left = [rev - soft[1] - dist[1], rev - soft[0] - dist[0]], lm = mid(left);
-      const save = mem ? via * 0.05 : via * C, gain = save - pay;
+      const was = v('now') / 100, save = via * (off - was), gain = save - pay;
 
       const pays = !mem || gain < 0; $('r-cl-k').textContent = pays ? 'The clinic pays' : 'The clinic gains'; $('r-cl').textContent = !mem ? '₹0' : tidy(Math.abs(gain)); $('r-cl').parentNode.classList.toggle('cg', !pays);
       $('r-cl-s').textContent = !mem ? (via > 0 ? 'Free apps, and medicines at ' + v('cli') + '% off' : 'The apps and every safety check are free')
-        : via <= 0 ? 'The advanced AI for the whole clinic' : gain < 0 ? inr(pay) + ' membership, less ' + inr(save) + ' saved' : inr(save) + ' saved on medicines, less the ' + inr(pay) + ' membership';
+        : via <= 0 ? 'The advanced AI for the whole clinic' : save < 0 ? inr(pay) + ' membership, and ' + inr(-save) + ' more for medicines' : gain < 0 ? inr(pay) + ' membership, less ' + inr(save) + ' saved' : inr(save) + ' saved on medicines, less the ' + inr(pay) + ' membership';
       $('r-rev').textContent = tidy(rev);
       $('r-rev-s').textContent = inr(kOrd) + ' from orders' + (mem ? ', ' + inr(kMem) + ' from the membership' : '');
       $('r-left').textContent = tidy(lm); const band = rng(left[0], left[1]); $('r-left-s').textContent = / to /.test(band) ? 'Range ' + band : 'The free apps cost this much to run';
@@ -1581,6 +1584,8 @@ s.was{color:var(--muted);font-weight:500;text-decoration-thickness:2px;margin-ri
       const floor = FLOOR[mem ? st : 0], many = [left[0] * N - floor[1], left[1] * N - floor[0]];
       $('r-many').textContent = amt(rev * N * 12) + ' a year';
       const notes = [];
+      root.querySelectorAll('[data-sh]').forEach(x => { x.setAttribute('aria-pressed', String(+x.dataset.sh === v('share'))); x.disabled = !phar; });
+      if (via > 0 && was > off) notes.push('This clinic already buys at a better price than this. Its reason to join is the AI, not the medicines.');
       if (via > 0 && K < off) notes.push('Here the clinic’s discount is larger than the maker’s, so each order loses money. 1Heath would not sell at these prices.');
       else if (via > 0 && K === off) notes.push('Here the clinic gets everything the maker gives, so 1Heath keeps nothing on orders.');
       if (via > 0 && paid * G / 4 < 2000) notes.push('Small orders: the clinic would order less often, or pay a small delivery fee.');
@@ -1592,7 +1597,7 @@ s.was{color:var(--muted);font-weight:500;text-decoration-thickness:2px;margin-ri
       const steps = [
         'Visits: ' + P + ' patients × ' + D + ' days = ' + num(visits) + ' a month. Talk: ' + num(visits) + ' × ' + T + ' minutes = ' + num(mins) + ' minutes.',
         'Medicines through 1Heath: ' + num(visits) + ' visits × ' + pc(U) + ' who buy × ' + inr(S) + ' × ' + pc(H) + ' = ' + inr(via) + ' at the printed price.',
-        'The maker gives ' + pc(K) + ' off and the clinic gets ' + pc(off) + ' off' + (mem ? ' (' + pc(C) + ' + 5% as a member)' : '') + '. 1Heath keeps the ' + neg(K - off) + pc(Math.abs(K - off)) + ' between them: ' + inr(via * (K - off)) + ', or ' + inr(kOrd) + ' after the 5% GST on medicines.',
+        'The maker gives ' + pc(K) + ' off and the clinic gets ' + pc(off) + ' off' + (mem ? ' (' + pc(C) + ' + 5% as a member)' : '') + '. 1Heath keeps the ' + neg(K - off) + pc(Math.abs(K - off)) + ' between them: ' + inr(via * (K - off)) + ', or ' + inr(kOrd) + ' after the 5% GST on medicines. The clinic gets ' + v('now') + '% today, so it ' + (save < 0 ? 'would pay ' + inr(-save) + ' more.' : 'saves ' + inr(save) + '.'),
         mem ? 'Membership: ' + inr(pay) + (packs ? ' (' + inr(fee) + ' + ' + packs + ' × ₹599)' : '') + ' ÷ 1.18 for GST, less Razorpay about ' + inr(pay * 0.02 * 1.18) + ' = ' + inr(kMem) + ' kept.' : 'Membership: off, so nothing is paid and the advanced AI stays locked.',
         'AI and software: ' + (mem ? num(mins) + ' minutes of speech at ₹' + SPEECH[st][0].toFixed(2) + ' to ₹' + SPEECH[st][1].toFixed(2) + (NOTE[st] ? ' + notes ' + inr(visits * NOTE[st]) : '') + ' + ' : '') + 'WhatsApp ' + inr(visits * WA) + ' + servers ₹30 = ' + rng(soft[0], soft[1]) + '.',
         via > 0 ? 'Delivery and stock: deliveries ₹240 to ₹540 + 30 days of stock worth ' + inr(stock) + ' financed for ' + inr(stock * 0.01) + ' + expiry and returns ' + inr(paid * 0.005) + ' to ' + inr(paid * 0.01) + ' + warehouse ₹50 to ₹150 = ' + rng(dist[0], dist[1]) + '.' : 'Delivery and stock: none, because nothing is ordered.',
@@ -1611,7 +1616,7 @@ s.was{color:var(--muted);font-weight:500;text-decoration-thickness:2px;margin-ri
     function preset(p) {
       const d = PRE[p], kind = d.kind || 'promo';
       for (const x in DEF) set(x, x in d ? d[x] : DEF[x]);
-      pick('ck', kind); set('mkr', KIND[kind][0]); set('cli', KIND[kind][1]); pick('cf', 499);
+      pick('ck', kind); set('mkr', KIND[kind][0]); set('cli', KIND[kind][1]); set('now', KIND[kind][1]); pick('cf', 499);
       $('s-phar').checked = d.phar !== 0; $('s-mem').checked = true; $('s-ph').checked = false; $('s-own').checked = !!d.own;
       press(p); calc();
     }
@@ -1620,13 +1625,14 @@ s.was{color:var(--muted);font-weight:500;text-decoration-thickness:2px;margin-ri
       const k = r.id.slice(2), o = $('o-' + k), n = document.createElement('input'), u = document.createElement('span');
       n.type = 'number'; n.className = 'calc-num'; n.id = 'n-' + k; ['min', 'max', 'step', 'value'].forEach(a => { n[a] = r[a]; });
       n.setAttribute('aria-label', r.parentNode.querySelector('label').firstChild.textContent);
-      u.className = 'calc-unit'; u.textContent = k === 'spend' ? '₹' : k === 'min' ? 'min' : /buy|share|mkr|cli/.test(k) ? '%' : '';
+      u.className = 'calc-unit'; u.textContent = k === 'spend' ? '₹' : k === 'min' ? 'min' : /buy|share|mkr|cli|now/.test(k) ? '%' : '';
       o.hidden = true; o.after(n); if (k === 'spend') n.before(u); else if (u.textContent) n.after(u);
       n.addEventListener('change', () => { const x = n.value === '' ? +r.value : +n.value; r.value = Math.min(+r.max, Math.max(+r.min, x)); n.value = r.value; changed(); });
       r.addEventListener('input', () => { n.value = r.value; changed(); });
     });
     const changed = () => calc();
-    root.querySelectorAll('input[name=ck]').forEach(e => e.addEventListener('change', () => { const d = KIND[e.value]; set('mkr', d[0]); set('cli', d[1]); changed(); }));
+    root.querySelectorAll('[data-sh]').forEach(x => x.addEventListener('click', () => { set('share', +x.dataset.sh); changed(); }));
+    root.querySelectorAll('input[name=ck]').forEach(e => e.addEventListener('change', () => { const d = KIND[e.value]; set('mkr', d[0]); set('cli', d[1]); set('now', d[1]); changed(); }));
     root.querySelectorAll('input[name=cf]').forEach(e => e.addEventListener('change', calc));
     ['s-mem', 's-phar'].forEach(x => $(x).addEventListener('change', changed));
     $('s-own').addEventListener('change', () => { if (!$('s-own').checked) $('s-ph').checked = false; changed(); });
@@ -1634,7 +1640,7 @@ s.was{color:var(--muted);font-weight:500;text-decoration-thickness:2px;margin-ri
     $('c-n').addEventListener('input', calc);
     $('c-n').addEventListener('change', () => { $('c-n').value = Math.min(100000, Math.max(1, Math.round(+$('c-n').value || 1))); calc(); });
     $('c-reset').addEventListener('click', () => { $('c-n').value = 1000; preset('base'); });
-    const KEY = { p: 'pat', t: 'min', d: 'days', b: 'buy', s: 'spend', k: 'mkr', c: 'cli', h: 'share' };
+    const KEY = { p: 'pat', t: 'min', d: 'days', b: 'buy', s: 'spend', k: 'mkr', c: 'cli', w: 'now', h: 'share' };
     $('c-copy').addEventListener('click', () => {
       const q = new URLSearchParams(); for (const x in KEY) q.set(x, v(KEY[x]));
       q.set('n', $('c-n').value); q.set('g', radio('ck')); q.set('f', radio('cf')); q.set('m', $('s-mem').checked ? 100 : 0); q.set('x', $('s-phar').checked ? 1 : 0); q.set('st', $('s-ph').checked ? 2 : $('s-own').checked ? 1 : 0);
@@ -1645,6 +1651,7 @@ s.was{color:var(--muted);font-weight:500;text-decoration-thickness:2px;margin-ri
     if (q.has('n') && q.has('p')) {
       if (KIND[q.get('g')]) pick('ck', q.get('g'));
       for (const x in KEY) if (q.has(x) && isFinite(+q.get(x))) set(KEY[x], +q.get(x));
+      if (!q.has('w')) set('now', v('cli'));
       $('c-n').value = Math.min(100000, Math.max(1, Math.round(+q.get('n') || 1000))); if (q.get('f') === '999') pick('cf', 999);
       $('s-mem').checked = +(q.get('m') || 100) >= 50; $('s-phar').checked = q.get('x') !== '0'; press(''); $('s-own').checked = +q.get('st') >= 1; $('s-ph').checked = +q.get('st') === 2; changed();
     } else calc();
