@@ -802,3 +802,48 @@ a.cite{font-size:max(.75em,11px)!important}
 /* an odd last fact fills the row instead of leaving an empty grey cell */
 .facts:not(.three)>.fact:last-child:nth-child(odd){grid-column:1/-1}
 
+
+/* 22 Dec diagrams */
+/* step diagrams read top to bottom, one or two lines a step; only short ones (.row) run left to right */
+@media (min-width:56rem){
+ main ol.flowchart:not(.row){grid-template-columns:1fr!important}
+ main ol.flowchart:not(.row)>li{padding:0 0 1.15rem 3.6rem!important;align-items:flex-start;text-align:left}
+ main ol.flowchart:not(.row)>li:last-child{padding-bottom:0!important}
+ main ol.flowchart:not(.row)>li::before{position:absolute!important;margin:0}
+ main ol.flowchart:not(.row)>li>*{text-align:left!important}
+ main ol.flowchart:not(.row)>li:not(:last-child)::after{left:1.2rem;right:auto;top:2.9rem;bottom:.2rem;width:2px;height:auto}
+}
+main ol.flowchart>li{min-height:2.7rem}
+main ol.flowchart>li span{overflow-wrap:break-word}
+/* messages between people and systems, in order */
+.seq{list-style:none;margin:0;padding:0;counter-reset:sq;display:grid;gap:.55rem}
+.seq>li{counter-increment:sq;display:grid;grid-template-columns:1.9rem minmax(0,1fr);column-gap:.75rem;align-items:start;padding:.7rem .8rem;border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper)}
+.seq>li::before{content:counter(sq);width:1.9rem;height:1.9rem;border-radius:50%;background:var(--rx);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.9rem;grid-row:1/span 2}
+.seq .way{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;font-size:.92rem;font-weight:700;color:var(--ink);line-height:1.9rem}
+.seq .way i{font-style:normal;color:var(--rx)}
+.seq .say{font-size:.95rem;line-height:1.5;color:var(--body)}
+.seq>li.end{border-color:var(--ok)}.seq>li.end::before{background:var(--ok)}
+:root[data-theme="dark"] .seq>li::before{color:#0b1520}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seq>li::before{color:#0b1520}}
+/* a question and its answers */
+.tree{display:grid;gap:.75rem}
+.tree .q{margin:0;padding:.7rem .9rem;border-radius:var(--radius);background:var(--rx-soft);border:1px solid var(--rx);color:var(--ink);font-weight:700;text-align:center;line-height:1.4}
+.tree .ways{display:grid;grid-template-columns:repeat(var(--w,2),minmax(0,1fr));gap:.75rem;align-items:start}
+.tree .way1{display:grid;gap:.6rem;border:1px solid var(--rule);border-radius:var(--radius);padding:.75rem;background:var(--paper)}
+.tree .if{margin:0;font-weight:700;color:var(--rx-strong);font-size:.95rem;line-height:1.35}
+.tree .then{margin:0;font-size:.95rem;line-height:1.5;color:var(--body)}
+@media (max-width:640px){.tree .ways{grid-template-columns:1fr}.tree .way1{padding:.65rem}}
+/* ranges on one scale, with a zero line, and timelines */
+.track.scale{position:relative}
+.track.scale .fill{position:absolute;top:0;bottom:0;height:auto}
+.track.scale.zero::after{content:"";position:absolute;left:var(--z,25%);top:-.35rem;bottom:-.35rem;width:2px;background:var(--ink)}
+.fill.good{background:var(--ok)}
+.axis.marks div:last-child{position:relative;display:block;min-height:1.3rem}
+.axis.marks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.axis.marks span:first-child{transform:none}.axis.marks span:last-child{transform:translateX(-100%)}
+@media print{.seq>li,.tree{break-inside:avoid}}
+
+/* 22 Dec: dark mode. The search box shares the page colours; dark text on light blue and light green fills */
+:root{--bg:var(--paper);--line:var(--rule);--blue:var(--rx);--blue-ink:var(--rx-strong);--blue-soft:var(--rx-soft);--faint:var(--muted)}
+:root[data-theme="dark"] :is(.btn.primary,.btn.primary:hover),:root[data-theme="dark"] main ol.flowchart>li::before,:root[data-theme="dark"] main ol.flowchart>li.key::before{color:#0b1a33}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.btn.primary,.btn.primary:hover),:root:not([data-theme="light"]) main ol.flowchart>li::before,:root:not([data-theme="light"]) main ol.flowchart>li.key::before{color:#0b1a33}}

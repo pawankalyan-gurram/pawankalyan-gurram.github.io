@@ -16,7 +16,7 @@
       var p = last.parentNode;
       while (p && p !== el && !p.previousSibling) p = p.parentNode;
       var prev = p && p !== el ? p.previousSibling : null;
-      if (prev && prev.nodeType === 3) {
+      if (prev && prev.nodeType === 3 && /\S/.test(prev.nodeValue)) {
         if (/ $/.test(prev.nodeValue)) { if (t.length <= 14) prev.nodeValue = prev.nodeValue.replace(/ $/, '\u00a0'); }
         else { /* a citation or link stuck to the last word: keep that word with the one before it */
           var v = prev.nodeValue, k = v.lastIndexOf(' ');
@@ -28,7 +28,7 @@
     if (t.length - i > 16) return;
     last.nodeValue = t.slice(0, i) + '\u00a0' + t.slice(i + 1).replace(/-/g, '\u2011') + last.nodeValue.slice(t.length);
   }
-  root.querySelectorAll('p, li, figcaption, h2, h3, dd, td, .mwall span').forEach(function (el) { if (!el.closest('.refs')) glue(el); });
+  root.querySelectorAll('p, li, figcaption, h2, h3, dd, td, .mwall span').forEach(function (el) { if (!el.closest('.refs, .flowchart, .seq, .tree')) glue(el); });
 
   /* ---------- 2. term explanations ---------- */
   var G = {

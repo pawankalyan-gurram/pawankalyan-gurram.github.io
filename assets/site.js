@@ -32,7 +32,7 @@
     b.href = '#' + firstCite[refId];
     b.setAttribute('aria-label', 'Back to where this source is cited');
     b.textContent = '↩';
-    li.appendChild(b);
+    (li.querySelector('.ref-body') || li).appendChild(b);
   });
 
   /* 3. Long section menus: show the reader's own group open and fold the rest. */
@@ -72,6 +72,6 @@
 /* readability helpers: no single word alone on a line; plain explanations of terms such as ABHA */
 (function () {
   var s = document.createElement('script');
-  s.src = '/assets/read.js?v=1220b'; s.defer = true;
+  s.src = '/assets/read.js?v=7eda13d46b'; s.defer = true;
   document.head.appendChild(s);
 })();
