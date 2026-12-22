@@ -847,3 +847,7 @@ main ol.flowchart>li span{overflow-wrap:break-word}
 :root{--bg:var(--paper);--line:var(--rule);--blue:var(--rx);--blue-ink:var(--rx-strong);--blue-soft:var(--rx-soft);--faint:var(--muted)}
 :root[data-theme="dark"] :is(.btn.primary,.btn.primary:hover),:root[data-theme="dark"] main ol.flowchart>li::before,:root[data-theme="dark"] main ol.flowchart>li.key::before{color:#0b1a33}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.btn.primary,.btn.primary:hover),:root:not([data-theme="light"]) main ol.flowchart>li::before,:root:not([data-theme="light"]) main ol.flowchart>li.key::before{color:#0b1a33}}
+
+.state.lock{background:transparent;color:var(--muted);border:1px solid var(--rule-strong)}.state.member{background:var(--rx-soft);color:var(--rx-strong)}
+.plan{table-layout:fixed}.plan th:first-child{width:52%}
+@media(max-width:600px){.stack.plan tr{display:grid;grid-template-columns:1fr 1fr;gap:.15rem .75rem}.stack.plan td:first-child{grid-column:1/-1}}
