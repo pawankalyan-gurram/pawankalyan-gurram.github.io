@@ -1,7 +1,7 @@
 /* Readability helpers, shared by every page.
    1. Keep the last two words of a paragraph together, so no line ends with one word alone.
-   2. Plain-language explanations for terms such as ABHA and ABDM: every use is underlined with dots and
-      turns the pointer into a question mark; the first use on a page also shows a small "?".
+   2. Plain-language explanations for terms such as ABHA and ABDM: every use is underlined with dots, and
+      the pointer turns into a question mark over it. No icon is added to the text.
       Hover, focus or tap shows what it means. */
 (function () {
   'use strict';
@@ -112,7 +112,7 @@
   var norm = function (s) { return s.replace(/\u00a0/g, ' ').replace(/\u2011/g, '-'); };
   var re = new RegExp('(^|[^A-Za-z0-9])(' + keys.map(esc).join('|') + ')(s?)(?![A-Za-z0-9])', 'g');
   var SKIP = 'button, code, pre, script, style, svg, nav, header, .gl, .crumbs, .toc, .toc-rail, .refs, #sources, .kicker, .pk, .mk, .cite, label, select, option, textarea, input, [aria-hidden="true"]';
-  /* the visible "?" and the keyboard stop go on the first use in ordinary text */
+  /* one keyboard stop for each term, on its first use in ordinary text */
   var QUIET = 'a, summary, h1, h2, h3, h4, th, details:not([open])';
   var seen = {};
   var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
@@ -138,7 +138,7 @@
       t.textContent = text.slice(start, end);
       if (!seen[key] && !parent.closest(QUIET)) {
         seen[key] = true;
-        t.className = 'q'; t.tabIndex = 0;
+        t.tabIndex = 0;
         t.setAttribute('aria-describedby', 'gl-tip');
       }
       frag.appendChild(t);
@@ -157,10 +157,7 @@
   var css = document.createElement('style');
   css.textContent =
     '[data-tip]{text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:3px;cursor:help;border-radius:2px}' +
-    'x-term.q{white-space:nowrap}td x-term.q{white-space:normal}' +
-    'x-term.q::after{content:"?";content:"?" / "";display:inline-block;box-sizing:border-box;width:15px;height:15px;margin-left:3px;border-radius:50%;' +
-    'border:1px solid currentColor;font:700 10px/13px system-ui,sans-serif;text-align:center;text-decoration:none;letter-spacing:0;vertical-align:baseline;position:relative;top:-4px;color:var(--rx,var(--blue,#0a5bd3))}' +
-    '@media print{x-term.q::after{display:none}[data-tip]{text-decoration:none}}' +
+    '@media print{[data-tip]{text-decoration:none}}' +
     '[data-tip]:focus-visible{outline:2px solid var(--rx,var(--blue,#0a5bd3));outline-offset:2px}' +
     '#gl-tip{position:fixed;z-index:1000;max-width:min(320px,calc(100vw - 24px));padding:10px 14px;border-radius:10px;' +
     'background:var(--ink,#0f1f29);color:var(--surface,#fff);font-size:15px;line-height:1.45;font-weight:400;' +
