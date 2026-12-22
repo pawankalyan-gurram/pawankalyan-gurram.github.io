@@ -620,7 +620,7 @@ html body .walk,html body .r100{text-align:left}
 @media (max-width:900px){header{position:relative!important;top:auto!important}html{scroll-padding-top:1rem!important}}
 @media (max-width:400px){.nav{gap:0!important}.nav a{padding:6px 8px!important}}
 </style>
-<meta name="build" content="0b9d60884734"><script>(function(){var m=document.querySelector('meta[name=build]'),cur=m&&m.content;if(!cur||cur.indexOf('__')===0||!window.fetch)return;var was=null;try{var u=new URL(location.href);was=u.searchParams.get('fresh');if(was!==null){u.searchParams.delete('fresh');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}var K='pk-fresh',hid=0,busy=0;function check(){if(busy)return;busy=1;fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(!j||!j.v||j.v===cur||j.v===was)return;var t=null;try{t=JSON.parse(sessionStorage.getItem(K))}catch(e){}if(t&&t.v===j.v&&Date.now()-t.at<120000)return;try{sessionStorage.setItem(K,JSON.stringify({v:j.v,at:Date.now()}))}catch(e){}var plain=location.href.split('#')[0],next=location.pathname+(location.search?location.search+'&':'?')+'fresh='+j.v+location.hash;fetch(plain,{cache:'reload'}).catch(function(){}).then(function(){location.replace(next)})}).catch(function(){busy=0})}check();addEventListener('pageshow',function(e){if(e.persisted)check()});document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>30000)check()});addEventListener('online',check)})();</script>
+<meta name="build" content="eaec7cd73969"><script>(function(){var m=document.querySelector('meta[name=build]'),cur=m&&m.content;if(!cur||cur.indexOf('__')===0||!window.fetch)return;var was=null;try{var u=new URL(location.href);was=u.searchParams.get('fresh');if(was!==null){u.searchParams.delete('fresh');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}var K='pk-fresh',hid=0,busy=0;function check(){if(busy)return;busy=1;fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(!j||!j.v||j.v===cur||j.v===was)return;var t=null;try{t=JSON.parse(sessionStorage.getItem(K))}catch(e){}if(t&&t.v===j.v&&Date.now()-t.at<120000)return;try{sessionStorage.setItem(K,JSON.stringify({v:j.v,at:Date.now()}))}catch(e){}var plain=location.href.split('#')[0],next=location.pathname+(location.search?location.search+'&':'?')+'fresh='+j.v+location.hash;fetch(plain,{cache:'reload'}).catch(function(){}).then(function(){location.replace(next)})}).catch(function(){busy=0})}check();addEventListener('pageshow',function(e){if(e.persisted)check()});document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>30000)check()});addEventListener('online',check)})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Pawan Kalyan", "alternateName": "Pavan Kumar Gurram", "url": "https://pawankalyan.dev/", "image": "https://pawankalyan.dev/pawan-kalyan.jpg", "jobTitle": "ML/AI Engineer \u00b7 Founder, 1Heath", "sameAs": ["https://github.com/pawankalyan-gurram", "https://www.linkedin.com/in/pavankumar-gurram/", "https://www.instagram.com/pawan_kalyan.official/"]}</script>
 <style id="brand-mark">.brand .mark{background:#1A5FD1!important;color:#fff!important}</style>
 <style id="abha-gap-css">.abha .abha-gap{background:var(--blue-soft);border-radius:14px;padding:14px 18px;margin:16px auto;max-width:760px}</style>
@@ -1029,8 +1029,8 @@ html body .mkt-list span.gl,html body .mkt-list .gl{display:inline;font-size:inh
       </table></div>
       <p class="r100-say" id="r100-say" aria-live="polite">Today the maker typically gives the agency about 40% off the printed price and the clinic gets about 30%, so about ₹10 of every ₹100 pays for the sales chain.</p>
       <details class="calc-steps r100-more"><summary>What 1Heath must take over from the chain</summary>
-        <p>The agency's ₹10 pays for real work. To keep it, 1Heath must do that work: a licensed warehouse in each state with a qualified person in charge, delivery to the clinic, stock and expiry control, batch records and recalls passed down to clinics, returns to the maker, and software in place of sales visits. The cost of that work is in the calculator below as distribution cost (about ₹700 to ₹1,250 a member clinic a month in the worked example).</p>
-        <p>Typical terms for small and mid-size makers' medicines; they vary by maker and medicine. Large companies' brands are sold through their own stockist networks and are not part of this model. The patient's price does not change: it is the printed price either way. Nothing here is shown on the doctor's prescribing screen.</p>
+        <p>The agency's ₹10 pays for real work. To keep it, 1Heath must do that work: licensed warehouses, its own or a licensed partner's, with a qualified person in charge, delivery to the clinic, stock and expiry control, batch records and recalls passed down to clinics, returns to the maker, and software in place of sales visits. The cost of that work is in the calculator below as distribution cost (about ₹700 to ₹1,250 a member clinic a month in the worked example).</p>
+        <p>Typical terms for small and mid-size makers' medicines; they vary by maker and medicine. Large companies' brands are sold through their own stockist networks and are not part of this model. The patient never pays more than the printed price either way. Nothing here is shown on the doctor's prescribing screen.</p>
       </details>
     </figure>
     <div class="model-note">
@@ -1141,7 +1141,7 @@ html body .mkt-list span.gl,html body .mkt-list .gl{display:inline;font-size:inh
             <thead><tr><th scope="col">All clinics</th><th scope="col">A month</th><th scope="col">A year</th></tr></thead>
             <tbody>
               <tr><th scope="row">Medicines through 1Heath (MRP)</th><td data-l="A month" id="t-via-m">₹4.7&nbsp;crore</td><td data-l="A year" id="t-via-y">₹56&nbsp;crore</td></tr>
-              <tr><th scope="row">Kept on orders</th><td data-l="A month" id="t-marg-m">₹22&nbsp;lakh</td><td data-l="A year" id="t-marg-y">₹2.7&nbsp;crore</td></tr>
+              <tr><th scope="row" id="l-marg">Kept on orders</th><td data-l="A month" id="t-marg-m">₹22&nbsp;lakh</td><td data-l="A year" id="t-marg-y">₹2.7&nbsp;crore</td></tr>
               <tr><th scope="row">Membership kept</th><td data-l="A month" id="t-mem-m">₹4.1&nbsp;lakh</td><td data-l="A year" id="t-mem-y">₹49&nbsp;lakh</td></tr>
               <tr class="calc-strong"><th scope="row">Revenue</th><td data-l="A month" id="t-rev-m">₹26&nbsp;lakh</td><td data-l="A year" id="t-rev-y">₹3.2&nbsp;crore</td></tr>
               <tr><th scope="row">Software</th><td data-l="A month" id="t-soft-m">−₹8.6 lakh to −₹15&nbsp;lakh</td><td data-l="A year" id="t-soft-y">−₹1 crore to −₹1.7&nbsp;crore</td></tr>
@@ -1522,9 +1522,9 @@ s.was{color:var(--muted);font-weight:500;text-decoration-thickness:2px;margin-ri
 
     function calc() {
       const N = radio('cn'), P = +$('c-pat').value, D = +$('c-days').value, U = +$('c-buy').value / 100,
-        S = +$('c-spend').value, H = +$('c-share').value / 100, K = +$('c-mkr').value / 100, M = +$('c-mem').value / 100, fee = radio('cf'), st = radio('cs');
+        S = +$('c-spend').value, H = +$('c-share').value / 100, K = +$('c-mkr').value / 100, M0 = +$('c-mem').value / 100, nm = Math.round(N * M0), nn = N - nm, M = nm / N, fee = radio('cf'), st = radio('cs');
       $('o-pat').value = P; $('o-days').value = D; $('o-buy').value = Math.round(U * 100) + '%';
-      $('o-spend').value = inr(S); $('o-share').value = Math.round(H * 100) + '%'; $('o-mem').value = Math.round(M * 100) + '%'; $('o-mkr').value = Math.round(K * 100) + '%';
+      $('o-spend').value = inr(S); $('o-share').value = Math.round(H * 100) + '%'; $('o-mem').value = Math.round(M0 * 100) + '%'; $('o-mkr').value = Math.round(K * 100) + '%';
       const noMem = M === 0;
       root.querySelectorAll('#c-feeset input,#c-stset input').forEach(i => { i.disabled = noMem; });
       $('c-feeset').classList.toggle('off', noMem); $('c-stset').classList.toggle('off', noMem);
@@ -1540,7 +1540,6 @@ s.was{color:var(--muted);font-weight:500;text-decoration-thickness:2px;margin-ri
       const distM = distOne(via * 0.65 / G), distN = distOne(via * 0.70 / G);
       const margM = via * (K - 0.35) / G, margN = via * (K - 0.30) / G;
 
-      const nm = N * M, nn = N * (1 - M);
       const floor = FLOOR[noMem ? 0 : st];
       const tVia = via * N, tMarg = margM * nm + margN * nn, tMem = memKept * nm, tRev = tMarg + tMem;
       const tSoft = [softM[0] * nm + softN[0] * nn + floor[0], softM[1] * nm + softN[1] * nn + floor[1]];
@@ -1561,6 +1560,7 @@ s.was{color:var(--muted);font-weight:500;text-decoration-thickness:2px;margin-ri
       $('t-soft-m').textContent = cost(tSoft[0], tSoft[1]); $('t-soft-y').textContent = cost(tSoft[0] * 12, tSoft[1] * 12);
       $('t-dist-m').textContent = tVia > 0 ? cost(tDist[0], tDist[1]) : '₹0'; $('t-dist-y').textContent = tVia > 0 ? cost(tDist[0] * 12, tDist[1] * 12) : '₹0';
       $('t-left-m').textContent = rng(tLeft[0], tLeft[1]); $('t-left-y').textContent = rng(tLeft[0] * 12, tLeft[1] * 12);
+      $('l-marg').textContent = tMarg < 0 ? 'Lost on orders' : 'Kept on orders';
       const lr = $('t-left-m').parentNode; lr.classList.toggle('neg', tLeft[1] < 0); lr.classList.toggle('pos', tLeft[0] >= 0);
 
       const top = Math.max(tRev, tSoft[1] + tDist[1], 1);
@@ -1590,7 +1590,9 @@ s.was{color:var(--muted);font-weight:500;text-decoration-thickness:2px;margin-ri
       const notes = [];
       if (tLeft[1] < 0 && contrib[0] > 0) notes.push('At ' + name + ', the fixed floor of servers and security outweighs what the clinics bring. The first round pays for it while clinics grow.');
       if (via > 0 && via * 0.65 / 4 < 2000) notes.push('Each order would be under the ₹2,000 free-delivery minimum, so these clinics pay a small delivery fee; the cost above still counts every delivery.');
-      if (via > 0 && !noMem && K <= 0.35) notes.push('A member buys at 35% off, so at this maker discount 1Heath keeps nothing on members\' orders.');
+      if (N * M0 !== nm) notes.push(N === 1 ? 'One clinic is either a member or not; here it is counted as ' + (nm ? 'a member.' : 'not a member.') : 'Members are counted in whole clinics: ' + num(nm) + ' of ' + num(N) + '.');
+      if (via > 0 && !noMem && K < 0.35) notes.push('A member buys at 35% off, so at this maker discount 1Heath loses ' + inr(100 * (0.35 - K)) + ' on every ₹100 of medicines at the printed price sold to members, before any cost.');
+      else if (via > 0 && !noMem && K === 0.35) notes.push('A member buys at 35% off, so at this maker discount 1Heath keeps nothing on members\' orders.');
       if (tRev === 0) notes.push('Move the share bought through 1Heath, or the clinics that take the membership, above zero.');
       $('r-note').textContent = notes.join(' ');
 
@@ -1598,17 +1600,20 @@ s.was{color:var(--muted);font-weight:500;text-decoration-thickness:2px;margin-ri
       $('r-scale').textContent = N >= 10000 ? 'The team and company cost sheet is for about 1,000 doctors. At this size more field, support, warehouse and compliance staff are needed; they are not costed here.' : '';
       $('m-n').textContent = name; $('m-rev').textContent = amt(tRev * 12); $('m-left').textContent = rng(tLeft[0] * 12, tLeft[1] * 12);
 
+      const distStep = (who, paid, d) => 'Distribution for ' + who + ': deliveries ₹240 to ₹540 + stock ' + inr(stockV * 0.01) + ' (30 days of ' + inr(stockV) + ' at the makers\' price before GST, at 12% a year) + expiry and returns ' + inr(paid * 0.005) + ' to ' + inr(paid * 0.01) + ' + warehouse ₹50 to ₹150 = ' + inr(d[0]) + ' to ' + inr(d[1]) + '.';
       const steps = [
         'Visits in one clinic: ' + P + ' patients a day × ' + D + ' days = ' + num(visits) + ' a month.',
         'Medicines through 1Heath from one clinic: ' + num(visits) + ' visits × ' + Math.round(U * 100) + '% who buy × ' + inr(S) + ' × ' + Math.round(H * 100) + '% through 1Heath = ' + inr(via) + ' at MRP.',
         '1Heath pays makers ' + Math.round((1 - K) * 100) + '% of MRP. A member clinic pays 65% (35% off), so 1Heath keeps the ' + pc(K - 0.35) + ' difference, ' + inr(via * (K - 0.35)) + ', which is ' + inr(margM) + ' after the 5% GST on medicines (÷ 1.05). A clinic that is not a member pays 70% (30% off), so 1Heath keeps ' + pc(K - 0.30) + ', ' + inr(margN) + ' after GST.',
         'Membership: ' + inr(fee) + ' ÷ 1.18 for GST = ' + inr(fee / 1.18) + ', less Razorpay about ' + inr(fee * 0.02 * 1.18) + ' = ' + inr(memKept) + ' kept.',
-        'Clinics: ' + num(N) + ' × ' + Math.round(M * 100) + '% = ' + num(nm) + ' members and ' + num(nn) + ' others.',
+        'Clinics: ' + num(N) + ' × ' + Math.round(M0 * 100) + '%' + (N * M0 !== nm ? ', in whole clinics' : '') + ' = ' + num(nm) + (nm === 1 ? ' member and ' : ' members and ') + num(nn) + (nn === 1 ? ' other.' : ' others.'),
         'Revenue a month: orders ' + amt(tMarg) + ' + membership ' + amt(tMem) + ' = ' + amt(tRev) + '; a year ' + amt(tRev * 12) + '.',
         'Software for one member clinic: ' + num(visits) + ' visits × ₹' + pv[0].toFixed(2) + ' to ₹' + pv[1].toFixed(2) + ' + ₹30 = ' + inr(softM[0]) + ' to ' + inr(softM[1]) + '. For one other clinic, WhatsApp only: ' + inr(softN[0]) + '. Plus the fixed floor, ' + rng(floor[0], floor[1]) + ' a month shared by all.',
-        via > 0 ? 'Distribution for one member clinic: deliveries ₹240 to ₹540 + stock ' + inr(stockV * 0.01) + ' (30 days of ' + inr(stockV) + ' at the makers\' price before GST, at 12% a year) + expiry and returns ' + inr(via * 0.65 / G * 0.005) + ' to ' + inr(via * 0.65 / G * 0.01) + ' + warehouse ₹50 to ₹150 = ' + inr(distM[0]) + ' to ' + inr(distM[1]) + '.' : 'Distribution: none, because nothing is ordered.',
+        ...(via > 0 ? [...(nm ? [distStep('one member clinic', via * 0.65 / G, distM)] : []), ...(nn ? [distStep('one clinic that is not a member', via * 0.70 / G, distN)] : [])] : ['Distribution: none, because nothing is ordered.']),
         'Left before the team, all clinics: revenue − software − distribution = ' + rng(tLeft[0], tLeft[1]) + ' a month.',
-        'Team and company: ₹5.03 crore a year (' + amt(TEAM_M) + ' a month) ÷ what one clinic leaves after its own software and distribution (' + rng(contrib[0], contrib[1]) + ') = clinics needed, to the nearest hundred.'
+        contrib[1] <= 0 || TEAM_M / contrib[1] > 1e6
+          ? 'Team and company: ₹5.03 crore a year. After its own software and distribution one clinic leaves ' + rng(contrib[0], contrib[1]) + ' a month, ' + (contrib[1] < 0 ? 'so each added clinic adds to the loss and no number of clinics covers the team.' : 'almost nothing even at the lower-cost end, so adding clinics does not cover the team.')
+          : 'Team and company: ₹5.03 crore a year (' + amt(TEAM_M) + ' a month) ÷ what one clinic leaves after its own software and distribution (' + rng(contrib[0], contrib[1]) + ') = clinics needed, to the nearest hundred.' + (contrib[0] <= 0 ? ' At the higher-cost end each added clinic adds to the loss.' : '')
       ];
       $('r-steps').innerHTML = '';
       steps.forEach(t => { const li = document.createElement('li'); li.textContent = t; $('r-steps').appendChild(li); });
