@@ -29,7 +29,22 @@
     if (t.length - i > 16) return;
     last.nodeValue = t.slice(0, i) + '\u00a0' + t.slice(i + 1).replace(/-/g, '\u2011') + last.nodeValue.slice(t.length);
   }
-  root.querySelectorAll('p, li, figcaption, h2, h3, dd, td, .mwall span').forEach(function (el) { if (!el.closest('.refs, .flowchart, .seq, .tree')) glue(el); });
+  root.querySelectorAll('p, li, figcaption, h2, h3, dd, .mwall span').forEach(function (el) { if (!el.closest('.refs, .flowchart, .seq, .tree, td')) glue(el); });
+
+  /* ---------- 1b. a table wider than its box gets tighter spacing before it is allowed to scroll ---------- */
+  function fit() {
+    var boxes = root.querySelectorAll('.table-wrap');
+    boxes.forEach(function (x) { x.classList.remove('tight', 'tighter', 'tightest'); });
+    if (window.innerWidth <= 600) return;
+    boxes.forEach(function (x) {
+      if (x.scrollWidth - x.clientWidth > 1) x.classList.add('tight');
+      if (x.scrollWidth - x.clientWidth > 1) x.classList.add('tighter');
+      if (x.scrollWidth - x.clientWidth > 1) x.classList.add('tightest');
+    });
+  }
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  var fitT; window.addEventListener('resize', function () { clearTimeout(fitT); fitT = setTimeout(fit, 150); });
 
   /* ---------- 2. term explanations ---------- */
   var G = {

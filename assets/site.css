@@ -851,3 +851,7 @@ main ol.flowchart>li span{overflow-wrap:break-word}
 .state.lock{background:transparent;color:var(--muted);border:1px solid var(--rule-strong)}.state.member{background:var(--rx-soft);color:var(--rx-strong)}
 .plan{table-layout:fixed}.plan th:first-child{width:52%}
 @media(max-width:600px){.stack.plan tr{display:grid;grid-template-columns:1fr 1fr;gap:.15rem .75rem}.stack.plan td:first-child{grid-column:1/-1}}
+
+@media (min-width:601px){.table-wrap.tight :is(th,td){padding-inline:.55rem}.table-wrap.tight table.stack td:first-child{min-width:0}.table-wrap.tighter :is(th,td){padding-inline:.45rem;font-size:.9rem}.table-wrap.tighter :is(td.num,td.range,td .tag,td.range b){white-space:normal}}
+@media (min-width:601px){.table-wrap.tightest :is(th,td){padding-inline:.35rem;font-size:.84rem;hyphens:auto}}
+a.cite{white-space:nowrap}

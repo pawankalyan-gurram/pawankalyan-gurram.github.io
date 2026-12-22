@@ -72,6 +72,6 @@
 /* readability helpers: no single word alone on a line; plain explanations of terms such as ABHA */
 (function () {
   var s = document.createElement('script');
-  s.src = '/assets/read.js?v=aaba0787b6'; s.defer = true;
+  s.src = '/assets/read.js?v=db2e38c13e'; s.defer = true;
   document.head.appendChild(s);
 })();
