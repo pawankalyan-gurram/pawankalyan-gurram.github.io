@@ -2,9 +2,8 @@
 <html lang="en-IN">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="73c5b60590ff"><script>(function(){var m=document.querySelector('meta[name=build]'),cur=m&&m.content;if(!cur||cur.indexOf('__')===0||!window.fetch)return;var was=null;try{var u=new URL(location.href);was=u.searchParams.get('fresh');if(was!==null){u.searchParams.delete('fresh');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}var K='pk-fresh',hid=0,busy=0;function check(){if(busy)return;busy=1;fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(!j||!j.v||j.v===cur||j.v===was)return;var t=null;try{t=JSON.parse(sessionStorage.getItem(K))}catch(e){}if(t&&t.v===j.v&&Date.now()-t.at<120000)return;try{sessionStorage.setItem(K,JSON.stringify({v:j.v,at:Date.now()}))}catch(e){}var plain=location.href.split('#')[0],next=location.pathname+(location.search?location.search+'&':'?')+'fresh='+j.v+location.hash;fetch(plain,{cache:'reload'}).catch(function(){}).then(function(){location.replace(next)})}).catch(function(){busy=0})}check();addEventListener('pageshow',function(e){if(e.persisted)check()});document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>30000)check()});addEventListener('online',check)})();</script>
+<meta name="build" content="c1525056df6f"><script>(function(){var m=document.querySelector('meta[name=build]'),cur=m&&m.content;if(!cur||cur.indexOf('__')===0||!window.fetch)return;var was=null;try{var u=new URL(location.href);was=u.searchParams.get('fresh');if(was!==null){u.searchParams.delete('fresh');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}var K='pk-fresh',hid=0,busy=0;function check(){if(busy)return;busy=1;fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(!j||!j.v||j.v===cur||j.v===was)return;var t=null;try{t=JSON.parse(sessionStorage.getItem(K))}catch(e){}if(t&&t.v===j.v&&Date.now()-t.at<120000)return;try{sessionStorage.setItem(K,JSON.stringify({v:j.v,at:Date.now()}))}catch(e){}var plain=location.href.split('#')[0],next=location.pathname+(location.search?location.search+'&':'?')+'fresh='+j.v+location.hash;fetch(plain,{cache:'reload'}).catch(function(){}).then(function(){location.replace(next)})}).catch(function(){busy=0})}check();addEventListener('pageshow',function(e){if(e.persisted)check()});document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>30000)check()});addEventListener('online',check)})();</script>
 <meta name="description" content="Click through the design of the four 1Heath apps: Doctor, Desk, Pharmacy and Health. Fictional patients; a design study, not a released product.">
-<link rel="canonical" href="https://pawankalyan.dev/1heath-prototype">
 <meta property="og:type" content="website">
 <meta property="og:title" content="1Heath prototype (design study) · Pawan Kalyan">
 <meta property="og:description" content="Click through the design of the four 1Heath apps: Doctor, Desk, Pharmacy and Health. Fictional patients; a design study, not a released product.">
@@ -19,6 +18,18 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="/support.js"></script>
+<style id="phone-fit">
+@media (max-width:760px){
+ #dc-root>.sc-host>div{flex-direction:column!important;align-items:center!important;gap:12px!important;padding:14px 0 28px!important;min-height:0!important}
+ #dc-root>.sc-host>div>div:first-child{position:static!important;width:calc(100vw - 24px)!important;max-width:430px}
+ #dc-root>.sc-host>div>div:first-child>:nth-child(n+3){display:none!important}
+ #dc-root>.sc-host>div>div:nth-child(2){zoom:var(--fit,.9);box-shadow:none!important}
+ body{overflow-x:hidden}
+}
+</style>
+<script>(function(){function f(){var p=document.querySelector('#dc-root>.sc-host>div>div:nth-child(2)');if(!p||innerWidth>760)return;var w=parseFloat(p.style.width)||p.offsetWidth;var z=Math.min(1,(document.documentElement.clientWidth-12)/w).toFixed(3);if(document.documentElement.style.getPropertyValue('--fit')!==z)document.documentElement.style.setProperty('--fit',z)}
+addEventListener('resize',f);document.addEventListener('click',function(){setTimeout(f,60)});var n=0,t=setInterval(function(){f();if(++n>40)clearInterval(t)},250)})();</script>
+
 <style id="v2-skin">
 /* v2 preview skin: v2 palette and type over the shared page components */
 :root{--paper:#FFFFFF;--surface:#FFFFFF;--wash:#F5F7FA;--ink:#191B1F;--body:#2A2F36;--muted:#4C535C;
@@ -135,7 +146,7 @@ button:active,[role=button]:active{transform:none}
 <div style="width:256px;flex:none;position:sticky;top:40px;display:flex;flex-direction:column;gap:14px">
 <div>
 <div style="font:700 17px/24px Inter;color:#0C1524;letter-spacing:-.02em">1Heath</div>
-<div style="font:500 11px/14px Inter;color:#5A6372;margin-top:5px">One design, four apps and a public booking page. 393 and 430 pt iPhone, 412 dp Android, 834 pt iPad.</div>
+<div style="font:500 11px/14px Inter;color:#5A6372;margin-top:5px">One design, four apps and a public booking page. A design with fictional patients: tap anything.</div>
 </div>
 
 <div style="display:flex;flex-wrap:wrap;background:#E7EAEF;border-radius:13px;padding:4px;gap:3px">
