@@ -190,7 +190,7 @@
     var OWN = 'A 1Heath price, plan or estimate, December 2026, not an outside statistic. The working is on this page.';
     var ONE = '(?:US)?[\u20b9$\u00a3\u20ac]?\\s?\\d[\\d,]*(?:\\.\\d+)?';
     var UNIT = '(?:\\s?%|\\s(?:lakh|crore|thousand|million|billion|trillion)(?:\\s(?:lakh|crore))?)';
-    var NUM = new RegExp('\u2212?(?:US)?[\u20b9$\u00a3\u20ac]?\\d[\\d,]*(?:\\.\\d+)?' + UNIT + '?(?:\\s?(?:to|in|of|out of|\u2013|\u2011|-)\\s?' + ONE + UNIT + '?)?\\+?', 'g');
+    var NUM = new RegExp('\u2212?(?:US)?[\u20b9$\u00a3\u20ac]?\\d[\\d,]*(?:\\.\\d+)?' + UNIT + '?(?:\\s?(?:(?:to|in|of)(?!\\s?(?:19|20)\\d\\d(?!,?\\d))|out of|\u2013|\u2011|-)\\s?' + ONE + UNIT + '?)?\\+?', 'g');
     var MONTH = /^\s*(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/;
     var NOT = /(?:Sections?|Schedule|Rules?|Articles?|Forms?|Class|Figure|Table|Phase|Step|Regulation|Clause|Part|Chapter|Page|Type|Tier|tier|Level|Stage|Windows|Android|iPhone|Watch|version|v|January|February|March|April|May|June|July|August|September|October|November|December|NFHS|ISO|ICD|HL7|No\.|G\.S\.R\.)[\s\u00a0\u2011-]*\(?$/;
     var LAW = /\b(?:sections?|clauses?|paragraphs?|paras?|rules?|articles?|forms?|regulations?|schedules?|chapters?|items?|question no\.?|page|pages|aged|ages?|Setu|version)[\s\u00a0]+(?:[\d(][\dA-Za-z().]*(?:,\s?|\s(?:and|to|or)\s|\s?\u2013\s?))*\(?$/i;
@@ -313,7 +313,8 @@
       while ((m = NUM.exec(t))) {
         if (!good(m[0], t.slice(0, m.index), t.slice(m.index + m[0].length), false)) continue;
         var v = seen[key(m[0].replace(/[\s,]+$/, ''))];
-        if (!v && near && !calc && !/^\s*\d+%\s*$/.test(t)) { if (pas === null) pas = passage(e); v = pas; }
+        if (!v && near && !calc && !/^\s*\d+%\s*$/.test(t)) { var kk = key(m[0].replace(/[\s,]+$/, '')), hit = /\d[.,]\d|lakh|crore/.test(kk) ? Object.keys(li).filter(function (i) { var z = li[i].indexOf(kk); return z >= 0 && !/[\d.,]/.test(li[i].charAt(z - 1)) && !/^[.,]?\d/.test(li[i].slice(z + kk.length)); }) : [];
+          if (hit.length === 1) v = note(hit); else { if (pas === null) pas = passage(e); v = pas; } }
         if (v) sp.push([m.index, m.index + m[0].replace(/[\s,]+$/, '').length, v]);
       }
       if (sp.length) wrap(n, sp);
