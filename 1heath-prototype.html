@@ -2,7 +2,7 @@
 <html lang="en-IN">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="198e7bbbc2f7"><script>(function(){var m=document.querySelector('meta[name=build]'),cur=m&&m.content;if(!cur||cur.indexOf('__')===0||!window.fetch)return;var was=null;try{var u=new URL(location.href);was=u.searchParams.get('fresh');if(was!==null){u.searchParams.delete('fresh');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}var K='pk-fresh',hid=0,busy=0;function check(){if(busy)return;busy=1;fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(!j||!j.v||j.v===cur||j.v===was)return;var t=null;try{t=JSON.parse(sessionStorage.getItem(K))}catch(e){}if(t&&t.v===j.v&&Date.now()-t.at<120000)return;try{sessionStorage.setItem(K,JSON.stringify({v:j.v,at:Date.now()}))}catch(e){}var plain=location.href.split('#')[0],next=location.pathname+(location.search?location.search+'&':'?')+'fresh='+j.v+location.hash;fetch(plain,{cache:'reload'}).catch(function(){}).then(function(){location.replace(next)})}).catch(function(){busy=0})}check();addEventListener('pageshow',function(e){if(e.persisted)check()});document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>30000)check()});addEventListener('online',check)})();</script>
+<meta name="build" content="7ee08c88bb00"><script>(function(){var m=document.querySelector('meta[name=build]'),cur=m&&m.content;if(!cur||cur.indexOf('__')===0||!window.fetch)return;var was=null;try{var u=new URL(location.href);was=u.searchParams.get('fresh');if(was!==null){u.searchParams.delete('fresh');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}var K='pk-fresh',hid=0,busy=0;function check(){if(busy)return;busy=1;fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(!j||!j.v||j.v===cur||j.v===was)return;var t=null;try{t=JSON.parse(sessionStorage.getItem(K))}catch(e){}if(t&&t.v===j.v&&Date.now()-t.at<120000)return;try{sessionStorage.setItem(K,JSON.stringify({v:j.v,at:Date.now()}))}catch(e){}var plain=location.href.split('#')[0],next=location.pathname+(location.search?location.search+'&':'?')+'fresh='+j.v+location.hash;fetch(plain,{cache:'reload'}).catch(function(){}).then(function(){location.replace(next)})}).catch(function(){busy=0})}check();addEventListener('pageshow',function(e){if(e.persisted)check()});document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>30000)check()});addEventListener('online',check)})();</script>
 <meta name="description" content="Click through the design of the four 1Heath apps: Doctor, Desk, Pharmacy and Health, with the Doctor app in Allopathy, Ayurveda and Homeopathy. Fictional patients; a design study, not a released product.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="1Heath prototype (design study) · Pawan Kalyan">
@@ -4017,7 +4017,7 @@ const PD_LABS=[
  {id:'gd',name:'Lakeview Diagnostics',nabl:1,km:1.4,home:1,tat:'Report in 6 hrs',tatH:6,slots:'6 am \u2013 11 am, daily',phone:'+91 40 0000 0010',hours:'6 am \u2013 9 pm',acc:['NABL','ISO 15189']},
  {id:'skp',name:'Sree Krishna Path Lab',nabl:0,km:0.6,home:0,tat:'Report next morning',tatH:18,slots:'Walk-in, 7 am \u2013 8 pm',phone:'+91 863 0000 0010',hours:'7 am \u2013 8 pm',acc:[],closed:1},
  {id:'aad',name:'Amaravati Advanced Diagnostics',nabl:1,km:4.2,home:1,tat:'Report in 4 hrs',tatH:4,slots:'6 am \u2013 2 pm, daily',phone:'+91 863 0000 0010',hours:'6 am \u2013 10 pm',acc:['NABL']},
- {id:'vij',name:'Vijaya Scans, Banjara Hills',nabl:1,km:28,home:0,tat:'Report in 24 hrs',tatH:24,slots:'8 am \u2013 6 pm',phone:'+91 40 0000 0010',hours:'8 am \u2013 8 pm',acc:['NABL','NABH']}];
+ {id:'vij',name:'Lakeview Scans, Banjara Hills',nabl:1,km:28,home:0,tat:'Report in 24 hrs',tatH:24,slots:'8 am \u2013 6 pm',phone:'+91 40 0000 0010',hours:'8 am \u2013 8 pm',acc:['NABL','NABH']}];
 const PD_TESTS=[
  {t:'Complete blood count',p:{gd:250,skp:180,aad:340},often:1,upd:{skp:'was \u20b9200'}},
  {t:'Dengue NS1 antigen',p:{gd:650,skp:0,aad:850},often:1},
@@ -4273,7 +4273,7 @@ let PDATA={
   selfTrends:[{name:'Fasting sugar',metric:'sugar',value:'134',unit:'mg/dL',spark:[148,142,138,131,136,134],key:'sugar'}],
   access:[{k:'rao',icon:'patients',tone:'ok',title:'Dr. Priya Rao',sub:'Demo Clinic \u00b7 full record',badge:'Ends 8 Sep',badgeTone:'ok'},
    {k:'mehta',icon:'patients',tone:'ok',title:'Dr. Anil Mehta',sub:'City Clinic \u00b7 only the visits you chose',badge:'Ends 30 Sep',badgeTone:'ok'},
-   {k:'gd',icon:'flask',tone:'warn',title:'Guntur Diagnostics',sub:'One report \u00b7 CBC 1 Sep',badge:'Expires in 6 hours',badgeTone:'warn'}],
+   {k:'gd',icon:'flask',tone:'warn',title:'Lakeview Diagnostics',sub:'One report \u00b7 CBC 1 Sep',badge:'Expires in 6 hours',badgeTone:'warn'}],
   opened:[{title:'Dr. Priya Rao opened your record',sub:'1 Sep, 10:38 am \u00b7 Demo Clinic'},
    {title:'Reception verified your identity',sub:'1 Sep, 10:22 am \u00b7 name and phone only'}],
   trendKeys:['hba1c','bp','wt','sugar','hb','plt']},
@@ -4403,7 +4403,7 @@ const A=SYSX.ayur={k:'ayur',label:'Ayurveda',short:'Saraswathi',alert:null,neg:'
  d9:[['Madhavi L \u00b7 38 F','Katigraha review','Draft complete','plain','1 hr'],['Narsimha Rao K \u00b7 64 M','Sandhigatavata \u00b7 Kwatha dose changed','1 decision pending','warn','1 hr'],['Keerthana S \u00b7 24 F','Kashtartava review','Expires in 1 day','warn','yesterday']],
  d11:[['Rukmini B \u00b7 55 F','X-ray hands never done \u00b7 ordered 23 July','Test never done','warn','40 days'],['Ganesh P \u00b7 29 M','Ekakushtha review missed twice','Missed twice','warn','31 days'],['Bhaskar R \u00b7 47 M','Madhumeha review due','Overdue','plain','12 days'],['Sharada K \u00b7 61 F','Sandhigatavata review due','Overdue','plain','9 days']],
  dman:{who:'Bhaskar R \u00b7 47 M',rows:[['C/O','Madhumeha review. No new complaint.'],['O/E','BP 128/82 \u00b7 Wt 71 kg \u00b7 feet examined, no ulcers'],['Pariksha','Nadi: Kapha-Vata. Mala: Samyak'],['Dx','Madhumeha \u00b7 Type 2 diabetes'],['Plan','Continue Glycomet 500. HbA1c in 2 weeks. Pathya explained']]},
- d10:{to:'Dr. Suresh Babu',toSub:'Physician \u00b7 Osmania General Hospital, Hyderabad',rows:['46 F, burning in chest 3 weeks, sour belching.','Amlapitta. Avipattikara Churna for 14 days.','Hypertension since 2021, on Telma 40.','Requesting endoscopy if no relief in 2 weeks, or at once if black stools.']},
+ d10:{to:'Dr. Suresh Babu',toSub:'Physician \u00b7 District General Hospital, Hyderabad',rows:['46 F, burning in chest 3 weeks, sour belching.','Amlapitta. Avipattikara Churna for 14 days.','Hypertension since 2021, on Telma 40.','Requesting endoscopy if no relief in 2 weeks, or at once if black stools.']},
  next:[['phone','ok','Sent to Saraswathi\u2019s phone','Patient copy \u00b7 SMS'],['flask','ok','H. pylori stool antigen ordered','Demo Clinic lab \u00b7 collection at counter 2'],['pill','warn','Prescription at the pharmacy','Yashtimadhu removed \u00b7 high BP'],['clock','plain','Review booked','Tue, 15 Sep \u00b7 reminder set']],
  patient:{co:['Burning in chest and throat \u00d7 3 weeks','Sour belching \u00d7 3 weeks','Nausea after meals \u00d7 1 week','Hard stools \u00d7 1 month'],rx:[['Avipattikara Churna','5 grams with warm water, morning and night, before food, for 14 days'],['Amalaki Churna','3 grams with warm water, every morning before food, for 14 days']],adv:['Eat: wheat, barley, green gram soup, coconut water','Avoid: spicy, fried and fermented food, too much curd, sleeping in the day','Keep taking Telma 40 for BP. Do not stop it'],ret:['15 September, for review'],flag:'Black stools, vomiting blood, severe stomach pain, trouble swallowing.'},
  labs:[{l:'H. pylori stool antigen',r:'Awaited',sub:'Sent 1 Sep \u00b7 Demo Clinic Lab'}],
@@ -4498,7 +4498,7 @@ const H=SYSX.homeo={k:'homeo',label:'Homeopathy',short:'Sushma',alert:null,neg:'
  d9:[['Farhana B \u00b7 36 F','Migraine review','Draft complete','plain','1 hr'],['Padmavathi G \u00b7 60 F','Knee pain \u00b7 potency changed','1 decision pending','warn','1 hr'],['Arun J \u00b7 35 M','Warts review','Expires in 1 day','warn','yesterday']],
  d11:[['Kavya N \u00b7 28 F','TSH never done \u00b7 ordered 23 July','Test never done','warn','40 days'],['Srikanth V \u00b7 27 M','Acne review missed twice','Missed twice','warn','31 days'],['Raghav T \u00b7 42 M','Acidity review due','Overdue','plain','12 days'],['Imtiaz A \u00b7 50 M','Eczema review due','Overdue','plain','9 days']],
  dman:{who:'Kavya N \u00b7 28 F',rows:[['C/O','Hair fall review. Less than last month.'],['Case','Worse: after stress. Thermal: chilly. Sleep: good'],['O/E','BP 110/70 \u00b7 Wt 54 kg \u00b7 scalp clear'],['Dx','Telogen effluvium'],['Plan','Wait and watch. TSH and haemoglobin. Review in 1 month']]},
- d10:{to:'Dr. Suresh Babu',toSub:'Pulmonologist \u00b7 Osmania General Hospital, Hyderabad',rows:['31 F, sneezing and watery discharge 2 weeks.','Allergic rhinitis since 2022. Mother has asthma.','Hypothyroidism since 2023, on Thyronorm 50.','Requesting lung function test if any wheeze or breathlessness.']},
+ d10:{to:'Dr. Suresh Babu',toSub:'Pulmonologist \u00b7 District General Hospital, Hyderabad',rows:['31 F, sneezing and watery discharge 2 weeks.','Allergic rhinitis since 2022. Mother has asthma.','Hypothyroidism since 2023, on Thyronorm 50.','Requesting lung function test if any wheeze or breathlessness.']},
  next:[['phone','ok','Sent to Sushma\u2019s phone','Patient copy \u00b7 SMS'],['flask','ok','Eosinophil count ordered','Demo Clinic lab \u00b7 collection at counter 2'],['pill','ok','Medicines given at the counter','2 bottles, labelled'],['clock','plain','Review booked','Tue, 15 Sep \u00b7 reminder set']],
  patient:{co:['Sneezing \u00d7 2 weeks','Watery nasal discharge \u00d7 2 weeks','Itching of eyes \u00d7 1 week'],rx:[['Arsenicum album 200C','4 pills under the tongue, one time only, tomorrow morning'],['Ferrum phosphoricum 6X','4 tablets under the tongue, morning, afternoon and night, for 15 days']],adv:['Keep 15 minutes between the medicine and food, tea or coffee','Avoid dust. Cover your nose while sweeping','Keep taking Thyronorm 50 every morning. Do not stop it'],ret:['15 September, for review'],flag:'You feel breathless, you hear wheezing, or you have high fever.'},
  labs:[{l:'Eosinophil count',r:'Awaited',sub:'Sent 1 Sep \u00b7 Demo Clinic Lab'},{l:'TSH',r:'3.4 mIU/L',sub:'20 Jun 2026 \u00b7 in range'}],
@@ -5481,7 +5481,7 @@ class Component extends DCLogic{
   this._cxt=setInterval(()=>this.setState(s=>s.rxMenu?null:s.cxStep>=CSTEPS.length?(clearInterval(this._cxt),{cxPlaying:false}):{cxStep:s.cxStep+1}),ms);
   this.setState({cxPlaying:true,cxPaused:false});}
 
- condData(pid,ck){const at0=d=>{const [a,m,y]=d.split(' ');return +y+(WMO.indexOf(m)+(+a-1)/31)/12;},P=PEOPLE[pid]||PEOPLE.lakshmi,JC='Demo Clinic',GD='Guntur Diagnostics',GH='Guntur GGH';
+ condData(pid,ck){const at0=d=>{const [a,m,y]=d.split(' ');return +y+(WMO.indexOf(m)+(+a-1)/31)/12;},P=PEOPLE[pid]||PEOPLE.lakshmi,JC='Demo Clinic',GD='Lakeview Diagnostics',GH='Guntur GGH';
   const bpNow=P.vitals.bp?[['1 Sep 2026',P.vitals.bp,'Today']]:[];
   const S0={
    'lakshmi|dm':{r:[['12 Jun 2026','7.2',JC],['8 Mar 2026','8.1',JC],['19 Apr 2025','7.4',GD],['12 Sep 2024','6.9',GD],['19 Jan 2024','8.0',GD],['14 Mar 2023','7.4',GH],['8 Aug 2022','7.6',GH],['5 Feb 2022','6.8',GH]],
@@ -6073,7 +6073,7 @@ class Component extends DCLogic{
     {icon:I.sign,iconTone:'warn',title:'Draft expiring',sub:SY()?SY().notifs[1][1]:'Kavitha S · unsigned for 6 of 7 days',meta:'2 hr',badge:'Demo Clinic',badgeTone:'plain',...nf('draft',()=>this.go('d9',true))}]),
    this.sec('EARLIER'),
    this.rows([
-    {icon:I.refer,iconTone:'ok',title:'Referral accepted',sub:'Dr. Suresh Babu · Osmania General Hospital',meta:'yesterday',chevron:1},
+    {icon:I.refer,iconTone:'ok',title:'Referral accepted',sub:'Dr. Suresh Babu · District General Hospital',meta:'yesterday',chevron:1},
     {icon:I.research,iconTone:'plain',title:'Cohort ready',sub:SY()?SY().notifs[2][1]:'Dengue seasonality 2023–2026 · 412 cases',meta:'2 days',chevron:1,onClick:G('research')}]),
    this.note('Results, consent and bookings can\u2019t be muted')]};}
 
@@ -7591,7 +7591,7 @@ class Component extends DCLogic{
    this.note('Lakshmi approves this on her phone before Dr. Babu can open anything.')],cta:{label:'Send referral',onClick:G('d1')}};
    return{bar:{back:1,title:'Refer',sub:'Lakshmi Devi · 52 F'},blocks:[
    this.sec('REFERRING TO'),
-   this.rows([{icon:I.patients,iconTone:'plain',title:'Dr. Suresh Babu',sub:'Physician · Osmania General Hospital, Hyderabad',chevron:1}]),
+   this.rows([{icon:I.patients,iconTone:'plain',title:'Dr. Suresh Babu',sub:'Physician · District General Hospital, Hyderabad',chevron:1}]),
    this.sec('COVERING NOTE · DRAFTED FROM THE RECORD'),
    this.kv([
     {l:'52 F, fever 3 days, worse at night. Retro-orbital headache.'},
