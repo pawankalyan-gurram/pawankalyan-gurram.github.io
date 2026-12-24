@@ -2,7 +2,7 @@
 <html lang="en-IN">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="7ee08c88bb00"><script>(function(){var m=document.querySelector('meta[name=build]'),cur=m&&m.content;if(!cur||cur.indexOf('__')===0||!window.fetch)return;var was=null;try{var u=new URL(location.href);was=u.searchParams.get('fresh');if(was!==null){u.searchParams.delete('fresh');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}var K='pk-fresh',hid=0,busy=0;function check(){if(busy)return;busy=1;fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(!j||!j.v||j.v===cur||j.v===was)return;var t=null;try{t=JSON.parse(sessionStorage.getItem(K))}catch(e){}if(t&&t.v===j.v&&Date.now()-t.at<120000)return;try{sessionStorage.setItem(K,JSON.stringify({v:j.v,at:Date.now()}))}catch(e){}var plain=location.href.split('#')[0],next=location.pathname+(location.search?location.search+'&':'?')+'fresh='+j.v+location.hash;fetch(plain,{cache:'reload'}).catch(function(){}).then(function(){location.replace(next)})}).catch(function(){busy=0})}check();addEventListener('pageshow',function(e){if(e.persisted)check()});document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>30000)check()});addEventListener('online',check)})();</script>
+<meta name="build" content="44103dbd7785"><script>(function(){var m=document.querySelector('meta[name=build]'),cur=m&&m.content;if(!cur||cur.indexOf('__')===0||!window.fetch)return;var was=null;try{var u=new URL(location.href);was=u.searchParams.get('fresh');if(was!==null){u.searchParams.delete('fresh');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}var K='pk-fresh',hid=0,busy=0;function check(){if(busy)return;busy=1;fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(!j||!j.v||j.v===cur||j.v===was)return;var t=null;try{t=JSON.parse(sessionStorage.getItem(K))}catch(e){}if(t&&t.v===j.v&&Date.now()-t.at<120000)return;try{sessionStorage.setItem(K,JSON.stringify({v:j.v,at:Date.now()}))}catch(e){}var plain=location.href.split('#')[0],next=location.pathname+(location.search?location.search+'&':'?')+'fresh='+j.v+location.hash;fetch(plain,{cache:'reload'}).catch(function(){}).then(function(){location.replace(next)})}).catch(function(){busy=0})}check();addEventListener('pageshow',function(e){if(e.persisted)check()});document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>30000)check()});addEventListener('online',check)})();</script>
 <meta name="description" content="Click through the design of the four 1Heath apps: Doctor, Desk, Pharmacy and Health, with the Doctor app in Allopathy, Ayurveda and Homeopathy. Fictional patients; a design study, not a released product.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="1Heath prototype (design study) · Pawan Kalyan">
@@ -3672,8 +3672,8 @@ const DOCS={
 const SITES=['Head','Face','Eye','Mouth','Neck','Arm','Hand','Trunk','Back','Leg','Foot','Document','Other'];
 const findings=()=>[...new Set(PHOTOS.filter(x=>!x.doc).map(x=>x.finding))];
 const PD_SUP={
- balaji:{name:'Sree Balaji Distributors',credit:21,limit:40000,used:12400},
- gma:{name:'Hyderabad Medical Agencies',credit:30,limit:60000,used:58900},
+ balaji:{name:'Sree Balaji Distributors',credit:0,limit:0,used:0},
+ gma:{name:'Hyderabad Medical Agencies',credit:0,limit:0,used:0},
  vayu:{name:'Vayu Pharma Direct',credit:0,limit:0,used:0}};
 let PD_PHARMA=[
  {id:'dolo',etaHrs:6,brand:'DOLO 650',mol:'Paracetamol 650 mg',co:'Nirmaya Pharma',pack:'15 tablets',
@@ -8306,11 +8306,10 @@ class Component extends DCLogic{
    return{bar:{back:1,title:'Checkout',sub:nSup+(nSup>1?' suppliers \u00b7 separate deliveries':' supplier')},blocks:[
     this.kv([{l:'Deliver to',r:'Demo Clinic',sub:'Lakeview Colony Main Road, Hyderabad',onClick:()=>this.setState({snack:{text:'Address is set in Profile'}})}]),
     cold?this.banner('plain','\u2744 Cold-chain items in this order','Insulated box, temperature strip on arrival'):null,
-    ...Object.keys(bySup).map(k=>this.kv([{l:PD_SUP[k].name,r:PD_SUP[k].credit?PD_SUP[k].credit+'-day credit':'Pay on delivery',sub:bySup[k].length+' items \u00b7 \u20b9'+bySup[k].reduce((n,x)=>n+x.q*pdEff(x),0).toFixed(2)+' \u00b7 GST invoice from supplier on delivery'}])),
+    ...Object.keys(bySup).map(k=>this.kv([{l:PD_SUP[k].name,r:PD_SUP[k].credit?PD_SUP[k].credit+'-day credit':'Pay on order',sub:bySup[k].length+' items \u00b7 \u20b9'+bySup[k].reduce((n,x)=>n+x.q*pdEff(x),0).toFixed(2)+' \u00b7 GST invoice from supplier on delivery'}])),
     this.sec('SUMMARY'),
     {t:'gst',totalLabel:'Total payable',total:money(total),rows:[{l:'Items',r:String(ids.length)},{l:'Delivery',r:Object.keys(bySup).every(k=>bySup[k].reduce((n,x)=>n+x.q*pdEff(x),0)>=(PD_FREE[k]||0))?'Free':'As per supplier'}],foot:''},
-    {t:'earn',label:'This order earns your pharmacy',value:'\u20b9'+Math.round(earned).toLocaleString('en-IN'),sub:'vs MRP, scheme free packs included'},
-    this.note('Payment is settled with the supplier on credit terms.')],
+    this.note('Pay on order, by UPI or bank transfer.')],
     cta:s.pdOffline?{label:'Offline \u00b7 cannot place an order',dim:1,onClick:()=>{}}:{label:'Place '+nSup+(nSup>1?' orders':' order'),onClick:()=>this.setState({pdCart:{},route:'pd12',stack:[],snack:{text:nSup+(nSup>1?' orders':' order')+' placed'}})}};}
 
   case 'pd12':{
@@ -8484,7 +8483,7 @@ class Component extends DCLogic{
     x.scheme?this.kv([{l:'Buy '+x.scheme.buy+' get '+x.scheme.free+' free',r:'',sub:'Ends '+x.scheme.ends}]):null,
     this.sec('TERMS'),
     this.kv([{l:'Delivery',r:x.eta.split(' \u00b7 ')[0],sub:sup.name+' \u00b7 '+pdLoc(x)},{l:'MOQ',r:x.moq?x.moq+' packs':'\u2014'},
-     {l:'Credit',r:sup.credit?sup.credit+'-day credit':'On delivery'},{l:'Expiry',r:'\u2265 '+x.expiry},{l:'Storage',r:X.storage}]),
+     {l:'Payment',r:'On order, by UPI or bank transfer'},{l:'Expiry',r:'\u2265 '+x.expiry},{l:'Storage',r:X.storage}]),
     similar.length?this.sec('SAME MOLECULE'):null,
     similar.length?this.rows(similar.map(y=>({icon:I.pill,iconTone:'plain',title:y.brand,sub:y.co+' \u00b7 PTR '+ptrTxt(y.ptr)+(pdCoLocal(y)?' \u00b7 Telangana':''),badge:y.scheme?pdSchemeTag(y):'',badgeTone:'plain',chevron:1,onClick:()=>this.setState({pdItem:y.id})}))):null,
     blocked?null:{t:'dline',brand:x.brand,generic:x.mol.toUpperCase(),qtyText:qty+' pack'+(qty===1?'':'s'),qtySub:showPtr?'\u20b9'+pdEff(x).toFixed(2)+' each':'Trade price after verification',amount:'\u20b9'+(qty*pdEff(x)).toFixed(2),
@@ -8545,7 +8544,7 @@ class Component extends DCLogic{
       [{label:'Decline',kind:'ghost',onClick:()=>this.setState(p=>({pdSubOk:{...p.pdSubOk,[o.id+l.id]:false}}))},{label:'Accept '+y.brand,kind:'primary',onClick:()=>this.setState(p=>({pdSubOk:{...p.pdSubOk,[o.id+l.id]:true}}))}])
       :this.kv([{l:ok?'Substitute accepted \u00b7 '+y.brand:'Substitute declined \u00b7 line cancelled',r:''}]);}),
     this.sec('MONEY'),
-    this.kv([{l:'Invoice',r:o.items.split(' \u00b7 ')[1]},{l:'Credit',r:sup.credit?sup.credit+'-day credit':'On delivery'}]),
+    this.kv([{l:'Invoice',r:o.items.split(' \u00b7 ')[1]},{l:'Payment',r:'On order, by UPI or bank transfer'}]),
     this.rows([o.inv?{icon:I.doc,iconTone:'plain',title:'GST invoice',sub:'PDF',chevron:1,onClick:()=>this.setState({snack:{text:'Invoice '+o.id+' downloaded'}})}:null,
      done?{icon:I.alert,iconTone:'plain',title:s.pdReturn[o.id]?'Return raised \u00b7 '+s.pdReturn[o.id]:'Return / damaged',sub:'Photo and reason',chevron:1,onClick:()=>this.setState({sheet:{title:'Return',
       acts:['Damaged in transit','Short expiry','Wrong item'].map(r=>({label:r,sub:'Then photograph the pack',onClick:()=>this.setState(p=>({pdReturn:{...p.pdReturn,[o.id]:r},sheet:null,snack:{text:'Return raised \u00b7 open the camera to add the photo'}}))})),close:''}})}:null].filter(Boolean))]};}
@@ -8558,7 +8557,7 @@ class Component extends DCLogic{
    return{bar:{back:1,title:'Cart',sub:ids.length?ids.length+(ids.length===1?' item':' items')+' \u00b7 '+nSup+(nSup>1?' suppliers':' supplier'):''},blocks:[
     ids.length?null:{t:'hero',tone:'plain',icon:I.box,title:'Cart is empty',body:'Reorder your regulars or browse all products.'},
     ...Object.keys(bySup).flatMap(k=>{const sub=bySup[k].reduce((n,x)=>n+x.q*pdEff(x),0),free=PD_FREE[k]||0,left=Math.max(0,free-sub);
-     return[{t:'supgroup',name:PD_SUP[k].name,sub:'\u20b9'+sub.toFixed(2)+' \u00b7 '+(PD_SUP[k].credit?PD_SUP[k].credit+'-day credit':'Pay on delivery')+' \u00b7 '+bySup[k][0].eta.split(' \u00b7 ')[0],
+     return[{t:'supgroup',name:PD_SUP[k].name,sub:'\u20b9'+sub.toFixed(2)+' \u00b7 '+(PD_SUP[k].credit?PD_SUP[k].credit+'-day credit':'Pay on order')+' \u00b7 '+bySup[k][0].eta.split(' \u00b7 ')[0],
        pct:free?Math.min(100,Math.round(sub/free*100)):100,bar:free?(left?'\u20b9'+Math.round(left).toLocaleString('en-IN')+' more for free delivery':'Free delivery'):'Free delivery'},
       {t:'cartrows',items:bySup[k].map(x=>({brand:x.brand,pack:x.pack,qty:String(x.q),price:'\u20b9'+(x.q*pdEff(x)).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,','),
        credit:x.scheme?'+'+Math.round(x.q*x.scheme.free/x.scheme.buy)+' free '+(x.q*x.scheme.free/x.scheme.buy===1?'pack':'packs')+' added':'',nudge:x.q<(x.moq||1)?'MOQ '+x.moq:'',
