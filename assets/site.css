@@ -802,3 +802,28 @@ a.cite{font-size:max(.75em,11px)!important}
 /* an odd last fact fills the row instead of leaving an empty grey cell */
 .facts:not(.three)>.fact:last-child:nth-child(odd){grid-column:1/-1}
 
+/* ===== colour-meaning, 25 Dec 2026: one meaning per colour on every page (classes are set by work/final/colour.py) =====
+   green = gained, left over or safe; blue = 1Heath, its income, links and buttons; grey = costs and everyone else;
+   red = loss or harm; amber = waiting or needs care. Words, signs or marks always say the same thing as the colour. */
+.fact.harm .n{color:var(--stop)}.fact.good .n{color:var(--ok)}
+.fact.harm{box-shadow:inset 0 3px 0 var(--stop)}.fact.good{box-shadow:inset 0 3px 0 var(--ok)}
+.fill.good{background:var(--ok)}.fill.harm{background:var(--stop)}
+td.k-gain,td.k-loss,td.k-inc{font-weight:700}
+td.k-gain,td.k-gain b{color:var(--ok)}td.k-loss,td.k-loss b{color:var(--stop)}td.k-inc,td.k-inc b{color:var(--rx-strong)}td.k-cost,td.k-cost b{color:var(--muted)}
+td.k-yes{color:var(--ok);font-weight:600}td.k-yes::before{content:"\2713\00a0";content:"\2713\00a0" / "";font-weight:700}
+td.k-no{color:var(--muted)}
+td.k-own,tr:has(>td:first-child.k-own)>td{background:var(--rx-soft)}
+td.s-built,td.s-des,td.s-plan{position:relative;padding-left:1.85rem}
+td.s-built::before,td.s-des::before,td.s-plan::before{content:"";position:absolute;left:.85rem;top:1.3em;width:.6rem;height:.6rem;border-radius:50%}
+td.s-built::before{background:var(--ok)}td.s-des::before{background:var(--rx)}td.s-plan::before{border:2px solid var(--warn);box-sizing:border-box}
+@media (max-width:600px){table.stack td:is(.s-built,.s-des,.s-plan){padding-left:0}table.stack td.s-built{color:var(--ok)}table.stack td.s-des{color:var(--rx-strong)}table.stack td.s-plan{color:var(--warn)}table.stack td.k-own,table.stack tr:has(>td:first-child.k-own)>td{padding:.35rem .6rem;border-radius:8px}
+ table.stack td:is(.k-yes,.s-built,.s-des,.s-plan)[data-label]::before{content:attr(data-label);display:block;position:static;width:auto;height:auto;border:0;background:none;margin:0;font-size:.78rem;font-weight:700;color:var(--muted)}}
+.calc li.total.good .res{color:var(--ok)}.calc li.total.harm .res{color:var(--stop)}.calc li.total.cost .res{color:var(--ink)}
+.feat-meta .tag:not(.wip,.live){background:var(--rx-soft);color:var(--rx-strong)}
+@media (forced-colors:active){.fact.harm,.fact.good{box-shadow:none}}
+@media print{td.k-own{background:none}}
+/* the same colour names as the home page, so shared parts (search) follow light and dark */
+:root{--bg:var(--paper);--line:var(--rule);--line2:var(--rule-strong);--blue:var(--rx);--blue-ink:var(--rx-strong);--blue-soft:var(--rx-soft);--faint:#5F6773}
+:root[data-theme="dark"]{--faint:#8F98A3}
+:root[data-theme="dark"] :is(.btn.primary,.btn.primary:hover),:root[data-theme="dark"] main ol.flowchart>li::before{color:#0B1A33}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--faint:#8F98A3}:root:not([data-theme="light"]) :is(.btn.primary,.btn.primary:hover),:root:not([data-theme="light"]) main ol.flowchart>li::before{color:#0B1A33}}
