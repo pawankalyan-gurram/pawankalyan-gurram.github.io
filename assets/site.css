@@ -854,3 +854,7 @@ td.s-built::before{background:var(--ok)}td.s-des::before{background:var(--rx)}td
 .axis.marks span:last-child{transform:translateX(-100%)}
 @media print{.seq>li,.tree{break-inside:avoid}}
 .box.plan{border-color:var(--muted)}
+
+/* tables whose number cells hold words: let them wrap so the table fits */
+table.fitw th,table.fitw td,table.fitw td.num,table.fitw th.num{white-space:normal!important;min-width:0!important}
+@media(min-width:760px){table.fitx{min-width:0!important;font-size:.8rem}table.fitx th,table.fitx td{padding-left:.4rem!important;padding-right:.4rem!important}table.fitx td *{white-space:normal!important}}
