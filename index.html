@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pawan Kalyan · Founder of 1Heath</title>
 <link rel="canonical" href="https://pawankalyan.dev/">
-<meta name="description" content="1Heath, founded by Pawan Kalyan, is one AI health platform for Indian healthcare, across Allopathy, Ayurveda and Homeopathy: AI drafts the note from the patient and doctor's conversation, with the history beside it.">
+<meta name="description" content="1Heath, founded by Pawan Kalyan, is one AI health platform for Indian healthcare, across Allopathy, Ayurveda and Homeopathy: AI listens to the consultation, adds to the patient's history and drafts the note and prescription; the doctor signs.">
 <meta name="author" content="Pawan Kalyan">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Pawan Kalyan">
 <meta property="og:locale" content="en_IN">
 <meta property="og:title" content="Pawan Kalyan · Founder of 1Heath">
-<meta property="og:description" content="1Heath, founded by Pawan Kalyan, is one AI health platform for Indian healthcare, across Allopathy, Ayurveda and Homeopathy: AI drafts the note from the patient and doctor's conversation, with the history beside it.">
+<meta property="og:description" content="1Heath, founded by Pawan Kalyan, is one AI health platform for Indian healthcare, across Allopathy, Ayurveda and Homeopathy: AI listens to the consultation, adds to the patient's history and drafts the note and prescription; the doctor signs.">
 <meta property="og:url" content="https://pawankalyan.dev/">
 <meta property="og:image" content="https://pawankalyan.dev/og-home-v8.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -674,7 +674,7 @@ div.ck button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 @media (max-width:900px){header{position:relative!important;top:auto!important}html{scroll-padding-top:1rem!important}}
 @media (max-width:400px){.nav{gap:0!important}.nav a{padding:6px 8px!important}}
 </style>
-<meta name="build" content="ec081f621796"><script>(function(){var m=document.querySelector('meta[name=build]'),cur=m&&m.content;if(!cur||cur.indexOf('__')===0||!window.fetch)return;var was=null;try{var u=new URL(location.href);was=u.searchParams.get('fresh');if(was!==null){u.searchParams.delete('fresh');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}var K='pk-fresh',hid=0,busy=0;function check(){if(busy)return;busy=1;fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(!j||!j.v||j.v===cur||j.v===was)return;var t=null;try{t=JSON.parse(sessionStorage.getItem(K))}catch(e){}if(t&&t.v===j.v&&Date.now()-t.at<120000)return;try{sessionStorage.setItem(K,JSON.stringify({v:j.v,at:Date.now()}))}catch(e){}var plain=location.href.split('#')[0],next=location.pathname+(location.search?location.search+'&':'?')+'fresh='+j.v+location.hash;fetch(plain,{cache:'reload'}).catch(function(){}).then(function(){location.replace(next)})}).catch(function(){busy=0})}check();addEventListener('pageshow',function(e){if(e.persisted)check()});document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>30000)check()});addEventListener('online',check)})();</script>
+<meta name="build" content="caabf654eedc"><script>(function(){var m=document.querySelector('meta[name=build]'),cur=m&&m.content;if(!cur||cur.indexOf('__')===0||!window.fetch)return;var was=null;try{var u=new URL(location.href);was=u.searchParams.get('fresh');if(was!==null){u.searchParams.delete('fresh');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}var K='pk-fresh',hid=0,busy=0;function check(){if(busy)return;busy=1;fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(!j||!j.v||j.v===cur||j.v===was)return;var t=null;try{t=JSON.parse(sessionStorage.getItem(K))}catch(e){}if(t&&t.v===j.v&&Date.now()-t.at<120000)return;try{sessionStorage.setItem(K,JSON.stringify({v:j.v,at:Date.now()}))}catch(e){}var plain=location.href.split('#')[0],next=location.pathname+(location.search?location.search+'&':'?')+'fresh='+j.v+location.hash;fetch(plain,{cache:'reload'}).catch(function(){}).then(function(){location.replace(next)})}).catch(function(){busy=0})}check();addEventListener('pageshow',function(e){if(e.persisted)check()});document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>30000)check()});addEventListener('online',check)})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Pawan Kalyan", "alternateName": "Pavan Kumar Gurram", "url": "https://pawankalyan.dev/", "image": "https://pawankalyan.dev/pawan-kalyan.jpg", "jobTitle": "ML/AI Engineer \u00b7 Founder, 1Heath", "sameAs": ["https://github.com/pawankalyan-gurram", "https://www.linkedin.com/in/pavankumar-gurram/", "https://www.instagram.com/pawan_kalyan.official/"]}</script>
 <style id="brand-mark">.brand .mark{background:#1A5FD1!important;color:#fff!important}</style>
 <style id="abha-gap-css">.abha .abha-gap{background:var(--blue-soft);border-radius:14px;padding:14px 18px;margin:16px auto;max-width:760px}</style>
@@ -908,8 +908,7 @@ html body .ftext .aim{margin:0;font-size:26px;line-height:1.35;font-weight:700;l
       <a class="btn primary" href="/1heath-app.html">See the prototype</a>
       <a class="btn" href="#problem">Start with the problem</a>
     </div>
-    <p class="lede">In much of Indian healthcare, prescriptions are paper slips, and reports are photos or PDFs sent on WhatsApp. Slips get lost and messages get buried, so the next doctor rarely sees the full history. <strong class="hl">1Heath is building one signed record that follows the patient</strong>.</p>
-<p class="lede">1Heath is designed to listen as the patient and doctor talk, and to bring in the patient's history. From that, AI drafts the note and the prescription the doctor speaks. It will also compare photos and scans over time, show trends, and answer the doctor's questions. Every line is checked, and <strong>the doctor decides and signs</strong>.</p>
+    <p class="lede">Much of Indian healthcare still runs on paper, so the patient's history is lost. <strong class="hl">1Heath is building one signed record that follows the patient</strong>. Its AI listens to the consultation, adds anything new to the patient's history, and drafts the note and prescription from what was said. <strong>The doctor checks and signs.</strong></p>
     <p class="stand"><b>Where it stands:</b> a prototype of the Doctor app runs today, and the other three apps are designed. We are raising our first round.</p>
   </div>
 </section>
@@ -950,19 +949,19 @@ html body .ftext .aim{margin:0;font-size:26px;line-height:1.35;font-weight:700;l
 
 <section id="problem" class="alt" aria-labelledby="problem-h">
   <div class="wrap">
-    <div class="head"><p class="kicker">1 · The problem</p><h2 id="problem-h">Every Part of Healthcare Works Alone</h2><p class="lede">The front desk, the doctor, the pharmacy, the lab and the patient each keep their own papers. <strong class="hl">None of them talk to each other</strong>, so every visit starts from zero.</p><p class="go"><a href="/1heath-problem.html">The problem in depth</a></p></div>
+    <div class="head"><p class="kicker">1 · The problem</p><h2 id="problem-h">Every Part of Healthcare Works Alone</h2><p class="lede">The front desk, the doctor, the pharmacy, the lab and the patient each keep their own papers. <strong class="hl">None of them talk to each other</strong>, so every visit starts without the history.</p><p class="go"><a href="/1heath-problem.html">The problem in depth</a></p></div>
     <ol class="cost4">
       <li><b><x-num tabindex="0" aria-describedby="gl-tip" data-tip="Source: Tam and others, Canadian Medical Association Journal, 2005. Of the 22 studies reviewed, in several countries, three compared every type of error; this is their range.">42–59%</x-num></b><span>of the errors in medicine histories at hospital admission were a medicine nobody had recorded</span></li>
       <li><b><x-num tabindex="0" aria-describedby="gl-tip" data-tip="Source: Sharma and others, The National Medical Journal of India, 2023. AIIMS New Delhi asked 397 patients; 36 of them used Ayurveda, and 69.9% of those had not told their doctor. A small group.">7 in 10</x-num></b><span>of 36 patients on Ayurvedic medicines, in an AIIMS survey, had not told their doctor</span></li>
       <li><b><x-num tabindex="0" aria-describedby="gl-tip" data-tip="Source: Irving and others, BMJ Open, 2017: four Indian studies in a review of 67 countries.">1.5–2.3 min</x-num></b><span>is all a primary-care visit lasted in four Indian studies</span></li>
-      <li><b><x-num tabindex="0" aria-describedby="gl-tip" data-tip="Source: Sreeramareddy and others, 2014, a review of 23 Indian studies of lung tuberculosis: 2.7 providers on average before the diagnosis; median 31 days from the first consultation to the diagnosis.">2.7</x-num></b><span>providers seen, on average, before tuberculosis was diagnosed</span></li>
+      <li><b><x-num tabindex="0" aria-describedby="gl-tip" data-tip="Source: Sreeramareddy and others, 2014, a review of 23 Indian studies of lung tuberculosis: 2.7 providers on average before the diagnosis; median 31 days from the first consultation to the diagnosis.">2.7</x-num></b><span>doctors or other healers seen, on average, before tuberculosis was found</span></li>
     </ol>
     <figure class="rcase" aria-labelledby="rc-h">
       <div class="rc-t">
         <p class="rc-k">A published case · Secunderabad, 2020</p>
         <h3 id="rc-h">The Answer Came Only When He Was Asked Again</h3>
         <p>A man of 56 had taken a blood thinner for 12 years. Then his hand bruised, and a test showed his blood was far thinner than was safe.</p>
-        <p>The daily kadha was stopped, and two days later his blood was back in the safe range. <strong class="hl">The doctor learnt of it only by asking twice</strong>. 1Heath is designed to ask before the visit, and to keep the answer.</p>
+        <p>The kadha, a herbal drink he took daily, was stopped, and two days later his blood was back in the safe range. <strong class="hl">The doctor learnt of it only by asking twice</strong>. 1Heath is designed to ask before the visit, and to keep the answer.</p>
       </div>
       <ol class="rc-s">
         <li><span>First, he said</span><b>Only my prescribed medicines</b></li>
@@ -1000,7 +999,7 @@ html body .ftext .aim{margin:0;font-size:26px;line-height:1.35;font-weight:700;l
   <div class="wrap">
     <div class="head"><p class="kicker">3 · The solution</p><h2 id="record-h">One Signed Record Connects Everything</h2><p class="lede"><strong class="hl">One record</strong> for the doctor, the front desk, the pharmacy and the patient, across <strong class="hl">Allopathy, Ayurveda and Homeopathy</strong>.</p><p class="go"><a href="/1heath-solution.html">How the solution works</a><a href="/1heath-apps.html">Every feature, app by app</a></p></div>
     <ol class="connect">
-      <li class="b"><span class="ck">Doctor</span><b>Talks; the note and prescription are written</b><i>Prototype</i></li>
+      <li class="b"><span class="ck">Doctor</span><b>Talks to the patient; AI drafts the note and prescription</b><i>Prototype</i></li>
       <li><span class="ck">Front desk</span><b>Registers each patient once</b><i>Designed</i></li>
       <li><span class="ck">Pharmacy</span><b>The prescription arrives as a ready bill</b><i>Designed</i></li>
       <li><span class="ck">Stock</span><b>Falls as medicines are given</b><i>Designed</i></li>
@@ -1019,7 +1018,7 @@ html body .ftext .aim{margin:0;font-size:26px;line-height:1.35;font-weight:700;l
 
 <section id="visit" aria-labelledby="visit-h">
   <div class="wrap">
-    <div class="head"><p class="kicker">4 · How it works</p><h2 id="visit-h">One Visit, Checked Before Every Signature</h2><p class="lede">Three new actions for the doctor: <strong class="hl">swipe, check, slide</strong>. The AI drafts, fixed rules check every line, and the doctor decides.</p><p class="go"><a href="/1heath-speciality-questions.html">What patients answer while they wait</a><a href="/1heath-doctor-app.html">The Doctor app</a><a href="/1heath-clinical-validation.html">How the AI is tested</a></p></div>
+    <div class="head"><p class="kicker">4 · How it works</p><h2 id="visit-h">One Visit, Checked Before Every Signature</h2><p class="lede">The doctor <strong class="hl">swipes to start, checks the draft, and slides to sign</strong>. Fixed rules check every line first, and the doctor decides.</p><p class="go"><a href="/1heath-speciality-questions.html">What patients answer while they wait</a><a href="/1heath-doctor-app.html">The Doctor app</a><a href="/1heath-clinical-validation.html">How the AI is tested</a></p></div>
     <figure class="walk" id="walk" aria-labelledby="walk-cap">
       <p class="walk-title" id="walk-cap">One visit, step by step <span>Fictional patient · desk, pharmacy and patient screens are designed, not yet built</span></p>
       <div class="walk-tabs" role="tablist" aria-label="Steps of one visit">
@@ -1084,7 +1083,7 @@ html body .ftext .aim{margin:0;font-size:26px;line-height:1.35;font-weight:700;l
     <div class="diffs">
       <article><h3>The business model</h3><p class="dn k-gain"><x-num tabindex="0" aria-describedby="gl-tip" data-tip="Homepage calculator, normal clinic: the extra 5% off medicines is worth about ₹1,521 a month, against a ₹499 membership. Our worked example, not a promise.">₹1,520 saved</x-num></p><p>a month on medicines, in our example clinic, for a ₹499 membership.</p></article>
       <article><h3>The technology</h3><p class="dn">Every line checked</p><p>AI writes; fixed rules check each medicine, dose and allergy before the doctor signs.</p></article>
-      <article><h3>The efficiency</h3><p class="dn"><x-num tabindex="0" aria-describedby="gl-tip" data-tip="Our estimate of the software running cost for one doctor a month: about ₹590 to ₹980 on today’s paid speech service, about ₹110 to ₹260 on our own model at scale.">To a quarter</x-num></p><p>is how far our own speech AI is planned to cut the running cost.</p></article>
+      <article><h3>The efficiency</h3><p class="dn"><x-num tabindex="0" aria-describedby="gl-tip" data-tip="Our estimate of the software running cost for one doctor a month: about ₹590 to ₹980 on today’s paid speech service, about ₹110 to ₹260 on our own model at scale.">One quarter</x-num></p><p>of today’s running cost is the plan, once our own speech AI is ready.</p></article>
       <article><h3>The work</h3><p class="dn">Typed once</p><p>and reused at the desk, the pharmacy, the stock and the next visit.</p></article>
     </div>
     <div class="vs-wrap"><table class="vs">
@@ -1110,7 +1109,7 @@ html body .ftext .aim{margin:0;font-size:26px;line-height:1.35;font-weight:700;l
   <div class="mnode core"><b>1Heath</b> <span>Software in place of the sales chain</span></div>
   <div class="marrows" aria-hidden="true"><div class="ma r"><span>Orders</span></div><div class="ma l"><span>About 40% off</span></div></div>
   <div class="mnode"><span class="mk">Supply</span><b>Small and mid-size makers</b></div>
-  <div class="mwall"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg><span><b>The wall:</b> no prices, promotions or margins on the prescribing screen, and the membership never depends on what is prescribed.</span></div>
+  <div class="mwall"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg><span><b>Money stays out of the prescription:</b> no prices, promotions or margins on the prescribing screen, and the membership never depends on what is prescribed.</span></div>
   
 </figure>
     <figure class="r100" id="r100" aria-labelledby="r100-cap">
@@ -1239,12 +1238,12 @@ html body .ftext .aim{margin:0;font-size:26px;line-height:1.35;font-weight:700;l
     </div>
     <figure class="sizes" aria-labelledby="sizes-cap">
   <ol class="szrow">
-    <li><b>500</b><span>members</span><em><x-num tabindex="0" aria-describedby="gl-tip" data-tip="Our working, December 2026: 500 established member clinics × about ₹22,300 a year each. Not a target or a forecast.">₹1.1&nbsp;cr</x-num></em> <small>at half the share: ₹0.7&nbsp;cr</small></li>
-    <li><b>1,000</b><span>members</span><em><x-num tabindex="0" aria-describedby="gl-tip" data-tip="Our working, December 2026: 1,000 established member clinics × about ₹22,300 a year each. Not a target or a forecast.">₹2.2&nbsp;cr</x-num></em> <small>at half the share: ₹1.4&nbsp;cr</small></li>
-    <li><b>10,000</b><span>members</span><em><x-num tabindex="0" aria-describedby="gl-tip" data-tip="Our working, December 2026: 10,000 established member clinics × about ₹22,300 a year each. Not a target or a forecast.">₹22&nbsp;cr</x-num></em> <small>at half the share: ₹14&nbsp;cr</small></li>
-    <li><b>1 lakh</b><span>members</span><em><x-num tabindex="0" aria-describedby="gl-tip" data-tip="Our working, December 2026: 1 lakh established member clinics × about ₹22,300 a year each. Not a target or a forecast.">₹223&nbsp;cr</x-num></em> <small>at half the share: ₹136&nbsp;cr</small></li>
+    <li><b>500</b><span>members</span><em><x-num tabindex="0" aria-describedby="gl-tip" data-tip="Our working, December 2026: 500 established member clinics × about ₹22,300 a year each. Not a target or a forecast.">₹1.1&nbsp;cr</x-num></em> <small>if clinics order half as much: ₹0.7&nbsp;cr</small></li>
+    <li><b>1,000</b><span>members</span><em><x-num tabindex="0" aria-describedby="gl-tip" data-tip="Our working, December 2026: 1,000 established member clinics × about ₹22,300 a year each. Not a target or a forecast.">₹2.2&nbsp;cr</x-num></em> <small>if clinics order half as much: ₹1.4&nbsp;cr</small></li>
+    <li><b>10,000</b><span>members</span><em><x-num tabindex="0" aria-describedby="gl-tip" data-tip="Our working, December 2026: 10,000 established member clinics × about ₹22,300 a year each. Not a target or a forecast.">₹22&nbsp;cr</x-num></em> <small>if clinics order half as much: ₹14&nbsp;cr</small></li>
+    <li><b>1 lakh</b><span>members</span><em><x-num tabindex="0" aria-describedby="gl-tip" data-tip="Our working, December 2026: 1 lakh established member clinics × about ₹22,300 a year each. Not a target or a forecast.">₹223&nbsp;cr</x-num></em> <small>if clinics order half as much: ₹136&nbsp;cr</small></li>
   </ol>
-      <figcaption id="sizes-cap" class="tiny" style="text-align:center;margin-top:12px">What 1Heath keeps in a year at each size, before running costs and salaries. Sizes, not targets. <a href="/1heath-running-costs.html">Costs at each size</a></figcaption>
+      <figcaption id="sizes-cap" class="tiny" style="text-align:center;margin-top:12px">What 1Heath keeps in a year at each size, before running costs and salaries, if 65 of every 100 patients buy at the clinic. Sizes, not targets. <a href="/1heath-running-costs.html">Costs at each size</a></figcaption>
     </figure>
     <div class="reach" id="reach">
       <h3 class="subh">How 1Heath Wins Doctors</h3>
@@ -1270,7 +1269,7 @@ html body .ftext .aim{margin:0;font-size:26px;line-height:1.35;font-weight:700;l
     </div>
     <div class="story"><p class="pull">A practising dermatologist who saw the prototype said it could change Indian healthcare.</p></div>
     <div class="stand two">
-      <div><h3>What the round builds</h3><ul><li>All four apps, and medicine supply</li><li>Every approval and licence</li><li>The pilot with real doctors</li></ul></div>
+      <div><h3>What this funding builds</h3><ul><li>All four apps, and medicine supply</li><li>Every approval and licence</li><li>The pilot with real doctors</li></ul></div>
       <div><h3>What the pilot must prove</h3><ul><li><b>Safe:</b> no invented medicine, no unflagged allergy or dose error</li><li><b>Used:</b> 6 in 10 doctors still using it after four weeks</li><li><b>Paid:</b> 4 in 10 active doctors become members</li></ul><p class="tiny"><a href="/1heath-pilot.html">Every measure</a></p></div>
     </div>
   </div>
@@ -1280,9 +1279,9 @@ html body .ftext .aim{margin:0;font-size:26px;line-height:1.35;font-weight:700;l
   <div class="wrap">
     <div class="head"><p class="kicker">10 · Why now</p><h2 id="now-h">Why Now</h2><p class="lede">Four things now make one shared record possible in India.</p></div>
     <ol class="nowgrid">
-      <li><b><a href="/1heath-abdm.html">The rails exist</a></b> <span>ABHA is in place, and the government pays eligible clinics to link records.</span></li>
+      <li><b><a href="/1heath-abdm.html">The national health ID exists</a></b> <span>ABHA is in place, and the government pays eligible clinics to link records.</span></li>
       <li><b><a href="/1heath-ai-costs.html">AI speaks Indian languages</a></b> <span>Speech, note and WhatsApp cost <x-num tabindex="0" aria-describedby="gl-tip" data-tip="Our working from Sarvam’s published prices, November 2026: speech ₹0.82 to ₹1.58, the drafted note ₹0.15 and WhatsApp ₹0.10 a visit, before GST.">₹1.07 to ₹1.83</x-num> a visit, before GST.</span></li>
-      <li><b><a href="/1heath-devices.html">The device is in the room</a></b> <span>The doctor's own phone is enough. Nothing extra to buy.</span></li>
+      <li><b><a href="/1heath-devices.html">No new device is needed</a></b> <span>The doctor's own phone is enough. Nothing extra to buy.</span></li>
       <li><b><a href="/1heath-legal.html">The rules are clear</a></b> <span>Guidance on medical software and e-signatures arrived in 2026.</span></li>
     </ol>
   </div>
