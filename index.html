@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pawan Kalyan · Founder of 1Heath</title>
 <link rel="canonical" href="https://pawankalyan.dev/">
-<meta name="description" content="1Heath, founded by Pawan Kalyan, is one AI health platform for Indian healthcare, across Allopathy, Ayurveda and Homeopathy: AI listens to the consultation, adds to the patient's history and drafts the note and prescription; the doctor signs.">
+<meta name="description" content="1Heath, founded by Pawan Kalyan, is one AI health platform for Indian healthcare, across Allopathy, Ayurveda and Homeopathy: cutting-edge AI listens to the consultation, adds new history and drafts the note and prescription; the doctor signs.">
 <meta name="author" content="Pawan Kalyan">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Pawan Kalyan">
 <meta property="og:locale" content="en_IN">
 <meta property="og:title" content="Pawan Kalyan · Founder of 1Heath">
-<meta property="og:description" content="1Heath, founded by Pawan Kalyan, is one AI health platform for Indian healthcare, across Allopathy, Ayurveda and Homeopathy: AI listens to the consultation, adds to the patient's history and drafts the note and prescription; the doctor signs.">
+<meta property="og:description" content="1Heath, founded by Pawan Kalyan, is one AI health platform for Indian healthcare, across Allopathy, Ayurveda and Homeopathy: cutting-edge AI listens to the consultation, adds new history and drafts the note and prescription; the doctor signs.">
 <meta property="og:url" content="https://pawankalyan.dev/">
 <meta property="og:image" content="https://pawankalyan.dev/og-home-v8.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -341,8 +341,8 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
 .jsteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
 .js{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 14px}
 /* connector: a line from this dot to the next, with an arrowhead */
-.js:not(:last-child)::after{content:"";position:absolute;top:28px;left:calc(50% + 44px);right:calc(-50% + 47px);height:2px;background:var(--line2)}
-.js:not(:last-child)::before{content:"";position:absolute;top:23px;right:calc(-50% + 45px);width:10px;height:10px;border-top:2px solid var(--line2);border-right:2px solid var(--line2);transform:rotate(45deg)}
+.js:not(.walk):not(:last-child)::after{content:"";position:absolute;top:28px;left:calc(50% + 44px);right:calc(-50% + 47px);height:2px;background:var(--line2)}
+.js:not(.walk):not(:last-child)::before{content:"";position:absolute;top:23px;right:calc(-50% + 45px);width:10px;height:10px;border-top:2px solid var(--line2);border-right:2px solid var(--line2);transform:rotate(45deg)}
 .js.b:not(:last-child):has(+ .b)::after{background:var(--blue)}
 .js.b:not(:last-child):has(+ .b)::before{border-color:var(--blue)}
 .jdot{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;margin-bottom:16px;position:relative;z-index:1}
@@ -364,8 +364,8 @@ footer h4{font-size:14px;color:var(--faint);font-weight:600;margin-bottom:10px}
  .jsteps{grid-template-columns:1fr;gap:0;max-width:460px;margin:0 auto}
  .js{flex-direction:row;align-items:flex-start;text-align:left;padding:0 0 28px 0;display:grid;grid-template-columns:56px 1fr;column-gap:16px}
  .js .jdot{grid-row:1 / span 3;margin:0}
- .js:not(:last-child)::after{top:72px;bottom:17px;left:27px;right:auto;width:2px;height:auto}
- .js:not(:last-child)::before{top:auto;bottom:15px;left:22px;right:auto;transform:rotate(135deg)}
+ .js:not(.walk):not(:last-child)::after{top:72px;bottom:17px;left:27px;right:auto;width:2px;height:auto}
+ .js:not(.walk):not(:last-child)::before{top:auto;bottom:15px;left:22px;right:auto;transform:rotate(135deg)}
  .jd{max-width:none}
  .jband{display:none}
  .jlegend{margin-top:8px}
@@ -674,7 +674,7 @@ div.ck button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 @media (max-width:900px){header{position:relative!important;top:auto!important}html{scroll-padding-top:1rem!important}}
 @media (max-width:400px){.nav{gap:0!important}.nav a{padding:6px 8px!important}}
 </style>
-<meta name="build" content="012150677af1"><script>(function(){var m=document.querySelector('meta[name=build]'),cur=m&&m.content;if(!cur||cur.indexOf('__')===0||!window.fetch)return;var was=null;try{var u=new URL(location.href);was=u.searchParams.get('fresh');if(was!==null){u.searchParams.delete('fresh');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}var K='pk-fresh',hid=0,busy=0;function check(){if(busy)return;busy=1;fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(!j||!j.v||j.v===cur||j.v===was)return;var t=null;try{t=JSON.parse(sessionStorage.getItem(K))}catch(e){}if(t&&t.v===j.v&&Date.now()-t.at<120000)return;try{sessionStorage.setItem(K,JSON.stringify({v:j.v,at:Date.now()}))}catch(e){}var plain=location.href.split('#')[0],next=location.pathname+(location.search?location.search+'&':'?')+'fresh='+j.v+location.hash;fetch(plain,{cache:'reload'}).catch(function(){}).then(function(){location.replace(next)})}).catch(function(){busy=0})}check();addEventListener('pageshow',function(e){if(e.persisted)check()});document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>30000)check()});addEventListener('online',check)})();</script>
+<meta name="build" content="39a0102cf5a0"><script>(function(){var m=document.querySelector('meta[name=build]'),cur=m&&m.content;if(!cur||cur.indexOf('__')===0||!window.fetch)return;var was=null;try{var u=new URL(location.href);was=u.searchParams.get('fresh');if(was!==null){u.searchParams.delete('fresh');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}var K='pk-fresh',hid=0,busy=0;function check(){if(busy)return;busy=1;fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(!j||!j.v||j.v===cur||j.v===was)return;var t=null;try{t=JSON.parse(sessionStorage.getItem(K))}catch(e){}if(t&&t.v===j.v&&Date.now()-t.at<120000)return;try{sessionStorage.setItem(K,JSON.stringify({v:j.v,at:Date.now()}))}catch(e){}var plain=location.href.split('#')[0],next=location.pathname+(location.search?location.search+'&':'?')+'fresh='+j.v+location.hash;fetch(plain,{cache:'reload'}).catch(function(){}).then(function(){location.replace(next)})}).catch(function(){busy=0})}check();addEventListener('pageshow',function(e){if(e.persisted)check()});document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>30000)check()});addEventListener('online',check)})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Pawan Kalyan", "alternateName": "Pavan Kumar Gurram", "url": "https://pawankalyan.dev/", "image": "https://pawankalyan.dev/pawan-kalyan.jpg", "jobTitle": "ML/AI Engineer \u00b7 Founder, 1Heath", "sameAs": ["https://github.com/pawankalyan-gurram", "https://www.linkedin.com/in/pavankumar-gurram/", "https://www.instagram.com/pawan_kalyan.official/"]}</script>
 <style id="brand-mark">.brand .mark{background:#1A5FD1!important;color:#fff!important}</style>
 <style id="abha-gap-css">.abha .abha-gap{background:var(--blue-soft);border-radius:14px;padding:14px 18px;margin:16px auto;max-width:760px}</style>
@@ -836,7 +836,7 @@ div.calc-many{display:flex;flex-direction:column;gap:10px;align-items:stretch}
 .sbar .s1{background:var(--blue);color:var(--bg)}.sbar .s4{background:var(--blue-soft);color:var(--blue-ink)}
 .rb-mid.ours{color:var(--bg)}
 .gain>b:first-child,.gain>b:first-child .gl{color:var(--blue-ink)}
-.vs td.y{color:var(--ok);font-weight:600}.vs td.y::before{content:"\2713\00a0";content:"\2713\00a0" / "";font-weight:700}.vs td.n{color:var(--faint)}
+.vs td.y{color:var(--ok);font-weight:600}.vs td.y::before{content:"\2713\00a0";content:"\2713\00a0" / "";font-weight:700}@media(max-width:760px){.vs td.y::before{content:attr(data-l);font-weight:500}.vs td.y::after{content:none}}.vs td.n{color:var(--faint)}
 html[data-theme="dark"] .cr-c.cl,html[data-theme="dark"] .cr-c.cl>*{color:#0B1A10}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .cr-c.cl,html:not([data-theme="light"]) .cr-c.cl>*{color:#0B1A10}}
 @media (max-width:760px){.cr-c.cl{margin:0;padding:14px 16px}.cr-c.cl>b{font-size:38px}}
@@ -908,7 +908,7 @@ html body .ftext .aim{margin:0;font-size:26px;line-height:1.35;font-weight:700;l
       <a class="btn primary" href="/1heath-app.html">See the prototype</a>
       <a class="btn" href="#problem">Start with the problem</a>
     </div>
-    <p class="lede">Much of Indian healthcare still runs on paper, so the patient's history is lost. <strong class="hl">1Heath is building one signed record that follows the patient</strong>. Its AI listens to the consultation, adds anything new to the patient's history, and drafts the note and prescription from what was said. <strong>The doctor checks and signs.</strong></p>
+    <p class="lede">Much of Indian healthcare still runs on paper, so the patient's history is lost. <strong class="hl">1Heath is building one signed record that follows the patient</strong>. Its cutting&#8209;edge AI listens to the consultation, adds new history, and drafts the note and prescription. <strong>The doctor checks and signs.</strong></p>
     <p class="stand"><b>Where it stands:</b> a prototype of the Doctor app runs today, and the other three apps are designed. We are raising our first round.</p>
   </div>
 </section>
@@ -949,11 +949,11 @@ html body .ftext .aim{margin:0;font-size:26px;line-height:1.35;font-weight:700;l
 
 <section id="problem" class="alt" aria-labelledby="problem-h">
   <div class="wrap">
-    <div class="head"><p class="kicker">1 · The problem</p><h2 id="problem-h">Every Part of Healthcare Works Alone</h2><p class="lede">The front desk, the doctor, the pharmacy, the lab and the patient each keep their own papers. <strong class="hl">None of them talk to each other</strong>, so every visit starts without the history.</p><p class="go"><a href="/1heath-problem.html">The problem in depth</a></p></div>
+    <div class="head"><p class="kicker">1 · The problem</p><h2 id="problem-h">Every Part of Healthcare Works Alone</h2><p class="lede">The front desk, doctor, pharmacy, lab and patient each keep their own papers. <strong class="hl">Nothing is connected</strong>.</p><p class="go"><a href="/1heath-problem.html">The problem in depth</a></p></div>
     <ol class="cost4">
-      <li><b><x-num tabindex="0" aria-describedby="gl-tip" data-tip="Source: Tam and others, Canadian Medical Association Journal, 2005. Of the 22 studies reviewed, in several countries, three compared every type of error; this is their range.">42–59%</x-num></b><span>of the errors in medicine histories at hospital admission were a medicine nobody had recorded</span></li>
+      <li><b><x-num tabindex="0" aria-describedby="gl-tip" data-tip="Source: Tam and others, Canadian Medical Association Journal, 2005. Of the 22 studies reviewed, in several countries, three compared every type of error; this is their range.">42–59%</x-num></b><span>of mistakes in the medicine list at hospital admission were a medicine left out</span></li>
       <li><b><x-num tabindex="0" aria-describedby="gl-tip" data-tip="Source: Sharma and others, The National Medical Journal of India, 2023. AIIMS New Delhi asked 397 patients; 36 of them used Ayurveda, and 69.9% of those had not told their doctor. A small group.">7 in 10</x-num></b><span>of 36 patients on Ayurvedic medicines, in an AIIMS survey, had not told their doctor</span></li>
-      <li><b><x-num tabindex="0" aria-describedby="gl-tip" data-tip="Source: Irving and others, BMJ Open, 2017: four Indian studies in a review of 67 countries.">1.5–2.3 min</x-num></b><span>is all a primary-care visit lasted in four Indian studies</span></li>
+      <li><b><x-num tabindex="0" aria-describedby="gl-tip" data-tip="Source: Irving and others, BMJ Open, 2017: four Indian studies in a review of 67 countries.">1.5–2.3 min</x-num></b><span>for a primary-care visit, in four Indian studies</span></li>
       <li><b><x-num tabindex="0" aria-describedby="gl-tip" data-tip="Source: Sreeramareddy and others, 2014, a review of 23 Indian studies of lung tuberculosis: 2.7 providers on average before the diagnosis; median 31 days from the first consultation to the diagnosis.">2.7</x-num></b><span>doctors or other healers seen, on average, before tuberculosis was found</span></li>
     </ol>
     <figure class="rcase" aria-labelledby="rc-h">
@@ -978,7 +978,7 @@ html body .ftext .aim{margin:0;font-size:26px;line-height:1.35;font-weight:700;l
 
 <section id="today" aria-labelledby="today-h">
   <div class="wrap">
-    <div class="head"><p class="kicker">2 · Today’s software</p><h2 id="today-h">Why Software Has Not Fixed It</h2><p class="lede">Most of it <strong class="hl">adds typing to a two-minute visit and charges for every piece</strong>. 1Heath includes the pieces, and asks for less.</p><p class="go"><a href="/1heath-compare.html">Every product, price and feature compared</a></p></div>
+    <div class="head"><p class="kicker">2 · Today’s software</p><h2 id="today-h">Why Software Has Not Fixed It</h2><p class="lede">Most of it <strong class="hl">adds typing, and charges for every part</strong>. 1Heath includes records, pharmacy and AI, for less.</p><p class="go"><a href="/1heath-compare.html">Every product, price and feature compared</a></p></div>
     <div class="times" aria-label="How 1Heath's price compares">
       <p class="tx"><b><x-num tabindex="0" aria-describedby="gl-tip" data-tip="₹33,038 with GST for records and pharmacy on Eka Care’s price list, plus ₹14,990 for its AI scribe, is ₹48,028 a year. 1Heath’s yearly membership at launch is ₹4,999 with GST. ₹48,028 ÷ ₹4,999 = 9.6. At the standard price of ₹9,999 it is 4.8. Prices opened 24 December 2026. 1Heath’s membership covers 750 AI visits a month.">9 times less</x-num></b> <span>than the leading software for the same parts: records, pharmacy and AI scribe. <strong>₹4,999 a year at launch, against about ₹48,000</strong></span></p>
       <p><b><x-num tabindex="0" aria-describedby="gl-tip" data-tip="OPDly and Clyra with pharmacy and AI scribe, at 520 visits a month: about ₹20,000 to ₹28,000 a year, from their price pages opened 24 December 2026. Divided by ₹4,999, that is 4.0 to 5.6.">4 to 5 times less</x-num></b> <span>than two newer products with the same parts</span></p>
@@ -1012,7 +1012,7 @@ html body .ftext .aim{margin:0;font-size:26px;line-height:1.35;font-weight:700;l
     </ol>
     <div class="abha" aria-labelledby="abha-h">
       <h3 id="abha-h">Built on ABHA, India's Health ID</h3>
-      <p>India has <x-num tabindex="0" aria-describedby="gl-tip" data-tip="Source: National Health Authority, ABDM Insights public dashboard, last updated 7 December 2026. Accounts opened since the mission began, not people: some people hold more than one.">99 crore</x-num> ABHA accounts, but <b>an account is not a history</b>. 1Heath writes the history at every visit and, once certified, links it to ABHA with the patient's consent.</p>
+      <p>India has <x-num tabindex="0" aria-describedby="gl-tip" data-tip="Source: National Health Authority, ABDM Insights public dashboard, last updated 7 December 2026. Accounts opened since the mission began, not people: some people hold more than one.">99 crore</x-num> ABHA accounts, but <b>an account is not a history</b>. 1Heath writes it at every visit and, once certified, links it to ABHA with consent.</p>
       <p class="go"><a href="/1heath-record-gap.html">Why an account is not a history</a></p>
     </div>
   </div>
@@ -1020,7 +1020,7 @@ html body .ftext .aim{margin:0;font-size:26px;line-height:1.35;font-weight:700;l
 
 <section id="visit" aria-labelledby="visit-h">
   <div class="wrap">
-    <div class="head"><p class="kicker">4 · How it works</p><h2 id="visit-h">One Visit, Checked Before Every Signature</h2><p class="lede">The doctor <strong class="hl">swipes to start, checks the draft, and slides to sign</strong>. Fixed rules check every line first, and the doctor decides.</p><p class="go"><a href="/1heath-speciality-questions.html">What patients answer while they wait</a><a href="/1heath-doctor-app.html">The Doctor app</a><a href="/1heath-clinical-validation.html">How the AI is tested</a></p></div>
+    <div class="head"><p class="kicker">4 · How it works</p><h2 id="visit-h">One Visit, Checked Before Every Signature</h2><p class="lede">The doctor <strong class="hl">swipes to start, checks the draft, and slides to sign</strong>.</p><p class="go"><a href="/1heath-speciality-questions.html">What patients answer while they wait</a><a href="/1heath-doctor-app.html">The Doctor app</a><a href="/1heath-clinical-validation.html">How the AI is tested</a></p></div>
     <figure class="walk" id="walk" aria-labelledby="walk-cap">
       <p class="walk-title" id="walk-cap">One visit, step by step <span>Fictional patient · desk, pharmacy and patient screens are designed, not yet built</span></p>
       <div class="walk-tabs" role="tablist" aria-label="Steps of one visit">
@@ -1076,15 +1076,22 @@ html body .ftext .aim{margin:0;font-size:26px;line-height:1.35;font-weight:700;l
 
       <p class="walk-nav"><button type="button" class="walk-btn" id="walk-prev">Previous</button><span id="walk-pos" aria-live="polite">Step 1 of 5</span><button type="button" class="walk-btn walk-next" id="walk-next">Next step</button></p>
     </figure>
+  <h3 class="subh" id="ai-h" style="margin-top:56px;margin-bottom:20px">Cutting-Edge AI in Every Visit</h3>
+    <ol class="connect" aria-labelledby="ai-h">
+      <li class="b"><span class="ck">Listens</span><b>To the consultation, in Indian languages</b><i>Prototype</i></li>
+      <li class="b"><span class="ck">Drafts and checks</span><b>The note and prescription, every line checked</b><i>Prototype</i></li>
+      <li><span class="ck">Adds new history</span><b>New illnesses, medicines and allergies</b><i>Designed</i></li>
+      <li><span class="ck">Finds and answers</span><b>Compares photos and scans, shows trends, answers the doctor</b><i>Designed</i></li>
+    </ol>
   </div>
 </section>
 
 <section id="win" class="alt" aria-labelledby="win-h">
   <div class="wrap">
-    <div class="head"><p class="kicker">5 · What is different</p><h2 id="win-h">How 1Heath Is Different</h2><p class="lede">Of about 65,000 doctors on Eka Care, <x-num tabindex="0" aria-describedby="gl-tip" data-tip="Source: YourStory, November 2025: about 65,000 doctors onboarded and about 12,000 paying, which is 18%.">about 12,000 pay</x-num>. <strong class="hl">Doctors pay when they gain, so 1Heath is built to make them gain</strong>.</p><p class="go"><a href="/1heath-difference.html">The difference in full</a><a href="/1heath-competition.html">Every competitor</a></p></div>
+    <div class="head"><p class="kicker">5 · What is different</p><h2 id="win-h">How 1Heath Is Different</h2><p class="lede"><strong class="hl">Doctors pay when they gain.</strong> 1Heath saves them typing, and money on medicines.</p><p class="go"><a href="/1heath-difference.html">The difference in full</a><a href="/1heath-competition.html">Every competitor</a></p></div>
     <div class="diffs">
       <article><h3>The business model</h3><p class="dn k-gain"><x-num tabindex="0" aria-describedby="gl-tip" data-tip="Homepage calculator, normal clinic: the extra 5% off medicines is worth about ₹1,521 a month, against a ₹499 membership. Our worked example, not a promise.">₹1,520 saved</x-num></p><p>a month on medicines, in our example clinic, for a ₹499 membership.</p></article>
-      <article><h3>The technology</h3><p class="dn">Every line checked</p><p>AI writes; fixed rules check each medicine, dose and allergy before the doctor signs.</p></article>
+      <article><h3>The technology</h3><p class="dn">Every line checked</p><p>AI drafts. Fixed rules check each medicine, dose and allergy.</p></article>
       <article><h3>The efficiency</h3><p class="dn"><x-num tabindex="0" aria-describedby="gl-tip" data-tip="Our estimate of the software running cost for one doctor a month: about ₹590 to ₹980 on today’s paid speech service, about ₹110 to ₹260 on our own model at scale.">One quarter</x-num></p><p>of today’s running cost is the plan, once our own speech AI is ready.</p></article>
       <article><h3>The work</h3><p class="dn">Typed once</p><p>and reused at the desk, the pharmacy, the stock and the next visit.</p></article>
     </div>
@@ -1104,7 +1111,7 @@ html body .ftext .aim{margin:0;font-size:26px;line-height:1.35;font-weight:700;l
 
 <section id="money" aria-labelledby="money-h">
   <div class="wrap">
-    <div class="head"><p class="kicker">6 · The business model</p><h2 id="money-h">Medicine Orders Pay for the Software</h2><p class="lede">Small and mid-size makers give agencies <x-num tabindex="0" aria-describedby="gl-tip" data-tip="The maker’s 40% is the founder’s field figure from makers and agencies, 2026. Written quotations from about 20 makers will replace it.">about 40%</x-num> off the printed price, and clinics get <x-num tabindex="0" aria-describedby="gl-tip" data-tip="A Baddi maker told a parliamentary panel that retailers usually keep 25 to 30% (The Tribune, 21 November 2025). It matches the founder’s field figure.">about 30%</x-num>. <strong class="hl">1Heath plans to replace that sales chain</strong> as a licensed distributor, and shares the saving with the doctor.</p><p class="go"><a href="/1heath-business.html">The business model, step by step</a><a href="/1heath-revenue.html">Who pays</a></p></div>
+    <div class="head"><p class="kicker">6 · The business model</p><h2 id="money-h">Medicine Orders Pay for the Software</h2><p class="lede">Small and mid-size makers give agencies <x-num tabindex="0" aria-describedby="gl-tip" data-tip="The maker’s 40% is the founder’s field figure from makers and agencies, 2026. Written quotations from about 20 makers will replace it.">about 40%</x-num> off the printed price, and clinics get <x-num tabindex="0" aria-describedby="gl-tip" data-tip="A Baddi maker told a parliamentary panel that retailers usually keep 25 to 30% (The Tribune, 21 November 2025). It matches the founder’s field figure.">about 30%</x-num>. <strong class="hl">1Heath plans to replace that sales chain</strong> as a licensed distributor, and share the saving with doctors.</p><p class="go"><a href="/1heath-business.html">The business model, step by step</a><a href="/1heath-revenue.html">Who pays</a></p></div>
     <figure class="mflow" aria-labelledby="mflow-cap">
   <div class="mnode doc"><span class="mk">Buyers</span><b>Doctors with their own pharmacy</b></div>
   <div class="marrows" aria-hidden="true"><div class="ma r"><span>Membership and medicine orders</span></div><div class="ma l"><span>About 30% off; 35% for members</span></div></div>
@@ -1245,7 +1252,7 @@ html body .ftext .aim{margin:0;font-size:26px;line-height:1.35;font-weight:700;l
     <li><b>10,000</b><span>members</span><em><x-num tabindex="0" aria-describedby="gl-tip" data-tip="Our working, December 2026: 10,000 established member clinics × about ₹22,300 a year each. Not a target or a forecast.">₹22&nbsp;cr</x-num></em> <small>if clinics order half as much: ₹14&nbsp;cr</small></li>
     <li><b>1 lakh</b><span>members</span><em><x-num tabindex="0" aria-describedby="gl-tip" data-tip="Our working, December 2026: 1 lakh established member clinics × about ₹22,300 a year each. Not a target or a forecast.">₹223&nbsp;cr</x-num></em> <small>if clinics order half as much: ₹136&nbsp;cr</small></li>
   </ol>
-      <figcaption id="sizes-cap" class="tiny" style="text-align:center;margin-top:12px">What 1Heath keeps in a year at each size, before running costs and salaries, if 65 of every 100 patients buy at the clinic. Sizes, not targets. <a href="/1heath-running-costs.html">Costs at each size</a></figcaption>
+      <figcaption id="sizes-cap" class="tiny" style="text-align:center;margin-top:12px">What 1Heath keeps in a year, before running costs and salaries, if 65 of every 100 patients buy at the clinic. Sizes, not targets. <a href="/1heath-running-costs.html">Costs at each size</a></figcaption>
     </figure>
     <div class="reach" id="reach">
       <h3 class="subh">How 1Heath Wins Doctors</h3>
@@ -1297,7 +1304,7 @@ html body .ftext .aim{margin:0;font-size:26px;line-height:1.35;font-weight:700;l
     <div class="founder">
       <div class="ftext">
         <p class="aim">Healthcare should never be luck.</p>
-        <p class="lede">Every Indian should reach the right treatment at the first visit, because the doctor can see the whole history. 1Heath is <strong class="hl">the foundation for that</strong>, and the first product of our healthcare research and development company.</p>
+        <p class="lede"><strong class="hl">Every Indian should reach the right treatment at the first visit</strong>, because the doctor can see the whole history. 1Heath is the first product of our healthcare research and development company.</p>
         <p>I am an ML and AI engineer. I <strong class="hl">built the Doctor app prototype myself</strong>, and designed all four apps with doctors and pharmacists. <a href="/1heath-founder.html">What happened to me and my family</a></p>
         <p class="small ftry">Try the Doctor app on Android with fictional patients, in about five minutes. <a class="btn primary" href="/1heath-app.html">Get&nbsp;the&nbsp;prototype</a></p>
       </div>
@@ -1313,7 +1320,7 @@ html body .ftext .aim{margin:0;font-size:26px;line-height:1.35;font-weight:700;l
 
 <section id="plan" aria-labelledby="plan-h">
   <div class="wrap">
-    <div class="head"><p class="kicker">12 · What comes next</p><h2 id="plan-h">Four Apps Built in Three Months, Released in Six</h2><p class="lede">A small, highly skilled team designs and builds <strong class="hl">all four apps in three months</strong>, then tests them with real doctors and releases in month 6. Approvals start in week 1. Each app is released only when it is safe and approved.</p><p class="go"><a href="/1heath-roadmap.html">The full roadmap</a><a href="/1heath-launch.html">Every approval, in order</a></p></div>
+    <div class="head"><p class="kicker">12 · What comes next</p><h2 id="plan-h">Four Apps Built in Three Months, Released in Six</h2><p class="lede">A small, highly skilled team builds <strong class="hl">all four apps in three months</strong>, tests them with real doctors, and releases in month 6.</p><p class="go"><a href="/1heath-roadmap.html">The full roadmap</a><a href="/1heath-launch.html">Every approval, in order</a></p></div>
     <figure class="gantt" aria-labelledby="gantt-cap">
   <div class="gscale" aria-hidden="true"><span></span><div class="gm"><span>Month 1</span><span>Month 2</span><span>Month 3</span><span>Month 4</span><span>Month 5</span><span>Month 6</span></div></div>
   <div class="grow"><span class="gl">Approvals</span><div class="gtrack"><span class="gbar a" style="--s:0;--e:6"><span class="lg">Ethics committee, CDSCO and the rest, started in week 1</span> <span class="sm">From week 1</span></span></div></div>
@@ -1352,9 +1359,9 @@ html body .ftext .aim{margin:0;font-size:26px;line-height:1.35;font-weight:700;l
       <div class="card"><h3><a href="/1heath.html">1Heath</a></h3><p class="small">Everything behind this page.</p>
         <ul class="links"><li><a href="/1heath.html#grp-the-problem">The problem</a></li><li><a href="/1heath-history-cases.html">Real cases</a></li><li><a href="/1heath.html#grp-the-product">The product</a></li><li><a href="/1heath.html#grp-the-business">The business</a></li><li><a href="/1heath-small-pharma.html">Medicine makers</a></li><li><a href="/1heath-assumptions.html">Every assumption</a></li><li><a href="/1heath-investor-faq.html">Investor questions, answered team by team</a></li></ul></div>
       <div class="card"><h3><a href="/india-health.html">Indian Healthcare</a></h3><p class="small">The ground reality, in numbers.</p>
-        <ul class="links"><li><a href="/india-health.html#deaths">How many Indians die, and of what</a></li><li><a href="/india-health-workforce.html">Doctors, nurses and beds: does India have enough?</a></li><li><a href="/india-health-schemes.html">Government health schemes, step by step</a></li><li><a href="/india-medicines.html">Medicines, antibiotics and prices</a></li></ul></div>
+        <ul class="links"><li><a href="/india-health.html#deaths">How many Indians die, and of what</a></li><li><a href="/india-health-workforce.html">Doctors, nurses and beds: does India have enough?</a></li><li><a href="/india-health-schemes.html">Government health schemes, step by step</a></li><li><a href="/india-medicines.html">Medicines, antibiotics and prices</a></li><li><a href="/india-womens-health.html">Women's health</a></li><li><a href="/india-child-health.html">Children's health</a></li><li><a href="/india-cancer.html">Cancer</a></li></ul></div>
       <div class="card"><h3><a href="/health-systems-compared.html">World Healthcare</a></h3><p class="small">What India can learn, and teach.</p>
-        <ul class="links"><li><a href="/health-systems-compared.html#numbers">India beside six other countries</a></li><li><a href="/health-systems-compared.html#emergency">The best emergency systems</a></li><li><a href="/traditional-medicine.html">Traditional medicine worldwide</a></li></ul></div>
+        <ul class="links"><li><a href="/health-systems-compared.html#numbers">India beside six other countries</a></li><li><a href="/health-systems-compared.html#emergency">The best emergency systems</a></li><li><a href="/traditional-medicine.html">Traditional medicine worldwide</a></li><li><a href="/world-primary-care.html">One family doctor: how five countries do it</a></li><li><a href="/world-thailand.html">Thailand: how it covered everyone</a></li></ul></div>
     </div>
   </div>
 </section>
