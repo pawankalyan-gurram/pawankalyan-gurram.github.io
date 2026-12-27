@@ -858,3 +858,16 @@ td.s-built::before{background:var(--ok)}td.s-des::before{background:var(--rx)}td
 /* tables whose number cells hold words: let them wrap so the table fits */
 table.fitw th,table.fitw td,table.fitw td.num,table.fitw th.num{white-space:normal!important;min-width:0!important}
 @media(min-width:760px){table.fitx{min-width:0!important;font-size:.8rem}table.fitx th,table.fitx td{padding-left:.4rem!important;padding-right:.4rem!important}table.fitx td *{white-space:normal!important}}
+
+/* full rows: the last row of cards is always filled, whatever the count */
+@media (min-width:641px){
+.cards.cards{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+.cards.cards>*{grid-column:span 3}
+.cards.cards>:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media (min-width:1200px){
+.cards.cards:not(.cases)>*,.cards.cards:not(.cases)>:last-child:nth-child(odd){grid-column:span 2}
+.cards.cards:not(.cases)>:first-child:nth-last-child(3n+1)~:nth-last-child(-n+4),.cards.cards:not(.cases)>:first-child:nth-last-child(4){grid-column:span 3}
+.cards.cards:not(.cases)>:first-child:nth-last-child(3n+2)~:nth-last-child(-n+2),.cards.cards:not(.cases)>:first-child:nth-last-child(2){grid-column:span 3}
+.cards.cards:not(.cases)>:only-child{grid-column:1/-1}
+}
