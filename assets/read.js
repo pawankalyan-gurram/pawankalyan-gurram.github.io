@@ -48,6 +48,7 @@
 
   /* ---------- 2. term explanations ---------- */
   var G = {
+    'Allopathy': 'Modern, conventional medicine, as practised by most doctors. The word is common in India.',
     'ABHA': 'Ayushman Bharat Health Account: India\u2019s free 14-digit health ID, which links a person\u2019s health records with their consent.',
     'ABDM': 'Ayushman Bharat Digital Mission: the government network that lets health records move between hospitals, clinics and apps, with the patient\u2019s consent.',
     'NHA': 'National Health Authority: the government body that runs ABDM and the Ayushman Bharat health insurance scheme.',
@@ -174,7 +175,7 @@
   var SKIP = 'button, code, pre, script, style, svg, nav, header, .gl, .crumbs, .toc, .toc-rail, .refs, #sources, .kicker, .pk, .mk, .cite, label, select, option, textarea, input, [aria-hidden="true"]';
   /* one keyboard stop for each term, on its first use in ordinary text */
   var QUIET = 'a, summary, h1, h2, h3, h4, th, details:not([open])';
-  var seen = {};
+  var seen = {}, ONCE = { 'Allopathy': 1 }, shown = {}; /* ONCE: a common word, explained on its first use only */
   var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode: function (n) {
       if (!n.nodeValue || n.nodeValue.length < 2) return NodeFilter.FILTER_REJECT;
@@ -190,6 +191,7 @@
     re.lastIndex = 0;
     while ((m = re.exec(text))) {
       var key = norm(m[2]), start = m.index + m[1].length, end = start + m[2].length + m[3].length;
+      if (ONCE[key]) { if (shown[key] || parent.closest('h1, h2, h3, h4, a')) { re.lastIndex = end; continue; } shown[key] = 1; }
       if (!frag) frag = document.createDocumentFragment();
       if (start > at) frag.appendChild(document.createTextNode(text.slice(at, start)));
       var t = document.createElement('x-term');
