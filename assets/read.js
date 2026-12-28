@@ -1,6 +1,6 @@
 /* Readability helpers, shared by every page.
    1. Keep the last two words of a paragraph together, so no line ends with one word alone.
-   2. Plain-language explanations for terms such as ABHA and ABDM: every use is underlined with dots, and
+   2. Plain-language explanations for terms many readers do not know, such as ABHA and ABDM (never for everyday words such as Allopathy, GST or UPI): every use is underlined with dots, and
       the pointer turns into a question mark over it. No icon is added to the text.
       Hover, focus or tap shows what it means. */
 (function () {
@@ -48,43 +48,23 @@
 
   /* ---------- 2. term explanations ---------- */
   var G = {
-    'Allopathy': 'Modern, conventional medicine, as practised by most doctors. The word is common in India.',
     'ABHA': 'Ayushman Bharat Health Account: India\u2019s free 14-digit health ID, which links a person\u2019s health records with their consent.',
     'ABDM': 'Ayushman Bharat Digital Mission: the government network that lets health records move between hospitals, clinics and apps, with the patient\u2019s consent.',
     'NHA': 'National Health Authority: the government body that runs ABDM and the Ayushman Bharat health insurance scheme.',
-    'ASR': 'Automatic speech recognition: AI that turns speech into text. 1Heath uses it to write down what the doctor says.',
-    'MRP': 'Maximum retail price: the price printed on every medicine pack in India, which includes GST. Trade discounts are counted off it.',
-    'AYUSH': 'Ayurveda, Yoga and Naturopathy, Unani, Siddha, Sowa-Rigpa and Homeopathy: India\u2019s traditional systems of medicine.',
+    'ASR': 'Automatic speech recognition: AI that turns speech into text. 1Heath uses it to write down the consultation.',
     'CDSCO': 'Central Drugs Standard Control Organisation: India\u2019s national regulator of medicines and medical devices, including medical software.',
     'NMC': 'National Medical Commission: the body that regulates medical colleges and doctors of modern medicine in India.',
     'DPDP': 'Digital Personal Data Protection Act, 2023: India\u2019s data protection law.',
-    'OPD': 'Outpatient department: where patients see a doctor without being admitted.',
     'EHR': 'Electronic health record: a patient\u2019s medical history kept in software.',
     'FHIR': 'Fast Healthcare Interoperability Resources: the international standard for exchanging health records between software.',
-    'GST': 'Goods and Services Tax: India\u2019s tax on goods and services. Software carries 18%; healthcare by clinics is exempt.',
-    'UPI': 'Unified Payments Interface: India\u2019s instant bank-to-bank payment system.',
-    'SaaS': 'Software as a service: software paid for by subscription, usually per user or per seat.',
-    'CAC': 'Customer acquisition cost: everything spent to win paying customers, divided by the number won.',
     'DPIIT': 'Department for Promotion of Industry and Internal Trade: the government department that recognises start-ups.',
     'NABH': 'National Accreditation Board for Hospitals and Healthcare Providers: India\u2019s quality accreditation for hospitals and clinics.',
     'HRV': 'Heart rate variability: how much the time between heartbeats varies; read as a trend, not a diagnosis.',
     'SpO2': 'Blood oxygen saturation: how much of the haemoglobin in the blood is carrying oxygen, measured by a clip on the finger or a watch.',
-    'ECG': 'Electrocardiogram: a recording of the heart\u2019s electrical activity.',
-    'GPU': 'Graphics processor: the chip that runs AI models quickly.',
-    'LLM': 'Large language model: an AI model trained on text that can draft, summarise and answer.',
     'Schedule H': 'Medicines that Indian law allows to be sold only on a doctor\u2019s prescription.',
-    'stockist': 'A licensed wholesaler who holds a maker\u2019s medicines and supplies the pharmacies and clinics of an area.',
-    'take rate': 'The share of the money flowing through a platform that the platform keeps as its fee.',
-    'embedded commerce': 'Software that earns from the business it carries, such as payments or orders, not only from subscriptions.',
-    'PM-JAY': 'Pradhan Mantri Jan Arogya Yojana: the Ayushman Bharat health insurance scheme, which pays for hospital admissions of eligible families.',
-    'WHO': 'World Health Organization: the United Nations agency for health.',
     'CERT-In': 'Indian Computer Emergency Response Team: the government body that handles cyber security incidents and approves security auditors.',
     'IRDAI': 'Insurance Regulatory and Development Authority of India: the insurance regulator.',
-    'TB': 'Tuberculosis: an infectious disease, usually of the lungs, that must be reported to the government.',
     'SNOMED CT': 'An international dictionary of coded medical terms, so that different software records the same illness in the same way.',
-    'CT': 'Computed tomography: a scan that builds detailed pictures of the body from many X-rays.',
-    'MRI': 'Magnetic resonance imaging: a scan that uses magnets and radio waves, not X-rays.',
-    'AIIMS': 'All India Institute of Medical Sciences: the central government\u2019s leading teaching hospitals.',
     'ICMR': 'Indian Council of Medical Research: the government\u2019s medical research body.',
     'EMR': 'Electronic medical record: the patient notes one clinic or hospital keeps in its software.',
     'ISO 27001': 'The international standard for keeping information secure, checked by an outside auditor.',
@@ -98,50 +78,32 @@
     'UCPMP': 'Uniform Code for Pharmaceutical Marketing Practices, 2024: the government code that bars medicine companies from giving gifts to doctors.',
     'NABL': 'National Accreditation Board for Testing and Calibration Laboratories: accredits labs in India.',
     'NSQ': 'Not of standard quality: a medicine that failed a government quality test.',
-    'OTP': 'One-time password: a short code sent to a phone to confirm who is using it.',
-    'RBI': 'Reserve Bank of India: the central bank, which also regulates lending and payments.',
-    'EBITDA': 'Earnings before interest, tax, depreciation and amortisation: profit from operations, before those costs.',
     'NOTTO': 'National Organ and Tissue Transplant Organisation: the government body that coordinates organ donation.',
     'TPA': 'Third party administrator: a company that processes health insurance claims for insurers.',
     'HL7': 'Health Level Seven: the organisation that sets international standards for exchanging health data, including FHIR.',
     'CGHS': 'Central Government Health Scheme: health care for central government employees and pensioners.',
-    'BP': 'Blood pressure.',
-    'ICU': 'Intensive care unit: where the sickest hospital patients are watched all the time.',
     'HbA1c': 'A blood test that shows average blood sugar over about the last three months.',
-    'MBBS': 'Bachelor of Medicine and Bachelor of Surgery: the basic degree of a modern medicine doctor in India.',
-    'KYC': 'Know your customer: the identity checks a bank or payment company must do.',
     'UIDAI': 'Unique Identification Authority of India: the government body that issues Aadhaar.',
     'DICOM': 'Digital Imaging and Communications in Medicine: the international format for scans and X-rays.',
     'HPR': 'Healthcare Professionals Registry: the national register of verified doctors, nurses and other health workers.',
     'HFR': 'Health Facility Registry: the national register of clinics, hospitals, labs and pharmacies.',
     'HIS': 'Hospital information system: the software that runs a hospital, from registration to billing.',
     'HMIS': 'Hospital management information system: the software that runs a hospital, from registration to billing.',
-    'PHC': 'Primary health centre: the government clinic, with a doctor, that serves a group of rural areas.',
+    'PHC': 'Primary health centre: the government clinic, with a doctor, for a rural area.',
     'ESI': 'Employees\u2019 State Insurance: health cover for lower-paid workers, paid for by employers and employees.',
     'NPPA': 'National Pharmaceutical Pricing Authority: the government body that sets ceiling prices for essential medicines.',
     'PCD': 'Propaganda cum distribution: a franchise in which a local seller markets a maker\u2019s brands in one area.',
     'NCISM': 'National Commission for Indian System of Medicine: regulates Ayurveda, Unani, Siddha and Sowa-Rigpa education and doctors.',
     "biologic": "A medicine made by living cells, such as insulin or an antibody. It is large and usually given by injection.",
     "biosimilar": "A medicine shown by tests to be highly similar to a biologic whose patent has ended. India calls it a similar biologic.",
-    "bulk drug": "The active ingredient of a medicine, before it is made into a tablet, syrup or injection. Also called the API.",
-    "active ingredient": "The part of a medicine that does the treating. The rest of the tablet is filler.",
     "excipient": "An ingredient that does not treat: starch, binder, coating, colour or solvent.",
-    "finished medicine": "The product a patient uses: a packed tablet, capsule, syrup or injection.",
     "key starting material": "The first main chemical from which the active ingredient of a medicine is made.",
     "6-APA": "6-aminopenicillanic acid: the core from which amoxicillin and similar antibiotics are made. It is itself made from penicillin G.",
     "penicillin G": "The original penicillin, grown by a mould. Many common antibiotics are made from it.",
-    "FDA": "Food and Drug Administration: the United States regulator for medicines, medical devices and food.",
-    "NHS": "National Health Service: the United Kingdom\u2019s publicly funded health service.",
-    "GDP": "Gross domestic product: the value of everything a country produces in a year.",
-    "HIV": "Human immunodeficiency virus: the virus that causes AIDS if it is not treated.",
     "NAMASTE": "India\u2019s official list of coded names for Ayurveda, Siddha and Unani diagnoses.",
     "C-DAC": "Centre for Development of Advanced Computing: a government research body for computing.",
     "INDIAB": "A large national survey of diabetes and related conditions by the Indian Council of Medical Research.",
-    "ERP": "Enterprise resource planning: software that runs a business\u2019s stock, billing and accounts.",
-    "B2B": "Business to business: selling to other businesses, not to the public.",
     "NPCI": "National Payments Corporation of India: the body that runs UPI.",
-    "NITI Aayog": "The Government of India\u2019s policy think tank.",
-    "ORS": "Oral rehydration salts: a mix of salts and sugar in water that treats dehydration.",
     "DLT": "The telecom operators\u2019 register of businesses and their approved message texts in India.",
     "TSH": "Thyroid-stimulating hormone: a blood test that shows how the thyroid is working.",
     "MTP Act": "Medical Termination of Pregnancy Act: the law on when a pregnancy may be ended.",
@@ -149,7 +111,6 @@
     "NDPS": "Narcotic Drugs and Psychotropic Substances: the Act that controls strong opioids and similar medicines.",
     "ESIC": "Employees\u2019 State Insurance Corporation: runs health cover and hospitals for insured workers.",
     "TRAI": "Telecom Regulatory Authority of India.",
-    "FIR": "First information report: the police record that opens a criminal case.",
     "SDK": "Software development kit: tools a company gives so that other apps can work with its product.",
     "CRISPR": "A tool that cuts and edits genes at a chosen place.",
     "CAR-T": "A cancer treatment: the patient\u2019s own immune cells are changed in a laboratory to attack the cancer, then given back.",
@@ -158,7 +119,6 @@
     "COPD": "Chronic obstructive pulmonary disease: lung damage that makes breathing hard, often from smoke.",
     "PCOS": "Polycystic ovary syndrome: a common hormone condition in women.",
     "HPV": "Human papillomavirus: the virus behind most cervical cancer.",
-    "NGO": "Non-governmental organisation: usually a charity.",
     "OECD": "Organisation for Economic Co-operation and Development: a group of mostly richer countries that publishes comparable data.",
     "QALY": "Quality-adjusted life year: one year of life in full health, used to compare the value of treatments.",
     "PACS": "Picture archiving and communication system: software that stores scans and X-rays.",
@@ -175,7 +135,7 @@
   var SKIP = 'button, code, pre, script, style, svg, nav, header, .gl, .crumbs, .toc, .toc-rail, .refs, #sources, .kicker, .pk, .mk, .cite, label, select, option, textarea, input, [aria-hidden="true"]';
   /* one keyboard stop for each term, on its first use in ordinary text */
   var QUIET = 'a, summary, h1, h2, h3, h4, th, details:not([open])';
-  var seen = {}, ONCE = { 'Allopathy': 1 }, shown = {}; /* ONCE: a common word, explained on its first use only */
+  var seen = {};
   var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode: function (n) {
       if (!n.nodeValue || n.nodeValue.length < 2) return NodeFilter.FILTER_REJECT;
@@ -191,7 +151,6 @@
     re.lastIndex = 0;
     while ((m = re.exec(text))) {
       var key = norm(m[2]), start = m.index + m[1].length, end = start + m[2].length + m[3].length;
-      if (ONCE[key]) { if (shown[key] || parent.closest('h1, h2, h3, h4, a')) { re.lastIndex = end; continue; } shown[key] = 1; }
       if (!frag) frag = document.createDocumentFragment();
       if (start > at) frag.appendChild(document.createTextNode(text.slice(at, start)));
       var t = document.createElement('x-term');
