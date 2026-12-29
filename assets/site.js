@@ -75,3 +75,8 @@
   s.src = '/assets/read.js?v=480aabfaec'; s.defer = true;
   document.head.appendChild(s);
 })();
+
+/* open a fold-out part when a link points at it or inside it */
+(function(){function go(){var h=location.hash.slice(1);if(!h)return;var e;try{e=document.getElementById(decodeURIComponent(h))}catch(x){}if(!e)return;var d=e.closest('details.fold')||e.querySelector(':scope > details.fold');if(d&&!d.open){d.open=true;e.scrollIntoView()}}
+go();addEventListener('hashchange',go);document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash)setTimeout(go,0)});
+addEventListener('beforeprint',function(){document.querySelectorAll('details.fold').forEach(function(d){d.open=true})})})();

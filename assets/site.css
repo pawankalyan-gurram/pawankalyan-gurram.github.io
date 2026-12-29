@@ -802,6 +802,28 @@ a.cite{font-size:max(.75em,11px)!important}
 /* an odd last fact fills the row instead of leaving an empty grey cell */
 .facts:not(.three)>.fact:last-child:nth-child(odd){grid-column:1/-1}
 
+
+/* merged pages: a part inside a page, and fold-out parts */
+.part{margin-top:56px;padding-top:8px;border-top:1px solid var(--rule)}
+.part-lead{font-size:1.06em;color:var(--muted)}
+.part div[id]>*+*{margin-top:1rem}
+.part div[id]>*+h4{margin-top:1.6rem}
+.part div[id]>ul:not([class]),.part div[id]>ol:not([class]){padding-left:1.4rem;display:flex;flex-direction:column;gap:.6rem}
+.part div[id]>ul:not([class]) li::marker{color:var(--rx)}
+.part div[id]>h3{margin-top:2rem}
+.fold{border:1px solid var(--rule);border-radius:var(--radius);background:var(--surface);padding:0 20px}
+.part:has(>.fold){margin-top:14px;padding-top:0;border-top:0}
+.fold>summary{list-style:none;cursor:pointer;padding:16px 36px 16px 0;position:relative}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary h2{margin:0;font-size:1.2rem;line-height:1.35;border:0;padding:0}
+.fold>summary p{margin:4px 0 0;color:var(--muted);font-size:.95rem;line-height:1.5}
+.fold>summary::after{content:"";position:absolute;right:6px;top:24px;width:9px;height:9px;border-right:2px solid var(--rx);border-bottom:2px solid var(--rx);transform:rotate(45deg);transition:transform .15s}
+.fold[open]>summary::after{transform:rotate(-135deg);top:28px}
+.fold[open]{padding-bottom:20px}
+.fold>summary:focus-visible{outline:2px solid var(--rx);outline-offset:4px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){.fold>summary::after{transition:none}}
+@media (max-width:600px){.fold{padding:0 14px}}
+
 /* ===== colour-meaning, 25 Dec 2026: one meaning per colour on every page (classes are set by work/final/colour.py) =====
    green = gained, left over or safe; blue = 1Heath, its income, links and buttons; grey = costs and everyone else;
    red = loss or harm; amber = waiting or needs care. Words, signs or marks always say the same thing as the colour. */
