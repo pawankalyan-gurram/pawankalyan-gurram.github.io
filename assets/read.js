@@ -132,7 +132,7 @@
   var esc = function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '[ \\u00a0]').replace(/-/g, '[-\\u2011]'); };
   var norm = function (s) { return s.replace(/\u00a0/g, ' ').replace(/\u2011/g, '-'); };
   var re = new RegExp('(^|[^A-Za-z0-9])(' + keys.map(esc).join('|') + ')(s?)(?![A-Za-z0-9])', 'g');
-  var SKIP = 'button, code, pre, script, style, svg, nav, header, .gl, .crumbs, .toc, .toc-rail, .refs, #sources, .kicker, .pk, .mk, .cite, label, select, option, textarea, input, [aria-hidden="true"]';
+  var SKIP = '.vz-d, .vz-l, .vz-t, .vz-f, .vz-h, .vz-tr, button, code, pre, script, style, svg, nav, header, .gl, .crumbs, .toc, .toc-rail, .refs, #sources, .kicker, .pk, .mk, .cite, label, select, option, textarea, input, [aria-hidden="true"]';
   /* one keyboard stop for each term, on its first use in ordinary text */
   var QUIET = 'a, summary, h1, h2, h3, h4, th, details:not([open])';
   var seen = {};
@@ -212,7 +212,7 @@
       if (/[\u20b9$\u00a3\u20ac%,.]|lakh|crore|illion|thousand|\d\s(?:in|of|out of)\s\d/.test(t)) return true;
       return /^\d{2,}/.test(t) && /^[\s\u00a0][A-Za-z]/.test(after);
     };
-    var BAD = 'button, code, pre, script, style, svg, nav, .gl, x-num, .cite, .refs, #sources, select, option, textarea, input, .calc, [data-tip]:not(x-term)';
+    var BAD = '.vz-d, .vz-l, .vz-t, .vz-u, .vz-f, .vz-h, .vz-tr, button, code, pre, script, style, svg, nav, .gl, x-num, .cite, .refs, #sources, select, option, textarea, input, .calc, [data-tip]:not(x-term)';
     var wrap = function (node, spans) {
       var t = node.nodeValue, f = document.createDocumentFragment(), at = 0;
       spans.forEach(function (x) {
