@@ -2,7 +2,7 @@
 <html lang="en-IN">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="870d7292edec"><script>(function(){var m=document.querySelector('meta[name=build]'),cur=m&&m.content;if(!cur||cur.indexOf('__')===0||!window.fetch)return;var was=null;try{var u=new URL(location.href);was=u.searchParams.get('fresh');if(was!==null){u.searchParams.delete('fresh');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}var K='pk-fresh',hid=0,busy=0;function check(){if(busy)return;busy=1;fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(!j||!j.v||j.v===cur||j.v===was)return;var t=null;try{t=JSON.parse(sessionStorage.getItem(K))}catch(e){}if(t&&t.v===j.v&&Date.now()-t.at<120000)return;try{sessionStorage.setItem(K,JSON.stringify({v:j.v,at:Date.now()}))}catch(e){}var plain=location.href.split('#')[0],next=location.pathname+(location.search?location.search+'&':'?')+'fresh='+j.v+location.hash;fetch(plain,{cache:'reload'}).catch(function(){}).then(function(){location.replace(next)})}).catch(function(){busy=0})}check();addEventListener('pageshow',function(e){if(e.persisted)check()});document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>30000)check()});addEventListener('online',check)})();</script>
+<meta name="build" content="e951dac56dd8"><script>(function(){var m=document.querySelector('meta[name=build]'),cur=m&&m.content;if(!cur||cur.indexOf('__')===0||!window.fetch)return;var was=null;try{var u=new URL(location.href);was=u.searchParams.get('fresh');if(was!==null){u.searchParams.delete('fresh');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}var K='pk-fresh',hid=0,busy=0;function check(){if(busy)return;busy=1;fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(!j||!j.v||j.v===cur||j.v===was)return;var t=null;try{t=JSON.parse(sessionStorage.getItem(K))}catch(e){}if(t&&t.v===j.v&&Date.now()-t.at<120000)return;try{sessionStorage.setItem(K,JSON.stringify({v:j.v,at:Date.now()}))}catch(e){}var plain=location.href.split('#')[0],next=location.pathname+(location.search?location.search+'&':'?')+'fresh='+j.v+location.hash;fetch(plain,{cache:'reload'}).catch(function(){}).then(function(){location.replace(next)})}).catch(function(){busy=0})}check();addEventListener('pageshow',function(e){if(e.persisted)check()});document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>30000)check()});addEventListener('online',check)})();</script>
 <meta name="description" content="Click through the design of the four 1Heath apps: Doctor, Desk, Pharmacy and Health, each in Allopathy, Ayurveda and Homeopathy. Fictional patients; a design study, not a released product.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="1Heath prototype (design study) · Pawan Kalyan">
@@ -3854,23 +3854,23 @@ const findings=()=>[...new Set(PHOTOS.filter(x=>!x.doc).map(x=>x.finding))];
 const PD_SUP={};
 let PD_PHARMA=[
  {id:'dolo',etaHrs:6,brand:'DOLO 650',mol:'Paracetamol 650 mg',co:'Nirmaya Pharma',pack:'15 tablets',
-  ptr:22.00,mrp:31.50,gst:5,scheme:{buy:10,free:2,ends:'2 Sep'},eta:'Today by 7 pm',
+  ptr:22.00,mrp:31.50,gst:5,scheme:{buy:10,free:2,ends:'2 Sep'},eta:'Tomorrow by 11 am',
   moq:10,stock:'in',expiry:'Aug 2028',sup:'balaji',often:1},
  {id:'calpol',ago:90,etaHrs:20,brand:'CALPOL 650',mol:'Paracetamol 650 mg',co:'Vedanta Life Sciences',pack:'15 tablets',
   ptr:23.40,mrp:32.00,gst:5,scheme:null,eta:'Tomorrow by 11 am',
   moq:5,stock:'in',expiry:'Mar 2029',sup:'balaji'},
- {id:'pacimol',ago:90,etaHrs:96,brand:'PACIMOL 650',mol:'Paracetamol 650 mg',co:'Krishcare Labs',pack:'15 tablets',
-  ptr:19.80,mrp:30.00,gst:5,scheme:{buy:10,free:1,ends:'14 Sep'},eta:'4 days \u00b7 Delhi',
+ {id:'pacimol',ago:90,etaHrs:48,brand:'PACIMOL 650',mol:'Paracetamol 650 mg',co:'Krishcare Labs',pack:'15 tablets',
+  ptr:19.80,mrp:30.00,gst:5,scheme:{buy:10,free:1,ends:'14 Sep'},eta:'2 days \u00b7 Delhi',
   moq:30,stock:'low',expiry:'Nov 2027',sup:'vayu',loc:'Delhi',priceUp:1.20,priceOn:'11 Aug'},
  {id:'febrinil',ago:5,etaHrs:6,brand:'FEBRINIL 650',mol:'Paracetamol 650 mg',co:'Aarogya Remedies',pack:'10 tablets',
-  ptr:12.60,mrp:19.50,gst:5,scheme:{buy:5,free:1,ends:'7 Sep'},eta:'Today by 7 pm \u00b7 Hyd',
+  ptr:12.60,mrp:19.50,gst:5,scheme:{buy:5,free:1,ends:'7 Sep'},eta:'Tomorrow by 11 am \u00b7 Hyd',
   moq:20,stock:'in',expiry:'Jun 2029',sup:'balaji',launch:'Trial pack \u00b7 2 strips free'},
  {id:'vono',ago:9,etaHrs:20,brand:'VONORISE 20',mol:'Vonoprazan 20 mg',co:'Deccan Pharmaceuticals',pack:'14 tablets',
   ptr:168.00,mrp:240.00,gst:5,scheme:null,eta:'Tomorrow by 11 am',moq:5,stock:'in',expiry:'Mar 2028',sup:'balaji'},
  {id:'bari',ago:12,etaHrs:48,brand:'BARICINIX 4',mol:'Baricitinib 4 mg',co:'Nirmaya Pharma',pack:'14 tablets',
   ptr:2180.00,mrp:2990.00,gst:5,scheme:null,eta:'2 days',moq:2,stock:'in',expiry:'Nov 2027',sup:'gma'},
  {id:'pan',ago:90,etaHrs:6,brand:'PAN 40',mol:'Pantoprazole 40 mg',co:'Deccan Pharmaceuticals',pack:'15 tablets',
-  ptr:88.20,mrp:127.50,gst:5,scheme:{buy:10,free:2,ends:'2 Sep'},eta:'Today by 7 pm',
+  ptr:88.20,mrp:127.50,gst:5,scheme:{buy:10,free:2,ends:'2 Sep'},eta:'Tomorrow by 11 am',
   moq:10,stock:'in',expiry:'Aug 2028',sup:'balaji',often:1},
  {id:'aug',ago:90,etaHrs:20,brand:'AUGMENTIN 625',mol:'Amoxicillin 500 mg + clavulanic acid 125 mg',co:'Suraksha Biotech',pack:'10 tablets',
   ptr:148.40,mrp:213.00,gst:5,scheme:null,eta:'Tomorrow by 11 am',
@@ -3885,18 +3885,18 @@ let PD_PHARMA=[
   ptr:26.80,mrp:38.00,gst:5,scheme:null,eta:'\u2014',
   moq:0,stock:'in',expiry:'Jan 2029',sup:'gma',sx:1}];
 PD_PHARMA.push(
- {id:'pyri',ago:3,etaHrs:6,brand:'PYRIGESIC 650',mol:'Paracetamol 650 mg',co:'Aarogya Remedies',pack:'15 tablets',ptr:11.90,mrp:28.00,gst:5,scheme:{buy:10,free:1,ends:'20 Sep'},eta:'Today by 7 pm \u00b7 Hyd',
+ {id:'pyri',ago:3,etaHrs:6,brand:'PYRIGESIC 650',mol:'Paracetamol 650 mg',co:'Aarogya Remedies',pack:'15 tablets',ptr:11.90,mrp:28.00,gst:5,scheme:{buy:10,free:1,ends:'20 Sep'},eta:'Tomorrow by 11 am \u00b7 Hyd',
   moq:50,stock:'in',expiry:'Jan 2029',sup:'balaji',loc:'Hyderabad'},
- {id:'paracip',ago:28,etaHrs:6,brand:'PARACIP 650',mol:'Paracetamol 650 mg',co:'Krishcare Labs',pack:'10 tablets',ptr:13.80,mrp:20.00,gst:5,scheme:null,eta:'Today by 7 pm',
+ {id:'paracip',ago:28,etaHrs:6,brand:'PARACIP 650',mol:'Paracetamol 650 mg',co:'Krishcare Labs',pack:'10 tablets',ptr:13.80,mrp:20.00,gst:5,scheme:null,eta:'Tomorrow by 11 am',
   moq:10,stock:'in',expiry:'Jul 2028',sup:'balaji',loc:'Hyderabad'},
- {id:'glyco',ago:40,etaHrs:6,brand:'GLYCOMET 500',mol:'Metformin 500 mg',co:'Deccan Pharmaceuticals',pack:'20 tablets',ptr:24.10,mrp:34.00,gst:5,scheme:{buy:10,free:1,ends:'30 Sep'},eta:'Today by 7 pm',
+ {id:'glyco',ago:40,etaHrs:6,brand:'GLYCOMET 500',mol:'Metformin 500 mg',co:'Deccan Pharmaceuticals',pack:'20 tablets',ptr:24.10,mrp:34.00,gst:5,scheme:{buy:10,free:1,ends:'30 Sep'},eta:'Tomorrow by 11 am',
   moq:10,stock:'in',expiry:'Oct 2028',sup:'balaji',loc:'Hyderabad'},
  {id:'telma',ago:60,etaHrs:20,brand:'TELMA 40',mol:'Telmisartan 40 mg',co:'Nirmaya Pharma',pack:'15 tablets',ptr:98.40,mrp:139.00,gst:5,scheme:null,eta:'Tomorrow by 11 am',
   moq:5,stock:'in',expiry:'May 2028',sup:'gma',loc:'Hyderabad'},
  {id:'minox5',ago:18,etaHrs:20,brand:'MINTOP 5%',mol:'Minoxidil 5% solution',co:'Deccan Pharmaceuticals',pack:'60 mL',ptr:512.00,mrp:690.00,gst:5,scheme:{buy:5,free:1,ends:'15 Sep'},eta:'Tomorrow by 11 am',
   moq:5,stock:'in',expiry:'Dec 2027',sup:'gma',loc:'Hyderabad'},
- {id:'ors',ago:70,etaHrs:6,brand:'ORS SACHETS',mol:'Oral rehydration salts, WHO formula',co:'Vedanta Life Sciences',pack:'1 sachet',ptr:14.00,mrp:22.00,gst:5,scheme:null,eta:'Today by 7 pm',moq:10,stock:'in',expiry:'Jan 2028',sup:'balaji',loc:'Hyderabad',basic:1},
- {id:'gloves',ago:30,etaHrs:6,brand:'NITRILE GLOVES M',mol:'Examination gloves, powder-free',co:'Suraksha Medicare',pack:'Box of 100',ptr:310.00,mrp:420.00,gst:5,scheme:{buy:10,free:1,ends:'30 Sep'},eta:'Today by 7 pm',
+ {id:'ors',ago:70,etaHrs:6,brand:'ORS SACHETS',mol:'Oral rehydration salts, WHO formula',co:'Vedanta Life Sciences',pack:'1 sachet',ptr:14.00,mrp:22.00,gst:5,scheme:null,eta:'Tomorrow by 11 am',moq:10,stock:'in',expiry:'Jan 2028',sup:'balaji',loc:'Hyderabad',basic:1},
+ {id:'gloves',ago:30,etaHrs:6,brand:'NITRILE GLOVES M',mol:'Examination gloves, powder-free',co:'Suraksha Medicare',pack:'Box of 100',ptr:310.00,mrp:420.00,gst:5,scheme:{buy:10,free:1,ends:'30 Sep'},eta:'Tomorrow by 11 am',
   moq:5,stock:'in',expiry:'Mar 2029',sup:'balaji',loc:'Hyderabad',basic:1});
 let PD_CATS=[['Tablets','tab',I.pill],['Syrups','syr',I.flask],['Injections','inj',I.wave],['IV Fluids','iv',I.box],['Ointments','oint',I.pill],['Consumables','cons',I.box],['Devices','dev',I.box],['All','',I.search]];
 let PD_EXTRA={
@@ -3913,11 +3913,11 @@ let PD_EXTRA={
  dolo500:{cat:'tab',comp:[['Paracetamol','500 mg']],units:15,storage:'Below 25 \u00b0C'},metlo:{cat:'tab',comp:[['Metformin hydrochloride','500 mg']],units:20,storage:'Below 25 \u00b0C'},syr:{cat:'cons',comp:[['Syringe','5 mL, 24G needle']],units:100,storage:'Dry place'},
  ns:{cat:'iv',comp:[['Sodium chloride','0.9% w/v']],units:1,storage:'Below 25 \u00b0C'},aaroaug:{cat:'tab',comp:[['Amoxicillin','500 mg'],['Clavulanic acid','125 mg']],units:10,storage:'Below 25 \u00b0C, dry'}};
 PD_PHARMA.push(
- {id:'dolo500',ago:90,etaHrs:6,brand:'DOLO 500',mol:'Paracetamol 500 mg',co:'Nirmaya Pharma',pack:'15 tablets',ptr:12.40,mrp:18.00,gst:5,scheme:null,eta:'Today by 7 pm \u00b7 Hyd',moq:10,stock:'in',expiry:'Jun 2028',sup:'balaji',loc:'Hyderabad'},
- {id:'metlo',ago:20,etaHrs:6,brand:'METLO 500',mol:'Metformin 500 mg',co:'Aarogya Remedies',pack:'20 tablets',ptr:18.40,mrp:32.00,gst:5,scheme:{buy:5,free:1,ends:'20 Sep'},eta:'Today by 7 pm \u00b7 Hyd',moq:10,stock:'in',expiry:'Nov 2028',sup:'balaji',loc:'Hyderabad'},
- {id:'syr',ago:60,etaHrs:6,brand:'DISPOVAN 5 mL',mol:'Disposable syringe with needle',co:'Suraksha Medicare',pack:'Box of 100',ptr:410.00,mrp:600.00,gst:5,scheme:null,eta:'Today by 7 pm \u00b7 Hyd',moq:2,stock:'in',expiry:'Aug 2030',sup:'balaji',loc:'Hyderabad',basic:1},
- {id:'ns',ago:60,etaHrs:6,brand:'NS 500 mL',mol:'Sodium chloride 0.9% IV',co:'Aarogya Remedies',pack:'Bottle',ptr:24.00,mrp:38.00,gst:5,scheme:null,eta:'Today by 7 pm \u00b7 Hyd',moq:20,stock:'in',expiry:'Mar 2028',sup:'balaji',loc:'Hyderabad',basic:1},
- {id:'aaroaug',ago:7,etaHrs:6,brand:'AMCLAV 625',mol:'Amoxicillin 500 mg + clavulanic acid 125 mg',co:'Aarogya Remedies',pack:'10 tablets',ptr:118.00,mrp:190.00,gst:5,scheme:null,eta:'Today by 7 pm \u00b7 Hyd',moq:5,stock:'in',expiry:'May 2028',sup:'balaji',loc:'Hyderabad',launch:'New brand'});
+ {id:'dolo500',ago:90,etaHrs:6,brand:'DOLO 500',mol:'Paracetamol 500 mg',co:'Nirmaya Pharma',pack:'15 tablets',ptr:12.40,mrp:18.00,gst:5,scheme:null,eta:'Tomorrow by 11 am \u00b7 Hyd',moq:10,stock:'in',expiry:'Jun 2028',sup:'balaji',loc:'Hyderabad'},
+ {id:'metlo',ago:20,etaHrs:6,brand:'METLO 500',mol:'Metformin 500 mg',co:'Aarogya Remedies',pack:'20 tablets',ptr:18.40,mrp:32.00,gst:5,scheme:{buy:5,free:1,ends:'20 Sep'},eta:'Tomorrow by 11 am \u00b7 Hyd',moq:10,stock:'in',expiry:'Nov 2028',sup:'balaji',loc:'Hyderabad'},
+ {id:'syr',ago:60,etaHrs:6,brand:'DISPOVAN 5 mL',mol:'Disposable syringe with needle',co:'Suraksha Medicare',pack:'Box of 100',ptr:410.00,mrp:600.00,gst:5,scheme:null,eta:'Tomorrow by 11 am \u00b7 Hyd',moq:2,stock:'in',expiry:'Aug 2030',sup:'balaji',loc:'Hyderabad',basic:1},
+ {id:'ns',ago:60,etaHrs:6,brand:'NS 500 mL',mol:'Sodium chloride 0.9% IV',co:'Aarogya Remedies',pack:'Bottle',ptr:24.00,mrp:38.00,gst:5,scheme:null,eta:'Tomorrow by 11 am \u00b7 Hyd',moq:20,stock:'in',expiry:'Mar 2028',sup:'balaji',loc:'Hyderabad',basic:1},
+ {id:'aaroaug',ago:7,etaHrs:6,brand:'AMCLAV 625',mol:'Amoxicillin 500 mg + clavulanic acid 125 mg',co:'Aarogya Remedies',pack:'10 tablets',ptr:118.00,mrp:190.00,gst:5,scheme:null,eta:'Tomorrow by 11 am \u00b7 Hyd',moq:5,stock:'in',expiry:'May 2028',sup:'balaji',loc:'Hyderabad',launch:'New brand'});
 const pdX=x=>PD_EXTRA[x.id]||{cat:'tab',comp:[[x.mol,'']],units:1,storage:''};
 const pdCoLocal=x=>PH_CO[phBase(x.co)].state==='Telangana';
 const pdPerUnit=x=>{const u=pdX(x).units||1,c=pdX(x).cat;return '\u20b9'+(pdEff(x)/u).toFixed(2)+'/'+(c==='inj'||c==='iv'?'unit':c==='oint'?'mL':c==='cons'?'pc':'tablet');};
@@ -3930,17 +3930,17 @@ PD_PHARMA.push(
  {id:'luli',ago:45,etaHrs:20,brand:'LULIFIN 1%',mol:'Luliconazole 1% cream',co:'Deccan Pharmaceuticals',pack:'20 g',ptr:118.00,mrp:169.00,gst:5,scheme:{buy:10,free:1,ends:'30 Sep'},eta:'Tomorrow by 11 am \u00b7 Hyd',moq:5,stock:'in',expiry:'Mar 2028',sup:'gma',loc:'Hyderabad'},
  {id:'isot',ago:80,etaHrs:48,brand:'ISOTROIN 20',mol:'Isotretinoin 20 mg',co:'Nirmaya Pharma',pack:'10 capsules',ptr:96.00,mrp:138.00,gst:5,scheme:null,eta:'2 days',moq:5,stock:'in',expiry:'Aug 2028',sup:'gma',loc:'Hyderabad',superv:1},
  {id:'myo',ago:30,etaHrs:20,brand:'OVAFOL PLUS',mol:'Myo-inositol 1000 mg + folic acid 200 mcg',co:'Aarogya Remedies',pack:'10 sachets',ptr:196.00,mrp:280.00,gst:5,scheme:null,eta:'Tomorrow by 11 am \u00b7 Hyd',moq:5,stock:'in',expiry:'Jan 2028',sup:'balaji',loc:'Hyderabad'},
- {id:'nitro',ago:70,etaHrs:6,brand:'NIFTAS 100',mol:'Nitrofurantoin 100 mg',co:'Suraksha Biotech',pack:'10 tablets',ptr:84.00,mrp:120.00,gst:5,scheme:null,eta:'Today by 7 pm \u00b7 Hyd',moq:10,stock:'in',expiry:'Jun 2028',sup:'balaji',loc:'Hyderabad'},
+ {id:'nitro',ago:70,etaHrs:6,brand:'NIFTAS 100',mol:'Nitrofurantoin 100 mg',co:'Suraksha Biotech',pack:'10 tablets',ptr:84.00,mrp:120.00,gst:5,scheme:null,eta:'Tomorrow by 11 am \u00b7 Hyd',moq:10,stock:'in',expiry:'Jun 2028',sup:'balaji',loc:'Hyderabad'},
  {id:'mtp',ago:90,etaHrs:48,brand:'MTP KIT',mol:'Mifepristone 200 mg + misoprostol 200 mcg \u00d7 4',co:'Vedanta Life Sciences',pack:'1 kit',ptr:0,mrp:498.00,gst:5,scheme:null,eta:'2 days',moq:1,stock:'in',expiry:'Dec 2027',sup:'gma',loc:'Hyderabad',mtp:1},
  {id:'faro',ago:90,etaHrs:20,brand:'FAROBACT 200',mol:'Faropenem 200 mg',co:'Suraksha Biotech',pack:'10 tablets',ptr:412.00,mrp:590.00,gst:5,scheme:null,eta:'Tomorrow by 11 am \u00b7 Hyd',moq:5,stock:'in',expiry:'Apr 2028',sup:'gma',loc:'Hyderabad'},
  {id:'cloz',ago:90,etaHrs:48,brand:'SIZOPIN 25',mol:'Clozapine 25 mg',co:'Nirmaya Pharma',pack:'10 tablets',ptr:38.00,mrp:54.00,gst:5,scheme:null,eta:'2 days',moq:10,stock:'in',expiry:'Nov 2027',sup:'gma',loc:'Hyderabad',superv:1},
- {id:'sert',ago:90,etaHrs:6,brand:'SERTA 50',mol:'Sertraline 50 mg',co:'Deccan Pharmaceuticals',pack:'10 tablets',ptr:42.00,mrp:60.00,gst:5,scheme:null,eta:'Today by 7 pm \u00b7 Hyd',moq:10,stock:'in',expiry:'May 2028',sup:'balaji',loc:'Hyderabad'},
- {id:'lora',ago:90,etaHrs:6,brand:'LORAZ 1',mol:'Lorazepam 1 mg',co:'Nirmaya Pharma',pack:'10 tablets',ptr:14.00,mrp:20.00,gst:5,scheme:null,eta:'Today by 7 pm \u00b7 Hyd',moq:10,stock:'in',expiry:'Feb 2028',sup:'balaji',loc:'Hyderabad'},
- {id:'doxy',ago:90,etaHrs:6,brand:'DOXT-SL',mol:'Doxycycline 100 mg + lactobacillus',co:'Deccan Pharmaceuticals',pack:'10 capsules',ptr:62.00,mrp:89.00,gst:5,scheme:null,eta:'Today by 7 pm \u00b7 Hyd',moq:10,stock:'in',expiry:'Jul 2028',sup:'balaji',loc:'Hyderabad'},
+ {id:'sert',ago:90,etaHrs:6,brand:'SERTA 50',mol:'Sertraline 50 mg',co:'Deccan Pharmaceuticals',pack:'10 tablets',ptr:42.00,mrp:60.00,gst:5,scheme:null,eta:'Tomorrow by 11 am \u00b7 Hyd',moq:10,stock:'in',expiry:'May 2028',sup:'balaji',loc:'Hyderabad'},
+ {id:'lora',ago:90,etaHrs:6,brand:'LORAZ 1',mol:'Lorazepam 1 mg',co:'Nirmaya Pharma',pack:'10 tablets',ptr:14.00,mrp:20.00,gst:5,scheme:null,eta:'Tomorrow by 11 am \u00b7 Hyd',moq:10,stock:'in',expiry:'Feb 2028',sup:'balaji',loc:'Hyderabad'},
+ {id:'doxy',ago:90,etaHrs:6,brand:'DOXT-SL',mol:'Doxycycline 100 mg + lactobacillus',co:'Deccan Pharmaceuticals',pack:'10 capsules',ptr:62.00,mrp:89.00,gst:5,scheme:null,eta:'Tomorrow by 11 am \u00b7 Hyd',moq:10,stock:'in',expiry:'Jul 2028',sup:'balaji',loc:'Hyderabad'},
  {id:'ns1',ago:90,etaHrs:20,brand:'DENGUE NS1 RAPID',mol:'NS1 antigen card test',co:'Suraksha Medicare',pack:'25 tests',ptr:1450.00,mrp:2100.00,gst:5,scheme:null,eta:'Tomorrow by 11 am \u00b7 Hyd',moq:1,stock:'in',expiry:'Sep 2027',sup:'balaji',loc:'Hyderabad',basic:1});
 const pdSuperv=x=>x.superv?'Typically initiated under specialist care':'';
 PD_PHARMA.push(
- {id:'terbi',ago:30,etaHrs:6,brand:'TERBINAFORCE 250',mol:'Terbinafine 250 mg',co:'Aarogya Remedies',pack:'7 tablets',ptr:58.00,mrp:84.00,gst:5,scheme:{buy:10,free:1,ends:'30 Sep'},eta:'Today by 7 pm \u00b7 Hyd',moq:10,stock:'in',expiry:'Mar 2028',sup:'balaji',loc:'Hyderabad'},
+ {id:'terbi',ago:30,etaHrs:6,brand:'TERBINAFORCE 250',mol:'Terbinafine 250 mg',co:'Aarogya Remedies',pack:'7 tablets',ptr:58.00,mrp:84.00,gst:5,scheme:{buy:10,free:1,ends:'30 Sep'},eta:'Tomorrow by 11 am \u00b7 Hyd',moq:10,stock:'in',expiry:'Mar 2028',sup:'balaji',loc:'Hyderabad'},
  {id:'terbi2',ago:90,etaHrs:20,brand:'KRISTERB 250',mol:'Terbinafine 250 mg',co:'Krishcare Labs',pack:'7 tablets',ptr:64.50,mrp:92.00,gst:5,scheme:null,eta:'Tomorrow by 11 am',moq:10,stock:'in',expiry:'Jan 2028',sup:'gma',loc:'Bengaluru'},
  {id:'myo',ago:60,etaHrs:20,brand:'OVASITOL',mol:'Myo-inositol 2 g + D-chiro-inositol 50 mg',co:'Nirmaya Pharma',pack:'10 sachets',ptr:412.00,mrp:590.00,gst:5,scheme:null,eta:'Tomorrow by 11 am',moq:5,stock:'in',expiry:'Jul 2027',sup:'gma',loc:'Hyderabad'},
  {id:'faro',ago:90,etaHrs:20,brand:'FAROPEN 200',mol:'Faropenem 200 mg',co:'Suraksha Biotech',pack:'10 tablets',ptr:298.00,mrp:425.00,gst:5,scheme:null,eta:'Tomorrow by 11 am',moq:5,stock:'in',expiry:'Dec 2027',sup:'gma',loc:'Hyderabad'},
@@ -4037,9 +4037,9 @@ const phLic=()=>CUR_SYS==='ayur'?{n:'Clinic registration',d:'Clinic registration
 Object.assign(PD_EXTRA,{sd1:{cat:'oint',comp:[],storage:'Below 25 \u00b0C'},sd2:{cat:'oint',comp:[],storage:'Below 25 \u00b0C'},sd3:{cat:'syr',comp:[],storage:'Below 25 \u00b0C'},sd4:{cat:'oint',comp:[],storage:'Below 25 \u00b0C'},nv1:{cat:'syr',comp:[],storage:'Below 25 \u00b0C'},nv2:{cat:'syr',comp:[],storage:'Below 25 \u00b0C'},nh1:{cat:'tab',comp:[],storage:'Below 25 \u00b0C'},nh2:{cat:'tab',comp:[],storage:'Below 25 \u00b0C'}});
 const nm=b=>b.replace(/[A-Z]{3,}/g,w=>/^(ORS|MTP|GEL)$/.test(w)?w:w[0]+w.slice(1).toLowerCase()).replace(/ GM\b/,' gm').replace(/ ML\b/,' ml');
 const pd30=x=>x.ptr&&x.mrp?{...x,ptr:Math.min(+x.ptr,Math.floor(x.mrp*70/(1+x.gst/100))/100)}:x;PD_PHARMA=PD_PHARMA.map(pd30);PD_PHARMA.forEach(x=>{x.brand=nm(x.brand);});
-const PD_SHIP={Hyderabad:null,Mumbai:[2,48],Pune:[2,48],Bengaluru:[2,48],Ahmedabad:[3,72]};
+const PD_SHIP={Hyderabad:null,Mumbai:[2,48],Pune:[2,48],Bengaluru:[2,48],Ahmedabad:[2,48]};
 (()=>{const seen={};PD_PHARMA.forEach(x=>{x.id=seen[x.id]?x.id+'_'+(++seen[x.id]):(seen[x.id]=1,x.id);x.sup=x.co;const c=PH_CO[x.co].city,d=PD_SHIP[c];
- if(x.stock==='out')return;if(d){x.eta=d[0]+' days';x.etaHrs=d[1];}else{x.eta=(x.etaHrs||99)<=6?'Today by 7 pm':'Tomorrow by 11 am';x.etaHrs=(x.etaHrs||99)<=6?6:20;}x.loc=c;});})();
+ if(x.stock==='out')return;if(d){x.eta=d[0]+' days';x.etaHrs=d[1];}else{x.eta='Tomorrow by 11 am';x.etaHrs=20;}x.loc=c;});})();
 PD_LAUNCH.sup=PD_LAUNCH.co;PD_LAUNCH.eta='2 days';
 const PD_FREE_ABOVE=2000,PD_FEE=60,r2=n=>Math.round(n*100)/100;
 const pdFreeN=(x,q)=>x.scheme?Math.floor(q/x.scheme.buy)*x.scheme.free:0;
@@ -4287,7 +4287,7 @@ const invSoon=()=>INV.filter(x=>x.soon);
 const PD_ORDERS=[
  {id:'SO-4415',when:'31 Aug',st:'shipped',inv:1,eta:'Tomorrow by 6 pm',pay:'UPI',lr:['Road transport','LR 78214'],
   lines:[{id:'telma',q:3,batch:'B/TL-1902',exp:'May 2028'},{id:'insu',q:1,batch:'B/HS-1180',exp:'Feb 2028',cold:'In a cold box, 2 to 8 \u00b0C'},{id:'glyco',q:4,batch:'B/GC-2291',exp:'Aug 2028'}]},
- {id:'SO-4416',when:'1 Sep',st:'placed',inv:0,eta:'Today by 7 pm',pay:'UPI',lines:[{id:'pyri',q:5,oos:'Out of stock after you paid',sub:'febrinil',subQ:8}]},
+ {id:'SO-4416',when:'1 Sep',st:'placed',inv:0,eta:'Tomorrow by 11 am',pay:'UPI',lines:[{id:'pyri',q:5,oos:'Out of stock after you paid',sub:'febrinil',subQ:8}]},
  {id:'SO-4412',when:'28 Aug',st:'delivered',inv:1,pay:'UPI',lines:[{id:'pan',q:10,batch:'B/PN-9004',exp:'Aug 2027'},{id:'glyco',q:5,batch:'B/GL-3310',exp:'Oct 2028'},{id:'luli',q:2,batch:'B/LF-7741',exp:'Mar 2028'}]}];
 const pdEff=x=>{const s=x.scheme;return Math.round((s?x.ptr*s.buy/(s.buy+s.free):x.ptr)*100)/100;};
 const pdEx=x=>Math.round(x.mrp/(1+x.gst/100)*100)/100;
@@ -5272,8 +5272,8 @@ pdco(c,s,G){const x=phCo(phCos().includes(s.pdCo)?s.pdCo:phCos()[0]),tab=s.pdCoT
     mine?c.kv([{l:'Your rating',r:(mine.reduce((a,b)=>a+b,0)/mine.length).toFixed(1)+' of 5'}]):bought?c.rows([{icon:I.sign,iconTone:'blue',title:'Rate your order',sub:'You bought this company\u2019s medicines',chevron:1,onClick:()=>c.setState({pdRateCo:x.co,pdRate:{},route:'pdrate',stack:[...s.stack,'pdco']})}]):null,
     c.sec('WHAT CLINICS SAY'),{t:'reviews',items:PH_REV.map(r=>({...r,co:x.co}))},c.note('Only clinics that received boxes can rate. Ratings are about the packing, expiry and stock, not about how well a medicine works. Nobody can pay for a rating.')],
   about:()=>[c.kv([{l:x.about},{l:x.makes?'Makes its own medicines':'Made by another company',sub:x.makes?x.site:x.maker+'\n'+x.co+' is also responsible for the quality.'},{l:'Works in',r:x.sp||'Many specialties'},{l:'Forms',sub:x.forms.join(', ')},{l:'Medicines on 1Heath',r:String(x.n)}]),
-   c.sec('ORDERS'),c.kv([{l:'Sold and delivered by',r:'1Heath'},{l:'Comes in',r:(L.find(phOK)||{eta:'\u2014'}).eta},{l:'Free delivery',r:'Orders of \u20b9'+PD_FREE_ABOVE.toLocaleString('en-IN')+' or more',sub:'Below that, \u20b9'+PD_FEE},{l:'Payment',r:'UPI or bank transfer',sub:'When you order'}]),
-   c.sec('RETURNS'),c.kv([{l:'Broken, wrong or missing',r:'Money back',sub:'Tell us within 2 days with a photo'},{l:'Not sold before expiry',r:'Money back',sub:'Full closed boxes, 3 to 6 months before expiry'}]),
+   c.sec('ORDERS'),c.kv([{l:'Sold and delivered by',r:'1Heath'},{l:'Comes in',r:(L.find(phOK)||{eta:'\u2014'}).eta},{l:'Free delivery',r:'Orders of \u20b9'+PD_FREE_ABOVE.toLocaleString('en-IN')+' or more',sub:'Below that, \u20b9'+PD_FEE},{l:'Payment',r:'UPI, bank transfer, credit card or cash',sub:'When you order, or when it arrives'}]),
+   c.sec('RETURNS'),c.kv([{l:'Broken, wrong or missing',r:'Money back',sub:'Tell us within 2 days with a photo'},{l:'Not sold before expiry',r:'Not returned',sub:'You see the expiry date before you pay, so start with one box'}]),
    c.rows([{icon:I.alert,iconTone:'plain',title:'Problem with a medicine',sub:'Goes to our pharmacist and to the company',chevron:1,onClick:()=>c.setState({snack:{text:'Report opened. Add the batch number and a photo'}})}])]};
  return{bar:{back:1,title:'Company'},blocks:[head,x.paused?c.banner('warn','We have stopped selling these','The manufacturing licence ended on '+x.licTill+'. Orders open again when the new licence is seen.'):null,
   {t:'facts',items:[[x.clinics.toLocaleString('en-IN'),'Clinics buying'],[x.few?'\u2014':x.ontime+'%',x.few?'In stock, too new':'Always in stock'],[x.few?'\u2014':x.again+'%',x.few?'Bought again, too new':'Bought again']]},
@@ -5308,27 +5308,27 @@ pd5(c,s,G){const Q=phCart(s.pdCart),left=Math.max(0,r2(PD_FREE_ABOVE-Q.sub)),bum
 pd11(c,s,G){const Q=phCart(s.pdCart),last=Q.g.flatMap(y=>y.L).sort((a,b)=>(b.x.etaHrs||0)-(a.x.etaHrs||0))[0];
  if(!Q.n)return{bar:{back:1,title:'Checkout'},blocks:[{t:'hero',tone:'plain',icon:I.box,title:'Cart is empty',body:''}]};
  if((s.pdLicState||'none')!=='verified')return{bar:{back:1,title:'Checkout'},blocks:[c.banner('plain','Licence needed','Medicines can be sold only to clinics, doctors and pharmacies with a licence or registration.',[{label:'Add licence',kind:'primary',onClick:()=>c.go('pdlic',true)}])]};
- const place=how=>c.setState(p=>({pdCart:{},sheet:null,stkAsk:null,stkQ:{},route:'pd12',stack:['pharm'],pdNew:[{id:'SO-'+(4417+(p.pdNew||[]).length),when:'Just now',st:'placed',inv:0,eta:last.x.eta,pay:how,fee:Q.fee,lines:Q.g.flatMap(y=>y.L).map(l=>({id:l.x.id,q:l.q}))}].concat(p.pdNew||[]),snack:{text:money(Q.total)+' paid by '+(how==='bank'?'bank transfer':how)+' \u00b7 order placed'}}));
+ const place=how=>c.setState(p=>({pdCart:{},sheet:null,stkAsk:null,stkQ:{},route:'pd12',stack:['pharm'],pdNew:[{id:'SO-'+(4417+(p.pdNew||[]).length),when:'Just now',st:'placed',inv:0,eta:last.x.eta,pay:how,fee:Q.fee,lines:Q.g.flatMap(y=>y.L).map(l=>({id:l.x.id,q:l.q}))}].concat(p.pdNew||[]),snack:{text:money(Q.total)+(how==='cash'?' to pay when it arrives':' paid by '+(how==='bank'?'bank transfer':how==='card'?'credit card':how))+' \u00b7 order placed'}}));
  return{bar:{back:1,title:'Checkout',sub:'One order, one bill, one delivery'},blocks:[
   c.kv([{l:'Deliver to',r:'Demo Clinic',sub:'Lakeview Colony Main Road, Hyderabad'},{l:'Bill in the name of',r:'Demo Clinic',sub:'GSTIN '+(s.pdGst||'\u2014')+'\n'+phLic().n+' '+(s.pdLic||'\u2014'),onClick:()=>c.go('pdlic',true)}]),
   c.sec('IN THIS ORDER'),c.kv(Q.g.map(y=>({l:y.L.map(l=>l.x.brand).join(', '),r:money(y.total),sub:'Made by '+y.co+'\n'+bx(y.boxes+y.free)+(y.free?' ('+y.free+' free)':'')+(y.L.some(l=>l.x.cold)?' \u00b7 cold box':'')})).concat([{l:'Comes',r:last.x.eta,sub:'Sold and delivered by 1Heath'}])),
   {t:'gst',totalLabel:'Total to pay',total:money(Q.total),rows:[{l:bx(Q.boxes)+(Q.free?' + '+Q.free+' free':''),r:money(Q.sub)},{l:'GST 5%',r:money(Q.gst)},{l:'Delivery',r:Q.fee?money(Q.fee):'Free'}],foot:''},
-  c.note('Pay when you order, by UPI or bank transfer. 1Heath gives no credit.')],
-  cta:{label:'Pay '+money(Q.total),onClick:()=>c.setState({sheet:{title:'Pay '+money(Q.total),sub:'Demo Clinic \u00b7 one order',acts:[['UPI','Any UPI app','UPI'],['Bank transfer','NEFT, RTGS or net banking','bank']].map(([l,d,k])=>({label:l,sub:d,onClick:()=>place(k)})),close:''}})}};},
+  c.note('Pay now, or when the order arrives. 1Heath gives no credit. With a credit card, you pay your bank later.')],
+  cta:{label:'Choose how to pay',onClick:()=>c.setState({sheet:{title:'Pay '+money(Q.total),sub:'Demo Clinic \u00b7 one order',acts:[['UPI','Any UPI app','UPI'],['Bank transfer','NEFT, RTGS or net banking','bank'],['Credit card','You pay your bank later','card'],['Pay on delivery','UPI, or cash up to \u20b910,000','cash']].map(([l,d,k])=>({label:l,sub:d,onClick:()=>place(k)})),close:''}})}};},
 pd12(c,s,G){const f=s.pdOf||'All',ST={placed:['Placed','plain'],shipped:['On the way','blue'],delivered:['Delivered','ok']},A=c.phOrders(),L=A.filter(o=>f==='All'||(f==='Coming'?o.st!=='delivered':o.st==='delivered'));
  return{bar:{back:1,title:'Orders',sub:A.length+(A.length===1?' order':' orders')},blocks:[c.chips(['All','Coming','Delivered'].map(l=>({label:l,on:f===l,onClick:()=>c.setState({pdOf:l})}))),
-  L.length?c.rows(L.map(o=>{const B=phOrd(o);return{icon:o.st==='delivered'?I.check:o.st==='shipped'?I.box:I.clock,iconTone:o.st==='delivered'?'ok':o.st==='shipped'?'blue':'plain',title:B.name,sub:bx(B.boxes+B.free)+' \u00b7 '+o.when+'\n'+money(B.total)+' paid',badge:ST[o.st][0],badgeTone:ST[o.st][1],chevron:1,onClick:()=>c.setState({pdOrder:o.id,route:'pd6',stack:[...s.stack,'pd12']})};})):{t:'hero',tone:'plain',icon:I.box,title:'No orders here',body:''}]};},
-pd6(c,s,G){const o=c.phOrders().find(x=>x.id===s.pdOrder)||c.phOrders()[0],B=phOrd(o),done=o.st==='delivered',got=o.got,k=['placed','packed','shipped','delivered'],at=k.indexOf(o.st),rateCo=B.cos.find(y=>!(s.pdRated||{})[phBase(y)]),how=o.pay==='bank'?'bank account':o.pay;
+  L.length?c.rows(L.map(o=>{const B=phOrd(o);return{icon:o.st==='delivered'?I.check:o.st==='shipped'?I.box:I.clock,iconTone:o.st==='delivered'?'ok':o.st==='shipped'?'blue':'plain',title:B.name,sub:bx(B.boxes+B.free)+' \u00b7 '+o.when+'\n'+money(B.total)+(o.pay==='cash'&&o.st!=='delivered'?' to pay on delivery':' paid'),badge:ST[o.st][0],badgeTone:ST[o.st][1],chevron:1,onClick:()=>c.setState({pdOrder:o.id,route:'pd6',stack:[...s.stack,'pd12']})};})):{t:'hero',tone:'plain',icon:I.box,title:'No orders here',body:''}]};},
+pd6(c,s,G){const o=c.phOrders().find(x=>x.id===s.pdOrder)||c.phOrders()[0],B=phOrd(o),done=o.st==='delivered',got=o.got,k=['placed','packed','shipped','delivered'],at=k.indexOf(o.st),rateCo=B.cos.find(y=>!(s.pdRated||{})[phBase(y)]),how=o.pay==='bank'||o.pay==='cash'?'bank account':o.pay==='card'?'credit card':o.pay;
  return{bar:{back:1,title:'Order',sub:o.id+' \u00b7 '+o.when},blocks:[
   {t:'steps',items:k.map((x,i)=>({label:{placed:'Placed',packed:'Packed',shipped:'On the way',delivered:'Delivered'}[x],on:i<=at}))},
   got?c.banner('ok','Boxes checked and added to your stock',B.back?money(B.back)+' goes back to your '+how+' for what did not come.':'Everything came as ordered.'):null,
   !done?c.kv([{l:'Comes',r:o.eta}].concat(o.lr?[{l:'Transport',r:o.lr[0],sub:'Number '+o.lr[1]}]:[])):null,
   c.sec('BOXES'),c.kv(B.L.map(l=>({l:l.x.brand,r:l.got!==undefined&&l.got<l.q+l.f?l.got+' of '+(l.q+l.f):bx(l.q)+(l.f?' + '+l.f+' free':''),sub:l.x.co+'\n1 box = '+phX(l.x).box+(l.batch?'\nBatch '+l.batch+' \u00b7 expires '+l.exp:'')+(l.cold&&l.x.cold?'\n'+l.cold:'')+(l.oos?'\n'+l.oos:'')}))),
   ...B.L.filter(l=>l.sub&&!got).map(l=>{const y=PD_PHARMA.find(z=>z.id===l.sub),a=(s.pdSubOk||{})[o.id+l.id];return a===undefined?c.banner('warn','Another brand offered','Same medicine: '+y.brand+', '+bx(l.subQ)+'. Nothing more to pay.',[{label:'No, money back',kind:'ghost',onClick:()=>c.setState(p=>({pdSubOk:{...p.pdSubOk,[o.id+l.id]:false}}))},{label:'Take it',kind:'primary',onClick:()=>c.setState(p=>({pdSubOk:{...p.pdSubOk,[o.id+l.id]:true}}))}]):c.kv([{l:a?y.brand+' will come in place':'Item cancelled',sub:a?'':money(r2(l.q*phX(l.x).bp*1.05))+' back to your '+how}]);}),
-  c.sec('PAYMENT'),{t:'gst',totalLabel:'Paid',total:money(B.total),rows:[{l:bx(B.boxes)+(B.free?' + '+B.free+' free':''),r:money(B.sub)},{l:'GST 5%',r:money(B.gst)},{l:'Delivery',r:B.fee?money(B.fee):'Free'}].concat(B.back?[{l:'Given back',r:'\u2212 '+money(B.back)}]:[]).concat([{l:'Paid by',r:o.pay==='UPI'?'UPI':'Bank transfer'}]),foot:''},
+  c.sec('PAYMENT'),{t:'gst',totalLabel:o.pay==='cash'&&o.st!=='delivered'?'To pay on delivery':'Paid',total:money(B.total),rows:[{l:bx(B.boxes)+(B.free?' + '+B.free+' free':''),r:money(B.sub)},{l:'GST 5%',r:money(B.gst)},{l:'Delivery',r:B.fee?money(B.fee):'Free'}].concat(B.back?[{l:'Given back',r:'\u2212 '+money(B.back)}]:[]).concat([{l:'Paid by',r:o.pay==='UPI'?'UPI':o.pay==='card'?'Credit card':o.pay==='cash'?'Cash or UPI on delivery':'Bank transfer'}]),foot:''},
   c.rows([o.inv?{icon:I.doc,iconTone:'plain',title:'GST bill from 1Heath',sub:'PDF, with batch and expiry',chevron:1,onClick:()=>c.setState({snack:{text:'Bill '+o.id+' downloaded'}})}:null,o.inv?{icon:I.flask,iconTone:'plain',title:'Batch test reports',sub:B.L.length+(B.L.length===1?' report':' reports')+' from the makers\u2019 labs',chevron:1,onClick:()=>c.setState({sheet:{title:'Batch test reports',acts:B.L.map(l=>({label:l.x.brand,sub:l.batch?'Batch '+l.batch+' \u00b7 passed':'Comes with the parcel',onClick:()=>c.setState({sheet:null,snack:{text:l.x.brand+' report opened'}})})),close:''}})}:null,
    {icon:I.box,iconTone:'plain',title:'Order the same again',chevron:1,onClick:()=>{c.setState(p=>{const n={...p.pdCart};B.L.filter(l=>phOK(l.x)).forEach(l=>{n[l.x.id]=(n[l.x.id]||0)+l.q;});return{pdCart:n};});c.go('pd5',true);}},
-   done?{icon:I.alert,iconTone:'plain',title:(s.pdReturn||{})[o.id]?'Return asked \u00b7 '+s.pdReturn[o.id]:'Return boxes',sub:'Damaged, wrong or near expiry',chevron:1,onClick:()=>c.setState({sheet:{title:'Return boxes',sub:'Only full, closed boxes. Damaged boxes within 2 days.',acts:['Damaged','Wrong medicine','Near expiry'].map(r=>({label:r,sub:'Then take a photo of the box',onClick:()=>c.setState(p=>({pdReturn:{...p.pdReturn,[o.id]:r},sheet:null,snack:{text:'Return asked \u00b7 pickup in 2 days'}}))})),close:''}})}:null].filter(Boolean))],
+   done?{icon:I.alert,iconTone:'plain',title:(s.pdReturn||{})[o.id]?'Return asked \u00b7 '+s.pdReturn[o.id]:'Return boxes',sub:'Damaged or wrong',chevron:1,onClick:()=>c.setState({sheet:{title:'Return boxes',sub:'Only full, closed boxes. Damaged boxes within 2 days.',acts:['Damaged','Wrong medicine'].map(r=>({label:r,sub:'Then take a photo of the box',onClick:()=>c.setState(p=>({pdReturn:{...p.pdReturn,[o.id]:r},sheet:null,snack:{text:'Return asked \u00b7 pickup in 2 days'}}))})),close:''}})}:null].filter(Boolean))],
   cta:!got&&(done||o.st==='shipped')?{label:done?'Check the boxes':'The parcel has come',onClick:()=>c.setState({pdRc:Object.fromEntries(B.L.map(l=>[l.id,l.q+l.f])),route:'pdrecv',stack:[...s.stack,'pd6']})}:got&&rateCo?{label:'Rate '+rateCo,onClick:()=>c.setState({pdRateCo:rateCo,pdRate:{},route:'pdrate',stack:[...s.stack,'pd6']})}:null};},
 pdrecv(c,s,G){const o=c.phOrders().find(x=>x.id===s.pdOrder)||c.phOrders()[0],B=phOrd({...o,got:o.lines.every(l=>(s.pdRc||{})[l.id]!==undefined)?s.pdRc:Object.fromEntries(o.lines.map(l=>{const x=PD_PHARMA.find(y=>y.id===l.id);return[l.id,x?l.q+pdFreeN(x,l.q):0];}))}),bump=(l,d)=>c.setState(()=>({pdRc:{...Object.fromEntries(B.L.map(y=>[y.id,y.got])),[l.id]:Math.max(0,Math.min(l.q+l.f,l.got+d))}}));
  return{bar:{back:1,title:'Check the boxes',sub:o.id+' \u00b7 '+B.name},blocks:[c.note('Count only good, closed boxes. Look at the batch and expiry on each one.'),
