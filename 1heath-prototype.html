@@ -2,7 +2,7 @@
 <html lang="en-IN">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="a5c5abd63d46"><script>(function(){var m=document.querySelector('meta[name=build]'),cur=m&&m.content;if(!cur||cur.indexOf('__')===0||!window.fetch)return;var was=null;try{var u=new URL(location.href);was=u.searchParams.get('fresh');if(was!==null){u.searchParams.delete('fresh');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}var K='pk-fresh',hid=0,busy=0;function check(){if(busy)return;busy=1;fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(!j||!j.v||j.v===cur||j.v===was)return;var t=null;try{t=JSON.parse(sessionStorage.getItem(K))}catch(e){}if(t&&t.v===j.v&&Date.now()-t.at<120000)return;try{sessionStorage.setItem(K,JSON.stringify({v:j.v,at:Date.now()}))}catch(e){}var plain=location.href.split('#')[0],next=location.pathname+(location.search?location.search+'&':'?')+'fresh='+j.v+location.hash;fetch(plain,{cache:'reload'}).catch(function(){}).then(function(){location.replace(next)})}).catch(function(){busy=0})}check();addEventListener('pageshow',function(e){if(e.persisted)check()});document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>30000)check()});addEventListener('online',check)})();</script>
+<meta name="build" content="1c53dad53337"><script>(function(){var m=document.querySelector('meta[name=build]'),cur=m&&m.content;if(!cur||cur.indexOf('__')===0||!window.fetch)return;var was=null;try{var u=new URL(location.href);was=u.searchParams.get('fresh');if(was!==null){u.searchParams.delete('fresh');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}var K='pk-fresh',hid=0,busy=0;function check(){if(busy)return;busy=1;fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(!j||!j.v||j.v===cur||j.v===was)return;var t=null;try{t=JSON.parse(sessionStorage.getItem(K))}catch(e){}if(t&&t.v===j.v&&Date.now()-t.at<120000)return;try{sessionStorage.setItem(K,JSON.stringify({v:j.v,at:Date.now()}))}catch(e){}var plain=location.href.split('#')[0],next=location.pathname+(location.search?location.search+'&':'?')+'fresh='+j.v+location.hash;fetch(plain,{cache:'reload'}).catch(function(){}).then(function(){location.replace(next)})}).catch(function(){busy=0})}check();addEventListener('pageshow',function(e){if(e.persisted)check()});document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>30000)check()});addEventListener('online',check)})();</script>
 <meta name="description" content="Click through the design of the four 1Heath apps: Doctor, Desk, Pharmacy and Health, each in Allopathy, Ayurveda and Homeopathy. Fictional patients; a design study, not a released product.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="1Heath prototype (design study) · Pawan Kalyan">
@@ -7412,7 +7412,7 @@ class Component extends DCLogic{
   case 'd2b':return{bar:{back:1,title:'Anitha Reddy',nw:1,sub:'34 F'},blocks:[
    this.banner('ok','Consent recorded','Ambient recording for this visit only, at '+w.short+'.',null,'Recorded by Suma K at check-in, 10:22 am'),
    this.sec('AT A GLANCE'),
-   this.kv([{l:'No prior visits at 1Heath',sub:'First consultation'}]),
+   this.kv([{l:'No prior visits at 1Heath',sub:'First consultation'},{l:'Allergies: none recorded',sub:'Ask before every new medicine'}]),
    this.cycleBlock(()=>this.setState({sheet:{isCycleEdit:1}})),
    this.softWarn('Cycle overdue','usually 35–60 days, now on day 63 · worth asking about'),
    this.infoLine('Shown because the patient is female and of reproductive age. Never shown on a lock screen, a notification, or for an adolescent profile without a guardian context.')],
@@ -7516,8 +7516,8 @@ class Component extends DCLogic{
      {t:'reads',items:PEOPLE.lakshmi.conds.map(c=>this.condRow(PEOPLE.lakshmi,c))},
      this.sec('CURRENT MEDICINES'),
      {t:'meds',items:PEOPLE.lakshmi.meds.filter(m=>!/\u00b7 \d+ days?$/.test(m)).map(medCols)},
-     SY()?null:this.sec('ALLERGIES'),
-     SY()?null:this.kv([{l:'Sulfa',sub:'Rash and facial swelling, 2024'}]),
+     this.sec('ALLERGIES'),
+     SY()?this.kv([{l:'None recorded',sub:'Ask before every new medicine'}]):this.kv([{l:'Sulfa',sub:'Rash and facial swelling, 2024'}]),
      SY()?this.sec('FAMILY AND PERSONAL'):null,
      SY()?this.kv(SY().fam):null,
      this.sec('PAST VISITS'),
@@ -7545,8 +7545,8 @@ class Component extends DCLogic{
       {t:'reads',items:P.conds.map(c=>this.condRow(P,c))},
       this.sec('CURRENT MEDICINES'),
       {t:'meds',items:P.meds.map(medCols).filter(x=>!/day/.test(x.days))},
-      SY()?null:this.sec('ALLERGIES'),
-      SY()?null:this.rows([{icon:I.alert,iconTone:'plain',title:'Sulfa',sub:'Rash and facial swelling \u00b7 19 Mar 2024',chevron:1,onClick:openV(vSep)}]),
+      this.sec('ALLERGIES'),
+      SY()?this.kv([{l:'None recorded',sub:'Ask before every new medicine'}]):this.rows([{icon:I.alert,iconTone:'plain',title:'Sulfa',sub:'Rash and facial swelling \u00b7 19 Mar 2024',chevron:1,onClick:openV(vSep)}]),
       SY()?null:this.sec('ADMISSIONS'),
       SY()?null:this.rows([{icon:I.doc,iconTone:'plain',title:'Admitted 4 days \u00b7 dengue',sub:'District GGH \u00b7 Sep 2019',chevron:1,onClick:openV(vDen)}]),
       SY()?this.sec('FAMILY AND SOCIAL'):null,
@@ -7879,6 +7879,8 @@ class Component extends DCLogic{
     blocks:[
      {t:'hero',tone:'blue',icon:I.doc,title:'First visit',body:'Nothing has been recorded for Anitha before today.'},
      this.note('Today\u2019s consult starts her record'),
+     this.sec('ALLERGIES'),
+     this.kv([{l:'None recorded',sub:'Ask before every new medicine'}]),
      this.sec('WHAT WILL FILL THIS'),
      this.rows([
       {icon:I.mic,iconTone:'plain',title:'Facts from this conversation',sub:'Captured as she speaks, with the words she used'},
