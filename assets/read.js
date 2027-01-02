@@ -46,6 +46,43 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   var fitT; window.addEventListener('resize', function () { clearTimeout(fitT); fitT = setTimeout(fit, 150); });
 
+  /* ---------- 1c. a table read as cards on a phone: a first cell that is only a number keeps its column name ---------- */
+  root.querySelectorAll('table.stack').forEach(function (x) {
+    var h = x.querySelector('thead th'), n = h ? h.textContent.trim() : '';
+    if (!n || n.length > 60) return;
+    x.querySelectorAll('tbody tr > td:first-child').forEach(function (c) { if (/^[\d\u20b9]/.test(c.textContent.trim())) c.setAttribute('data-first', n); });
+  });
+
+  /* ---------- 1d. long pages on a phone or tablet: a Sections button that opens the contents list ---------- */
+  (function () {
+    var src = document.querySelector('.subnav .wrap') || document.querySelector('.toc-top .toc');
+    if (!src) return;
+    var links = src.querySelectorAll('a[href^="#"]');
+    if (links.length < 5 || document.documentElement.scrollHeight < 6000) return;
+    var st = document.createElement('style');
+    st.textContent = '.sec-b,.sec-p{display:none}@media (max-width:760px){' +
+      '.sec-b{display:inline-flex;align-items:center;gap:6px;position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2,var(--rule,#c9ced6));background:var(--bg,var(--surface,#fff));color:var(--ink,#191b1f);font:600 15px/1 inherit;font-family:inherit;box-shadow:0 2px 12px rgba(0,0,0,.18);cursor:pointer;opacity:0;visibility:hidden;transition:opacity .15s}' +
+      '.sec-b.on{opacity:1;visibility:visible}' +
+      '.sec-p.open{display:block;position:fixed;left:12px;right:12px;bottom:calc(68px + env(safe-area-inset-bottom,0px));z-index:41;max-height:62vh;overflow:auto;background:var(--bg,var(--surface,#fff));color:var(--ink,#191b1f);border:1px solid var(--line2,var(--rule,#c9ced6));border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,.25);padding:8px}' +
+      '.sec-p a{display:block;padding:12px 14px;border-radius:10px;color:inherit;text-decoration:none;font-size:16px;line-height:1.35}.sec-p a:hover,.sec-p a:focus-visible{background:var(--blue-soft,var(--rx-soft,#e8eefc))}}@media print{.sec-b,.sec-p{display:none!important}}';
+    document.head.appendChild(st);
+    var b = document.createElement('button'), p = document.createElement('nav');
+    b.type = 'button'; b.className = 'sec-b'; b.textContent = 'Sections'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'sec-p');
+    p.className = 'sec-p'; p.id = 'sec-p'; p.setAttribute('aria-label', 'Sections of this page');
+    links.forEach(function (a) { var c = document.createElement('a'); c.href = a.getAttribute('href'); c.textContent = a.textContent; p.appendChild(c); });
+    var set = function (o) { p.classList.toggle('open', o); b.setAttribute('aria-expanded', o ? 'true' : 'false'); b.textContent = o ? 'Close' : 'Sections'; };
+    b.addEventListener('click', function () { set(!p.classList.contains('open')); });
+    p.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && p.classList.contains('open')) { set(false); b.focus(); } });
+    document.addEventListener('click', function (e) { if (!p.contains(e.target) && e.target !== b) set(false); });
+    var calc = document.querySelector('.calc'), see = function () {
+      var r = calc && calc.getBoundingClientRect(), inCalc = r && r.top < innerHeight && r.bottom > 0;
+      b.classList.toggle('on', scrollY > innerHeight && !inCalc); if (inCalc) set(false);
+    };
+    window.addEventListener('scroll', see, { passive: true }); see();
+    document.body.appendChild(p); document.body.appendChild(b);
+  })();
+
   /* ---------- 2. term explanations ---------- */
   var G = {
     'ABHA': 'Ayushman Bharat Health Account: India\u2019s free 14-digit health ID, which links a person\u2019s health records with their consent.',

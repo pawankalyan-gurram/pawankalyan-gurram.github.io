@@ -2,7 +2,7 @@
 <html lang="en-IN">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="f03e5a6274f5"><script>(function(){var m=document.querySelector('meta[name=build]'),cur=m&&m.content;if(!cur||cur.indexOf('__')===0||!window.fetch)return;var was=null;try{var u=new URL(location.href);was=u.searchParams.get('fresh');if(was!==null){u.searchParams.delete('fresh');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}var K='pk-fresh',hid=0,busy=0;function check(){if(busy)return;busy=1;fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(!j||!j.v||j.v===cur||j.v===was)return;var t=null;try{t=JSON.parse(sessionStorage.getItem(K))}catch(e){}if(t&&t.v===j.v&&Date.now()-t.at<120000)return;try{sessionStorage.setItem(K,JSON.stringify({v:j.v,at:Date.now()}))}catch(e){}var plain=location.href.split('#')[0],next=location.pathname+(location.search?location.search+'&':'?')+'fresh='+j.v+location.hash;fetch(plain,{cache:'reload'}).catch(function(){}).then(function(){location.replace(next)})}).catch(function(){busy=0})}check();addEventListener('pageshow',function(e){if(e.persisted)check()});document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>30000)check()});addEventListener('online',check)})();</script>
+<meta name="build" content="1872e89f8310"><script>(function(){var m=document.querySelector('meta[name=build]'),cur=m&&m.content;if(!cur||cur.indexOf('__')===0||!window.fetch)return;var was=null;try{var u=new URL(location.href);was=u.searchParams.get('fresh');if(was!==null){u.searchParams.delete('fresh');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}var K='pk-fresh',hid=0,busy=0;function check(){if(busy)return;busy=1;fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(!j||!j.v||j.v===cur||j.v===was)return;var t=null;try{t=JSON.parse(sessionStorage.getItem(K))}catch(e){}if(t&&t.v===j.v&&Date.now()-t.at<120000)return;try{sessionStorage.setItem(K,JSON.stringify({v:j.v,at:Date.now()}))}catch(e){}var plain=location.href.split('#')[0],next=location.pathname+(location.search?location.search+'&':'?')+'fresh='+j.v+location.hash;fetch(plain,{cache:'reload'}).catch(function(){}).then(function(){location.replace(next)})}).catch(function(){busy=0})}check();addEventListener('pageshow',function(e){if(e.persisted)check()});document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>30000)check()});addEventListener('online',check)})();</script>
 <meta name="description" content="Click through the design of the four 1Heath apps: Doctor, Desk, Pharmacy and Health, each in Allopathy, Ayurveda and Homeopathy. Fictional patients; a design study, not a released product.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="1Heath prototype (design study) · Pawan Kalyan">
@@ -213,7 +213,7 @@ button:active,[role=button]:active{transform:none}
 <sc-if value="{{ homeBar }}" hint-placeholder-val="{{ false }}">
 <div style="{{ homeBarWrapper }}">
 <sc-if value="{{ homeBig }}" hint-placeholder-val="{{ false }}"><span style="flex:1;min-width:0;font:700 28px/34px Inter;letter-spacing:-.025em;color:#0C1524">{{ homeBig }}</span></sc-if>
-<button onClick="{{ homeBar.onProfile }}" style="{{ homeHide }};flex:none;width:42px;height:42px;border-radius:21px;border:1px solid #E3E7ED;background:#EAF1FD;color:#0B63CE;font:700 15px Inter;letter-spacing:.02em;cursor:pointer;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="4"></circle><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"></path></svg></button>
+<button onClick="{{ homeBar.onProfile }}" aria-label="Open profile" style="{{ homeHide }};flex:none;width:42px;height:42px;border-radius:21px;border:1px solid #E3E7ED;background:#EAF1FD;color:#0B63CE;font:700 15px Inter;letter-spacing:.02em;cursor:pointer;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="4"></circle><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"></path></svg></button>
 <button onClick="{{ homeBar.onWorkspace }}" style="{{ homeWs }}">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5A6372" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="{{ homeBar.wsIcon }}"></path></svg>
 
@@ -227,11 +227,11 @@ button:active,[role=button]:active{transform:none}
 <button onClick="{{ homeBar.action.onClick }}" aria-label="{{ homeBar.action.label }}" style="flex:none;width:42px;height:42px;border-radius:21px;border:1px solid #E3E7ED;background:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0C1524" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ homeBar.action.icon }}"></path></svg></button>
 </sc-if>
 <sc-if value="{{ homeBar.onSearch }}" hint-placeholder-val="{{ false }}">
-<button onClick="{{ homeBar.onSearch }}" style="flex:none;width:42px;height:42px;border-radius:21px;border:1px solid #E3E7ED;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center">
+<button onClick="{{ homeBar.onSearch }}" aria-label="Search patients" style="flex:none;width:42px;height:42px;border-radius:21px;border:1px solid #E3E7ED;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0C1524" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 18.5a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15zM16.6 16.6L21 21"></path></svg>
 </button>
 </sc-if>
-<button onClick="{{ homeBar.onBell }}" style="position:relative;flex:none;width:42px;height:42px;border-radius:21px;border:1px solid #E3E7ED;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center">
+<button onClick="{{ homeBar.onBell }}" aria-label="Notifications" style="position:relative;flex:none;width:42px;height:42px;border-radius:21px;border:1px solid #E3E7ED;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center">
 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#0C1524" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a5.5 5.5 0 0 0-5.5 5.5c0 5-2 6.5-2 6.5h15s-2-1.5-2-6.5A5.5 5.5 0 0 0 12 3.5zM10.3 19.5a2 2 0 0 0 3.4 0"></path></svg>
 <span style="{{ homeBar.badgeStyle }}">{{ homeBar.badge }}</span>
 </button>
@@ -3056,7 +3056,7 @@ button:active,[role=button]:active{transform:none}
 <sc-if value="{{ cta.swipe }}" hint-placeholder-val="{{ false }}">
 <div style="{{ cta.trackStyle }}">
 <div style="{{ cta.swipeLabelStyle }}">{{ cta.label }}</div>
-<div onPointerDown="{{ cta.onSwipeDown }}" onPointerMove="{{ cta.onSwipeMove }}" onPointerUp="{{ cta.onSwipeUp }}" onPointerCancel="{{ cta.onSwipeUp }}" style="{{ cta.knobStyle }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l6 6-6 6M13 6l6 6-6 6"></path></svg></div>
+<div role="button" tabindex="0" aria-label="{{ cta.label }}" onKeyDown="{{ cta.onSwipeKey }}" onPointerDown="{{ cta.onSwipeDown }}" onPointerMove="{{ cta.onSwipeMove }}" onPointerUp="{{ cta.onSwipeUp }}" onPointerCancel="{{ cta.onSwipeUp }}" style="{{ cta.knobStyle }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l6 6-6 6M13 6l6 6-6 6"></path></svg></div>
 </div>
 </sc-if>
 <sc-if value="{{ cta.notSwipe }}" hint-placeholder-val="{{ true }}">
@@ -4357,7 +4357,7 @@ const cmNorm=list=>list.map(c=>({...c,help:c.helpful!=null?c.helpful:(c.help||0)
  who:c.doc?{n:c.doc,sp:c.sp,c:c.city}:c.who,replies:cmNorm(c.replies||[])}));
 Object.keys(CM_CASE_COMMENTS).forEach(k=>{CM_CASE_COMMENTS[k]=cmNorm(CM_CASE_COMMENTS[k]);});
 const RX={
- orfo:{k2:[2,3],sure:'Fair',works:'It copies a gut hormone. It lowers sugar and hunger.',vs:[['Semaglutide tablet','A second trial, on top of metformin, 52 weeks: HbA1c fell 1.9 points with 36 mg and 1.5 with semaglutide 14 mg. More patients had stomach side effects.'],['Metformin','Not compared']],how:'One tablet a day. 3, 12 or 36 mg',v:'Wait',vt:'Nothing to change today. It is not approved for sale in India.',opd:['If it comes, it is a tablet for patients who refuse injections','It was tried only in people on diet and exercise, not on metformin or insulin'],
+ orfo:{k2:[2,3],sure:'Fair',works:'It copies a gut hormone. It lowers sugar and hunger.',vs:[['Semaglutide tablet','A second trial, on top of metformin, 52 weeks: HbA1c fell 1.9 points with 36 mg and 1.5 with semaglutide 14 mg. More patients had stomach side effects.'],['Metformin','Not compared']],how:'One tablet a day. 3, 12 or 36 mg',v:'Wait',vt:'Nothing to change today. Sample text: check CDSCO for its approval in India.',opd:['If it comes, it is a tablet for patients who refuse injections','It was tried only in people on diet and exercise, not on metformin or insulin'],
   ind:['Yes','India was one of 5 countries. The number of Indian patients and their own result are not given.'],nums:[['1.2 to 1.5','Points lower HbA1c'],['0.4','With placebo'],['7.6%','Weight lost at 36 mg'],['40','Weeks']],fig:['Fall in HbA1c, points',[['36 mg',1.48],['12 mg',1.47],['3 mg',1.24],['Placebo',.41]],1.6],
   reg:[['India','Expert panel said yes in June 2026. Final approval is awaited'],['USA','Approved for weight, April 2026']],co:[['Eli Lilly','The only maker']],price:'Not announced in India',sale:'Not sold yet',
   inn:'Adults with type 2 diabetes, HbA1c 7.0 to 9.5, BMI 23 or more',out:'People on metformin, other tablets or insulin',safe:'Loose motions 19 to 26%, nausea 13 to 18%, vomiting 5 to 14%. 4 to 8% stopped the drug because of side effects; 1% with placebo.',
@@ -4693,7 +4693,7 @@ const A=SYSX.ayur={k:'ayur',label:'Ayurveda',short:'Saraswathi',alert:null,neg:'
  conf:{title:'Hypertension on record \u00b7 liquorice can raise BP',brand:'Yashtimadhu Churna'},
  fup:'Return at once if: black stools, vomiting blood, severe stomach pain.',
  text:[['MBBS, MD (General Medicine) \u00b7 Reg. No. TSMC 00000','BAMS, MD (Ayurveda) \u00b7 Reg. No. 00000'],['Signature & Reg. No. TSMC 00000','Signature & Reg. No. 00000'],['MBBS, MD General Medicine','BAMS, MD (Ayurveda)'],['Telangana State Medical Council','Board of Indian Medicine, Telangana'],['TSMC 00000','00000'],['General Physician','Ayurveda Physician'],['General Medicine','Ayurveda'],['GENERAL MEDICINE','AYURVEDA'],
-  ['Lakshmi Devi','Saraswathi N'],['LAKSHMI DEVI','SARASWATHI N'],['Lakshmi','Saraswathi'],['Resolve Septran allergy conflict','Resolve the safety check'],['Resolve conflict to sign','Resolve the check to sign'],['Save correction','Save reason'],['1 allergy conflict','1 safety check'],['Correct allergy record','Keep with a reason'],['Allergy conflict \u00b7 remove it or correct the allergy record','Safety check \u00b7 remove it or keep it with a reason'],['Allergy conflict \u00b7 ','Safety check \u00b7 '],['Allergy conflict','Safety check'],['Allergy record corrected','Kept'],['took cotrimoxazole in 2025 with no reaction','BP checked daily, short course'],['Gopal Reddy','Rukmini B'],['Oldest 63 days','Oldest 40 days'],['One test never done in 63 days','One test never done in 40 days'],['C/O \u00b7 O/E \u00b7 Dx','C/O \u00b7 O/E \u00b7 Pariksha \u00b7 Dx'],['Search medicine, molecule, or company','Search medicine, herb, or company']],
+  ['Lakshmi Devi','Saraswathi N'],['LAKSHMI DEVI','SARASWATHI N'],['Lakshmi','Saraswathi'],['Resolve Septran allergy conflict','Resolve the safety check'],['Resolve conflict to sign','Resolve the check to sign'],['Save reason','Save reason'],['1 allergy conflict','1 safety check'],['Keep with a reason','Keep with a reason'],['Allergy conflict \u00b7 remove it or keep it with a reason','Safety check \u00b7 remove it or keep it with a reason'],['Allergy conflict \u00b7 ','Safety check \u00b7 '],['Allergy conflict','Safety check'],['Kept','Kept'],['took cotrimoxazole in 2025 with no reaction','BP checked daily, short course'],['Gopal Reddy','Rukmini B'],['Oldest 63 days','Oldest 40 days'],['One test never done in 63 days','One test never done in 40 days'],['C/O \u00b7 O/E \u00b7 Dx','C/O \u00b7 O/E \u00b7 Pariksha \u00b7 Dx'],['Search medicine, molecule, or company','Search medicine, herb, or company']],
  an:[['Fever','Sandhigatavata'],['Diabetes review','Amlapitta'],['BP review','Amavata'],['Knee pain','Kasa'],['Cough','Ekakushtha']],
  summary:'46 F with hypertension since 2021, on Telma 40. Treated for Vibandha in March with Triphala. No known allergy. Here today with burning in the chest for 3 weeks.',
  since:[{l:'New',r:'Burning in chest \u00d7 3 weeks'},{l:'Medicines',r:'Unchanged'},{l:'Weight',r:'63 \u2192 62 kg'}],
@@ -5546,7 +5546,7 @@ dhr(c,s,G){const T=CUR_SYS==='homeo';return{bar:{back:1,title:'Home readings',su
   c.sec('FROM THE PHONE'),c.kv([{l:'Steps a day',r:'6,240'},{l:'Sleep a night',r:'7 h 2 min'}]),
   s.hrOk?c.banner('ok','Added to today\u2019s visit',''):c.note('Measured by the patient. Not part of the record until you accept.')],cta:s.hrOk?null:{label:'Accept these readings',onClick:()=>c.setState({hrOk:1})}};},
 dcert(c,s,G){const k=s.certK||'rest',P=PEOPLE.lakshmi;const B={rest:'This is to certify that '+P.name+', '+P.as+', was examined by me on 1 Sep 2026 and is advised rest from 1 Sep 2026 to 3 Sep 2026.',fit:'This is to certify that '+P.name+', '+P.as+', was examined by me on 1 Sep 2026 and is fit to resume work from 4 Sep 2026.'}[k];return{bar:{back:1,title:'Medical certificate',sub:P.name+' \u00b7 '+P.as},blocks:[{t:'segrow',items:[['rest','Rest'],['fit','Fitness']].map(([v,l])=>({label:l,on:k===v,onClick:()=>c.setState({certK:v})}))},
-  {t:'rxprint',norx:1,clinic:'DEMO CLINIC',clinicAddr:'Lakeview Colony Main Road, Telangana',doctor:'Dr. Priya Rao',doctorQual:'MBBS, MD (General Medicine) \u00b7 Reg. No. TSMC 00000',patient:P.name+' \u00b7 '+P.as,date:'1 Sep 2026',sections:[{title:'MEDICAL CERTIFICATE',body:B}],followup:'The illness is written only if the patient agrees.',sig:'Dr. Priya Rao',regNo:'Signature & Reg. No. TSMC 00000'}],cta:{label:'Sign and give',onClick:()=>c.setState({snack:{text:'Certificate signed'}})}};},
+  {t:'rxprint',norx:1,clinic:'DEMO CLINIC',clinicAddr:'Lakeview Colony Main Road, Hyderabad',doctor:'Dr. Priya Rao',doctorQual:'MBBS, MD (General Medicine) \u00b7 Reg. No. TSMC 00000',patient:P.name+' \u00b7 '+P.as,date:'1 Sep 2026',sections:[{title:'MEDICAL CERTIFICATE',body:B}],followup:'The illness is written only if the patient agrees.',sig:'Dr. Priya Rao',regNo:'Signature & Reg. No. TSMC 00000'}],cta:{label:'Sign and give',onClick:()=>c.setState({snack:{text:'Certificate signed'}})}};},
 dpreg(c,s,G){const a=s.pgA,H=CUR_SYS==='homeo',who=CUR_SYS==='allo'?'Anitha Reddy \u00b7 34 F':PEOPLE.lakshmi.name+' \u00b7 '+PEOPLE.lakshmi.as;const m=H?'Thyronorm 50 mcg':'Telma 40';return{bar:{back:1,title:'Pregnancy check',sub:who},blocks:[
   c.kv([{l:m,sub:CUR_SYS==='allo'?'On today\u2019s prescription':'She already takes this \u00b7 from Dr. Anil Mehta'}]),
   c.sec('IS SHE PREGNANT?'),{t:'segrow',items:[['y','Yes'],['n','No'],['u','Not sure']].map(([k,l])=>({label:l,on:a===k,onClick:()=>c.setState({pgA:k})}))},
@@ -5633,14 +5633,14 @@ class Component extends DCLogic{
   if(ed.dur){if(ed.dur==='Continue')y.cont=1;else Object.assign(y,{cont:0,days:/month/.test(ed.dur)?30*(parseInt(ed.dur)||1):parseInt(ed.dur)||y.days});}
   return y;}
  rvLinesNow(){const s=this.state;if(s.rvLines)return s.rvLines;if(s.rvMode==='child')return RV_CHILD();if(s.rvMode==='stress')return RV_STRESS();
-  const L=RV_SEED();if(!s.rxEd&&!s.cxRxOut&&!s.cxSeptran)return L;const D=(this.cxData(99).rx||[]);
+  const L=RV_SEED();if(s.rvMode==='signed')return{...L,rx:L.rx.filter(y=>!y.conflict)};if(!s.rxEd&&!s.cxRxOut&&!s.cxSeptran)return L;const D=(this.cxData(99).rx||[]);
   return{...L,rx:L.rx.filter(y=>!D.some(x=>this.cxKey(x.brand)===this.cxKey(y.brand)&&this.cxGone(x))).map(y=>{const x=D.find(z=>this.cxKey(z.brand)===this.cxKey(y.brand)),e=x&&(s.rxEd||{})['cx:'+x.id];return e?this.cxSet(y,e):y;})};}
  cxSync(brand,ed){if(!this.state.rvLines)return;const K=this.cxKey(brand);this.setState(p=>({rvLines:{...p.rvLines,rx:ed?p.rvLines.rx.map(y=>this.cxKey(y.brand)===K?this.cxSet(y,ed):y):p.rvLines.rx.filter(y=>this.cxKey(y.brand)!==K)}}));}
  rvHas(id){const L=this.rvLinesNow();return Object.keys(L).some(k=>L[k].some(x=>x.id===id));}
  rvTitleOf(x){const VN={bp:'BP',t:'Temperature',pr:'Pulse',spo2:'SpO₂',wt:'Weight'};return x.k==='rx'?x.brand:x.k==='vits'?'Vitals':x.k==='vit'?VN[x.vk]:x.label;}
  rvPending(){const s=this.state,L=this.rvLinesNow(),out=[];
   Object.keys(L).forEach(k=>L[k].forEach(x=>{
-   if(x.conflict&&!(s.rvKept||{})[x.id])out.push({id:x.id+'c',title:x.brand,sub:'Allergy conflict · remove it or correct the allergy record',act:'Show',onAct:()=>this.setState({rvSign:false})});}));
+   if(x.conflict&&!(s.rvKept||{})[x.id])out.push({id:x.id+'c',title:x.brand,sub:'Allergy conflict · remove it or keep it with a reason',act:'Show',onAct:()=>this.setState({rvSign:false})});}));
   return out;}
  rvRemove(id){if(!this.rvHas(id))return;const prev=this.rvLinesNow(),L={};let nm='';
   Object.keys(prev).forEach(k=>{L[k]=prev[k].filter(x=>{if(x.id===id){nm=this.rvTitleOf(x);return false;}return true;});});
@@ -5737,7 +5737,7 @@ class Component extends DCLogic{
    ?{title:'Kept — reviewed',body:'10:51 · Dr. Priya Rao · '+ln.conflict,acts:0,color:'#5A6372',icon:I.check,
      style:'display:flex;gap:10px;padding:12px 16px;border-top:1px solid #E7EAEF;background:#F1F2F4',titleStyle:'font:600 13px/18px Inter;color:#5A6372'}
    :{title:'Allergy conflict',body:ln.conflict,acts:live?1:0,color:'#B3261E',icon:I.alert,
-     onRemove:()=>this.rvRemove(ln.id),keepLabel:SY()?'Keep with a reason':'Correct allergy record',onKeep:()=>this.setState({rvEdit:{sec:'rx',isNew:false,line:{...ln},q:'',fix:true},rvSign:false}),
+     onRemove:()=>this.rvRemove(ln.id),keepLabel:SY()?'Keep with a reason':'Keep with a reason',onKeep:()=>this.setState({rvEdit:{sec:'rx',isNew:false,line:{...ln},q:'',fix:true},rvSign:false}),
      style:'display:flex;gap:10px;padding:12px 16px;border-top:1px solid #F3C9C4;background:#FBEAE9',titleStyle:'font:700 14px/20px Inter;color:#B3261E'}):null;
   return{title,negs,plus,ex,sub,value,vit,med,titleStyle:ln.k==='cotext'||ln.k==='sxtext'?'font:400 15px/24px Inter;color:#0C1524;white-space:pre-line;overflow-wrap:anywhere':ln.k==='vits'?'font:600 15px/22px Inter;color:#0C1524;font-variant-numeric:tabular-nums':`font:600 15px/22px Inter;color:${ln.stopped?'#5F697A':'#0C1524'};text-decoration:${ln.stopped?'line-through':'none'};overflow-wrap:anywhere`,tags:tags.length?tags:null,rxChips,rxTotal:rxChips?rxChips.total:'',edited:ln.edited&&live?1:0,pencil:live&&!vt&&!ex?1:0,pencilStyle:rxChips?'position:absolute;top:10px;right:12px;flex:none':'flex:none',titleRow:vit||ex||(!title&&(negs||plus))?'display:none':'display:flex;align-items:baseline;gap:8px;flex-wrap:wrap'+(rxChips?';padding-right:28px':''),conflict,role:live&&!ex?'button':'',
    outer:`position:relative;overflow:hidden;border-top:${n?'1px solid #E7EAEF':'0'}`,
@@ -5858,9 +5858,9 @@ class Component extends DCLogic{
    C.push({isMedHead:1,title:d.brand,sub:String(d.mol||'').replace(/\s[\d.].*$/,'').toUpperCase()+(stren?' \u00b7 '+stren:''),aria:'Change medicine \u00b7 '+d.brand,onEdit:()=>setQ(d.brand)});
    if(d.conflict){C.push({isNote:1,text:'Allergy conflict \u00b7 '+d.conflict,style:'padding:10px 12px;border-radius:12px;background:#FBEAE9;color:#B3261E;font:600 13px/18px Inter'});
     C.push({isChips:1,items:[{label:'Remove',style:'height:40px;padding:0 16px;border:0;border-radius:12px;background:#B3261E;color:#FFFFFF;font:600 14px/20px Inter;cursor:pointer',onClick:()=>this.rvRemove(d.id)},
-     {label:SY()?'Keep with a reason':'Correct allergy record',style:chipSt(!!E.fix),onClick:()=>setE({fix:!E.fix})}]});
+     {label:SY()?'Keep with a reason':'Keep with a reason',style:chipSt(!!E.fix),onClick:()=>setE({fix:!E.fix})}]});
     if(E.fix){field({value:E.fixWhy||'',ph:'Reason, e.g. no reaction in 2025',on:v=>setE({fixWhy:v})});
-     C.push({isChips:1,items:[{label:'Save correction',style:fillSt(!!String(E.fixWhy||'').trim()),onClick:()=>{if(!String(E.fixWhy||'').trim())return;setD({conflict:null});this.setState(q=>({rvEdit:{...q.rvEdit,fix:false},snack:{text:'Allergy record corrected \u00b7 reason saved'}}));}}]});}
+     C.push({isChips:1,items:[{label:'Save reason',style:fillSt(!!String(E.fixWhy||'').trim()),onClick:()=>{if(!String(E.fixWhy||'').trim())return;setD({conflict:null});this.setState(q=>({rvEdit:{...q.rvEdit,fix:false},snack:{text:'Kept \u00b7 reason saved'}}));}}]});}
     need=true;}
    if(D&&D[3].length>1){const onS=v=>setD({mol:D[1]+' '+v});row(D[3].length<=3?{label:'Strength',seg:sgI(D[3],stren,onS)}:{label:'Strength',...pk('str',stren,D[3],onS)});}
    const PAT={'1-0-0':[1,0,0,0],'0-0-1':[0,0,0,1],'1-0-1':[1,0,0,1],'1-1-1':[1,1,0,1],'0-1-0':[0,1,0,0],'1-1-0':[1,1,0,0],'0-1-1':[0,1,0,1],'1-1-1-1':[1,1,1,1]};
@@ -6090,7 +6090,7 @@ class Component extends DCLogic{
 
  rxSheet(){const S=SY();
   const P=RV_PT[this.state.rvMode]||RV_PT.normal;
-  return{t:'rxprint',clinic:'DEMO CLINIC',clinicAddr:'Lakeview Colony Main Road, Telangana',doctor:'Dr. Priya Rao',doctorQual:'MBBS, MD (General Medicine) \u00b7 Reg. No. TSMC 00000',patient:P.name+' \u00b7 '+P.as,date:'1 Sep 2026',
+  return{t:'rxprint',clinic:'DEMO CLINIC',clinicAddr:'Lakeview Colony Main Road, Hyderabad',doctor:'Dr. Priya Rao',doctorQual:'MBBS, MD (General Medicine) \u00b7 Reg. No. TSMC 00000',patient:P.name+' \u00b7 '+P.as,date:'1 Sep 2026',
    sections:this.paper().filter(x=>x.body!=='\u2014'||x.lines||x.negs),
    followup:S?S.fup:'Return immediately if: bleeding gums/nose, severe pain, black stools, cannot keep water down.',sig:'Dr. Priya Rao',regNo:'Signature & Reg. No. TSMC 00000'};}
  cxSx(d){const S=SY();return[{t:'sec',label:S.sxTitle,tight:1},d.sx.length?{t:'oerows',denies:[],accepts:d.sx.map(x=>x.label),unclear:[]}:{t:'note',body:'\u2014',tightGap:1}];}
@@ -7553,7 +7553,7 @@ class Component extends DCLogic{
      'Run the consult or write a manual note',
      [{label:'Back to consult',kind:'primary',onClick:()=>this.go('cx')}]),
     this.sec('PRESCRIPTION'),
-    {t:'rxprint',clinic:'DEMO CLINIC',clinicAddr:'Lakeview Colony Main Road, Telangana',
+    {t:'rxprint',clinic:'DEMO CLINIC',clinicAddr:'Lakeview Colony Main Road, Hyderabad',
      doctor:'Dr. Priya Rao',doctorQual:'MBBS, MD (General Medicine) · Reg. No. TSMC 00000',
      patient:'Lakshmi Devi · '+PEOPLE.lakshmi.as,date:'1 Sep 2026',
      sections:captured||s.rvSigned?this.paper():[{title:'C/O',body:'\u2014'},{title:'Rx',body:'\u2014'}],
@@ -7614,7 +7614,7 @@ class Component extends DCLogic{
 
   case 'cxsettings':return{bar:{back:1,title:'Letterhead & Rx settings'},blocks:[
    this.sec('LIVE PREVIEW'),
-   {t:'rxprint',clinic:'DEMO CLINIC',clinicAddr:'Lakeview Colony Main Road, Telangana',
+   {t:'rxprint',clinic:'DEMO CLINIC',clinicAddr:'Lakeview Colony Main Road, Hyderabad',
     doctor:'Dr. Priya Rao',doctorQual:'MBBS, MD (General Medicine) · Reg. No. TSMC 00000',
     patient:'Patient name · age/sex',date:'DD Mon YYYY',
     sections:[{title:'C/O',body:'-'},{title:'Rx',body:'-'}],followup:'Footer: clinic phone, emergency contact',
@@ -8495,7 +8495,7 @@ class Component extends DCLogic{
   case 'px5':{
    if(!s.pxUnlocked)return{bar:{title:'Registers',sub:'Pharmacist only',big:1},tabs:1,blocks:[
     {t:'hero',tone:'plain',icon:I.shield,title:'Pharmacist only',
-     body:'Registers and approvals open with the pharmacist\u2019s PIN. The counter can give medicines without it.'},
+     body:'Registers and approvals open with the pharmacist\u2019s PIN. Counter staff can bill and pack. The pharmacist supervises every prescription medicine.'},
     this.note('A. Sridhar, B.Pharm · Reg. TS/PH/22841 is the pharmacist on record for this counter.')],
     cta:{label:'Enter pharmacist PIN',onClick:this.pharmPin('Compliance desk',()=>this.setState({pxUnlocked:true}))}};
    return{bar:{title:'Compliance desk',sub:'A. Sridhar · TS/PH/22841',big:1,
@@ -10882,7 +10882,7 @@ class Component extends DCLogic{
      confirmLabel:s.sheet.confirmLabel,onConfirm:s.sheet.onConfirm,close:s.sheet.close||'Close'}):null;
   if(sheet&&s.sheet&&s.sheet.onConfirm&&!sheet.keepOptions){sheet.hasOptions=false;}
 
-  const roleBtn=r=>({label:{doctor:'Doctor',patient:'Patient',desk:'Desk',booking:'Booking',counter:'Pharmacy'}[r],
+  const roleBtn=r=>({label:{doctor:'Doctor',patient:'Health',desk:'Desk',booking:'Booking',counter:'Pharmacy'}[r],
    onClick:()=>this.setState({role:r,route:NAV[r][0][1],stack:[],slot:null,otp:'',siteMenu:0}),
    style:`flex:1 1 auto;min-width:60px;height:34px;padding:0 8px;border:0;border-radius:10px;background:${s.role===r?'#fff':'transparent'};color:${s.role===r?C.ink:'#5A6372'};font:700 13px Inter;cursor:pointer;box-shadow:${s.role===r?'0 1px 3px rgba(12,21,36,.14)':'none'}`});
 
@@ -10958,14 +10958,14 @@ class Component extends DCLogic{
    nav:(NAV[s.role]||[]).filter(x=>!/^(smap|cxsheet|cxcorrections)$/.test(x[1])&&(!SY()||!/^(smap|cxsheet|cxcorrections|cxcompare|cxphoto|cxcam|d6|d7|rsask)$/.test(x[1]))).map(([label,route])=>({label,onClick:()=>{this.go(route,false);if(s.full)this.setState({siteMenu:0});},
     style:`display:flex;align-items:center;width:100%;flex:none;min-height:${s.full?44:32}px;padding:8px 10px;border-radius:10px;border:0;background:${s.route===route?C.blueT:'transparent'};color:${s.route===route?C.blue:C.ink2};font:${s.route===route?700:500} 12.5px Inter;cursor:pointer;text-align:left`})),
 
-   siteBar:s.full?{name:'1Heath '+({doctor:'Doctor',patient:'Patient',desk:'Desk',booking:'Booking',counter:'Pharmacy'})[s.role],label:s.siteMenu?'Close':'Change app',open:s.siteMenu?'true':'false',go:()=>this.setState({siteMenu:s.siteMenu?0:1})}:null,
+   siteBar:s.full?{name:'1Heath '+({doctor:'Doctor',patient:'Health',desk:'Desk',booking:'Booking',counter:'Pharmacy'})[s.role],label:s.siteMenu?'Close':'Change app',open:s.siteMenu?'true':'false',go:()=>this.setState({siteMenu:s.siteMenu?0:1})}:null,
    siteWrap:s.full?'position:fixed;inset:0;display:flex;flex-direction:column;background:#0C1524;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);overflow:hidden':s.siteH?'min-height:100vh;width:max-content;min-width:100%;display:flex;align-items:flex-start;justify-content:center;gap:44px;padding:24px 28px':'min-height:100vh;width:max-content;min-width:100%;display:flex;align-items:flex-start;justify-content:center;gap:44px;padding:40px 28px 80px',
    siteSide:s.full?(s.siteMenu?'position:absolute;left:0;right:0;top:calc(48px + env(safe-area-inset-top));bottom:0;z-index:50;box-sizing:border-box;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:20px 16px 40px;background:#F6F7F9':'display:none'):'width:256px;flex:none;position:sticky;top:'+(s.siteH?24:40)+'px;display:flex;flex-direction:column;gap:14px',
    shellStyle:s.full?'flex:1;min-height:0;width:100%':`${s.siteH?`zoom:${this.siteZoom((s.dpW||393)+(tab?28:22),tab?((s.dpW||834)>=840?862:1222):700)};`:''}width:${(s.dpW||393)+(tab?28:22)}px;height:${tab?((s.dpW||834)>=840?834:1194)+28:((s.dpW||393)===430?954:s.siteH?Math.min(874,Math.max(700,s.siteH-48)):874)}px;flex:none;background:#0C1524;border-radius:${tab?34:ios?58:42}px;padding:${tab?14:11}px;box-shadow:0 30px 70px rgba(12,21,36,.30),0 2px 8px rgba(12,21,36,.22)`,
    tb:tab?'1':'0',rd:tab||s.role!=='doctor'||/^(pharm|pd|research|rs|space|inv|stk)/.test(s.route)?'1':'0',
    screenStyle:`width:100%;height:100%;background:${tab&&this._tl&&this._tl.split?(x=>`linear-gradient(90deg,${this._tl.grey?C.bg:'#FFFFFF'} 0 ${x}px,#E3E7ED ${x}px ${x+1}px,${this._tl.grey?'#FFFFFF':C.bg} ${x+1}px)`)(this.sideW()+this._tl.lw):C.bg};border-radius:${s.full?0:tab?22:ios?47:32}px;overflow:hidden;position:relative;display:flex;flex-direction:column;isolation:isolate;transform:translateZ(0)${this.hasRail()?';padding-left:'+this.sideW()+'px':''}`,
    statusStyle:s.full&&!tab?'display:none':`${s.full?'visibility:hidden;':''}height:${tab?28:ios?46:30}px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:${tab?'0 22px':ios?'0 26px 0 30px':'0 18px 0 20px'};background:${tab?'transparent':C.bg}${tab?';position:relative;z-index:1;pointer-events:none':''}${this.hasRail()?';margin-left:-'+this.sideW()+'px':''}`,
-   clockText:s.role==='counter'?'11:12':s.role==='patient'?'6:52':s.role==='booking'?(s.route==='bcancel'?'2:10':s.route==='blive'?'7:26':'9:15'):'10:47',
+   clockText:s.role==='counter'?'11:12':s.role==='patient'?'6:52':s.role==='booking'?(s.route==='bcancel'?'2:10':s.route==='blive'?'7:26':'9:15'):(s.route==='d4s'||s.route==='cxreview'&&(s.rvSigned||s.rvMode==='signed'))?'10:52':'10:47',
    clockStyle:`font:${ios?'600 15px':'700 13px'} Inter;color:${C.ink};font-variant-numeric:tabular-nums`,
    islandStyle:s.full?'display:none':(s.device==='ios')?'position:absolute;left:50%;top:11px;transform:translateX(-50%);width:126px;height:37px;border-radius:19px;background:#0C1524'
     :(s.device==='android')?'position:absolute;left:50%;transform:translateX(-50%);width:9px;height:9px;border-radius:5px;background:#0C1524'
@@ -11099,6 +11099,7 @@ class Component extends DCLogic{
     knobStyle:`position:absolute;left:${4+(s.swipeX||0)}px;top:4px;width:44px;height:44px;border-radius:22px;background:${C.blue};display:flex;align-items:center;justify-content:center;transition:${s.swipeDrag?'none':'left 160ms ease-out'};touch-action:none;cursor:grab`,
     trackStyle:`position:relative;flex:1;min-width:0;width:100%;height:52px;border-radius:26px;background:${C.blueT};overflow:hidden;user-select:none;touch-action:pan-y`,
     swipeLabelStyle:`position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;pointer-events:none;inset:0;display:flex;align-items:center;justify-content:center;padding-left:40px;font:600 13px Inter;color:${C.ink};opacity:${Math.max(0,1-(s.swipeX||0)/120)}`,
+    onSwipeKey:e=>{if((e.key==='Enter'||e.key===' ')&&sc.cta.onClick){e.preventDefault();sc.cta.onClick();}},
     onSwipeDown:e=>{const t=e.currentTarget.parentElement;this._sw={x0:e.clientX,z:t.getBoundingClientRect().width/t.offsetWidth||1,max:t.offsetWidth-52};this.setState({swipeDrag:true});if(e.currentTarget.setPointerCapture)e.currentTarget.setPointerCapture(e.pointerId);},
     onSwipeMove:e=>{if(!this._sw)return;const x=Math.max(0,Math.min(this._sw.max,(e.clientX-this._sw.x0)/this._sw.z));this.setState({swipeX:x});},
     onSwipeUp:()=>{if(!this._sw)return;const done=(s.swipeX||0)>=this._sw.max*0.85;this._sw=null;

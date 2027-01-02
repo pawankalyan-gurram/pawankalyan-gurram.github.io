@@ -260,7 +260,7 @@
     '.srch-empty{padding:18px;color:var(--muted,#5f6368);font-size:15px;line-height:1.5}.srch-empty button{border:1px solid var(--line,#dadce0);background:transparent;color:var(--blue-ink,#174ea6);border-radius:999px;padding:5px 12px;margin:4px 6px 0 0;font:inherit;font-size:14px;cursor:pointer}' +
     '.srch-foot{border-top:1px solid var(--line,#dadce0);padding:8px 16px;font-size:12.5px;color:var(--faint,#80868b)}' +
     '.srch-hit{background:#fde293;color:inherit;border-radius:3px;transition:background 1.5s}' +
-    '@media (prefers-color-scheme:dark){.srch-list mark,.srch-hit{background:#5c4a00}}';
+    '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.srch-list mark,.srch-hit){background:#5c4a00;color:#fff}}:root[data-theme="dark"] :is(.srch-list mark,.srch-hit){background:#5c4a00;color:#fff}';
   var SUGGEST = ['business model', 'how 1Heath compares', 'why it costs less', 'competitors', 'market size', 'safety checks', 'ABHA', 'integrations and devices', 'next six months', 'risks'];
 
   var ov, input, list, sel = -1, items = [];
@@ -269,7 +269,7 @@
     ov = document.createElement('div'); ov.className = 'srch-ov'; ov.hidden = true;
     ov.innerHTML = '<div class="srch-box" role="dialog" aria-modal="true" aria-label="Search this site">' +
       '<div class="srch-in"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
-      '<input type="search" placeholder="Search: business model, competitors, ABHA, safety…" aria-label="Search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="srch-list" aria-autocomplete="list">' +
+      '<input type="search" placeholder="Search this site" aria-label="Search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="srch-list" aria-autocomplete="list">' +
       '<button type="button" class="srch-x">Esc</button></div>' +
       '<ul class="srch-list" id="srch-list" role="listbox"></ul>' +
       '<div class="srch-foot">↑ ↓ to move · Enter to open · searches every page and section, with related words</div></div>';
@@ -371,7 +371,7 @@
       span.innerHTML = esc(node.nodeValue).replace(re, function (x) { count++; return '<mark class="srch-hit">' + x + '</mark>'; });
       node.parentNode.replaceChild(span, node);
     });
-    var st = document.createElement('style'); st.textContent = '.srch-hit{background:#fde293;color:inherit;border-radius:3px}@media (prefers-color-scheme:dark){.srch-hit{background:#5c4a00}}'; document.head.appendChild(st);
+    var st = document.createElement('style'); st.textContent = '.srch-hit{background:#fde293;color:inherit;border-radius:3px}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .srch-hit{background:#5c4a00;color:#fff}}:root[data-theme="dark"] .srch-hit{background:#5c4a00;color:#fff}'; document.head.appendChild(st);
     var first = root.querySelector('mark.srch-hit');
     if (first && !location.hash) first.scrollIntoView({ block: 'center' });
     setTimeout(function () { document.querySelectorAll('mark.srch-hit').forEach(function (mk) { mk.style.background = 'transparent'; }); }, 6000);

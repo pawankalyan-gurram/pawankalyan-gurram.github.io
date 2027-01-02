@@ -893,6 +893,9 @@ table.fitw th,table.fitw td,table.fitw td.num,table.fitw th.num{white-space:norm
 .cards.cards:not(.cases)>:first-child:nth-last-child(3n+2)~:nth-last-child(-n+2),.cards.cards:not(.cases)>:first-child:nth-last-child(2){grid-column:span 3}
 .cards.cards:not(.cases)>:only-child{grid-column:1/-1}
 }
+/* phone: wider text, table labels, sections button (2 Jan 2027) */
+.tcap{font-size:.95rem;color:var(--muted);margin:1rem 0 .4rem}
+@media (max-width:600px){table.stack td[data-first]::before{content:attr(data-first);display:block;font-size:.78rem;font-weight:700;color:var(--muted)}}@media (max-width:600px){.docs.pad{padding-left:0!important;padding-right:0!important}}
 /*vz*/
 .vz{--v1:#1A5FD1;--v2:#78AEF2;--v3:#0C3B82;--v4:#B5D2F8;--v5:#5A6B82;--v6:#8C99AB;--v7:#C6CED9;--v8:#3F7FE0;--vg:#B3BCC8;--vb:#cce3fd;--vok:#137333;--vbad:#c5362e;--vgrid:#E3E6EA;container-type:inline-size;gap:.55rem!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vz{--v1:#5B9BFF;--v2:#2F66BD;--v3:#A9CBFF;--v4:#1F4480;--v5:#8C99AB;--v6:#66758A;--v7:#46525F;--v8:#3F7FE0;--vg:#56616F;--vb:#1b3c63;--vok:#4fae6a;--vbad:#eb6263;--vgrid:#30353B}}
